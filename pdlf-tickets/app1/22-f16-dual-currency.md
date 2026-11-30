@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-926ed6a9"
-updated: "2026-11-18"
+updated: "2026-11-30"
 ---
 
 ## Description
@@ -28,7 +28,7 @@ updated: "2026-11-18"
 
 ### Acceptance tests
 
-- `SR-31`; `LG-04`; `DM-07` — the six points of [[[default:adr-global/adr-system-currency-selection-and-immutability|System Currency and Local Currencies]]](C:/dev/project-library-global/adr-global/adr-system-currency-selection-and-immutability.md)
+- `SR-31`; `LG-04`; `DM-07` — the six points of [[default:adr-global/adr-system-currency-selection-and-immutability|System Currency and Local Currencies]]
 - A customer in a market with a local currency sees, pays and is refunded in that currency at exactly the price shown; every other customer pays in the system currency
 - Each payment's `system_amount` equals the gateway's pay-in amount; accounts, reports, the dashboard and contact totals use `system_amount` only
 - The system currency cannot change once confirmed

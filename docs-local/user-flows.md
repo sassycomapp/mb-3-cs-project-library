@@ -1,12 +1,12 @@
 ---
 title: "user-flows"
 doc-id: "mb-b1292280"
-updated: "2026-11-12"
+updated: "2026-11-30"
 ---
 # Mybizz CS — User Flows
 
 **Authority:** Reference — defines the intended behaviour of every user flow in Mybizz CS. Each flow carries the feature number it belongs to (F-01 to F-37, as in `mb-3-cs-concept.md`). Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
-**Related ADRs:** [[[default:adr-global/adr-form-architecture-and-state|Form Architecture and State Management]]](C:/dev/project-library-global/adr-global/adr-form-architecture-and-state.md) ADR, [[[default:adr-global/adr-webhook-architecture|Webhook Architecture]]](C:/dev/project-library-global/adr-global/adr-webhook-architecture.md) ADR
+**Related ADRs:** [[[default:adr-global/adr-form-architecture-and-state|Form Architecture and State Management]]](C:/dev/project-library-global/adr-global/adr-form-architecture-and-state.md) ADR, [[default:adr-global/adr-webhook-architecture|Webhook Architecture]] ADR
 
 ---
 
@@ -299,10 +299,10 @@ The client then manages the order (UF-12).
 ## UF-15 Payment webhooks (F-15, F-29)
 
 1. Stripe or PayPal sends a webhook to the client instance.
-2. The handler verifies the webhook, returns HTTP 200 immediately, and defers the work to a background task ([[[default:adr-global/adr-webhook-architecture|Webhook Architecture]]](C:/dev/project-library-global/adr-global/adr-webhook-architecture.md) ADR).
+2. The handler verifies the webhook, returns HTTP 200 immediately, and defers the work to a background task ([[default:adr-global/adr-webhook-architecture|Webhook Architecture]] ADR).
 3. The background task applies the result (booking confirmed, invoice paid, refund recorded) and writes the webhook payload to the client's R2 bucket. The data tables keep only the resulting state.
 
-See [[[default:adr-global/adr-real-time-and-background-tasks|Real-Time Updates and Background Task Architecture]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) ADR for polling intervals and [[[default:adr-global/adr-pdf-invoice-generation|PDF Invoice Generation]]](C:/dev/project-library-global/adr-global/adr-pdf-invoice-generation.md) ADR for invoice generation.
+See [[[default:adr-global/adr-real-time-and-background-tasks|Real-Time Updates and Background Task Architecture]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) ADR for polling intervals and [[default:adr-global/adr-pdf-invoice-generation|PDF Invoice Generation]] ADR for invoice generation.
 
 ---
 

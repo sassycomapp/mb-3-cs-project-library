@@ -1,7 +1,7 @@
 ---
 title: "DESIGN"
 doc-id: "mb-190df6bf"
-updated: "2026-11-18"
+updated: "2026-11-30"
 ---
 # Mybizz CS — DESIGN
 
@@ -362,7 +362,7 @@ This section defines the primary implementation-facing forms and pages in the My
 2. App Language — choice of the languages whose translation is complete. Every later step follows it.
 3. Business Profile — links to Settings → Business Profile; the AI helper offers the first website text.
 4. Brand Palette — links to Settings → Brand Palette.
-5. System Currency — dropdown plus confirm button. Required. Fixed once confirmed. See [[[default:adr-global/adr-system-currency-selection-and-immutability|System Currency and Local Currencies]]](C:/dev/project-library-global/adr-global/adr-system-currency-selection-and-immutability.md) ADR.
+5. System Currency — dropdown plus confirm button. Required. Fixed once confirmed. See [[default:adr-global/adr-system-currency-selection-and-immutability|System Currency and Local Currencies]] ADR.
 6. Legal Acknowledgement — two checkboxes plus confirm button. Required. Recorded with a timestamp in the instance and in the Mybizz management app. See [[[default:adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture|Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture]]](C:/dev/project-library-global/adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md) ADR.
 7. Payment Gateway — links to Settings → Payment Gateways. See [[[default:adr-global/adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed|Payment Gateway Configuration Is a Settings Function and Is RBAC-Governed]]](C:/dev/project-library-global/adr-global/adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed.md) ADR.
 8. Connect the Domain — the list of website and email DNS records with a live status per record; App 5 writes them in the client's Cloudflare DNS, or the Owner copies them into another provider. A confirmation dialog appears before the MX record moves the domain's email into the Team Inbox.
@@ -490,7 +490,7 @@ This section defines the primary implementation-facing forms and pages in the My
 ### PaymentGatewayForm
 
 **Purpose:** Configure the card gateway (Stripe) and the optional PayPal gateway (F-15).
-**Architecture:** Standalone form opened from Settings → Payment Gateways. One active card gateway per client instance ([[[default:adr-global/adr-payment-gateway-mutability|Payment Gateway Mutability]]](C:/dev/project-library-global/adr-global/adr-payment-gateway-mutability.md) ADR); PayPal can be enabled alongside it. Publishable keys are stored in `payment_config`; secret keys only in the Vault.
+**Architecture:** Standalone form opened from Settings → Payment Gateways. One active card gateway per client instance ([[default:adr-global/adr-payment-gateway-mutability|Payment Gateway Mutability]] ADR); PayPal can be enabled alongside it. Publishable keys are stored in `payment_config`; secret keys only in the Vault.
 
 **Schema fields (`payment_config`):** `stripe_publishable_key`, `stripe_connected`, `stripe_connected_at`, `paypal_client_id`, `paypal_test_mode`, `paypal_connected`, `paypal_connected_at`, `test_mode`, `configured_at`.
 

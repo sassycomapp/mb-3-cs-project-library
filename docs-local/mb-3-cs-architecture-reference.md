@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-reference"
 doc-id: "mb-7d6be180"
-updated: "2026-11-17"
+updated: "2026-11-30"
 ---
 # Mybizz CS — Architecture Reference
 
@@ -371,7 +371,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `invoices/`, `server_payments/`. Integration patterns: [[[default:specifications-global/spec-integration|Integration Specification]]](C:/dev/project-library-global/specifications-global/spec-integration.md).
 
 ### F-16 System and local currencies
-- The rule: one system currency, set at onboarding, for books, reports and tax returns; the client prices every service and package in the system currency; the client sells in the system currency or, market by market on the Settings page, in a customer's local currency; for a local currency the client sets the local price, the website shows that price and Stripe or PayPal charges that price; each sale is recorded at the system-currency amount Stripe or PayPal pays in; refunds are paid in the currency the customer paid in ([[[default:adr-global/adr-system-currency-selection-and-immutability|System Currency and Local Currencies]]](C:/dev/project-library-global/adr-global/adr-system-currency-selection-and-immutability.md)).
+- The rule: one system currency, set at onboarding, for books, reports and tax returns; the client prices every service and package in the system currency; the client sells in the system currency or, market by market on the Settings page, in a customer's local currency; for a local currency the client sets the local price, the website shows that price and Stripe or PayPal charges that price; each sale is recorded at the system-currency amount Stripe or PayPal pays in; refunds are paid in the currency the customer paid in ([[default:adr-global/adr-system-currency-selection-and-immutability|System Currency and Local Currencies]]).
 - Settings → Local Currencies (Owner, Manager): turn a local currency on or off for a market (currency and countries), with the client's own rate and rounding; local prices per service and package (`service_local_prices`, `package_local_prices`); where no local price is typed, the system price at the rate, rounded.
 - The customer's country sets the customer's currency; the public website has a country selector. Bookings, orders, quotes, invoices and payments carry the customer's `currency`.
 - Each payment and invoice holds `system_amount`, from Stripe's balance transaction or PayPal's `seller_receivable_breakdown`, or entered by the team member for a manual payment; accounts, reports, the dashboard and contact totals use `system_amount` only.

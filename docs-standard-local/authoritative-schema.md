@@ -1,7 +1,7 @@
 ---
 title: "authoritative-schema"
 doc-id: "mb-8b83e940"
-updated: "2026-11-24"
+updated: "2026-11-30"
 ---
 # Mybizz CS — Authoritative Database Schema
 
@@ -18,7 +18,7 @@ Every table and column of a Mybizz CS client instance: name, type and allowed va
 
 - **One instance, one client.** No table carries a client or instance column; isolation comes from the instance (reference section 3).
 - **UTC.** Every `datetime` is stored in UTC and shown in `business_profile.timezone` (an IANA time zone).
-- **Currencies (F-16).** One system currency (`business_profile.system_currency`), set at onboarding, for books, reports and tax returns. The client prices every service and package in the system currency, and sells in the system currency or, market by market, in a customer's local currency at a local price the client sets (`local_currencies`, `service_local_prices`, `package_local_prices`). The customer's records (`bookings`, `orders`, `quotes`, `invoice`, `payments`) carry the customer's currency in `currency`, and the amounts of those records are in that currency. Each payment and invoice also carries `system_amount`: the system-currency amount Stripe or PayPal paid in. Books, accounts, reports, the dashboard and the contact totals use `system_amount` only. Refunds are paid in the currency the customer paid in. [[[default:adr-global/adr-system-currency-selection-and-immutability|System Currency and Local Currencies]]](C:/dev/project-library-global/adr-global/adr-system-currency-selection-and-immutability.md).
+- **Currencies (F-16).** One system currency (`business_profile.system_currency`), set at onboarding, for books, reports and tax returns. The client prices every service and package in the system currency, and sells in the system currency or, market by market, in a customer's local currency at a local price the client sets (`local_currencies`, `service_local_prices`, `package_local_prices`). The customer's records (`bookings`, `orders`, `quotes`, `invoice`, `payments`) carry the customer's currency in `currency`, and the amounts of those records are in that currency. Each payment and invoice also carries `system_amount`: the system-currency amount Stripe or PayPal paid in. Books, accounts, reports, the dashboard and the contact totals use `system_amount` only. Refunds are paid in the currency the customer paid in. [[default:adr-global/adr-system-currency-selection-and-immutability|System Currency and Local Currencies]].
 - **Money in cents.** Every amount is stored as a whole number of cents of the currency named on the record (the system currency where no currency is named), as [[[default:specifications-global/spec-anvil-platform-standards|Anvil Platform Standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) requires: Anvil's `number` column is floating-point, so decimal amounts would round wrongly. Amounts are converted to the currency's units only for display.
 - **Never deleted.** Rows of `bookings`, `orders`, `invoice`, `payments`, `quotes` and `expenses` are never deleted; their status changes.
 - **History outside the tables.** Backups, history, webhook payloads, audit entries older than 30 days, email bodies older than 90 days, email attachments and expense receipts are kept in the client's R2 bucket (F-29).
