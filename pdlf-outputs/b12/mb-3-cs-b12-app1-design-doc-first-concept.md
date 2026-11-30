@@ -1,7 +1,7 @@
 ---
 title: "design-doc-first-concept"
 doc-id: "mb-9424e7db"
-updated: "2026-11-03"
+updated: "2026-11-30"
 ---
 
 # Mybizz CS — Design Doc, First Concept (run app1)
@@ -68,7 +68,7 @@ Constraints particular to this run:
 - The application is partially built outside PDLF: 16 client packages with 91 form folders and 11 server packages with 49 server modules exist; the packages and forms the scaffold specifies but the app lacks are listed in the Specification and the Step Receipt. Existing packages are never renamed or merged during active development (scaffold-spec Rules); a module is renamed only at the build step that touches it (Step 12 decisions C1–C4).
 - Money is stored as whole cents of the currency named on the record; the system currency is fixed once confirmed; customers in a market with a local currency pay in that currency; books use `system_amount` (schema Rules; F-16; decision D3).
 - Every `datetime` is stored in UTC and shown in `business_profile.timezone`; one IANA time zone per instance (ADR `timezone-utc-storage-display-conversion`).
-- English is complete at launch; French, Portuguese, Spanish, German and Italian follow one at a time, each offered only when every phrase key exists in it (F-25; `spec-translation`).
+- English is complete at launch; French, Spanish, German and Italian follow one at a time, each offered only when every phrase key exists in it (F-25; `spec-translation`).
 - Agents never read or write `.env`, never write `anvil.yaml`, never commit or push (SRS §2.4; the operating rules).
 - No reference platform is used (entry record: `reference_platform: null`).
 - The `mb-3-cs-project-library` stubs hold no facts; the two folders named at the head of this document are the law.

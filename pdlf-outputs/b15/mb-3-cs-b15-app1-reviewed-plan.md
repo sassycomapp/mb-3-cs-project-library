@@ -1,7 +1,7 @@
 ---
 title: "design-doc"
 doc-id: "mb-dad71cad"
-updated: "2026-11-07"
+updated: "2026-11-30"
 ---
 
 # Mybizz CS — Design Doc (run app1)
@@ -71,7 +71,7 @@ Constraints particular to this run:
 - The application is partially built outside PDLF: 16 client packages with 91 form folders and 11 server packages with 49 server modules exist; the packages and forms the scaffold specifies but the app lacks are listed in the Specification and the Step Receipt. Existing packages are never renamed or merged during active development (scaffold-spec Rules); a module is renamed only at the build step that touches it (Step 12 decisions C1–C4).
 - Money is stored as whole cents of the currency named on the record; the system currency is fixed once confirmed; customers in a market with a local currency pay in that currency; books use `system_amount` (schema Rules; F-16; decision D3).
 - Every `datetime` is stored in UTC and shown in `business_profile.timezone`; one IANA time zone per instance (ADR `timezone-utc-storage-display-conversion`).
-- English is complete at launch; French, Portuguese, Spanish, German and Italian follow one at a time, each offered only when every phrase key exists in it (F-25; `spec-translation`).
+- English is complete at launch; French, Spanish, German and Italian follow one at a time, each offered only when every phrase key exists in it (F-25; `spec-translation`).
 - Agents never read or write `.env`, never write `anvil.yaml`, never commit or push (SRS §2.4; the operating rules).
 - No reference platform is used (entry record: `reference_platform: null`).
 - The in-app notification surface is specified by `spec-mastertemplate-notification-system` §8: bell icon and badge, a notification feed with a Load-more cursor, toasts suppressed for marketing priority, a preferences centre, and 30–60-second polling (recorded as a constraint at David's direction at the `/office-hours` approval).
@@ -534,7 +534,7 @@ The seams — one small interface each, deep behind it, each existing because so
 | `server_shared/retry_queue` | enqueue(operation) | Every outbound call that may fail transiently; one retry discipline |
 | `server_shared/time_utils` | UTC ↔ business time zone | The one converter; client code never converts |
 | `server_shared/config` | read/write of `config` keys | Sequence keys and feature switches in one place, transactions inside |
-| `shared/translations` | `t()`, `t_plural()`, `translate_form()` | Every fixed text, one source, six languages |
+| `shared/translations` | `t()`, `t_plural()`, `translate_form()` | Every fixed text, one source, five languages |
 | `shared/globals` | The state variables of `globals-contract.md` | The one client-state contract |
 
 Business rules live in pure modules with no Anvil imports, beside their feature's service module: the availability and slot calculation, the booking state-transition rules (including the D5 reinstatement decision as a pure function of slot, resource, places), invoice and quote totals and tax, the numbering rules, package draw-down and expiry, segment-filter evaluation, the consent rules (banner re-show, retention), the payment-amount derivation. Their server service modules are thin wrappers that check the role, log, and persist (`spec-anvil-platform-standards` §3; ts-method rule 4 — this is what makes Level 1 testing possible).
