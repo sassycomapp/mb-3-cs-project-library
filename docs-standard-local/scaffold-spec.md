@@ -1,7 +1,7 @@
 ---
 title: "scaffold-spec"
 doc-id: "mb-be462593"
-updated: "2026-11-17"
+updated: "2026-12-02"
 ---
 # Mybizz CS — Scaffold Specification
 
@@ -316,7 +316,7 @@ The tables, their columns, types and allowed values are in `authoritative-schema
 
 ## M3 Component Standards
 
-- Every screen is built to [[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md), by the method of [[[default:specifications-global/mo-ui-production|UI Production Method]]](C:/dev/project-library-global/specifications-global/mo-ui-production.md), and to `DESIGN.md`.
+- Every screen is built to [[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md), by the method of [[[default:docs-platform/mo-ui-production|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md), and to `DESIGN.md`.
 - Component names follow [[[default:specifications-global/spec-nomenclature|Nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md); `Text` components use the prefix `text_`.
 - A failed validation sets the input's `error` property and shows the message in its supporting text; both are cleared when the input is valid.
 - Settings forms that read and write through their own server calls use no data bindings.
