@@ -69,13 +69,7 @@ Mybizz CS connects the client's payment accounts into one system, and provides t
 
 ## 3. The Founder Story
 
-Mybizz was not built from a whiteboard. It was built from personal experience.
-
-The founder spent years attempting to establish an online business and encountered exactly the problem described above — not as an observer, but as the person sitting in front of the screen, overwhelmed, wasting money, and never quite getting to a complete, working system. Every service provider sold a piece of the puzzle. Nobody sold the complete picture.
-
-After speaking with other small business owners, the pattern was consistent. The challenge was not ambition or effort — it was the sheer fragmentation of the tools required to operate a modern business online. Most people eventually gave up on parts of it, paid someone else to figure it out, or settled for less than they needed.
-
-Mybizz CS is the product the founder needed and could not find. That origin is the product's most credible differentiator: it was designed by someone who lived the problem, not by a product team optimising metrics.
+The founder story is in [[[data-mybizz-mgt:marketing/mybizz-brand-profile]]](C:/data-mybizz-mgt/marketing/mybizz-brand-profile.md), section 2.3.
 
 ---
 
@@ -565,35 +559,7 @@ The go-to-market plan is in [[[data-mybizz-mgt:marketing/mybizz-live-marketing-p
 
 ## 11. Brand Identity
 
-### 11.1 Name and domain
-
-**Brand name:** Mybizz
-**Domain:** mybizz.live
-
-The domain is the brand statement: *my business, live.* Online. Operational. Running. The .live TLD does functional work — it communicates that a business on Mybizz is active, present and open.
-
-### 11.2 Brand story
-
-Mybizz exists because its founder needed it and it did not exist.
-
-After years of attempting to build an online business presence and encountering the same fragmented, expensive, technically demanding landscape that every small business faces, the founder built a single platform that solves the whole problem. Not part of it. All of it.
-
-That story — "I built what I needed" — is the brand's most durable asset. It is specific, honest and verifiable. It connects directly with the target client who has had the same experience.
-
-### 11.3 Brand position statement
-
-*Mybizz CS is the complete online business platform for consulting businesses and service businesses. One platform. One price. You own your data, your customers and your business.*
-
-### 11.4 Tone of voice
-
-- Direct and honest — no marketing language that overpromises
-- Empathetic — speaks to the real frustration of the target client, not a fictional ideal
-- Confident but not arrogant — the product works, the founder knows it, there is no need to oversell
-- Human — written by someone who ran the same race, not a corporate marketing department
-
-### 11.5 Visual identity
-
-The visual identity is the design system in F-31: Material 3 exactly as `m3-custom-theme` defines it, two contexts, eight brand palettes, dark mode following the device, and Roboto typography. Mybizz's own brand colour is Professional Blue.
+The name and domain, the brand story, the position statement, the tone of voice and the look are in [[[data-mybizz-mgt:marketing/mybizz-brand-profile]]](C:/data-mybizz-mgt/marketing/mybizz-brand-profile.md), sections 1, 2.3, 2.11, 2.5 and 2.10. The visual identity is the design system in F-31 and `DESIGN.md`.
 
 ---
 
