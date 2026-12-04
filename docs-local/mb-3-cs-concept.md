@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-concept"
 doc-id: "mb-f23e1822"
-updated: "2026-11-17"
+updated: "2026-12-04"
 ---
 # Mybizz CS — Concept
 
@@ -559,7 +559,7 @@ Every client's application instance runs on the client's own domain, and every e
 
 ## 10. Go-to-Market Strategy
 
-The go-to-market plan is in [[[data-mybizz-mgt:marketing/mybizz-cs-marketing-plan]]](C:/data-mybizz-mgt/marketing/mybizz-cs-marketing-plan.md).
+The go-to-market plan is in [[[data-mybizz-mgt:marketing/mybizz-live-marketing-plan]]](C:/data-mybizz-mgt/marketing/mybizz-live-marketing-plan.md), section 12.
 
 ---
 
