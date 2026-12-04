@@ -599,7 +599,7 @@ The visual identity is the design system in F-31: Material 3 exactly as `m3-cust
 
 ## 12. Key Messages
 
-The key messages are in [[[mb-3-cs-project-library:docs-local/brand-profile]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/docs-local/brand-profile.md) section 11.
+The key messages are in [[[data-mybizz-mgt:marketing/mybizz-brand-profile]]](C:/data-mybizz-mgt/marketing/mybizz-brand-profile.md) section 2.6.
 
 ---
 
