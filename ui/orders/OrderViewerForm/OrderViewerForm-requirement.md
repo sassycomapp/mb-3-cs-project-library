@@ -2,7 +2,7 @@
 title: "OrderViewerForm-requirement"
 status: draft
 doc-id: "mb-2fa612ad"
-updated: "2026-11-25"
+updated: "2026-12-08"
 ---
 # OrderViewerForm — Screen Requirement
 
@@ -30,7 +30,7 @@ updated: "2026-11-25"
 | Delivery message field | `m3.TextArea` (`txt_delivery_message`) | The delivery's message (UF-12 step 3) | `outlined-input` | — | `orders.delivery_message` |
 | Delivery files field | `m3.FileLoader` (`fu_delivery_files`, `multiple=True`) | The delivery's files (`orders.delivery_files`) | — | — | `orders.delivery_files` |
 | Deliver button | `m3.Button` (`btn_deliver_order`, filled) | Attaches the files and message, sets `delivered`; the customer is emailed with the delivery | `primary-button` | — | `orders.deliver` |
-| Invoice balance button | `m3.Button` (`btn_invoice_balance`, outlined) | Any balance due is invoiced (UF-12 step 4) | `secondary-button` | — | `orders.invoice_balance` |
+| Invoice balance button | `m3.Button` (`btn_invoice_balance`, outlined) | A Balance Invoice, only when a balance is due (UF-12 step 4) | `secondary-button` | — | `orders.invoice_balance` |
 | Cancel order button | `m3.Button` (`btn_cancel_order`, text) | The order is cancelled, never deleted | `tertiary-button` | — | `orders.cancel` |
 | Help icon | `components.HelpTooltipComponent` (help entry `orders.viewer`) | The feature's tooltip and help video | — | — | `help.orders.viewer.tooltip` |
 
@@ -38,7 +38,7 @@ updated: "2026-11-25"
 
 | Element | Table | Column |
 |---|---|---|
-| Details | `orders` | all the order's columns |
+| Details | `service_orders` | all the order's columns |
 | Files | `files` | `path`, `file` (brief and delivery files) |
 
 ## 4. Actions
@@ -49,7 +49,7 @@ updated: "2026-11-25"
 | Start work | `btn_start_order_click` | `order_service` status change | `in_progress`; the customer is emailed |
 | Deliver | `btn_deliver_order_click` | `order_service` deliver | `delivered` with the files and message; the customer is emailed with the delivery |
 | Invoice the balance | `btn_invoice_balance_click` | `order_service` balance invoicing | The balance invoice is created (UF-14) |
-| Cancel | `btn_cancel_order_click` | `order_service` cancel | The order is cancelled; its history is kept |
+| Cancel | `btn_cancel_order_click` | `order_service` cancel | The order is cancelled; its history is kept; any refund issues a credit note |
 
 ## 5. Empty State
 

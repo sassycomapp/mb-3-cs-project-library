@@ -2,7 +2,7 @@
 title: "InvoicingTab-requirement"
 status: draft
 doc-id: "mb-e96e73ca"
-updated: "2026-11-25"
+updated: "2026-12-08"
 ---
 # InvoicingTab — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `settings.SettingsForm.InvoicingTab` |
-| Purpose | The Settings → Invoicing tab: default payment terms, tax rate and label, tax registration number, invoice numbering, default quote validity (ticket 18, F-05; architecture reference F-05) |
+| Purpose | The Settings → Invoicing tab: default payment terms, tax label, tax registration number, invoice numbering, default quote validity (ticket 18, F-05; architecture reference F-05) |
 | Screen type and width | Settings panel inside `settings.SettingsForm` (1000 px) |
 | Layout | Hosted by `settings.SettingsForm` |
 | Route | None — a local tab of the hub |
@@ -22,7 +22,6 @@ updated: "2026-11-25"
 |---|---|---|---|---|---|
 | Tab panel container | Anvil `ColumnPanel` (`col_invoicing_tab`) | The tab's one column | — | mobile | — |
 | Payment terms field | `m3.TextBox` (`txt_payment_terms`, type `number`, outlined) | The default days until an invoice is due; 0 = due on receipt | `outlined-input` | — | `invoicing.payment_terms` |
-| Tax rate field | `m3.TextBox` (`txt_tax_rate`, type `number`, outlined) | A percentage, default 0 (no tax) | `outlined-input` | — | `invoicing.tax_rate` |
 | Tax label field | `m3.TextBox` (`txt_tax_label`, outlined) | The name shown on invoices, for example VAT, GST or Sales Tax | `outlined-input` | — | `invoicing.tax_label` |
 | Tax registration field | `m3.TextBox` (`txt_tax_registration`, outlined) | Shown on invoices when set | `outlined-input` | — | `invoicing.tax_registration` |
 | Numbering display | `m3.Text` (`text_numbering`) | The next invoice and quote numbers (`INV-{year}-{sequence}`, `QT-{year}-{sequence}`); numbering is automatic and not editable (architecture reference F-15) | `body-small` | — | `invoicing.numbering` |
@@ -36,7 +35,6 @@ updated: "2026-11-25"
 | Element | Table | Column |
 |---|---|---|
 | Default payment terms | `business_profile` | `default_payment_terms_days` |
-| Tax rate | `business_profile` | `tax_rate` |
 | Tax label | `business_profile` | `tax_label` |
 | Tax registration number | `business_profile` | `tax_registration_number` |
 | Next numbers | `config` | `value` of `invoice_sequence` and `quote_sequence` (read-only display) |
@@ -47,7 +45,7 @@ updated: "2026-11-25"
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
 | Load the tab | `form_show` → `load_invoicing` | `settings_service` read (`server_settings/settings_service`) | The values fill the fields |
-| Save | `btn_save_invoicing_click` | `settings_service` save (`server_settings/settings_service`) | The defaults are saved; the tax rate is a percentage (default 0); the snackbar confirms |
+| Save | `btn_save_invoicing_click` | `settings_service` save (`server_settings/settings_service`) | The defaults are saved; the snackbar confirms |
 
 ## 5. Empty State
 
@@ -76,7 +74,6 @@ Per `access-matrix.yaml` `settings_tabs.Invoicing`.
 | Phrase key | English text |
 |---|---|
 | `invoicing.payment_terms` | Default payment terms (days; 0 = due on receipt) |
-| `invoicing.tax_rate` | Tax rate (%) |
 | `invoicing.tax_label` | Tax label |
 | `invoicing.tax_registration` | Tax registration number |
 | `invoicing.numbering` | Invoice and quote numbers are issued automatically: {invoice_number}, {quote_number} |

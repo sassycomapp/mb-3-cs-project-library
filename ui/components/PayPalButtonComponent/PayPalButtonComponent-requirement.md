@@ -1,10 +1,14 @@
 ---
 title: "PayPalButtonComponent-requirement"
-status: draft
+status: withdrawn
 doc-id: "mb-04321063"
-updated: "2026-11-25"
+updated: "2026-12-08"
 ---
 # PayPalButtonComponent — Screen Requirement
+
+## Withdrawn (2026-12-08)
+
+Not to be built. Stripe is the only online payment gateway (`docs-local/b16-financial-realignment.md`). The text below is kept as the record.
 
 ## 1. Form
 

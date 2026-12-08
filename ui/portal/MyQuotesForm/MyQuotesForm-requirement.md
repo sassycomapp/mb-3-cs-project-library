@@ -2,7 +2,7 @@
 title: "MyQuotesForm-requirement"
 status: draft
 doc-id: "mb-624a4920"
-updated: "2026-11-25"
+updated: "2026-12-08"
 ---
 # MyQuotesForm — Screen Requirement
 
@@ -24,7 +24,7 @@ updated: "2026-11-25"
 | Quotes grid | Anvil `DataGrid` (`dg_my_quotes`) | Number, issue date, valid until, total, status | — | mobile | — |
 | Quote row | Anvil `DataRowPanel` (`drp_my_quote_*`) | One quote per row | — | — | — |
 | Status badge | `m3.Chip` (`chip_my_quote_status_*`, type `input`, removable=False) | The quote's status | — | — | — |
-| View button | `m3.Button` (`btn_view_my_quote_*`, outlined) | Opens the quote document (`quotes.pdf_url`) | `secondary-button` | — | `invoices.download` |
+| View button | `m3.Button` (`btn_view_my_quote_*`, outlined) | Opens the quote document through a short-lived private link (`quotes.pdf_r2_key`) | `secondary-button` | — | `invoices.download` |
 | Accept button | `m3.Button` (`btn_accept_my_quote_*`, filled) | Opens `sales.QuoteAcceptPage` (UF-41 step 1) | `primary-button` | — | `quote.accept` |
 | Decline button | `m3.Button` (`btn_decline_my_quote_*`, outlined) | Opens the same page's decline action | `secondary-button` | — | `quote.decline` |
 | Help icon | `components.HelpTooltipComponent` (help entry `portal.quotes`) | The feature's tooltip and help video | — | — | `help.portal.quotes.tooltip` |

@@ -2,7 +2,7 @@
 title: "MyInvoicesForm-requirement"
 status: draft
 doc-id: "mb-f32a7882"
-updated: "2026-11-25"
+updated: "2026-12-08"
 ---
 # MyInvoicesForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `portal.MyInvoicesForm` |
-| Purpose | The customer's invoices: view, download PDF, pay online (ticket 39, F-24; UF-29 step 6) |
+| Purpose | The customer's invoices: view, download PDF, see credit notes, pay online (ticket 39, F-24; UF-29 step 6) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.CustomerLayout` |
 | Route | None — opened by the portal routing |
@@ -24,9 +24,8 @@ updated: "2026-11-25"
 | Invoices grid | Anvil `DataGrid` (`dg_my_invoices`) | Number, issue date, due date, total, amount paid, status | — | mobile | — |
 | Invoice row | Anvil `DataRowPanel` (`drp_my_invoice_*`) | One invoice per row | — | — | — |
 | Status badge | `m3.Chip` (`chip_my_invoice_status_*`, type `input`, removable=False) | The invoice's status | — | — | — |
-| View button | `m3.Button` (`btn_view_my_invoice_*`, outlined) | Opens the invoice document (`invoice.pdf_url`) | `secondary-button` | — | `invoices.download` |
-| Pay online button | `m3.Button` (`btn_pay_my_invoice_*`, filled) | Pays online (UF-29 step 6; the gateway's surface with the app language as locale) | `primary-button` | — | `portal.invoices.pay` |
-| PayPal surface | `components.PayPalButtonComponent` | The PayPal option on the pay step | — | mobile | — |
+| View button | `m3.Button` (`btn_view_my_invoice_*`, outlined) | Opens the invoice PDF through a short-lived private link (`invoice.pdf_r2_key`) | `secondary-button` | — | `invoices.download` |
+| Pay online button | `m3.Button` (`btn_pay_my_invoice_*`, filled) | Pays online (UF-29 step 6; Stripe Checkout with the app language as locale) | `primary-button` | — | `portal.invoices.pay` |
 | Help icon | `components.HelpTooltipComponent` (help entry `portal.invoices`) | The feature's tooltip and help video | — | — | `help.portal.invoices.tooltip` |
 
 ## 3. Data

@@ -1,7 +1,7 @@
 ---
 title: "DESIGN"
 doc-id: "mb-98f1a0b5"
-updated: "2026-11-30"
+updated: "2026-12-08"
 ---
 # Mybizz CS — DESIGN
 
@@ -364,7 +364,7 @@ This section defines the primary implementation-facing forms and pages in the My
 4. Brand Palette — links to Settings → Brand Palette.
 5. System Currency — dropdown plus confirm button. Required. Fixed once confirmed. See System Currency and Local Currencies ADR.
 6. Legal Acknowledgement — two checkboxes plus confirm button. Required. Recorded with a timestamp in the instance and in the Mybizz management app. See [[[default:adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture|Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture]]](C:/dev/project-library-global/adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md) ADR.
-7. Payment Gateway — links to Settings → Payment Gateways. See [[[default:adr-global/adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed|Payment Gateway Configuration Is a Settings Function and Is RBAC-Governed]]](C:/dev/project-library-global/adr-global/adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed.md) ADR.
+7. Payment Gateway — links to Settings → Payment Gateways. See [[default:adr-global/adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed|Payment Gateway Configuration Is a Settings Function and Is RBAC-Governed]] ADR.
 8. Connect the Domain — the list of website and email DNS records with a live status per record; App 5 writes them in the client's Cloudflare DNS, or the Owner copies them into another provider. A confirmation dialog appears before the MX record moves the domain's email into the Team Inbox.
 9. Import Contacts — CSV upload, source tool selector (HubSpot, Mailchimp, Acuity, Other), column mapping table, preview of the first rows, Import. Skippable.
 10. Completion — onboarding complete.

@@ -2,7 +2,7 @@
 title: "OrderListForm-requirement"
 status: draft
 doc-id: "mb-06a82d7a"
-updated: "2026-11-25"
+updated: "2026-12-08"
 ---
 # OrderListForm — Screen Requirement
 
@@ -32,7 +32,7 @@ updated: "2026-11-25"
 
 | Element | Table | Column |
 |---|---|---|
-| Grid | `orders` | `order_number`, `contact_id`, `service_id`, `status`, `total_price`, `ordered_at` |
+| Grid | `service_orders` | `order_number`, `contact_id`, `service_id`, `status`, `total_price`, `ordered_at` |
 
 ## 4. Actions
 

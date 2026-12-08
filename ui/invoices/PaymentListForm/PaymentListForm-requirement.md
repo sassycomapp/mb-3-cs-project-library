@@ -2,7 +2,7 @@
 title: "PaymentListForm-requirement"
 status: draft
 doc-id: "mb-6c16d498"
-updated: "2026-11-25"
+updated: "2026-12-08"
 ---
 # PaymentListForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `invoices.PaymentListForm` |
-| Purpose | Every payment and refund in one list, with its gateway reference and fee (ticket 23, F-15, F-28) |
+| Purpose | Every payment, refund and chargeback in one list, with its Stripe reference and fee (ticket 23, F-15, F-28) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Finance & Reports → Payments) |
@@ -21,19 +21,19 @@ updated: "2026-11-25"
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
 | Page title | `m3.Heading` (`hdg_payments`) | "Payments", `headline-large` | `page-title` | — | `payments.title` |
-| Kind filter | `m3.DropdownMenu` (`dd_kind_filter`) | All, Payments, Refunds | `outlined-select` | — | `payments.filter.kind` |
-| Method filter | `m3.DropdownMenu` (`dd_method_filter`, `allow_none=True`) | Stripe, PayPal, Cash, Bank transfer, Other | `outlined-select` | — | `payments.filter.method` |
+| Kind filter | `m3.DropdownMenu` (`dd_kind_filter`) | All, Payments, Refunds, Chargebacks | `outlined-select` | — | `payments.filter.kind` |
+| Method filter | `m3.DropdownMenu` (`dd_method_filter`, `allow_none=True`) | Stripe, Bank transfer, Cheque, Cash | `outlined-select` | — | `payments.filter.method` |
 | Search field | `m3.SearchBar` (`srch_payments`) | Search by customer or reference | — | — | `payments.search` |
 | Payments grid | Anvil `DataGrid` (`dg_payments`) | Date, kind, customer, invoice or booking, method, amount, fee, status | — | mobile | — |
 | Payment row | Anvil `DataRowPanel` (`drp_payment_*`) | One payment or refund per row | — | — | — |
-| Status badge | `m3.Chip` (`chip_payment_status_*`, type `input`, removable=False) | Pending, Succeeded, Failed as outlined pills with the word | — | — | — | — | — |
+| Status badge | `m3.Chip` (`chip_payment_status_*`, type `input`, removable=False) | Pending, Succeeded, Awaiting conversion, Failed as outlined pills with the word | — | — | — | — | — |
 | Help icon | `components.HelpTooltipComponent` (help entry `payments.list`) | The feature's tooltip and help video | — | — | `help.payments.list.tooltip` |
 
 ## 3. Data
 
 | Element | Table | Column |
 |---|---|---|
-| Grid | `payments` | `kind`, `contact_id`, `invoice_id`, `booking_id`, `order_id`, `customer_package_id`, `method`, `amount`, `currency`, `status`, `gateway_reference`, `gateway_fee`, `received_at` |
+| Grid | `payments` | `kind`, `contact_id`, `invoice_id`, `method`, `amount`, `currency`, `system_amount`, `realised_fx_gain_loss`, `status`, `gateway_reference`, `fee`, `settled_at` |
 
 ## 4. Actions
 
@@ -76,13 +76,14 @@ Per the access matrix.
 | `payments.search` | Search payments |
 | `payments.kind.payment` | Payment |
 | `payments.kind.refund` | Refund |
+| `payments.kind.chargeback` | Chargeback |
 | `payments.method.stripe` | Stripe |
-| `payments.method.paypal` | PayPal |
 | `payments.method.cash` | Cash |
 | `payments.method.bank_transfer` | Bank transfer |
-| `payments.method.other` | Other |
+| `payments.method.cheque` | Cheque |
 | `payments.status.pending` | Pending |
 | `payments.status.succeeded` | Succeeded |
+| `payments.status.awaiting_conversion` | Awaiting conversion |
 | `payments.status.failed` | Failed |
 | `payments.empty.title` | No payments yet |
 | `payments.empty.body` | Payments appear here when bookings, orders and invoices are paid. |
@@ -97,6 +98,6 @@ Per the access matrix.
 
 | Flow | Part this form plays |
 |---|---|
-| UF-14 Invoices, payment terms and refunds | Every payment and refund, by any gateway or by hand |
+| UF-14 Invoices, payment terms and refunds | Every payment and refund, by Stripe or by hand |
 | UF-15 Payment webhooks | Gateway payments appear with their references |
 | UF-32 Expenses and accounts | The gateway fees shown here feed the accounts reports (F-28) |

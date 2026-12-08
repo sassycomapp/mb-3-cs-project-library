@@ -2,7 +2,7 @@
 title: "ServiceDetailPage-requirement"
 status: draft
 doc-id: "mb-8a47cd59"
-updated: "2026-11-25"
+updated: "2026-12-08"
 ---
 # ServiceDetailPage — Screen Requirement
 
@@ -23,7 +23,7 @@ updated: "2026-11-25"
 | Page container | Anvil `ColumnPanel` (`col_service_detail`) | The page's one content column | — | mobile | — |
 | Service images | `m3.Carousel` (`car_service_images`, layout `multi_browse`) | The service's images (`services.images`) | — | mobile | — |
 | Title | `m3.Heading` (`hdg_service_detail_title`) | The service's name | `headline-large` | — | — |
-| Price display | `m3.Text` (`text_service_price`) | The price, in the display currency if set | `title-medium` | — | — |
+| Price display | `m3.Text` (`text_service_price`) | The price, in the storefront display currency | `title-medium` | — | — |
 | Description | `m3.Text` (`text_service_description`) | The service's description | `body-large` | mobile | — |
 | Video section | `components.VideoDisplayComponent` | The service's video from `services.video_url`; hidden when empty | — | mobile | — |
 | Details section | `m3.Card` (`card_service_details`, outlined) | Duration, meeting types, provider information, what's included | `surface-card` | mobile | — |
@@ -36,7 +36,7 @@ updated: "2026-11-25"
 
 | Element | Table | Column |
 |---|---|---|
-| The service | `services` | the active service's public subset: `name`, `slug`, `description`, `price`, `duration_minutes`, `pricing_model`, `display_currency`, `images`, `video_url`, `meeting_types` |
+| The service | `services` | the active service's public subset: `name`, `slug`, `description`, `price`, `duration_minutes`, `pricing_model`, `images`, `video_url`, `meeting_types` |
 | Packages | `packages` | the active packages of this service |
 
 ## 4. Actions

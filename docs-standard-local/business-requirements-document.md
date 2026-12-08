@@ -1,7 +1,7 @@
 ---
 title: "business-requirements-document"
 doc-id: "mb-c29418ec"
-updated: "2026-11-17"
+updated: "2026-12-08"
 ---
 # Mybizz CS — Business Requirements Document (BRD)
 
@@ -45,7 +45,7 @@ Mybizz CS gives a consulting or service business one complete, private online pl
 | BO-5 | A client goes live without help | Average onboarding-to-live time under 7 days through the onboarding wizard | [CLEAR] |
 | BO-6 | Keep clients | Client retention from year 1 to year 2 above 90% | [CLEAR] |
 | BO-7 | The founder, with part-time support from 20 clients, supports every client | Under 2 support tickets per client per month; at-risk alerts raised before a client leaves | [CLEAR] |
-| BO-8 | Serve businesses across Mybizz's markets | The United States, Canada, the United Kingdom, the European Union, the European Economic Area and Switzerland, from launch: Stripe and PayPal, five app languages, and a fixed price in each market's own currency | [CLEAR] |
+| BO-8 | Serve businesses across Mybizz's markets | The United States, Canada, the United Kingdom and the European Union, from launch: Stripe, five app languages, and a fixed price in each market's own currency | [CLEAR] |
 
 ---
 
@@ -60,7 +60,7 @@ Mybizz CS gives a consulting or service business one complete, private online pl
 | Visitors | Visitors to a client's public website and landing pages | Find the business, enquire, become leads |
 | Prospects | Businesses trying the demo apps | See the whole product before paying |
 | Platform suppliers | Anvil; Hetzner; Ubicloud | Anvil's Business plan terms for Apps 1, 2, 3 and 5; Hetzner's and Ubicloud's terms for client instances |
-| Service providers | Stripe, PayPal, Paddle, Amazon Web Services (SES), Cloudflare, Groq | Each provider's own terms and fees |
+| Service providers | Stripe, Paddle, Amazon Web Services (SES), Cloudflare, Groq | Each provider's own terms and fees |
 | Regulators | The Information Commissioner's Office (UK GDPR); each client's own data protection authority | Lawful processing of personal data |
 
 ---
@@ -76,7 +76,7 @@ Mybizz CS gives a consulting or service business one complete, private online pl
 - Five app languages: English at launch; French, German, Spanish and Italian added one at a time.
 - Two demo apps for prospects (F-36).
 - The Mybizz management app (App 5), built and running before the first paying client.
-- Available from launch in the United States, Canada, the United Kingdom, the European Union, the European Economic Area and Switzerland, with the United Kingdom as Mybizz's home market.
+- Available from launch in the United States, Canada, the United Kingdom and the European Union, with the United Kingdom as Mybizz's home market.
 
 ### Out of Scope
 
@@ -98,7 +98,7 @@ Mybizz CS gives a consulting or service business one complete, private online pl
 |---|---|---|---|---|
 | BR-1 | A client's customers can book every meeting type online — at the business, at the customer's location, video or phone call — and group sessions, with a room or equipment where needed — without phoning | BO-1 | Must | [CLEAR] |
 | BR-2 | A client can sell fixed-price delivered work and session packages online | BO-1 | Must | [CLEAR] |
-| BR-3 | A client gets paid by the payment option set per service — in full, deposit, on the day, or invoice with payment terms — through Stripe, with PayPal as an option | BO-1, BO-8 | Must | [CLEAR] |
+| BR-3 | A client gets paid by the payment option set per service — in full, deposit, on the day, or invoice with payment terms — through Stripe, or recorded by hand for bank transfer and cheque | BO-1, BO-8 | Must | [CLEAR] |
 | BR-4 | A client issues professional invoices with payment terms and its own tax setting, automatically on completion, from time worked, and manually | BO-1 | Must | [CLEAR] |
 | BR-5 | A client has a professional website on its own domain, with homepage templates, a blog, landing pages and legal pages, edited on the page itself without a web designer, and shares every blog post to social media in one tap | BO-1 | Must | [CLEAR] |
 | BR-6 | A client keeps one record per customer, created automatically from bookings, orders, enquiries, captures and emails, with companies, segments and CSV import and export | BO-1, BO-4 | Must | [CLEAR] |
@@ -136,7 +136,7 @@ Every objective BO-1 to BO-8 is satisfied by at least one requirement; every req
 | # | Assumption or constraint | Certainty |
 |---|---|---|
 | AC-1 | **Multi-instance model:** the project uses the dependency-based five-app model — App 1 development, App 2 `master_template`, App 3 `blank_client_template`, App 4 one instance per client, App 5 management (reference section 1). This governs every downstream document | [CLEAR] |
-| AC-2 | **Currency:** one system currency, set at onboarding, for books, reports and tax returns; the client prices every service and package in the system currency; the client sells in the system currency or, market by market on the Settings page, in a customer's local currency; for a local currency the client sets the local price, the website shows that price and Stripe or PayPal charges that price; each sale is recorded at the system-currency amount Stripe or PayPal pays in; refunds are paid in the currency the customer paid in | [CLEAR] |
+| AC-2 | **Currency:** one system currency, derived from the tax country at onboarding and fixed, for books, reports and tax returns; the client prices every service and package in the system currency; the storefront displays and charges in the system currency, one nominated currency for all regions, or region-by-region currency, converted daily at the official rate with optional rounding and margin; each payment is recorded at the system-currency amount actually received; refunds are paid in the currency the customer paid in | [CLEAR] |
 | AC-3 | **Time zones:** one IANA time zone per instance; UTC storage; conversion at display time | [CLEAR] |
 | AC-4 | **Platform:** Anvil.works, full-stack Python, with the Material 3 theme; client instances on the Anvil App Server, which builds and extends each client's tables from App 3's table definitions; a release only adds tables and nullable columns | [CLEAR] |
 | AC-5 | **Hosting:** Apps 1, 2, 3 and 5 on Mybizz's Anvil Business account; every client instance in its own container on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud managed PostgreSQL service (`spec-client-instance-hosting`) | [CLEAR] |

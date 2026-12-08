@@ -4,8 +4,15 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-3581d99d"
-updated: "2026-11-17"
+updated: "2026-12-08"
 ---
+
+## Financial realignment (2026-12-08)
+
+Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where the text below differs, this section applies.
+
+- Profit and loss has a Realised Exchange Gains and Losses line
+- Period exports for Xero, QuickBooks Online, Wave and CSV, with invoice and payment rates
 
 ## Description
 

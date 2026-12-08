@@ -2,7 +2,7 @@
 title: "BookingFlowForm-requirement"
 status: draft
 doc-id: "mb-827fa3ed"
-updated: "2026-11-25"
+updated: "2026-12-08"
 ---
 # BookingFlowForm — Screen Requirement
 
@@ -34,8 +34,7 @@ updated: "2026-11-25"
 | Customer details fields | `m3.TextBox` (`txt_customer_name`, type `email` `txt_customer_email`, type `tel` `txt_customer_phone`) | Name, email, phone; signed-in customers are pre-filled (UF-05 step 6) | `outlined-input` | mobile | `booking.flow.name`, `booking.flow.email`, `booking.flow.phone` |
 | Step 6: order summary card | `m3.Card` (`card_summary`, elevated) | Service, provider, date, time, meeting type, address, amount | `elevated-card` | mobile | — |
 | Payment option display | `m3.Text` (`text_payment_option`) | The service's payment option; button text follows it ("Confirm & Pay" / "Confirm Booking") | `body-medium` | — | `booking.flow.pay_full`, `booking.flow.confirm` |
-| Stripe fields | the gateway's Elements (given the app language as `locale`) | The card payment surface (SC-10: card data never touches the app) | — | mobile | — |
-| PayPal surface | `components.PayPalButtonComponent` | The PayPal option's buttons (ticket 15) | — | mobile | — |
+| Stripe Checkout | None — the confirm button redirects to Stripe's hosted Checkout (app language as `locale`) | Card data never touches the app (SC-10) | — | — | — |
 | Loading indicator | `m3.LoadingIndicator` (`load_flow`, hidden, contained) | The theme's loading indicator during RT3 and the step transitions (DESIGN.md booking flow rules) | — | — | — |
 | Step 7: confirmation card | `m3.Card` (`card_confirmation`, elevated) | Success card with a check icon, booking ID, details summary | `elevated-card` | mobile | — |
 | View Booking button | `m3.Button` (`btn_view_booking`, filled) | Opens the booking for the customer | `primary-button` | — | `booking.flow.view_booking` |

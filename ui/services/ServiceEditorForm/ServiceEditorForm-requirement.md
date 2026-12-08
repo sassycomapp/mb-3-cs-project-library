@@ -2,7 +2,7 @@
 title: "ServiceEditorForm-requirement"
 status: draft
 doc-id: "mb-86199005"
-updated: "2026-11-25"
+updated: "2026-12-08"
 ---
 # ServiceEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `services.ServiceEditorForm` |
-| Purpose | Create or edit a service: pricing model, price, duration, hourly rate, display currency, providers, meeting types, travel buffer, group flag, required resources, payment option, deposit, payment terms, intake schema, images, video, active flag (ticket 21, F-10) |
+| Purpose | Create or edit a service: pricing model, price, duration, hourly rate, tax code, cancellation policy, providers, meeting types, travel buffer, group flag, required resources, payment option, deposit, payment terms, intake schema, images, video, active flag (ticket 21, F-10) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `services.ServicesForm` |
@@ -28,10 +28,10 @@ updated: "2026-11-25"
 | Category selector | `m3.DropdownMenu` (`dd_category`) | The service's category | `outlined-select` | — | `services.category` |
 | Pricing panel | `m3.Card` (`card_pricing`, outlined) | Pricing model and money | `surface-card` | mobile | — |
 | Pricing model selector | `m3.ButtonGroup` (`bgrp_pricing`, connected, single) | `duration` (bookable time) / `unit` (delivered work) — the choice drives the rest of the form | — | mobile | `services.pricing_model` |
-| Price field | `m3.TextBox` (`txt_price`, type `number`, outlined) | The price in whole cents of the system currency (schema Rules) | `outlined-input` | — | `services.price` |
+| Price field | `m3.TextBox` (`txt_price`, type `number`, outlined) | The price excluding tax, in whole minor units of the system currency (schema Rules) | `outlined-input` | — | `services.price` |
 | Duration field | `m3.TextBox` (`txt_duration`, type `number`, outlined) | Minutes; shown for `duration` services | `outlined-input` | — | `services.duration` |
 | Hourly rate field | `m3.TextBox` (`txt_hourly_rate`, type `number`, outlined) | The default rate for time entries (F-14) | `outlined-input` | — | `services.hourly_rate` |
-| Display currency selector | `m3.DropdownMenu` (`dd_display_currency`, `allow_none=True`) | Optional per-service display currency, display-only (F-16) | `outlined-select` | — | `currency.display.select` |
+| Tax code selector | `m3.DropdownMenu` (`dd_tax_code`) | The Stripe tax code of the service; required | `outlined-select` | — | `services.tax_code` |
 | Delivery panel | `m3.Card` (`card_delivery`, outlined) | Providers, meeting types, travel, group, resources | `surface-card` | mobile | — |
 | Providers selector | `m3.DropdownMenu` (`dd_providers`) | The providers who deliver the service (`services.providers`, links → users) | `outlined-select` | — | `services.providers` |
 | Meeting types checkboxes | `m3.Checkbox` set (`cb_mt_at_business`, `cb_mt_at_customer`, `cb_mt_video`, `cb_mt_phone`) | The meeting types the service supports (`services.meeting_types`) | — | mobile | `services.meeting.at_business`, `services.meeting.at_customer`, `services.meeting.video`, `services.meeting.phone` |
@@ -42,6 +42,9 @@ updated: "2026-11-25"
 | Payment option selector | `m3.DropdownMenu` (`dd_payment_option`) | `full` / `deposit` / `on_the_day` / `invoice` (`services.payment_option`) | `outlined-select` | — | `services.payment_option` |
 | Deposit field | `m3.TextBox` (`txt_deposit`, type `number`, outlined) | For `deposit` | `outlined-input` | — | `services.deposit` |
 | Payment terms field | `m3.TextBox` (`txt_payment_terms`, type `number`, outlined) | For `invoice`; empty = the business default | `outlined-input` | — | `services.payment_terms` |
+| Free cancellation field | `m3.TextBox` (`txt_free_cancel_hours`, type `number`, outlined) | Hours before the start when cancelling is free | `outlined-input` | — | `services.free_cancel_hours` |
+| Refund percentage field | `m3.TextBox` (`txt_refund_percentage`, type `number`, outlined) | Refund after that time | `outlined-input` | — | `services.refund_percentage` |
+| No-show deposit switch | `m3.Switch` (`sw_no_show_forfeit`) | A no-show loses the deposit | — | — | `services.no_show_forfeit` |
 | Intake panel | `m3.Card` (`card_intake`, outlined) | The intake form | `surface-card` | mobile | — |
 | Intake schema selector | `m3.DropdownMenu` (`dd_intake_schema`, `allow_none=True`) | The intake form (`services.intake_schema_id`); empty = none | `outlined-select` | — | `services.intake` |
 | Media panel | `m3.Card` (`card_media`, outlined) | Images and video | `surface-card` | mobile | — |
@@ -57,14 +60,14 @@ updated: "2026-11-25"
 
 | Element | Table | Column |
 |---|---|---|
-| All fields | `services` | `service_id`, `name`, `slug`, `description`, `category`, `pricing_model`, `price`, `duration_minutes`, `hourly_rate`, `display_currency`, `providers`, `meeting_types`, `travel_buffer_minutes`, `is_group`, `required_resources`, `payment_option`, `deposit_amount`, `payment_terms_days`, `intake_schema_id`, `images`, `video_url`, `video_type`, `is_active` |
+| All fields | `services` | `service_id`, `name`, `slug`, `description`, `category`, `pricing_model`, `price`, `duration_minutes`, `hourly_rate`, `tax_code`, `free_cancel_hours`, `refund_percentage`, `no_show_forfeit_deposit`, `providers`, `meeting_types`, `travel_buffer_minutes`, `is_group`, `required_resources`, `payment_option`, `deposit_amount`, `payment_terms_days`, `intake_schema_id`, `images`, `video_url`, `video_type`, `is_active` |
 
 ## 4. Actions
 
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
 | Load the service | `form_show` → `load_service` | `catalogue_service` read (`server_services/catalogue_service`) | The fields fill; the pricing model shows or hides the `duration`-only fields |
-| Save | `btn_save_service_click` | `catalogue_service` save | The service is saved; the slug is checked unique; the video type is detected on save; money fields are whole cents of the system currency |
+| Save | `btn_save_service_click` | `catalogue_service` save | The service is saved; the slug is checked unique; the video type is detected on save; money fields are whole minor units of the system currency |
 | AI description | the AI trigger | `request(assist="service_description", ...)` (`server_ai/ai_request_layer`) | The description draft appears for acceptance |
 | Cancel | `btn_cancel_service_click` | None | The list opens without saving |
 
@@ -114,6 +117,10 @@ Per the access matrix; Owner/Manager edit (ticket 21).
 | `services.payment_option` | Payment |
 | `services.deposit` | Deposit amount |
 | `services.payment_terms` | Payment terms (days) |
+| `services.tax_code` | Tax code |
+| `services.free_cancel_hours` | Free cancellation (hours before) |
+| `services.refund_percentage` | Refund after that (%) |
+| `services.no_show_forfeit` | No-show loses the deposit |
 | `services.intake` | Intake form |
 | `services.images` | Images |
 | `services.video` | Video address |

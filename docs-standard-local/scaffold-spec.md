@@ -1,7 +1,7 @@
 ---
 title: "scaffold-spec"
 doc-id: "mb-be462593"
-updated: "2026-12-02"
+updated: "2026-12-08"
 ---
 # Mybizz CS — Scaffold Specification
 
@@ -66,8 +66,8 @@ client_code/
 │   ├── SettingsForm/              15 tabs (DESIGN.md SettingsForm)
 │   │   ├── PaletteSettingsForm/   (local) Brand Palette tab
 │   │   ├── BusinessProfileTab/    (local) including the app language
-│   │   ├── CurrencyTab/           (local) system currency (read-only), local currencies
-│   │   ├── InvoicingTab/          (local) payment terms, tax, numbering, quote validity
+│   │   ├── CurrencyTab/           (local) system currency (read-only), storefront display mode, rounding and margin
+│   │   ├── InvoicingTab/          (local) payment terms, numbering, quote validity
 │   │   ├── FeatureSwitchesTab/    (local)
 │   │   ├── DataTab/               (local) history from R2, export as CSV, Clear sample data
 │   │   └── PlanBillingTab/        (local) plan, mock-up invoice, referral kit (F-37)
@@ -222,8 +222,7 @@ client_code/
 │   ├── HelpTooltipComponent/
 │   ├── EditModeComponent/
 │   ├── SharePanelComponent/
-│   ├── ReaderShareComponent/
-│   └── PayPalButtonComponent/
+│   └── ReaderShareComponent/
 │
 └── shared/
     ├── globals.py                 shared client state: globals-contract.md
@@ -249,7 +248,7 @@ server_code/
 ├── server_orders/        order_service
 ├── server_packages/      package_service, package_tasks
 ├── server_time/          time_entry_service
-├── server_payments/      payment_service, stripe_gateway, paypal_gateway,
+├── server_payments/      payment_service, stripe_gateway,
 │                         invoice_service, invoice_pdf, refund_service, webhook_handlers, webhook_tasks, invoice_tasks
 ├── server_customers/     contact_service, company_service, segment_service, contact_import_export
 ├── server_marketing/     campaign_service, broadcast_service, lead_capture_service, landing_page_service,

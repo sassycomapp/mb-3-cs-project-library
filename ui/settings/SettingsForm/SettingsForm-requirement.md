@@ -2,7 +2,7 @@
 title: "SettingsForm-requirement"
 status: draft
 doc-id: "mb-8e3ab5cc"
-updated: "2026-11-25"
+updated: "2026-12-08"
 ---
 # SettingsForm — Screen Requirement
 
@@ -25,7 +25,7 @@ updated: "2026-11-25"
 | Tab bar | `m3.Tabs` (`tabs_settings`, type `primary`) | The theme's primary tabs switch the hub's main views (DESIGN.md SettingsForm: tab-based navigation using the theme's Tabs); tab visibility is RBAC-governed | — | — | one key per tab, section 7 |
 | Business Profile tab panel | `settings.SettingsForm.BusinessProfileTab` (local form) | The Business Profile tab's content (ticket 18) | — | — | — |
 | Brand Palette tab panel | `settings.SettingsForm.PaletteSettingsForm` (local form) | The Brand Palette tab's content (ticket 18; the local component per the custom-component matrix) | — | — | — |
-| System Currency tab panel | `settings.SettingsForm.CurrencyTab` (local form) | The System Currency and Display Currency tabs' content; completed at ticket 22 | — | — | — |
+| Storefront Currency tab panel | `settings.SettingsForm.CurrencyTab` (local form) | The Storefront Currency tab's content; completed at ticket 22 | — | — | — |
 | Legal Acknowledgement panel | Anvil `ColumnPanel` (`col_legal_ack`) | The read-only acknowledgement history (DESIGN.md SettingsForm: Legal Acknowledgement is read-only; the action belongs to onboarding) | — | mobile | — |
 | Acknowledgement row | `m3.ListItem` (`li_ack_*`) | One row per recorded acknowledgement: what, when | — | — | — |
 | Payment Gateways tab panel | `settings.PaymentGatewayForm` (opened in the tab) | Built with its feature (ticket 23); this ticket creates the tab host that opens it (ticket 18) | — | — | — |
@@ -90,8 +90,7 @@ The shell opens for Owner and Manager; each tab's scope is the access matrix's `
 | `settings.return_onboarding` | Return to Onboarding |
 | `settings.tab.business_profile` | Business Profile |
 | `settings.tab.brand_palette` | Brand Palette |
-| `settings.tab.system_currency` | System Currency |
-| `settings.tab.display_currency` | Display Currency |
+| `settings.tab.storefront_currency` | Storefront Currency |
 | `settings.tab.legal_ack` | Legal Acknowledgement |
 | `settings.tab.payment_gateways` | Payment Gateways |
 | `settings.tab.invoicing` | Invoicing |

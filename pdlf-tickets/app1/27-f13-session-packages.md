@@ -4,13 +4,20 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-6ff16e8b"
-updated: "2026-11-17"
+updated: "2026-12-08"
 ---
+
+## Financial realignment (2026-12-08)
+
+Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where the text below differs, this section applies.
+
+- A package purchase issues a Paid Invoice; packages carry a Stripe tax code
+- Customer packages hold `invoice_ids`, `payment_ids`, `credit_note_ids`
 
 ## Description
 
 **Feature:** F-13 Session packages (UF-10; SR-24; FR-13). Trade feature.
-**Depends on:** 15 (PayPalButtonComponent), 21 (services), 23 (payments), 20 (contacts).
+**Depends on:** 21 (services), 23 (payments), 20 (contacts).
 
 ### Forms
 

@@ -4,8 +4,15 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-0f97960f"
-updated: "2026-11-18"
+updated: "2026-12-08"
 ---
+
+## Financial realignment (2026-12-08)
+
+Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where the text below differs, this section applies.
+
+- Stripe is the only gateway: no other adapter or webhook endpoint
+- Webhooks handle the eight Stripe events of the monetary precision and webhook ADR
 
 ## Description
 
@@ -22,8 +29,7 @@ updated: "2026-11-18"
 - `server_storage/r2_service` — `put/get/delete` per key; the only module that touches the client's bucket; the retry queue sits behind it
 - `server_payments/payment_service` — create/verify/refund per record, gateway-agnostic; the single gateway-agnostic payment service (common aspect 6)
 - `server_payments/stripe_gateway` — the Stripe adapter (renamed from `stripe_service` at this step, per the divergence inventory — this is the payments seam step)
-- `server_payments/paypal_gateway` — the PayPal adapter; captures and refunds carry a `PayPal-Request-Id`
-- `server_payments/webhook_handlers` — the gateway webhook endpoints `/_/api/webhooks/{stripe,paypal}`; the one §23.5 pattern: verify signature against the raw body (invalid → HTTP 400, `error_log`, no row) → refuse a seen `event_id` → write the `webhook_log` row → dispatch the background task → HTTP 200 within 5 s; reconciliation every 5 minutes (D4)
+- `server_payments/webhook_handlers` — the gateway webhook endpoints `/_/api/webhooks/stripe`; the one §23.5 pattern: verify signature against the raw body (invalid → HTTP 400, `error_log`, no row) → refuse a seen `event_id` → write the `webhook_log` row → dispatch the background task → HTTP 200 within 5 s; reconciliation every 5 minutes (D4)
 - `server_ai/ai_request_layer` — `request(assist, inputs, context)`; the one route to App 5 and Groq; no AI key in the instance; failure handling in one place
 
 ### Tables

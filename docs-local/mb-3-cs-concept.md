@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-concept"
 doc-id: "mb-f23e1822"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 # Mybizz CS — Concept
 
@@ -123,9 +123,9 @@ Work billed by the hour is recorded with time tracking (F-14) and invoiced from 
 
 ### 4.4 Geography
 
-Mybizz CS serves businesses in the United States, Canada, the United Kingdom, the European Union, the European Economic Area and Switzerland:
-- Stripe for card payments, and PayPal for customers who prefer it
-- One system currency for the books, and local currencies the client turns on market by market
+Mybizz CS serves businesses in the United States, Canada, the United Kingdom and the European Union:
+- Stripe for card payments, with Stripe Tax
+- One system currency for the books, and a choice of currency shown to customers
 - UTC storage with display in each user's time zone
 - Five app languages: English, French, German, Spanish and Italian, chosen by each client; English at launch, the other languages added one at a time
 
@@ -277,7 +277,7 @@ Mybizz CS is built with every feature below. Each feature carries the same numbe
 - While sample data is present, a banner on every screen says so, with the Owner's **Clear sample data** button (section 8)
 
 **F-05 Settings Hub**
-- One tabbed control panel: business profile (including the app language), brand palette, system currency (view), local currencies, legal acknowledgement (view), payment gateways with test and live modes, invoicing defaults, users and permissions, email (addresses, desks and signatures), domain, theme, feature switches, legal pages, data
+- One tabbed control panel: business profile (including the app language), brand palette, system currency (view), storefront currency, legal acknowledgement (view), payment gateways with test and live modes, invoicing defaults, users and permissions, email (addresses, desks and signatures), domain, theme, feature switches, legal pages, data
 - Each role sees only the tabs its role allows
 
 ### The client's public presence
@@ -333,19 +333,19 @@ Mybizz CS is built with every feature below. Each feature carries the same numbe
 - Hours reported per provider, per customer and per service
 
 **F-15 Invoicing and payments**
-- Automatic invoice on booking completion; manual invoices for any other work; invoices from time entries, orders, packages and accepted quotes
+- A Paid Invoice on every advance payment; a Balance Invoice on completion when a balance is due; manual invoices for any other work; invoices from time entries, orders, packages and accepted quotes
 - Payment terms on every invoice (for example, due on receipt or 30 days), with a default set by the client; overdue invoices trigger a reminder to the customer
-- Tax set by each client — rate, label (VAT, GST, Sales Tax) and registration number — with no tax by default
-- Invoice lifecycle: draft, sent, paid, overdue, cancelled; automatic sequential numbering
+- Tax calculated by Stripe Tax; the client's tax registration number on invoices
+- Invoice lifecycle: draft, sent, partly paid, paid, overdue; only a draft can be cancelled; corrections by Credit Note; automatic sequential numbering
 - PDF invoices, email delivery, payment recording, refunds
-- Stripe as the card gateway, plus PayPal as an option; test and live modes; one payment service behind all gateways
+- Stripe as the only online gateway; test and live modes; bank transfer, cheque and cash recorded by hand
 
-**F-16 System and local currencies**
-- One system currency, set at onboarding, for books, reports and tax returns
+**F-16 System and display currencies**
+- One system currency, derived from the tax country at onboarding and fixed, for books, reports and tax returns
 - The client prices every service and package in the system currency
-- The client sells in the system currency, or in a customer's local currency, market by market, switched on the Settings page
-- For a local currency, the client sets the local price; the website shows that price; Stripe or PayPal charges that price
-- Each sale is recorded at the system-currency amount Stripe or PayPal pays in
+- The storefront shows and charges the system currency, one nominated currency for all regions, or region-by-region currency, chosen on the Settings page
+- Other currencies are converted daily at the official rate, with the client's rounding and margin
+- Each payment is recorded at the system-currency amount actually received
 - Refunds are paid in the currency the customer paid in
 
 **F-28 Accounts**
@@ -449,7 +449,7 @@ Mybizz CS is built with every feature below. Each feature carries the same numbe
 **F-29 Data, backups and history**
 - Every client's backups go to the client's own Cloudflare R2 bucket: 7 daily and 4 weekly backups kept
 - The bucket keeps each kind of record in its own folder: backups, history, the activity log, payment and email service messages, emails, attachments, receipts and exports
-- Webhook responses (the messages Stripe, PayPal and Amazon SES send back) go to the R2 bucket
+- Webhook responses (the messages Stripe and Amazon SES send back) go to the R2 bucket
 - History is not kept in the app's data tables; history goes to the R2 bucket
 - The last 30 days of the audit trail stay in the app; older entries go to the R2 bucket; emails older than 90 days and every attachment go to the R2 bucket
 - The client can view history from the R2 bucket in Settings, and Mybizz restores data from the bucket on request
@@ -531,7 +531,7 @@ The onboarding wizard (F-03) takes a client from registration to a working busin
 New costs are added to this list as they are identified.
 
 **Paid by the client:**
-- **Stripe and PayPal:** the connection is free; the client pays the provider's own fees on each payment. Mybizz adds no markup.
+- **Stripe:** the connection is free; the client pays Stripe's own fees, including Stripe Tax; Stripe Tax Complete is the client's own choice. Mybizz adds no markup.
 - **Domain name:** the client registers and owns the client's own domain name.
 - **Cloudflare R2:** the client's backups and history are kept in a free Cloudflare account in the client's own name, set up at registration. Cloudflare asks for a payment method; storage above the free 10 GB a month is billed by Cloudflare to the client, at $0.015 per GB a month.
 

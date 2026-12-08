@@ -2,7 +2,7 @@
 title: "ServicesPage-requirement"
 status: draft
 doc-id: "mb-9f83dd82"
-updated: "2026-11-25"
+updated: "2026-12-08"
 ---
 # ServicesPage — Screen Requirement
 
@@ -23,7 +23,7 @@ updated: "2026-11-25"
 | Page container | Anvil `ColumnPanel` (`col_services_page`) | The page's one content column | — | mobile | — |
 | Video section | `components.VideoDisplayComponent` | The services page's video from `business_profile.services_video_url`; hidden when empty | — | mobile | — |
 | Category section | `m3.Heading` (`hdg_category_*`) | One section per category (ticket 21: the public listing is grouped) | `headline-small` | — | — |
-| Service card | `m3.InteractiveCard` (`icard_public_service_*`, outlined) per service | The service's name, price (in the display currency if set), and a short description; the card opens the service's detail page | `surface-card` | mobile (320 px card in a grid) | — |
+| Service card | `m3.InteractiveCard` (`icard_public_service_*`, outlined) per service | The service's name, price (in the storefront display currency), and a short description; the card opens the service's detail page | `surface-card` | mobile (320 px card in a grid) | — |
 | Service image | Anvil `Image` (`img_public_service_*`) | The service's first image | — | — | — |
 | Footer | `components.FooterComponent` | The shared footer | — | — | — |
 | Edit mode host | `components.EditModeComponent` | Placed once on the page (ticket 11) | — | — | `editmode.button` |
@@ -32,7 +32,7 @@ updated: "2026-11-25"
 
 | Element | Table | Column |
 |---|---|---|
-| Services | `services` | the active services' public subset: `name`, `slug`, `description`, `category`, `price`, `display_currency`, `images` (ticket 21: the public subset) |
+| Services | `services` | the active services' public subset: `name`, `slug`, `description`, `category`, `price`, `images` (ticket 21: the public subset) |
 | Page content | `pages` | `components` |
 
 ## 4. Actions

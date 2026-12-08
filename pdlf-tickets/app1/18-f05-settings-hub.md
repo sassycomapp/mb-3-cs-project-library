@@ -4,8 +4,16 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-7a5cc03f"
-updated: "2026-11-17"
+updated: "2026-12-08"
 ---
+
+## Financial realignment (2026-12-08)
+
+Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where the text below differs, this section applies.
+
+- The currency tab is Storefront Currency: display mode, rounding and margin
+- Stripe credentials are rotated by the Owner with a second factor
+- The Invoicing tab holds no tax rate
 
 ## Description
 
@@ -15,7 +23,7 @@ updated: "2026-11-17"
 ### Forms
 
 - `settings.SettingsForm` — the 15-tab hub, tabs shown by role per the access matrix `settings_tabs`
-- Local tabs (in SettingsForm's folder): `PaletteSettingsForm` (Brand Palette, F-31), `BusinessProfileTab` (incl. app language), `CurrencyTab` (system currency read-only, local currencies — completed at ticket 22), `InvoicingTab` (payment terms, tax, numbering, quote validity), `FeatureSwitchesTab`, `DataTab` (placeholder — completed at ticket 46), `PlanBillingTab` (placeholder — completed at ticket 48)
+- Local tabs (in SettingsForm's folder): `PaletteSettingsForm` (Brand Palette, F-31), `BusinessProfileTab` (incl. app language), `CurrencyTab` (Storefront Currency, completed at ticket 22), `InvoicingTab` (payment terms, numbering, quote validity), `FeatureSwitchesTab`, `DataTab` (placeholder — completed at ticket 46), `PlanBillingTab` (placeholder — completed at ticket 48)
 - `settings.UserManagementForm` — Users and Permissions: invite, role change, deactivate/reactivate (UF-03)
 - `settings.ThemeConfigForm`, `settings.EmailSettingsForm`, `settings.DomainSettingsForm`, `settings.PaymentGatewayForm`, `settings.PolicyEditorForm` are built with their features (tickets 33, 29, 29, 23, 40); this ticket creates the tab hosts that open them
 

@@ -1,7 +1,7 @@
 ---
 title: "client-exit-handover"
 doc-id: "mb-bbb82062"
-updated: "2026-11-12"
+updated: "2026-12-08"
 ---
 # Mybizz CS — Offboarding Procedure
 
@@ -51,7 +51,7 @@ The client's domain is also the client's own, registered by the client.
 
 - The export (step 2) is never skipped and is confirmed (step 3) before anything is deleted.
 - Mybizz keeps none of the client's data after step 8.
-- The decrypted Vault holds live credentials. The Owner is told in the step 9 email to change the gateway keys (Stripe, PayPal) once the instance is closed.
+- The decrypted Vault holds live credentials. The Owner is told in the step 9 email to change the Stripe keys once the instance is closed.
 - The exit export is proven on the test client instance before the first release.
 
 ---

@@ -4,8 +4,15 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-e0e7e44d"
-updated: "2026-11-17"
+updated: "2026-12-08"
 ---
+
+## Financial realignment (2026-12-08)
+
+Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where the text below differs, this section applies.
+
+- R2 holds e-invoice XML and Credit Note PDFs privately
+- `credit_notes`, `credit_note_items`, `exchange_rates`, `financial_audit_log` are append-only and included in backups
 
 ## Description
 

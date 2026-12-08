@@ -1,7 +1,7 @@
 ---
 title: "integration-architecture"
 doc-id: "mb-af335781"
-updated: "2026-11-30"
+updated: "2026-12-08"
 ---
 # Mybizz CS — Integration Architecture
 
@@ -16,7 +16,6 @@ Every outside service the application uses, and how it is connected.
 | Service | Used for | Account owner | Credentials kept in |
 |---|---|---|---|
 | Stripe | Card payments, global (F-15) | Client | Client's Vault |
-| PayPal | Optional second payment method (F-15) | Client | Client's Vault |
 | Amazon SES, SNS and S3 | Every email received and sent: Team Inbox, transactional, marketing and system email (F-18) | Mybizz; one SES tenant per client | Client's Vault (scoped keys); App 5 (account access) |
 | Cloudflare R2 | Backups, history, webhook payloads, old emails, attachments, receipts, exports (F-29) | Client: a free Cloudflare account on the client's own email address; Mybizz is a member with R2 access | Client's Vault |
 | Cloudflare DNS | The client's domain records for the website and email (F-03, F-18) | Client, in the same Cloudflare account; Mybizz is a member with the DNS role | App 5 only |
@@ -31,53 +30,38 @@ Every credential a client instance uses is encrypted in the client's Vault (F-02
 
 ## Payment Gateways
 
-### Gateways
+### Gateway
 
-- The card gateway of every instance is **Stripe**.
-- **PayPal** is an optional second method beside the card gateway, offered in a market only when the customer's currency there is one of PayPal's supported currencies (not ISK); otherwise that market offers card payment only and Settings shows PayPal as unavailable for that currency.
-- Configured in Settings → Payment Gateways (Owner only); secret keys are entered in the Vault; each gateway has test and live modes (`payment_config.test_mode`).
+- **Stripe** is the only online payment gateway, through Stripe Checkout, with Stripe Tax.
+- Configured in Settings → Payment Gateways (Owner only, second factor); secret keys are entered in the Vault; test and live modes (`payment_config.test_mode`).
 
 ### One payment service
 
-- Client code and other server modules never call a gateway. Every payment operation goes through `server_payments/payment_service`, which routes each payment to the gateway module the customer chose (`stripe_gateway` for a card, `paypal_gateway` for PayPal).
-- Switching gateways does not change services, bookings or invoices.
+- Client code and other server modules never call Stripe. Every payment operation goes through `server_payments/payment_service` and `stripe_gateway`.
 - Money logic runs in server modules only; card data never touches the instance (PCI DSS, F-30).
-- All payments go to the business's own gateway account. There are no per-provider payment accounts.
+- All payments go to the business's own Stripe account. There are no per-provider payment accounts.
 
 ### Payment options (F-11, F-12, F-15)
 
 | Option | Taken at booking or ordering | Then |
 |---|---|---|
-| Pay in full | The full price, online | Booking confirmed when the payment succeeds |
-| Pay a deposit | The service's deposit, online | Balance invoiced on completion |
+| Pay in full | The full price, online | Paid Invoice issued and booking confirmed when the payment succeeds |
+| Pay a deposit | The service's deposit, online | Paid Invoice for the deposit; Balance Invoice on completion |
 | Pay on the day | Nothing | Confirmed at once; invoiced on completion |
 | Invoice with payment terms | Nothing | Confirmed at once; invoice issued with the service's terms |
 | Use a package session | Nothing (one session drawn) | Confirmed at once |
 
 A booking whose online payment has not yet succeeded is held as `pending` for 15 minutes with an emailed payment link, then released with its slot and resource (UF-38).
 
-### PayPal
-
-PayPal's standard checkout, as the [[[default:specifications-global/spec-integration|Integration Specification]]](C:/dev/project-library-global/specifications-global/spec-integration.md) sets out in section 5:
-
-1. **Setup:** the Owner enters the PayPal client ID in Settings and the secret in the Vault. The instance registers its webhook with PayPal (`/_/api/webhooks/paypal`) and stores the webhook ID in the Vault.
-2. **Buttons:** `PayPalButtonComponent` (in `components/`) loads PayPal's JavaScript SDK with the client ID, the customer's currency and the app language, on the booking flow, order flow and pay page.
-3. **Create:** the button calls `server_payments/paypal_gateway`, which reads the amount of the booking, order, invoice or package from the database and creates the order (`POST /v2/checkout/orders`, `invoice_id` = the record's identity).
-4. **Capture:** after the buyer approves, the server captures the order with a `PayPal-Request-Id` header, and the payment service records the payment and PayPal's fee.
-5. **Cancel or error:** the record stays unpaid; a pending booking keeps its 15-minute hold.
-6. **Webhooks:** `CHECKOUT.ORDER.APPROVED` (captures an order whose browser closed), `PAYMENT.CAPTURE.COMPLETED`, `PENDING`, `DENIED`, `REFUNDED`, `CUSTOMER.DISPUTE.CREATED`.
-7. **Refunds:** full or partial, from the app through the payment service.
-8. **Invoices:** the app's own invoices and PDFs; pay links open the instance's pay page, with PayPal beside the card option. PayPal's invoicing is not used.
-
 ### Recording payments and refunds
 
-- Every payment and refund is a row in `payments`: by gateway, or recorded manually (cash, bank transfer).
-- The gateway's fee for each payment is recorded on its row (`gateway_fee`), from the gateway's own response: Stripe's balance transaction, PayPal's `paypal_fee`. The accounts show the gross payment as income and the fee as an expense, and the accounting export carries both (F-28).
-- Refunds are full or partial, through the original gateway or recorded manually; payments and refunds feed the accounts reports and export (F-28).
+- Every payment, refund and chargeback is a row in `payments`: by Stripe, or recorded manually (cash, bank transfer, cheque).
+- Stripe's fee is recorded on the payment's row (`fee`), from the balance transaction. The accounts show the gross payment as income and the fee as an expense, and the accounting export carries both (F-28).
+- Refunds are full or partial and issue a Credit Note ([[[default:adr-global/adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes]]](C:/dev/project-library-global/adr-global/adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes.md)).
 
 ### Currency
 
-The rule (F-16): one system currency, set at onboarding, for books, reports and tax returns; the client prices every service and package in the system currency; the client sells in the system currency or, market by market on the Settings page, in a customer's local currency; for a local currency the client sets the local price, the website shows that price and Stripe or PayPal charges that price; each sale is recorded at the system-currency amount Stripe or PayPal pays in; refunds are paid in the currency the customer paid in (System Currency and Local Currencies). Every payment is charged in the customer's currency. Each payment row records `amount` and `currency` (what the customer paid) and `system_amount` (what the gateway paid into the client's account in the system currency): Stripe's balance transaction, PayPal's `seller_receivable_breakdown`. A refund is made in the payment's currency, for the same amount, with the refund's own `system_amount` from the gateway's report; the difference is an exchange gain or loss in the accounts. The accounts export uses `system_amount`.
+The rule (F-16): one system currency, derived from the tax country at onboarding and fixed. The client prices every service and package in the system currency. The storefront displays and charges in the system currency, one nominated currency for all regions, or region-by-region currency, converted daily at the official rate with optional rounding and margin ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md)). Each payment row records `amount` and `currency` (what the customer paid) and `system_amount` (what was actually received). A refund is made in the payment's currency; the difference is a realised exchange gain or loss. Webhook and precision rules: [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md).
 
 ---
 
@@ -130,7 +114,7 @@ Every email of a client instance, received and sent, goes through **Amazon SES**
 | Backup of every data table | `backups/daily/`, `backups/weekly/` | Daily, by `backup_tasks`; also before every release and every schema migration. The last 7 daily and the last 4 weekly backups are kept; the release and migration backups are kept for 30 days | nothing |
 | History records | `history/{table}/` | When the history is created | current state only |
 | Audit entries older than 30 days | `audit/{year}/{month}/` | Nightly, by `audit_archive_tasks` | the last 30 days of `activity_log` |
-| Webhook payloads (Stripe, PayPal, SES) | `webhooks/{service}/{year}/{month}/` | On receipt | `webhook_log` row: gateway, event id, type, received time, processed flag, error, R2 key |
+| Webhook payloads (Stripe, SES) | `webhooks/{service}/{year}/{month}/` | On receipt | `webhook_log` row: gateway, event id, type, received time, status, error, R2 key |
 | Email bodies older than 90 days | `email/messages/{address}/{year}/{month}/` | Nightly, by `inbound_tasks` | the `email_messages` row as an index |
 | Email attachments | `email/attachments/` | On receipt or send | their R2 keys in `email_messages.attachments` |
 | Expense receipts | `expenses/receipts/` | On save | `expenses.receipt_r2_key` |
@@ -155,7 +139,7 @@ Every email of a client instance, received and sent, goes through **Amazon SES**
 
 ## Webhooks
 
-- Each gateway has its own HTTP endpoint in `server_payments/webhook_handlers`; SES's notifications arrive at `server_inbox/inbound_endpoint` and `server_inbox/events_endpoint`, verified by their SNS signature (Webhook Architecture ADR).
+- Stripe's HTTP endpoint is in `server_payments/webhook_handlers`; SES's notifications arrive at `server_inbox/inbound_endpoint` and `server_inbox/events_endpoint`, verified by their SNS signature ([[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md)).
 - The handler verifies the signature, refuses an event whose `event_id` is already in `webhook_log`, writes the `webhook_log` row and the payload to R2, returns HTTP 200 at once, and starts a background task to apply the event.
 - The background task applies the result (booking confirmed, invoice paid, refund recorded, unsubscribe set) and sets `processed`. A duplicate delivery never creates a duplicate record.
 - Management endpoints for App 5 are in `server_management/management_endpoints`, secured with the instance's Bearer token ([[[default:specifications-global/spec-api-specification|API Specification (HTTP Endpoints)]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md)).
@@ -267,7 +251,7 @@ Sample data, draft and cancelled invoices, and void expenses are never exported.
 |---|---|---|---|---|
 | Payment | `amount`, positive | Contact's full name | `Payment {invoice_number} ({method})` | `gateway_reference`, or the payment's id when empty |
 | Refund | `amount`, negative | Contact's full name | `Refund {invoice_number} ({method})` | `gateway_reference`, or the refund's id |
-| Gateway fee | `gateway_fee`, negative | `Stripe` or `PayPal` | `{Stripe or PayPal} fee {invoice_number}` | The payment's `gateway_reference` |
+| Gateway fee | `fee`, negative | `Stripe` | `Stripe fee {invoice_number}` | The payment's `gateway_reference` |
 | Expense | `amount`, negative | `supplier` | `{category name}: {description}` | `expense_id` |
 
 The date of each line is `received_at` for a payment, a refund and its fee, and `expense_date` for an expense.

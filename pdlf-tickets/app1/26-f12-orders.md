@@ -4,13 +4,20 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-49cadba9"
-updated: "2026-11-17"
+updated: "2026-12-08"
 ---
+
+## Financial realignment (2026-12-08)
+
+Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where the text below differs, this section applies.
+
+- The table is `service_orders`; it holds `invoice_ids`, `payment_ids`, `credit_note_ids`
+- An advance payment issues a Paid Invoice; a refund issues a Credit Note
 
 ## Description
 
 **Feature:** F-12 Orders for delivered work (UF-09, UF-12; SR-23; FR-12). Trade feature.
-**Depends on:** 15 (PayPalButtonComponent), 21 (services), 23 (payments), 20 (contacts).
+**Depends on:** 21 (services), 23 (payments), 20 (contacts).
 
 ### Forms
 

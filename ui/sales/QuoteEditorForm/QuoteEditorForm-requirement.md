@@ -2,7 +2,7 @@
 title: "QuoteEditorForm-requirement"
 status: draft
 doc-id: "mb-cc159a04"
-updated: "2026-11-25"
+updated: "2026-12-08"
 ---
 # QuoteEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `sales.QuoteEditorForm` |
-| Purpose | As InvoiceEditorForm, with the validity date in place of payment terms; lines typed or from services, the client's tax rate; actions Save Draft and Send Quote (ticket 38, F-35; DESIGN.md Sales Design) |
+| Purpose | As InvoiceEditorForm, with the validity date in place of payment terms; lines typed or from services, tax from Stripe Tax; actions Save Draft and Send Quote (ticket 38, F-35; DESIGN.md Sales Design) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `sales.QuoteListForm` and the deal's Create Quote |
@@ -25,12 +25,12 @@ updated: "2026-11-25"
 | Company selector | `m3.DropdownMenu` (`dd_quote_company`, `allow_none=True`) | The optional company | `outlined-select` | — | `crm.companies.title` |
 | Issue date field | `m3.DatePicker` (`dp_quote_issue`, outlined) | The issue date | `outlined-date` | — | `invoices.issue_date` |
 | Valid until field | `m3.DatePicker` (`dp_quote_valid`, outlined) | The validity date, in place of payment terms (DESIGN.md Sales Design); the default from Settings → Invoicing | `outlined-date` | — | `quotes.valid_until` |
-| Currency display | `m3.Text` (`text_quote_currency`) | The system currency | `body-medium` | — | `invoices.currency` |
+| Currency display | `m3.Text` (`text_quote_currency`) | The quote's currency | `body-medium` | — | `invoices.currency` |
 | Lines panel | `m3.Card` (`card_quote_lines`, outlined) with the lines grid | Lines typed or from services (`quote_items`) | `surface-card` | mobile | — |
 | Lines grid | Anvil `DataGrid` (`dg_quote_items`) | Description, service, quantity, unit price, amount | — | mobile | — |
 | Add from service selector | `m3.DropdownMenu` (`dd_quote_service`, `allow_none=True`) | The service a line prices (`quote_items.service_id`) | `outlined-select` | — | `services.name` |
 | Add line button | `m3.Button` (`btn_add_quote_line`, outlined) | Adds a typed line | `secondary-button` | — | `invoices.line.add` |
-| Tax summary | `m3.Text` (`text_quote_tax_summary`) | Subtotal, tax at the client's rate, total (fixed at issue) | `body-medium` | — | `invoices.subtotal` |
+| Tax summary | `m3.Text` (`text_quote_tax_summary`) | Subtotal, tax from Stripe Tax, total (fixed at issue) | `body-medium` | — | `invoices.subtotal` |
 | Notes field | `m3.TextArea` (`txt_quote_notes`, outlined) | The quote's notes | `outlined-input` | — | `invoices.notes` |
 | Save Draft button | `m3.Button` (`btn_quote_save_draft`, filled) | The primary action (DESIGN.md Sales Design: actions Save Draft and Send Quote) | `primary-button` | — | `invoices.save_draft` |
 | Send Quote button | `m3.Button` (`btn_send_quote`, outlined) | Sends; the PDF is emailed to the customer with a link to accept or decline | `secondary-button` | — | `quotes.send` |
@@ -42,7 +42,7 @@ updated: "2026-11-25"
 
 | Element | Table | Column |
 |---|---|---|
-| Quote | `quotes` | `contact_id`, `company_id`, `deal_id`, `issue_date`, `valid_until`, `subtotal`, `tax_rate`, `tax_amount`, `total_amount`, `currency`, `notes` |
+| Quote | `quotes` | `contact_id`, `company_id`, `deal_id`, `issue_date`, `valid_until`, `subtotal`, `tax_calculation_id`, `tax_amount`, `total_amount`, `currency`, `notes` |
 | Lines | `quote_items` | `service_id`, `description`, `quantity`, `unit_price`, `amount`, `sort_order` |
 
 ## 4. Actions

@@ -1,7 +1,7 @@
 ---
 title: "software-requirements-specification"
 doc-id: "mb-f157e3fc"
-updated: "2026-11-30"
+updated: "2026-12-08"
 ---
 # Mybizz CS — Software Requirements Specification (SRS)
 
@@ -102,7 +102,7 @@ Anvil's platform constraints apply by default: the App Server builds and extends
 | SR-08b | The domain step reports each DNS record live or not; the MX record is written only after the Owner confirms | FR-03, FR-18 | Test against App 5 with a test domain | [CLEAR] |
 | SR-09 | The legal acknowledgement is recorded once with its timestamp, in the instance and in App 5, and cannot be reversed | FR-03 | Test: second acknowledgement attempt changes nothing; App 5 record present | [CLEAR] |
 | SR-10 | Dashboard and analytics read `daily_summary`, `service_performance`, `provider_performance` and `campaign_metrics` only, never aggregate source tables on load | FR-04 | Code review and query count on dashboard load | [CLEAR] |
-| SR-11 | Settings tabs are filtered on the server by role: Owner all 14; Manager Business Profile, Brand Palette, Local Currencies, Email, Theme | FR-05 | Access-matrix test | [CLEAR] |
+| SR-11 | Settings tabs are filtered on the server by role: Owner all 14; Manager Business Profile, Brand Palette, Storefront Currency, Email, Theme | FR-05 | Access-matrix test | [CLEAR] |
 | SR-12 | Public pages are served by Anvil Routing at the addresses of `scaffold-spec.md` (Public routes); each route's `Route.meta` sets title, description and Open Graph tags in the first response | FR-06, FR-21 | Route test of every address, read without running scripts | [CLEAR] |
 | SR-12a | Edit-mode saves are accepted from Owner and Manager only, write the page's content in one call, and record an `activity_log` row | FR-06, FR-08, FR-21 | Access test; test of a save | [CLEAR] |
 | SR-13 | The homepage renders its sections in the order and visibility of the selected template; a section with no content does not render | FR-07, FR-09 | Test each template with and without optional content | [CLEAR] |
@@ -110,22 +110,22 @@ Anvil's platform constraints apply by default: the App Server builds and extends
 | SR-15 | `get_available_slots` returns only slots where the provider is available, any required resource is free, travel buffers for customer-location bookings are respected, and a group session has places left | FR-11 | Unit tests over availability rules, exceptions, resources, buffers and places | [CLEAR] |
 | SR-16 | `confirm_booking` re-checks the slot, resource, places and price inside one transaction; a clash returns the nearest free slots and creates nothing | FR-11 | Concurrent-confirmation test | [CLEAR] |
 | SR-17 | A booking with an online payment option is `pending` until the payment succeeds; a `pending` booking older than 15 minutes is set to `cancelled` and its slot and resource freed | FR-11, FR-15 | Test with the hold task | [CLEAR] |
-| SR-17a | A PayPal order is created and captured only by the server, with the amount read from the database; a repeated capture call or webhook records the payment once; PayPal is unavailable when the system currency is not one PayPal supports | FR-15 | Test with PayPal's sandbox: tampered amount, double capture, closed browser after approval, ISK instance | [CLEAR] |
-| SR-17b | Every gateway payment row carries the gateway's fee from the gateway's response; the accounts show it as an expense | FR-15, FR-28 | Test with each gateway in test mode | [CLEAR] |
+| SR-17a | Withdrawn: Stripe is the only online payment gateway | FR-15 | None | [CLEAR] |
+| SR-17b | Every Stripe payment row carries Stripe's fee from the balance transaction; the accounts show it as an expense | FR-15, FR-28 | Test in Stripe test mode | [CLEAR] |
 | SR-18 | Bookings on pay on the day, invoice terms or a package session are `confirmed` at once | FR-11 | Test each option | [CLEAR] |
 | SR-19 | Booking status changes follow `DESIGN.md` (Booking Status Lifecycle); no booking row is ever deleted | FR-11 | State-transition test; no delete call on `bookings` in code | [CLEAR] |
-| SR-20 | Marking a booking `completed` issues the invoice (or the deposit's balance invoice), creates the review task and sends the review request, in one server call | FR-11, FR-15, FR-23 | Test | [CLEAR] |
+| SR-20 | Marking a booking `completed` issues a Balance Invoice only when a balance is due, creates the review task and sends the review request, in one server call; an advance payment issues its Paid Invoice when received | FR-11, FR-15, FR-23 | Test | [CLEAR] |
 | SR-21 | Each 24-hour and 1-hour reminder is sent once, with the call link for a video call | FR-11 | Test with the reminder task over a booking's life | [CLEAR] |
 | SR-22 | Staff calling `get_calendar_items` receive only their own bookings, whatever filter they send | FR-11 | Access test (`spec-calendar-feature.md` section 11) | [CLEAR] |
 | SR-23 | An order's status moves only ordered → in progress → delivered; each change emails the customer | FR-12 | State-transition test | [CLEAR] |
 | SR-24 | Booking with a package draws one session; cancelling within the allowed window returns it; an expired package's sessions lapse | FR-13 | Test | [CLEAR] |
 | SR-25 | Converting time entries to invoice lines marks them invoiced in the same call; an invoiced entry is refused | FR-14 | Test | [CLEAR] |
 | SR-26 | Invoice numbers are `INV-{year}-{sequence}`, sequential per instance with no gap or repeat under concurrent creation | FR-15 | Concurrency test | [CLEAR] |
-| SR-27 | Tax = subtotal × the rate at issue, stored on the invoice; with rate 0 no tax line is produced | FR-15 | Calculation tests | [CLEAR] |
+| SR-27 | Stripe Tax calculates tax; tax code, rate and amount are stored on each invoice line; the application holds no tax-rate table | FR-15 | Stripe test-mode calculation tests | [CLEAR] |
 | SR-28 | The nightly task sets every unpaid invoice past its due date to `overdue` and emails one reminder | FR-15 | Test with the clock advanced | [CLEAR] |
-| SR-29 | Every payment and refund, by gateway or manual, is a `payments` row linked to its invoice, booking or order | FR-15 | Test | [CLEAR] |
-| SR-30 | A webhook is verified by signature; an `event_id` already in `webhook_log` is refused; the payload is written to R2; HTTP 200 is returned before the event is applied by a background task | FR-15, FR-18, FR-29 | Duplicate and invalid-signature tests | [CLEAR] |
-| SR-31 | The system currency cannot change once confirmed in onboarding; a customer in a market with a local currency sees, pays and is refunded in that currency at exactly the price shown; every other customer pays in the system currency; each payment's and invoice's `system_amount` equals the gateway's pay-in amount; accounts and reports use `system_amount` only | FR-16 | Test | [CLEAR] |
+| SR-29 | Every payment, refund and chargeback, by Stripe or manual, is a `payments` row linked to its invoice; bookings and orders hold `payment_ids`, and no financial table links to a trade table | FR-15 | Test | [CLEAR] |
+| SR-30 | A Stripe webhook (the eight canonical events) is verified by signature; an `event_id` already in `webhook_log` is refused; the payload is written to R2; HTTP 200 is returned before the event is applied by a background task | FR-15, FR-18, FR-29 | Duplicate and invalid-signature tests | [CLEAR] |
+| SR-31 | The system currency is derived from the tax country and cannot change once confirmed; the customer sees, pays and is refunded in the displayed currency at exactly the price shown; each payment's `system_amount` equals the amount actually received; invoices are valued at the official rate on issue | FR-16 | Test | [CLEAR] |
 | SR-32 | A booking, order, enquiry or capture with an email that matches a contact updates that contact; otherwise it creates one | FR-17 | Test | [CLEAR] |
 | SR-33 | A lead capture creates the `leads` row and the linked `contacts` row in one call and enrols the contact in the welcome sequence | FR-19 | Test | [CLEAR] |
 | SR-34 | Every outgoing email is sent by `server_shared/email_service` through SES from an address on the client's domain, DKIM-signed, in the client's tenant; no email is sent to an address in `email_suppressions` within its scope | FR-18 | Test with the mail catcher; SES sandbox test of DKIM | [CLEAR] |
@@ -179,7 +179,7 @@ Every functional requirement FR-01 to FR-40 of the PRD appears in this table at 
 
 - **User interfaces:** Material 3 exactly as `m3-custom-theme` defines it, with no departure (`DESIGN.md` names the choices); screens built to `spec-ui-standards` (project-library-global); the admin area, customer portal and public website as in `scaffold-spec.md` (Navigation Architecture); WhatsUp on the phone's browser.
 - **Hardware interfaces:** the device microphone for WhatsUp, through `anvil.js`, and the device camera for expense receipts, through the file upload, each with the user's permission.
-- **Software interfaces:** Stripe, PayPal, Amazon SES, SNS and S3, Cloudflare R2, and App 5 (for Groq, management, DNS and SES provisioning), as `integration-architecture.md` sets out.
+- **Software interfaces:** Stripe, Amazon SES, SNS and S3, Cloudflare R2, and App 5 (for Groq, management, DNS and SES provisioning), as `integration-architecture.md` sets out.
 - **Communication interfaces:** HTTPS only. Inbound HTTP endpoints: one webhook endpoint per gateway; `/_/api/email/inbound`, `/_/api/email/events`, `/_/api/email/unsubscribe` for SES; `/_/api/blog-image/{slug}`; the management endpoints for App 5, with the instance's Bearer token. Outbound: HTTPS to SES and every other service; SMTP with STARTTLS to the SES SMTP endpoint for Anvil's Users service email.
 
 ### 3.3 Performance Requirements
@@ -200,7 +200,7 @@ Every functional requirement FR-01 to FR-40 of the PRD appears in this table at 
 - Five-app model and the no-forms-in-instances rule: reference sections 1 and 2; [[[default:adr-global/adr-client-instance-readme-five-app-system|Mandatory README in Every Client Instance Documenting the Five-App System]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md) ADR.
 - Form and state architecture: [[[default:adr-global/adr-form-architecture-and-state|Form Architecture and State Management]]](C:/dev/project-library-global/adr-global/adr-form-architecture-and-state.md) ADR; `globals-contract.md`.
 - Navigation: [[[default:adr-global/adr-navigation-lambda-link-open-form|Navigation Standard: Lambda/Link/open_form]]](C:/dev/project-library-global/adr-global/adr-navigation-lambda-link-open-form.md) ADR, [[[default:adr-global/adr-htmltemplate-use|HTMLTemplate Use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) ADR.
-- Webhooks: Webhook Architecture ADR.
+- Webhooks: [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md).
 - Background tasks and polling: [[[default:adr-global/adr-real-time-and-background-tasks|Real-Time Updates and Background Task Architecture]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) ADR.
 - Data access: [[[default:adr-global/adr-data-access-patterns|Data Access Patterns and Query Limitations]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) ADR.
 - Dark mode: [[[default:adr-global/adr-dark-mode|Dark Mode]]](C:/dev/project-library-global/adr-global/adr-dark-mode.md) ADR.

@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-feature-list"
 doc-id: "mb-46a56ee7"
-updated: "2026-11-12"
+updated: "2026-12-08"
 ---
 # Mybizz CS — Feature List
 
@@ -22,7 +22,7 @@ Every feature a client of Mybizz CS receives, by category. This list is the sing
 - Try app (`try.mybizz.live`): an empty Mybizz for exploring setup.
 - Both apps reset every night, so visitors can change or break anything.
 - Demo emails are really sent, and every one goes to the visitor's own email address, so visitors see exactly what their customers would receive.
-- Payments run in the gateways' test mode (Stripe and PayPal), so visitors pay with a test card and watch the whole flow without any real money moving.
+- Payments run in Stripe's test mode, so visitors pay with a test card and watch the whole flow without any real money moving.
 
 ## 3. Getting started
 
@@ -112,12 +112,12 @@ Every feature a client of Mybizz CS receives, by category. This list is the sing
 - Automatic invoices from bookings, orders, packages, time and accepted quotes.
 - Manual invoices for any other work.
 - Payment terms, overdue reminders and sequential numbering.
-- Lifecycle: draft, sent, paid, overdue, cancelled.
-- Tax rate, label and registration number set by the client.
+- Lifecycle: draft, sent, partly paid, paid, overdue; only a draft can be cancelled; corrections by Credit Note.
+- Tax calculated by Stripe Tax.
 - PDF invoices, sent by email.
 - Payment recording and refunds.
-- Gateways: Stripe for cards and PayPal, each with test and live modes.
-- One system currency for the books, reports and tax returns; customers in any market the client chooses see, pay and are refunded in the customer's local currency, at local prices the client sets.
+- Stripe is the only online gateway, with test and live modes.
+- One system currency for the books, reports and tax returns; the storefront shows the system currency, one nominated currency for all regions, or region-by-region currency.
 
 ## 13. CRM and contacts
 

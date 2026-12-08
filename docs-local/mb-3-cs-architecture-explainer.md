@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-explainer"
 doc-id: "mb-dc62ff9a"
-updated: "2026-11-17"
+updated: "2026-12-08"
 ---
 # Mybizz CS — Architecture Explainer
 
@@ -87,7 +87,7 @@ Each backup in the bucket is locked for as long as it is kept, so nobody, not ev
 
 **The Vault.** Every key the client's app needs — payment, email service, storage — is encrypted and kept in the Vault. Only the Owner can open the Vault, only with a code from an authenticator app every time, and the Owner is emailed every time it is opened. One secret, the encryption key, sits in Anvil's own secret store; everything else is encrypted with it.
 
-**Card data.** Card details never pass through the client's app. Stripe and PayPal handle them, which keeps the app clear of the heaviest card-security duties.
+**Card data.** Card details never pass through the client's app. Stripe handles them, which keeps the app clear of the heaviest card-security duties.
 
 **Compliance.** The design follows the UK GDPR, each client's own privacy law and PCI DSS (card payments). Mybizz never collects the client's customers' details for itself.
 
@@ -149,9 +149,9 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 **F-14 Time tracking.** Providers record time worked for a customer — by hand or with a start and stop timer — with the rate and whether it is billable. Billable hours turn into invoice lines, and the same step marks them as invoiced, so time can never be billed twice. Reports show hours and value by provider, customer and service.
 
-**F-15 Invoicing and payments.** Invoices are created automatically when a booking completes or a quote is accepted, and also from time entries, orders, packages or by hand. Each invoice carries payment terms, such as 30 days, and its due date follows from them; an invoice that passes its due date becomes overdue and the customer is reminded. Each invoice moves through draft, sent, paid, overdue and cancelled. One payment service sits behind Stripe and PayPal, so the rest of the app never needs to know which one a customer uses, and a client can switch without redoing services or bookings. PayPal's own buttons take the customer's approval, while the server creates and captures the payment, so the amount can never be changed in the browser. Each payment's gateway fee is recorded, so the accounts show what the business really received.
+**F-15 Invoicing and payments.** Any payment made in advance produces a paid invoice at once; when the work is completed, a second invoice is raised only if money is still owed. Invoices also come from accepted quotes, time entries, orders, packages or by hand. Each carries payment terms; an unpaid invoice past its due date becomes overdue and the customer is reminded. An issued invoice is never changed: a correction or refund is a Credit Note. Stripe is the only online gateway and Stripe Tax works out the tax. The server sets every amount, so it can never be changed in the browser. Stripe's fee is recorded, so the accounts show what the business really received.
 
-**F-16 System and local currencies.** The business keeps the business's books, reports and tax returns in one system currency, chosen at onboarding and never changed, so the records stay consistent. The client prices everything in the system currency. On the Settings page, the client can turn on a local currency for a market, such as US dollars for the USA, and set the local prices; customers in that market see, pay and are refunded in that currency, and everyone else pays in the system currency. Each sale enters the books at the amount Stripe or PayPal actually pays into the client's account in the system currency, so the books always match the bank.
+**F-16 System and display currencies.** The business keeps books, reports and tax returns in one system currency, set by the tax country at onboarding and never changed. The client prices everything in it. On the Settings page the client chooses what customers see and pay in: the system currency, one nominated currency for all regions, or region-by-region currency. Other currencies are converted daily at the official rate. Each payment enters the books at the amount actually received, so the books match the bank.
 
 **F-28 Accounts.** The app already holds every invoice, payment and refund, so adding expenses, each with a photo of its receipt, makes it a complete record of the business's money. Reports show profit and loss by month, what is owed, the tax collected and paid, and a statement per customer. One click exports everything in the formats Wave, Xero and QuickBooks import, so the client's accountant can use any system, and the client pays for no accounting subscription.
 

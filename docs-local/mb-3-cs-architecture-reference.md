@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-reference"
 doc-id: "mb-7d6be180"
-updated: "2026-11-30"
+updated: "2026-12-08"
 ---
 # Mybizz CS — Architecture Reference
 
@@ -288,7 +288,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `dashboard/`, `analytics/`, `server_dashboard/`, `server_analytics/`.
 
 ### F-05 Settings Hub
-- One tabbed form; tabs: Business Profile (including the app language), Brand Palette, System Currency (read-only), Local Currencies, Legal Acknowledgement (read-only), Payment Gateways (test/live), Invoicing (default payment terms, numbering, quote validity), Users and Permissions, Email (addresses, desks, members, signatures, auto-replies), Domain (DNS record status), Theme, Feature Switches (`marketing_enabled`, `blog_enabled`, comments), Legal Pages (Clause Builder, F-22), Data (history view, export, sample data, F-29), Plan and billing (F-37, Owner only). The Invoicing tab also holds the tax rate (default 0), tax label and tax registration number; the Theme tab holds the public website header style only.
+- One tabbed form; tabs: Business Profile (including the app language), Brand Palette, System Currency (read-only), Storefront Currency, Legal Acknowledgement (read-only), Payment Gateways (test/live), Invoicing (default payment terms, numbering, quote validity), Users and Permissions, Email (addresses, desks, members, signatures, auto-replies), Domain (DNS record status), Theme, Feature Switches (`marketing_enabled`, `blog_enabled`, comments), Legal Pages (Clause Builder, F-22), Data (history view, export, sample data, F-29), Plan and billing (F-37, Owner only). The Invoicing tab also holds the tax label and tax registration number; the Theme tab holds the public website header style only.
 - Tabs are shown per role: Owner sees all; Manager sees operational tabs, not financial or security tabs.
 - Packages: `settings/`, `server_settings/`.
 
@@ -319,7 +319,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 
 ### F-10 Service catalogue
 - Pricing model `duration` (price per time block; drives slot calculation) or `unit` (price per deliverable; no slot).
-- Per service: name, description, category, pricing model, price, duration, providers, images, video, meeting types, intake form, local prices, active status.
+- Per service: name, description, category, pricing model, price, duration, providers, images, video, meeting types, intake form, tax code, cancellation policy, active status.
 - A service is booked by meeting type (at the business, at the customer's location, by video or by phone), booked as places in a group session, or ordered as delivered work (pricing model `unit`).
 - Packages: `services/`, `server_services/`.
 
@@ -357,24 +357,23 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `time_tracking/`, `server_time/`.
 
 ### F-15 Invoicing and payments
-- Invoices are generated automatically on booking completion and on quote acceptance (F-35), and created manually or from time entries, orders and packages.
+- Every advance payment issues a Paid Invoice at once; completion issues a Balance Invoice only when a balance is due; quote acceptance (F-35) creates an invoice; invoices are also created manually or from time entries, orders and packages.
 - Payment terms per invoice (due on receipt, 7 days, 30 days, or set days); the due date is calculated from the issue date; default terms are set in Settings → Invoicing.
-- Tax: each client sets a tax rate (default 0), a tax label and a registration number in Settings → Invoicing; the rate at issue is stored on the invoice; no tax line appears when the rate is 0.
-- Lifecycle: draft → sent → paid; overdue set by a nightly task, with a reminder email to the customer; cancelled. Sequential numbering per instance (`INV-{year}-{sequence}`).
-- Payments received outside the gateways (cash, bank transfer) are recorded manually; refunds are full or partial, through the original gateway or recorded manually.
+- Tax: Stripe Tax calculates it; the app holds no tax rates; code, rate and amount are stored on each invoice line.
+- Lifecycle: draft → sent → partly paid → paid; overdue set by a nightly task, with a reminder email; only a draft can be cancelled; corrections by Credit Note (`CN-{year}-{sequence}`). Sequential numbering per instance (`INV-{year}-{sequence}`).
+- Payments received outside the gateways (bank transfer, cheque, cash) are recorded manually; refunds are full or partial, through the original gateway or recorded manually.
 - PDF generation, email delivery, payment recording, refunds.
-- Gateways: Stripe as the card gateway, plus PayPal as an option. One gateway-agnostic payment service (`server_payments/`) sits behind all three; switching gateways does not change services or bookings.
-- PayPal: offered in a market only when the customer's currency there is one PayPal supports (not ISK). PayPal's buttons (`PayPalButtonComponent`) take the buyer's approval; the server creates and captures the order through PayPal's Orders API with amounts from the database. Detail: `integration-architecture.md` (PayPal).
-- Every payment and refund, by any gateway or by hand, is a `payments` row; the gateway's fee is recorded on it (`gateway_fee`) and shown in the accounts as an expense (F-28).
+- Gateway: Stripe only, through Stripe Checkout. One payment service (`server_payments/`) sits in front of it.
+- Every payment, refund and chargeback is a `payments` row; Stripe's fee is recorded on it (`fee`) and shown in the accounts as an expense (F-28).
 - Gateway webhooks are received by HTTP endpoints, verified, applied, and their payloads written to R2 (F-29).
 - Test and live modes per gateway. Money logic runs in server modules only.
 - Packages: `invoices/`, `server_payments/`. Integration patterns: [[[default:specifications-global/spec-integration|Integration Specification]]](C:/dev/project-library-global/specifications-global/spec-integration.md).
 
-### F-16 System and local currencies
-- The rule: one system currency, set at onboarding, for books, reports and tax returns; the client prices every service and package in the system currency; the client sells in the system currency or, market by market on the Settings page, in a customer's local currency; for a local currency the client sets the local price, the website shows that price and Stripe or PayPal charges that price; each sale is recorded at the system-currency amount Stripe or PayPal pays in; refunds are paid in the currency the customer paid in (System Currency and Local Currencies).
-- Settings → Local Currencies (Owner, Manager): turn a local currency on or off for a market (currency and countries), with the client's own rate and rounding; local prices per service and package (`service_local_prices`, `package_local_prices`); where no local price is typed, the system price at the rate, rounded.
-- The customer's country sets the customer's currency; the public website has a country selector. Bookings, orders, quotes, invoices and payments carry the customer's `currency`.
-- Each payment and invoice holds `system_amount`, from Stripe's balance transaction or PayPal's `seller_receivable_breakdown`, or entered by the team member for a manual payment; accounts, reports, the dashboard and contact totals use `system_amount` only.
+### F-16 System and display currencies
+- The rule: one system currency, derived from the tax country at onboarding and fixed, for books, reports and tax returns; the client prices every service and package in it; the storefront shows and charges the system currency, one nominated currency for all regions, or region-by-region currency; refunds are paid in the currency the customer paid in.
+- Settings → Storefront Currency (Owner, Manager): the display mode, rounding and margin. Other currencies are recalculated daily at the official rate.
+- In region-by-region mode the customer's country sets the currency; the public website has a country selector. Bookings, orders, quotes, invoices and payments carry `currency`.
+- Invoices are valued at the official rate on issue; payments hold the amount actually received as `system_amount`; the difference is a realised exchange gain or loss.
 - The system currency is fixed once confirmed in onboarding.
 
 ### F-17 CRM and contacts
@@ -448,7 +447,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
   - One phrase file per language (`en.py`, `fr.py`, `de.py`, `es.py`, `it.py`); Spanish is Spain's. Plural forms by each language's rule; dates, numbers and money through `formats.py`, on browser and server alike.
   - System emails, invoice, quote and statement PDFs, sample data and the public website's fixed text are in the app language. Client-edited email templates are stored per language (`email_templates.language`).
   - Anvil's Users emails (password reset, email confirmation, two-factor reset) carry all five languages, English first, set once in App 3.
-  - Stripe Elements and PayPal's buttons are given the app language as `locale`.
+  - Stripe Checkout is given the app language as `locale`.
   - AI translates every key from English, applying the glossary of product terms; a language is offered when every key exists in it (test ST-14). A wrong translation reported through Help is corrected in the phrase file and released to every client.
   - No right-to-left language is offered.
 - Packages: `components/`, `shared/`.
@@ -485,7 +484,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Each client has one Cloudflare R2 bucket, in a free Cloudflare account in the client's own name; Mybizz reaches it as an invited member. The bucket's access keys are held in the client's Vault. Detail: `integration-architecture.md` (Client Storage).
 - Folders of the bucket: `backups/daily/`, `backups/weekly/`, `history/{table}/`, `audit/{year}/{month}/`, `webhooks/{service}/{year}/{month}/`, `email/messages/{address}/{year}/{month}/`, `email/attachments/`, `expenses/receipts/`, `exports/`.
 - Backups: scheduled background task exports every data table to the bucket daily; the last 7 daily and 4 weekly backups are kept. Each copy is locked for its retention period (daily 7 days, weekly 28 days): no key, Mybizz's included, can delete or overwrite it. App 5 checks each night's copy daily, and a monthly restore drill on the test client instance proves a copy restores.
-- Webhook payloads (Stripe, PayPal, Amazon SES) are written to the bucket on receipt; the data tables keep only the current state they produce.
+- Webhook payloads (Stripe, Amazon SES) are written to the bucket on receipt; the data tables keep only the current state they produce.
 - Emails: bodies older than 90 days move to the bucket nightly and the row stays as an index; attachments are always in the bucket.
 - Exit: Mybizz writes the full export, `encryption_key` and the decrypted Vault into the bucket, then leaves the client's Cloudflare account.
 - History is not kept in the data tables; history records go to the bucket.
@@ -525,7 +524,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 ### F-35 Sales pipeline, companies and quotes
 - Companies (`companies`): a business customer; contacts link to it through `contacts.company_id`.
 - Deals (`deals`): title, contact, company, owner, stage (`lead` / `qualified` / `proposal` / `negotiation` / `won` / `lost`), value, expected close date, linked quote; a board view by stage and a list view; Staff see the deals they own, enforced on the server.
-- Quotes (`quotes`, `quote_items`): numbered `QT-{year}-{sequence}`, lines, the client's tax rate, validity date, PDF; sent by email with a link to `/quote/{token}`, where the customer accepts or declines; acceptance creates the invoice in the same server call, links it to the quote and moves a linked deal to `won`; a quote past its validity date becomes `expired` nightly.
+- Quotes (`quotes`, `quote_items`): numbered `QT-{year}-{sequence}`, lines, tax from Stripe Tax, validity date, PDF; sent by email with a link to `/quote/{token}`, where the customer accepts or declines; acceptance creates the invoice in the same server call, links it to the quote and moves a linked deal to `won`; a quote past its validity date becomes `expired` nightly.
 - Quotes and deals appear on the contact's timeline (F-17).
 - Packages: `sales/`, `server_sales/`.
 
@@ -556,7 +555,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 | Authentication | Anvil Users service | Role checks by custom decorators |
 | Anvil Secrets | `encryption_key` only | Used only by `vault_service.py` |
 | Storage, backups, history | Cloudflare R2 | One bucket per client |
-| Payments | Stripe, PayPal | One gateway-agnostic service |
+| Payments | Stripe | One payment service |
 | Email | Amazon SES (sending, receiving, tracking) | Mybizz's AWS account, one tenant per client; each container's SMTP settings hold the SES SMTP endpoint |
 | AI text | Groq (provider configurable in App 5) | Called through App 5 |
 | Speech | Groq Whisper (speech-to-text); browser SpeechSynthesis and Groq TTS (text-to-speech) | Groq called through App 5 |
@@ -586,7 +585,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 | [[[default:specifications-global/spec-five-app-architecture-model\|Five-App Architecture Model (Specification)]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) | Five-app model (Mybizz-wide) |
 | [[[default:specifications-global/spec-client-activation-runbook\|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md) | Provisioning and activation |
 | [[[default:specifications-global/spec-api-specification\|API Specification (HTTP Endpoints)]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md) | Webhook and management endpoints |
-| [[[default:specifications-global/spec-integration\|Integration Specification]]](C:/dev/project-library-global/specifications-global/spec-integration.md) | Stripe and PayPal patterns |
+| [[[default:specifications-global/spec-integration\|Integration Specification]]](C:/dev/project-library-global/specifications-global/spec-integration.md) | Stripe patterns |
 | [[[default:specifications-global/spec-security-architecture\|Security & Secrets Architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) | Role limits, token security |
 | [[[default:specifications-global/spec-security\|Security Specification]]](C:/dev/project-library-global/specifications-global/spec-security.md) | Security patterns, rate limiting |
 | [[[default:specifications-global/spec-vault-system\|The Vault System]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) | Vault architecture |

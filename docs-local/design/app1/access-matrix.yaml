@@ -61,6 +61,30 @@ server_functions:
     scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
     returns: [invoice_id, invoice_number, total_amount]
     step_up: false
+  list_credit_notes:
+    module: server_code/server_payments/credit_note_service.py
+    source: financial-management-system-and-implementation-plan.md; b16-financial-realignment.md
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    returns: [credit_note_number, original_invoice_id, issued_at, total_amount]
+    step_up: false
+  get_credit_note:
+    module: server_code/server_payments/credit_note_service.py
+    source: financial-management-system-and-implementation-plan.md; b16-financial-realignment.md
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    returns: [credit_note_number, items, reason, total_amount, tax_amount]
+    step_up: false
+  issue_credit_note:
+    module: server_code/server_payments/credit_note_service.py
+    source: financial-management-system-and-implementation-plan.md; b16-financial-realignment.md
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    returns: [credit_note_number, total_amount]
+    step_up: false
+  record_settlement:
+    module: server_code/server_payments/payment_service.py
+    source: financial-management-system-and-implementation-plan.md; b16-financial-realignment.md
+    scope: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+    returns: [payment_id, status, system_amount, realised_fx_gain_loss]
+    step_up: false
   get_my_invoices:
     module: server_code/server_payments/invoice_service.py
     source: SRS SR-40; user-flows.md UF-29
@@ -199,7 +223,7 @@ server_functions:
   # — http endpoints (Bearer or signature; not role-decorated) —
   # /management/{health,status,suspend,unsuspend,push-notification,push-update-alert,plan-summary}:
   #     Bearer token, HTTP 403 without a valid token (sec-management-service-authentication)
-  # /_/api/webhooks/{stripe,paypal}: gateway signature, HTTP 400 on failure
+  # /_/api/webhooks/stripe: gateway signature, HTTP 400 on failure
   # /_/api/email/{inbound,events}: SNS signature + own-topic confirmation; /unsubscribe: signed link
   # /_/api/blog-image/{slug}: published-post featured image only, else 404
 
@@ -221,7 +245,6 @@ forms:
   components.ClauseBuilder: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
   components.SharePanelComponent: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
   components.ReaderShareComponent: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
-  components.PayPalButtonComponent: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: all, SignedOut: all}
   # — admin area (module path keyed) —
   dashboard.DashboardForm: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}
   dashboard.DashboardForm.MetricCard: {Owner: all, Manager: all, Admin: all, Staff: all, Customer: none, SignedOut: none}   # local of DashboardForm (moved from dashboard.MetricCard at its build)
@@ -281,6 +304,9 @@ forms:
   invoices.InvoiceEditorForm: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
   invoices.InvoiceViewerForm: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
   invoices.PaymentListForm: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  invoices.CreditNoteListForm: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  invoices.CreditNoteViewerForm: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  invoices.SettlementEntryForm: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
   time_tracking.TimeEntryListForm: {Owner: all, Manager: all, Admin: none, Staff: own, Customer: none, SignedOut: none}
   time_tracking.TimeEntryEditorForm: {Owner: all, Manager: all, Admin: none, Staff: own, Customer: none, SignedOut: none}
   reviews.ReviewListForm: {Owner: all, Manager: all, Admin: all, Staff: none, Customer: none, SignedOut: none}
@@ -356,8 +382,7 @@ forms:
 settings_tabs:
   BusinessProfile: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
   BrandPalette: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
-  SystemCurrency: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
-  DisplayCurrency: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
+  StorefrontCurrency: {Owner: all, Manager: all, Admin: none, Staff: none, Customer: none, SignedOut: none}
   LegalAcknowledgement: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
   PaymentGateways: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}
   Invoicing: {Owner: all, Manager: none, Admin: none, Staff: none, Customer: none, SignedOut: none}

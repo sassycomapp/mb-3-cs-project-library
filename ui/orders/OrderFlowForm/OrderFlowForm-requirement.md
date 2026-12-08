@@ -2,7 +2,7 @@
 title: "OrderFlowForm-requirement"
 status: draft
 doc-id: "mb-babbe78c"
-updated: "2026-11-25"
+updated: "2026-12-08"
 ---
 # OrderFlowForm — Screen Requirement
 
@@ -26,8 +26,7 @@ updated: "2026-11-25"
 | Brief text field | `m3.TextArea` (`txt_brief`) | The work's brief (UF-09 step 2) | `outlined-input` | — | `orders.brief` |
 | Brief attachments | `m3.FileLoader` (`fu_brief_files`, `multiple=True`) | The brief's attachments (`orders.brief_files` → `files`) | — | — | `orders.brief_files` |
 | Payment panel | `m3.Card` (`card_payment`, outlined) | The service's payment option: in full, deposit, or invoice with payment terms (UF-09 step 3) | `surface-card` | mobile | — |
-| Stripe fields | the gateway's Elements (locale = the app language) | The card payment surface | — | mobile | — |
-| PayPal surface | `components.PayPalButtonComponent` | The PayPal option's buttons | — | mobile | — |
+| Stripe Checkout | None — the confirm button redirects to Stripe's hosted Checkout (app language as `locale`) | Card data never touches the app (SC-10) | — | — | — |
 | Terms acceptance box | `m3.Checkbox` (`cb_terms`, never ticked) + two `m3.Link` | The unticked acceptance box with both documents linked; the confirm button stays disabled until ticked (DESIGN.md Terms Acceptance Box) | — | — | `consent.terms.checkbox` |
 | Confirm button | `m3.Button` (`btn_confirm_order`, filled) | Submits once (UF-09: the order is placed and paid) | `primary-button` | — | `orders.confirm` |
 | Confirmation card | `m3.Card` (`card_order_confirmation`, elevated) | The order number and the confirmation email note | `elevated-card` | mobile | — |
@@ -38,7 +37,7 @@ updated: "2026-11-25"
 
 | Element | Table | Column |
 |---|---|---|
-| The order | `orders` | `order_number`, `contact_id`, `service_id`, `brief`, `brief_files`, `status` (`ordered`), `total_price`, `payment_option`, `payment_status`, `ordered_at` |
+| The order | `service_orders` | `order_number`, `contact_id`, `service_id`, `brief`, `brief_files`, `status` (`ordered`), `total_price`, `payment_option`, `payment_status`, `ordered_at` |
 | Files | `files` | `path`, `file` |
 | Flow state | `shared/globals.py` | `order_flow_state` |
 

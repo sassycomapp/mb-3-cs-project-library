@@ -1,7 +1,7 @@
 ---
 title: "authoritative-schema"
 doc-id: "mb-8b83e940"
-updated: "2026-11-30"
+updated: "2026-12-08"
 ---
 # Mybizz CS — Authoritative Database Schema
 
@@ -9,7 +9,7 @@ Every table and column of a Mybizz CS client instance: name, type and allowed va
 
 **Authority:** this document is the single home of the schema. Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct. Feature numbers (F-01 to F-37) are those of `mb-3-cs-concept.md`. The changes that bring App 1's tables to this schema are in `schema-migration-log.md`.
 
-**Total tables:** 74
+**Total tables:** 75
 **Platform:** Anvil Data Tables. Every table has `client: none` and `server: full`: the browser never reads a table directly; server functions return rows and results.
 
 ---
@@ -18,9 +18,10 @@ Every table and column of a Mybizz CS client instance: name, type and allowed va
 
 - **One instance, one client.** No table carries a client or instance column; isolation comes from the instance (reference section 3).
 - **UTC.** Every `datetime` is stored in UTC and shown in `business_profile.timezone` (an IANA time zone).
-- **Currencies (F-16).** One system currency (`business_profile.system_currency`), set at onboarding, for books, reports and tax returns. The client prices every service and package in the system currency, and sells in the system currency or, market by market, in a customer's local currency at a local price the client sets (`local_currencies`, `service_local_prices`, `package_local_prices`). The customer's records (`bookings`, `orders`, `quotes`, `invoice`, `payments`) carry the customer's currency in `currency`, and the amounts of those records are in that currency. Each payment and invoice also carries `system_amount`: the system-currency amount Stripe or PayPal paid in. Books, accounts, reports, the dashboard and the contact totals use `system_amount` only. Refunds are paid in the currency the customer paid in. System Currency and Local Currencies.
-- **Money in cents.** Every amount is stored as a whole number of cents of the currency named on the record (the system currency where no currency is named), as [[[default:specifications-global/spec-anvil-platform-standards|Anvil Platform Standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) requires: Anvil's `number` column is floating-point, so decimal amounts would round wrongly. Amounts are converted to the currency's units only for display.
-- **Never deleted.** Rows of `bookings`, `orders`, `invoice`, `payments`, `quotes` and `expenses` are never deleted; their status changes.
+- **Currencies (F-16).** One system currency (`business_profile.system_currency`), derived from `tax_country` at onboarding and fixed, for books, reports and tax returns. The client prices every service and package in the system currency, excluding tax. The storefront displays and charges in the system currency, one nominated currency for all regions, or region-by-region currency, converted daily at the official rate with the client's rounding and margin. Customer records (`bookings`, `service_orders`, `quotes`, `invoice`, `payments`) carry that currency in `currency`. Invoices and Credit Notes are valued in the system currency at the official rate on issue; payments at the amount actually received; the difference is a realised exchange gain or loss. Refunds are paid in the currency the customer paid in.
+- **Money in minor units.** Every amount is stored as a whole number of minor units (ISO 4217) of the currency named on the record (the system currency where no currency is named), as [[[default:specifications-global/spec-anvil-platform-standards|Anvil Platform Standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) requires: Anvil's `number` column is floating-point, so decimal amounts would round wrongly. Amounts are converted to the currency's units only for display. Exchange rates and tax rates are stored as exact strings.
+- **Never deleted.** Rows of `bookings`, `service_orders`, `invoice`, `payments`, `quotes` and `expenses` are never deleted; their status changes. `credit_notes`, `credit_note_items`, `exchange_rates` and `financial_audit_log` are append-only.
+- **One-way links.** No financial table links to a booking, order or package; those records link to the financial tables.
 - **History outside the tables.** Backups, history, webhook payloads, audit entries older than 30 days, email bodies older than 90 days, email attachments and expense receipts are kept in the client's R2 bucket (F-29).
 - **Credentials only in the Vault**, encrypted.
 - **Names** follow [[[default:specifications-global/spec-nomenclature|Nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md). A link column is named `{target}_id`, or in the plural for a multiple link. A link to a provider (a team member who delivers services) is always `provider_id`. A link to a bookable room or piece of equipment is always `resource_id`.
@@ -47,10 +48,10 @@ Every table and column of a Mybizz CS client instance: name, type and allowed va
 
 | Group | Tables | Count |
 |---|---|---|
-| Core and configuration | `activity_log`, `business_profile`, `config`, `email_config`, `files`, `local_currencies`, `payment_config`, `rate_limits`, `sample_rows`, `theme_config`, `users`, `vault` | 12 |
-| Services and bookings | `services`, `service_local_prices`, `resources`, `group_sessions`, `availability_rules`, `availability_exceptions`, `booking_metadata_schemas`, `bookings`, `recurring_series` | 9 |
-| Orders and packages | `orders`, `packages`, `package_local_prices`, `customer_packages` | 4 |
-| Finance | `invoice`, `invoice_items`, `payments`, `time_entries`, `expenses`, `expense_categories` | 6 |
+| Core and configuration | `activity_log`, `business_profile`, `config`, `email_config`, `files`, `payment_config`, `rate_limits`, `sample_rows`, `theme_config`, `users`, `vault` | 11 |
+| Services and bookings | `services`, `resources`, `group_sessions`, `availability_rules`, `availability_exceptions`, `booking_metadata_schemas`, `bookings`, `recurring_series` | 8 |
+| Orders and packages | `service_orders`, `packages`, `customer_packages` | 3 |
+| Finance | `invoice`, `invoice_items`, `credit_notes`, `credit_note_items`, `payments`, `exchange_rates`, `financial_audit_log`, `time_entries`, `expenses`, `expense_categories` | 10 |
 | CRM and marketing | `contacts`, `contact_counter`, `contact_events`, `contact_submissions`, `segments`, `tasks`, `leads`, `lead_captures`, `email_campaigns`, `contact_campaigns`, `automation_rules`, `automation_runs` | 12 |
 | Sales | `companies`, `deals`, `quotes`, `quote_items` | 4 |
 | Email and webhooks | `email_templates`, `email_log`, `webhook_log`, `email_addresses`, `email_messages`, `email_suppressions` | 6 |
@@ -58,7 +59,7 @@ Every table and column of a Mybizz CS client instance: name, type and allowed va
 | Reviews | `reviews`, `testimonials` | 2 |
 | Summary and health | `daily_summary`, `service_performance`, `provider_performance`, `campaign_metrics`, `health_log`, `error_log`, `plan_summary` | 7 |
 | Notifications | `notifications`, `user_preferences`, `delivery_logs` | 3 |
-| **Total** | | **74** |
+| **Total** | | **75** |
 
 ---
 
@@ -114,7 +115,14 @@ One row: the client's business.
 | `homepage_template` | string | `classic` / `services` / `booking` / `minimalist` |
 | `blog_list_view` | string | `tiled` / `list` |
 | `enable_comments` | bool | Blog comments on or off |
-| `tax_rate` | number | Percentage; default `0` (no tax) |
+| `tax_country` | string | ISO 3166-1 alpha-2; confirmed once at onboarding |
+| `rate_source` | string | `hmrc_monthly` / `boc_daily` / `ecb_daily`; from `tax_country`, fixed |
+| `rate_timing` | string | From `tax_country`, fixed |
+| `stripe_tax_complete_active` | bool | Whether the client has chosen Stripe Tax Complete |
+| `storefront_currency_mode` | string | `system` / `single` / `region` |
+| `storefront_currency` | string | For `single`: the nominated currency |
+| `storefront_rounding` | string | Commercial rounding rule |
+| `storefront_margin_percent` | number | Commercial margin on conversion; default `0` |
 | `tax_label` | string | e.g. `VAT`, `GST`, `Sales Tax` |
 | `tax_registration_number` | string | Shown on invoices when set |
 | `default_payment_terms_days` | number | Default for new invoices; `0` = due on receipt |
@@ -194,19 +202,6 @@ Files held by the instance: the media library, order briefs and deliveries.
 | `updated_at` | datetime | When the row was last changed |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
-### 1.5a `local_currencies`
-The local currencies the client turns on, market by market, on the Settings page (F-16). A country with no row pays in the system currency.
-
-| Column | Type | Notes |
-|---|---|---|
-| `currency` | string | ISO 4217; never the system currency |
-| `country_codes` | simpleObject | List of ISO 3166-1 alpha-2 codes; each country in at most one row |
-| `rate` | number | Units of the local currency per 1 unit of the system currency, the client's own pricing rate; used where no local price is typed |
-| `rounding` | string | `none` / `whole` / `ninety_nine` |
-| `enabled` | bool | |
-| `created_at` | datetime | |
-| `updated_at` | datetime | |
-
 ### 1.6 `payment_config`
 One row: payment gateways (F-15). Secret keys are in the Vault.
 
@@ -216,10 +211,6 @@ One row: payment gateways (F-15). Secret keys are in the Vault.
 | `stripe_publishable_key` | string | Public key |
 | `stripe_connected` | bool | |
 | `stripe_connected_at` | datetime | |
-| `paypal_client_id` | string | Public client id |
-| `paypal_test_mode` | bool | Test or live, for PayPal |
-| `paypal_connected` | bool | |
-| `paypal_connected_at` | datetime | |
 | `configured_at` | datetime | |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | When the row was last changed |
@@ -295,7 +286,7 @@ Every credential, encrypted with `encryption_key` by `vault_service` (F-02).
 | `updated_at` | datetime | |
 | `updated_by` | link → users | |
 
-**Names:** `stripe_secret_key`, `stripe_webhook_secret`, `paypal_client_secret`, `paypal_webhook_id`, `aws_access_key_id`, `aws_secret_access_key`, `ses_smtp_password`, `r2_access_key_id`, `r2_secret_access_key`, `app5_bearer_token`, `vault_totp_secret`.
+**Names:** `stripe_secret_key`, `stripe_webhook_secret`, `aws_access_key_id`, `aws_secret_access_key`, `ses_smtp_password`, `r2_access_key_id`, `r2_secret_access_key`, `app5_bearer_token`, `vault_totp_secret`.
 
 ---
 
@@ -312,7 +303,7 @@ The service catalogue (F-10).
 | `description` | string | |
 | `category` | string | |
 | `pricing_model` | string | `duration` (time slots) / `unit` (delivered work, ordered, no slot) |
-| `price` | number | In the system currency; local prices are in `service_local_prices` |
+| `price` | number | In the system currency, excluding tax |
 | `duration_minutes` | number | For `duration` services |
 | `hourly_rate` | number | Default rate for time entries, in the system currency |
 | `providers` | links → users | Providers who deliver the service |
@@ -322,6 +313,10 @@ The service catalogue (F-10).
 | `required_resources` | links → resources | A booking needs one of these free; empty = none needed |
 | `payment_option` | string | `full` / `deposit` / `on_the_day` / `invoice` |
 | `deposit_amount` | number | For `deposit`, in the system currency |
+| `tax_code` | string | Stripe tax code |
+| `free_cancel_hours` | number | Hours before start for free cancellation |
+| `refund_percentage` | number | Refunded after that point |
+| `no_show_forfeit_deposit` | bool | Default True |
 | `payment_terms_days` | number | For `invoice`; empty = `business_profile.default_payment_terms_days` |
 | `intake_schema_id` | link → booking_metadata_schemas | Intake form; empty = none |
 | `images` | simpleObject | List of image addresses |
@@ -331,18 +326,6 @@ The service catalogue (F-10).
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
-
-### 2.1a `service_local_prices`
-A local price the client types for one service in one local currency (F-16). Where no row exists, the price is the system price at the local currency's `rate`, rounded.
-
-| Column | Type | Notes |
-|---|---|---|
-| `service_id` | link → services | |
-| `currency` | string | A `local_currencies.currency` |
-| `price` | number | In cents of `currency` |
-| `deposit_amount` | number | For `deposit`, in cents of `currency` |
-| `created_at` | datetime | |
-| `updated_at` | datetime | |
 
 ### 2.2 `resources`
 Rooms and equipment that can be booked (F-11).
@@ -439,7 +422,7 @@ Appointments and group places (F-11).
 | `end_datetime` | datetime | |
 | `travel_before_minutes` | number | For `at_customer` |
 | `travel_after_minutes` | number | For `at_customer` |
-| `currency` | string | The customer's currency: the system currency, or the local currency of the customer's market |
+| `currency` | string | The display currency the customer pays in |
 | `total_price` | number | In `currency` |
 | `payment_option` | string | `full` / `deposit` / `on_the_day` / `invoice` / `package` |
 | `deposit_amount` | number | For `deposit`, in `currency` |
@@ -451,6 +434,9 @@ Appointments and group places (F-11).
 | `reminder_24h_sent_at` | datetime | Set when sent, so it is sent once |
 | `reminder_1h_sent_at` | datetime | Set when sent |
 | `cancelled_at` | datetime | |
+| `invoice_ids` | links → invoice | Invoices issued for this record |
+| `payment_ids` | links → payments | Payments, refunds and chargebacks |
+| `credit_note_ids` | links → credit_notes | Credit Notes |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
 
@@ -476,7 +462,7 @@ A recurring booking's pattern (F-11).
 
 ## 3. Orders and Packages
 
-### 3.1 `orders`
+### 3.1 `service_orders`
 Orders for delivered work (F-12).
 
 | Column | Type | Notes |
@@ -488,7 +474,7 @@ Orders for delivered work (F-12).
 | `brief` | string | |
 | `brief_files` | links → files | Customer's attachments |
 | `status` | string | `ordered` / `in_progress` / `delivered` / `cancelled` |
-| `currency` | string | The customer's currency: the system currency, or the local currency of the customer's market |
+| `currency` | string | The display currency the customer pays in |
 | `total_price` | number | In `currency` |
 | `payment_option` | string | `full` / `deposit` / `invoice` |
 | `payment_status` | string | `unpaid` / `deposit_paid` / `paid` / `invoiced` / `refunded` |
@@ -497,6 +483,9 @@ Orders for delivered work (F-12).
 | `ordered_at` | datetime | |
 | `started_at` | datetime | |
 | `delivered_at` | datetime | |
+| `invoice_ids` | links → invoice | Invoices issued for this record |
+| `payment_ids` | links → payments | Payments, refunds and chargebacks |
+| `credit_note_ids` | links → credit_notes | Credit Notes |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
@@ -510,23 +499,13 @@ Package definitions (F-13).
 | `description` | string | |
 | `service_id` | link → services | |
 | `session_count` | number | |
-| `price` | number | In the system currency; local prices are in `package_local_prices` |
+| `price` | number | In the system currency, excluding tax |
+| `tax_code` | string | Stripe tax code |
 | `expiry_days` | number | Days from purchase |
 | `is_active` | bool | |
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
-
-### 3.2a `package_local_prices`
-A local price the client types for one package in one local currency (F-16). Where no row exists, the price is the system price at the local currency's `rate`, rounded.
-
-| Column | Type | Notes |
-|---|---|---|
-| `package_id` | link → packages | |
-| `currency` | string | A `local_currencies.currency` |
-| `price` | number | In cents of `currency` |
-| `created_at` | datetime | |
-| `updated_at` | datetime | |
 
 ### 3.3 `customer_packages`
 A customer's purchased package (F-13).
@@ -541,6 +520,9 @@ A customer's purchased package (F-13).
 | `expires_at` | datetime | |
 | `expiry_notice_sent_at` | datetime | |
 | `status` | string | `active` / `used` / `expired` / `cancelled` |
+| `invoice_ids` | links → invoice | Invoices issued for this record |
+| `payment_ids` | links → payments | Payments, refunds and chargebacks |
+| `credit_note_ids` | links → credit_notes | Credit Notes |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | When the row was last changed |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
@@ -557,25 +539,31 @@ Invoices (F-15).
 | `invoice_id` | string | Unique id |
 | `invoice_number` | string | `INV-{year}-{sequence}` |
 | `contact_id` | link → contacts | |
-| `booking_id` | link → bookings | When issued for a booking |
-| `order_id` | link → orders | When issued for an order |
-| `customer_package_id` | link → customer_packages | When issued for a package |
 | `invoice_date` | datetime | Issue date |
+| `issued_at` | datetime | When the invoice was issued (UTC); empty while draft |
 | `payment_terms_days` | number | `0` = due on receipt |
 | `due_date` | datetime | `invoice_date` + `payment_terms_days` |
-| `subtotal` | number | Sum of `invoice_items.amount` |
-| `tax_rate` | number | The rate at issue |
-| `tax_amount` | number | `subtotal` × `tax_rate` |
-| `total_amount` | number | `subtotal` + `tax_amount` |
+| `subtotal_amount` | number | Sum of line totals before tax |
+| `discount_amount` | number |  |
+| `tax_amount` | number | From Stripe Tax |
+| `total_amount` | number | Total charged |
 | `amount_paid` | number | Sum of succeeded payments less refunds, in `currency` |
-| `currency` | string | The customer's currency; every amount of the invoice is in this currency |
-| `system_amount` | number | In the system currency: the sum of the `system_amount` of the invoice's payments less refunds |
-| `tax_amount_system` | number | For an invoice in a local currency: the tax total in the system currency, at the client's rate on the invoice date, shown on the invoice |
-| `status` | string | `draft` / `sent` / `paid` / `overdue` / `cancelled` |
+| `currency` | string | The currency of every amount on the invoice |
+| `system_amount` | number | Total in the system currency at `exchange_rate`; locked at issue |
+| `exchange_rate` | string | Official rate at issue |
+| `exchange_rate_source` | string | `rate_source` used |
+| `tax_amount_system` | number | Tax total in the system currency; locked at issue |
+| `tax_calculation_id` | string | Stripe Tax |
+| `tax_transaction_id` | string | Stripe Tax |
+| `customer_tax_id` | string | Validated by Stripe Tax |
+| `reverse_charge` | bool |  |
+| `supply_date` | date |  |
+| `status` | string | `draft` / `sent` / `partially_paid` / `paid` / `overdue` / `cancelled` (drafts only); an issued invoice never changes except `status`, `amount_paid` and its timestamps |
 | `sent_at` | datetime | |
 | `paid_at` | datetime | |
 | `overdue_reminder_sent_at` | datetime | |
-| `pdf_url` | string | R2 key of the generated PDF |
+| `pdf_r2_key` | string | Private R2 |
+| `einvoice_xml_r2_key` | string | EN 16931 XML, when `customer_tax_id` is set |
 | `notes` | string | |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
@@ -589,41 +577,111 @@ Invoice lines.
 | Column | Type | Notes |
 |---|---|---|
 | `invoice_id` | link → invoice | |
-| `description` | string | |
+| `line_type` | string | `service` / `goods` / `delivery` / `package` |
+| `description` | string |  |
 | `quantity` | number | |
 | `unit_price` | number | |
-| `amount` | number | `quantity` × `unit_price` |
+| `discount_amount` | number |  |
+| `tax_code` | string |  |
+| `tax_rate` | string |  |
+| `tax_amount` | number |  |
+| `line_total` | number |  |
 | `time_entry_id` | link → time_entries | When the line came from a time entry |
 | `sort_order` | number | |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | When the row was last changed |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
-### 4.3 `payments`
-Every payment and refund (F-15).
+### 4.2a `credit_notes`
+Corrections to issued invoices. Append-only.
 
 | Column | Type | Notes |
 |---|---|---|
-| `kind` | string | `payment` / `refund` |
+| `credit_note_number` | string | `CN-{year}-{sequence}` |
+| `original_invoice_id` | link → invoice |  |
+| `currency` | string | As the invoice |
+| `subtotal_amount` | number |  |
+| `tax_amount` | number |  |
+| `total_amount` | number |  |
+| `exchange_rate` | string | Copied from the invoice |
+| `system_amount` | number |  |
+| `tax_amount_system` | number |  |
+| `tax_reversal_id` | string | Stripe Tax |
+| `reason` | string |  |
+| `issued_at` | datetime |  |
+| `pdf_r2_key` | string | Private R2 |
+| `created_at` | datetime |  |
+| `metadata` | simpleObject |  |
+
+### 4.2b `credit_note_items`
+Credit Note lines. Append-only.
+
+| Column | Type | Notes |
+|---|---|---|
+| `credit_note_id` | link → credit_notes |  |
+| `original_invoice_item_id` | link → invoice_items |  |
+| `line_type` | string |  |
+| `description` | string |  |
+| `quantity` | number |  |
+| `unit_amount` | number |  |
+| `tax_code` | string |  |
+| `tax_rate` | string |  |
+| `tax_amount` | number |  |
+| `line_total` | number |  |
+| `created_at` | datetime |  |
+
+### 4.3 `payments`
+Every payment, refund and chargeback (F-15).
+
+| Column | Type | Notes |
+|---|---|---|
+| `kind` | string | `payment` / `refund` / `chargeback` |
 | `invoice_id` | link → invoice | |
-| `booking_id` | link → bookings | |
-| `order_id` | link → orders | |
-| `customer_package_id` | link → customer_packages | |
 | `contact_id` | link → contacts | |
-| `method` | string | `stripe` / `paypal` / `cash` / `bank_transfer` / `other` |
+| `method` | string | `stripe` / `bank_transfer` / `cheque` / `cash` |
 | `amount` | number | In `currency`: what the customer paid, or what the customer received back |
 | `currency` | string | The customer's currency |
-| `system_amount` | number | In the system currency: what Stripe or PayPal paid into, or took from, the client's account, from the gateway's report; entered by the team member for a manual payment |
-| `status` | string | `pending` / `succeeded` / `failed` |
+| `system_amount` | number | The amount actually received or paid out: Stripe balance transaction, or entered for a manual payment |
+| `actual_rate` | string |  |
+| `realised_fx_gain_loss` | number | Zero in the system currency |
+| `status` | string | `pending` / `succeeded` / `awaiting_conversion` / `failed` |
 | `gateway_reference` | string | The gateway's transaction id; empty for manual |
-| `gateway_fee` | number | In the system currency: the gateway's fee for this payment, from the gateway's response; empty for manual (F-28) |
-| `refund_of` | link → payments | For a refund: the payment refunded |
+| `fee` | number | Stripe's fee, in the system currency; empty for manual |
+| `balance_transaction_id` | string |  |
+| `payout_id` | string |  |
+| `original_payment_id` | link → payments | For a refund or chargeback |
 | `recorded_by` | link → users | For a manual payment or refund |
-| `received_at` | datetime | |
+| `settled_at` | datetime |  |
 | `notes` | string | |
 | `created_at` | datetime | |
 | `updated_at` | datetime | When the row was last changed |
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
+
+### 4.3a `exchange_rates`
+Published official rates. Append-only.
+
+| Column | Type | Notes |
+|---|---|---|
+| `source` | string | `hmrc_monthly` / `boc_daily` / `ecb_daily` |
+| `rate_date` | date |  |
+| `currency` | string | ISO 4217 |
+| `rate` | string | Exactly as published |
+| `fetched_at` | datetime |  |
+| `created_at` | datetime |  |
+
+### 4.3b `financial_audit_log`
+Append-only trail of financial actions.
+
+| Column | Type | Notes |
+|---|---|---|
+| `actor_id` | link → users | Empty for the system |
+| `role` | string |  |
+| `entity` | string | Table name |
+| `entity_id` | string |  |
+| `action` | string |  |
+| `before_state` | simpleObject |  |
+| `after_state` | simpleObject |  |
+| `created_at` | datetime |  |
 
 ### 4.4 `time_entries`
 Time worked (F-14).
@@ -945,7 +1003,7 @@ Quotes (F-35).
 | `issue_date` | datetime | |
 | `valid_until` | datetime | |
 | `subtotal` | number | Sum of `quote_items.amount` |
-| `tax_rate` | number | The rate at issue |
+| `tax_calculation_id` | string | Stripe Tax |
 | `tax_amount` | number | |
 | `total_amount` | number | |
 | `currency` | string | The customer's currency; every amount of the quote is in this currency |
@@ -954,7 +1012,7 @@ Quotes (F-35).
 | `accepted_at` | datetime | |
 | `declined_at` | datetime | |
 | `invoice_id` | link → invoice | Created on acceptance |
-| `pdf_url` | string | R2 key of the generated PDF |
+| `pdf_r2_key` | string | Private R2 |
 | `notes` | string | |
 | `created_at` | datetime | |
 | `updated_at` | datetime | |
@@ -1016,12 +1074,12 @@ Index of webhook events received. The payloads are in R2.
 
 | Column | Type | Notes |
 |---|---|---|
-| `gateway` | string | `stripe` / `paypal` / `ses` |
+| `gateway` | string | `stripe` / `ses` |
 | `event_id` | string | The sender's event id; an id already present is refused |
 | `event_type` | string | |
-| `r2_key` | string | Where the payload is stored |
-| `verified` | bool | Signature verified |
-| `processed` | bool | Applied successfully |
+| `payload_r2_key` | string | Where the payload is stored, private R2 |
+| `signature_verified` | bool | Signature verified |
+| `status` | string | Processing outcome: `received` / `processed` / `failed` |
 | `error_message` | string | |
 | `received_at` | datetime | |
 | `processed_at` | datetime | |
@@ -1400,4 +1458,4 @@ One row per user, channel and type; the server keeps the combination unique.
 
 ---
 
-*End of file — authoritative-schema.md (71 tables)*
+*End of file — authoritative-schema.md (75 tables)*

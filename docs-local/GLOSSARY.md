@@ -1,7 +1,7 @@
 ---
 title: "GLOSSARY"
 doc-id: "mb-614e0345"
-updated: "2026-11-18"
+updated: "2026-12-08"
 ---
 # Mybizz Consulting Services
 
@@ -169,13 +169,17 @@ _Avoid_: timesheet, hours log.
 The client's one currency for books, reports and tax returns, chosen at onboarding and fixed once confirmed; every price is set in the system currency (F-16).
 _Avoid_: base currency, default currency, account currency.
 
-**Local currency** *(common)*:
-A currency the client turns on for one market on the Settings page; customers in that market see, pay and are refunded in the local currency, at a local price the client sets; each sale enters the books at the system-currency amount Stripe or PayPal pays in (F-16).
-_Avoid_: display currency, conversion currency, second currency.
+**Display currency** *(common)*:
+The currency a customer sees and pays in, set by the client's storefront choice: the system currency, one nominated currency for all regions, or region-by-region currency. The system currency is unchanged (F-16).
+_Avoid_: local currency, second currency.
 
 **Invoice** *(trade)*:
-A request for payment a client's business issues to a contact — for a booking, an order, a package, or recorded time — never deleted. Its lines make its subtotal, tax is fixed at issue, and the amount paid is the succeeded payments less refunds. Draft, sent, paid; sent or overdue may be cancelled; overdue is set nightly, with the reminder; the PDF is kept in the client's storage.
+A request for payment, or the record of one received, issued to a contact — for a booking, an order, a package or recorded time — never deleted. Tax is fixed at issue by Stripe Tax; an issued invoice never changes. Draft, sent, partly paid, paid; overdue is set nightly, with the reminder; only a draft may be cancelled; the PDF is kept privately in the client's storage.
 _Avoid_: bill, statement.
+
+**Credit Note** *(trade)*:
+The correction of an issued invoice, for a refund, return, adjustment or lost chargeback; numbered `CN-{year}-{sequence}`; never changed or deleted.
+_Avoid_: void, negative invoice.
 
 **Invoice line** *(trade)*:
 One line of an invoice — description, quantity, unit price, amount — which may come from one time entry, marked invoiced in the same call that creates the line.
@@ -190,7 +194,7 @@ One line of a quote — description, quantity, unit price, amount — optionally
 _Avoid_: row, charge.
 
 **Payment** *(trade)*:
-One record of money actually taken or received — by card gateway, PayPal, cash, bank transfer or other — for a booking, order, package or invoice; pending, succeeded or failed; carrying the gateway's reference and fee when the gateway took it; never deleted. Every amount is the server's, never the browser's.
+One record of money actually taken or received — by Stripe, bank transfer, cheque or cash — against an invoice; pending, succeeded, awaiting conversion or failed; carrying Stripe's reference and fee when Stripe took it; never deleted. Every amount is the server's, never the browser's.
 _Avoid_: transaction (the gateway's own word), charge.
 
 **Refund** *(trade)*:
@@ -203,7 +207,7 @@ _Avoid_: down payment, part payment.
 
 **Payment option** *(trade)*:
 What a service or order offers the customer for paying: pay in full, deposit, pay on the day, or invoiced. At booking the customer may also pay from a customer package.
-_Avoid_: payment method (the method is card, PayPal, cash and the like), payment plan.
+_Avoid_: payment method (the method is card, bank transfer, cash and the like), payment plan.
 
 **Expense** *(common)*:
 Money the client's business has spent: supplier, amount with its tax, receipt image kept in the client's storage; recorded or void, and a void expense is left out of every report and export; never deleted.

@@ -1,7 +1,7 @@
 ---
 title: "DESIGN"
 doc-id: "mb-190df6bf"
-updated: "2026-11-30"
+updated: "2026-12-08"
 ---
 # Mybizz CS — DESIGN
 
@@ -362,9 +362,9 @@ This section defines the primary implementation-facing forms and pages in the My
 2. App Language — choice of the languages whose translation is complete. Every later step follows it.
 3. Business Profile — links to Settings → Business Profile; the AI helper offers the first website text.
 4. Brand Palette — links to Settings → Brand Palette.
-5. System Currency — dropdown plus confirm button. Required. Fixed once confirmed. See System Currency and Local Currencies ADR.
+5. Tax country — dropdown plus confirm button. Required. The system currency, rate source and rate timing follow from it; all are fixed once confirmed.
 6. Legal Acknowledgement — two checkboxes plus confirm button. Required. Recorded with a timestamp in the instance and in the Mybizz management app. See [[[default:adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture|Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture]]](C:/dev/project-library-global/adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md) ADR.
-7. Payment Gateway — links to Settings → Payment Gateways. See [[[default:adr-global/adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed|Payment Gateway Configuration Is a Settings Function and Is RBAC-Governed]]](C:/dev/project-library-global/adr-global/adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed.md) ADR.
+7. Payment Gateway — links to Settings → Payment Gateways. See [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md).
 8. Connect the Domain — the list of website and email DNS records with a live status per record; App 5 writes them in the client's Cloudflare DNS, or the Owner copies them into another provider. A confirmation dialog appears before the MX record moves the domain's email into the Team Inbox.
 9. Import Contacts — CSV upload, source tool selector (HubSpot, Mailchimp, Acuity, Other), column mapping table, preview of the first rows, Import. Skippable.
 10. Completion — onboarding complete.
@@ -409,10 +409,10 @@ This section defines the primary implementation-facing forms and pages in the My
 | Business Profile | Name, description, email, phone, address, timezone, app language, entity type, logo, social links, accreditations, home and services video addresses | Owner, Manager |
 | Brand Palette | Palette selection (PaletteSettingsForm — local component) | Owner, Manager |
 | System Currency | Currency display (read-only, fixed once confirmed in onboarding) | Owner |
-| Local Currencies | Turn a local currency on or off for a market; the client's rate and rounding; local prices per service and package | Owner, Manager |
+| Storefront Currency | Display mode (system currency, one nominated currency for all regions, or region-by-region currency), rounding and margin | Owner, Manager |
 | Legal Acknowledgement | Read-only acknowledgement history | Owner |
-| Payment Gateways | Card gateway (Stripe), optional PayPal, test/live mode (secret keys in the Vault) | Owner |
-| Invoicing | Default payment terms, tax rate and tax label, tax registration number, invoice numbering, default quote validity | Owner |
+| Payment Gateways | Stripe, test/live mode, Stripe Tax status (secret keys in the Vault) | Owner |
+| Invoicing | Default payment terms, tax label, tax registration number, invoice numbering, default quote validity | Owner |
 | Users and Permissions | Link to UserManagementForm | Owner |
 | Email | EmailSettingsForm: addresses, desks, members, signatures, auto-replies, default sender | Owner, Manager |
 | Domain | DomainSettingsForm: website and email DNS record status | Owner |
@@ -489,14 +489,14 @@ This section defines the primary implementation-facing forms and pages in the My
 
 ### PaymentGatewayForm
 
-**Purpose:** Configure the card gateway (Stripe) and the optional PayPal gateway (F-15).
-**Architecture:** Standalone form opened from Settings → Payment Gateways. One active card gateway per client instance (Payment Gateway Mutability ADR); PayPal can be enabled alongside it. Publishable keys are stored in `payment_config`; secret keys only in the Vault.
+**Purpose:** Connect Stripe, the only online gateway (F-15).
+**Architecture:** Standalone form opened from Settings → Payment Gateways. The Owner rotates Stripe credentials with a second factor. Publishable keys are stored in `payment_config`; secret keys only in the Vault.
 
-**Schema fields (`payment_config`):** `stripe_publishable_key`, `stripe_connected`, `stripe_connected_at`, `paypal_client_id`, `paypal_test_mode`, `paypal_connected`, `paypal_connected_at`, `test_mode`, `configured_at`.
+**Schema fields (`payment_config`):** `stripe_publishable_key`, `stripe_connected`, `stripe_connected_at`, `test_mode`, `configured_at`.
 
 **Key design rules:**
 - Stripe connection card: publishable key, connection status and test/live mode.
-- PayPal switch with its own connection status.
+- Stripe Tax status.
 - Test Mode switch for sandbox and live keys.
 - Publishable key input — safe to expose in client-side code.
 - No secret key input on this form. Secret keys are stored exclusively in the Vault ([[[default:adr-global/adr-payment-security-boundary-vault|Payment Security Boundary: Secret Keys Deferred to the Vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md) ADR).
@@ -954,16 +954,17 @@ When the tax rate is 0, the invoice shows no tax line. A client registered for V
 
 ### Invoice Status Lifecycle
 
-The `invoice.status` field supports five values: `draft`, `sent`, `paid`, `overdue`, `cancelled`.
+The `invoice.status` field supports six values: `draft`, `sent`, `partially_paid`, `paid`, `overdue`, `cancelled`. An advance payment issues its invoice already `paid`.
 
 Every invoice carries payment terms (`payment_terms_days`, from the Settings default unless changed on the invoice) and a `due_date` = issue date + payment terms.
 
 **Status transitions:**
 - `draft` → `sent` (when invoice is emailed to customer)
-- `sent` → `paid` (when payment is recorded)
+- `sent` → `partially_paid` (when part of the total is recorded)
+- `sent` / `partially_paid` → `paid` (when the total is recorded)
 - `sent` → `overdue` (when the due date passes without payment; set by a nightly task, which also emails the customer a reminder)
 - `overdue` → `paid` (when payment is recorded)
-- `draft` / `sent` / `overdue` → `cancelled` (when invoice is voided)
+- `draft` → `cancelled` (drafts only; an issued invoice is never voided and is corrected by Credit Note)
 - `cancelled` and `paid` are terminal states
 
 **Status-based permitted actions in InvoiceViewerForm:**
@@ -971,9 +972,9 @@ Every invoice carries payment terms (`payment_terms_days`, from the Settings def
 | Status | Edit | Send | Record Payment | Cancel | Download PDF |
 |--------|------|------|----------------|--------|--------------|
 | Draft | Yes | Yes | No | Yes | Yes |
-| Sent | No | No | Yes | Yes | Yes |
+| Sent | No | No | Yes | No | Yes |
 | Paid | No | No | No | No | Yes (plus Refund) |
-| Overdue | No | No | Yes | Yes | Yes |
+| Overdue | No | No | Yes | No | Yes |
 | Cancelled | No | No | No | No | Yes |
 
 **Status-based permitted actions in InvoiceListForm row actions:**
@@ -1139,7 +1140,7 @@ The booking flow uses three server round-trips maximum ([[[default:adr-global/ad
 ## Accounts Design (F-28)
 
 - **ExpenseEditorForm:** date, supplier, category, amount, tax included, payment method, notes, and a receipt area with Take Photo (on a phone) and Upload; the receipt shows as a thumbnail.
-- **AccountsForm:** tabs Profit and Loss, Outstanding, Tax, Statements, Export; figures in tables with the period selector at the top; Export offers one period (From and To, last month by default) and three buttons: Download for Wave, Download for Xero, Download for QuickBooks.
+- **AccountsForm:** tabs Profit and Loss, Outstanding, Tax, Statements, Export; figures in tables with the period selector at the top; Export offers one period (From and To, last month by default) and four buttons: Download for Wave, Download for Xero, Download for QuickBooks, Download CSV. Profit and Loss carries a Realised Exchange Gains and Losses line.
 
 ---
 

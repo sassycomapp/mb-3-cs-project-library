@@ -1,11 +1,15 @@
 ---
 title: "15 — Shared component: PayPalButtonComponent"
-status: open
-labels: [ready-for-agent]
+status: withdrawn
+labels: []
 created: 2026-11-17
 doc-id: "mb-a6702c0e"
-updated: "2026-11-17"
+updated: "2026-12-08"
 ---
+
+## Withdrawn (2026-12-08)
+
+Not to be built. Stripe is the only online payment gateway (`docs-local/b16-financial-realignment.md`). The text below is kept as the record.
 
 ## Description
 

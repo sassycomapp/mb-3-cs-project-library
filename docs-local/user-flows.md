@@ -1,12 +1,12 @@
 ---
 title: "user-flows"
 doc-id: "mb-b1292280"
-updated: "2026-11-30"
+updated: "2026-12-08"
 ---
 # Mybizz CS — User Flows
 
 **Authority:** Reference — defines the intended behaviour of every user flow in Mybizz CS. Each flow carries the feature number it belongs to (F-01 to F-37, as in `mb-3-cs-concept.md`). Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
-**Related ADRs:** [[[default:adr-global/adr-form-architecture-and-state|Form Architecture and State Management]]](C:/dev/project-library-global/adr-global/adr-form-architecture-and-state.md) ADR, Webhook Architecture ADR
+**Related ADRs:** [[[default:adr-global/adr-form-architecture-and-state|Form Architecture and State Management]]](C:/dev/project-library-global/adr-global/adr-form-architecture-and-state.md) ADR, [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md)
 
 ---
 
@@ -119,7 +119,7 @@ Onboarding is a resumable wizard, separate from Settings, with a progress indica
 4. **Brand palette** — link to Settings → Brand Palette tab, with live preview.
 5. **System currency** — select from the list and confirm; fixed once confirmed.
 6. **Legal acknowledgement** — read the critical excerpts, tick, confirm; recorded with a timestamp in the instance and in App 5.
-7. **Payment gateway** — link to Settings → Payment Gateways: connect Stripe, optionally PayPal; secret keys go into the Vault; test mode on.
+7. **Payment gateway** — link to Settings → Payment Gateways: connect Stripe, with Stripe Tax; secret keys go into the Vault; test mode on.
 8. **Connect the domain** — the wizard shows the website and email records; App 5 writes them in the client's Cloudflare DNS (or the Owner copies them into another domain provider) and the wizard checks them until every one is live. Where the domain already receives email elsewhere, the wizard says that switching moves all the domain's email into the Team Inbox and asks the Owner to confirm. The Owner's personal address and the default sender address are created.
 9. **Import contacts** — upload a CSV file exported from HubSpot, Mailchimp, Acuity or any other tool; the matching columns are filled in for the known tools; the Owner checks the mapping and imports; existing contacts with the same email are updated, not duplicated. The step can be skipped.
 10. **Onboarding complete** → the Owner is taken to the Dashboard, where the sample data banner shows.
@@ -155,7 +155,7 @@ Onboarding is a resumable wizard, separate from Settings, with a progress indica
 **Entry:** `/services`
 
 1. Browse service categories.
-2. Select a service — description, duration, price (in the customer's currency: the local price where the client has turned on a local currency for the customer's market, otherwise the system currency), providers, meeting types.
+2. Select a service — description, duration, price (in the display currency of the client's storefront setting), providers, meeting types.
 3. Select a provider (a specific provider, or "any available") — photo, specialisations, availability.
 4. Select date and time — calendar showing only available slots.
 5. Select meeting type — at the business, video call or phone call (UF-06 covers the customer's location). A video call link is generated automatically.
@@ -285,24 +285,24 @@ The client then manages the order (UF-12).
 **Creating an invoice manually:**
 1. New Invoice → select the customer → add lines (description, quantity, unit price), or pull in time entries, an order balance or a package.
 2. Set the payment terms (for example, due on receipt, 7 days, 30 days); the due date is calculated from the issue date. The default terms are set in Settings → Invoicing.
-3. Tax is added automatically at the client's tax rate from Settings → Invoicing, with the client's tax label and registration number; with a rate of 0 there is no tax line.
+3. Stripe Tax calculates the tax; the client's tax label and registration number are shown.
 4. Save as draft, or send → PDF generated and emailed to the customer with a payment link.
 
-**Lifecycle:** draft → sent → paid. An unpaid invoice past its due date becomes **overdue** (set by a nightly task) and the customer receives a reminder. Cancelling an invoice voids it.
+**Lifecycle:** draft → sent → paid. An unpaid invoice past its due date becomes **overdue** (set by a nightly task) and the customer receives a reminder. Only a draft can be cancelled; an issued invoice is corrected by a Credit Note.
 
-**Recording payment:** online payments arrive through webhooks (UF-15); payments received another way (cash, bank transfer) are recorded manually → the invoice is marked paid and a receipt is emailed.
+**Recording payment:** online payments arrive through webhooks (UF-15); payments received another way (bank transfer, cheque, cash) are recorded manually → the invoice is marked paid and a receipt is emailed.
 
-**Refunds:** open a paid invoice → Refund (full or part) → the refund is processed through the original gateway, or recorded as a manual refund → the customer is emailed, and the refund appears in the accounts reports (F-28).
+**Refunds:** open a paid invoice → Refund (full or part) → the refund is processed through the original gateway, or recorded as a manual refund → a Credit Note is issued → the customer is emailed, and the refund appears in the accounts reports (F-28).
 
 ---
 
 ## UF-15 Payment webhooks (F-15, F-29)
 
-1. Stripe or PayPal sends a webhook to the client instance.
-2. The handler verifies the webhook, returns HTTP 200 immediately, and defers the work to a background task (Webhook Architecture ADR).
+1. Stripe sends a webhook to the client instance.
+2. The handler verifies the webhook, returns HTTP 200 immediately, and defers the work to a background task (monetary precision and webhook ADR).
 3. The background task applies the result (booking confirmed, invoice paid, refund recorded) and writes the webhook payload to the client's R2 bucket. The data tables keep only the resulting state.
 
-See [[[default:adr-global/adr-real-time-and-background-tasks|Real-Time Updates and Background Task Architecture]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) ADR for polling intervals and PDF Invoice Generation ADR for invoice generation.
+See [[[default:adr-global/adr-real-time-and-background-tasks|Real-Time Updates and Background Task Architecture]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) ADR for polling intervals and the single tax-point invoice ADR for invoice generation.
 
 ---
 
@@ -669,7 +669,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 3. Staff see and move only the deals they own; Owners, Managers and Admins see every deal.
 
 **Quotes — Entry:** Sales & Operations → Quotes, or Create Quote on a deal
-4. New Quote → customer, lines (typed or from services), the client's tax rate, validity date (default from Settings → Invoicing).
+4. New Quote → customer, lines (typed or from services), tax from Stripe Tax, validity date (default from Settings → Invoicing).
 5. Send → the PDF is emailed to the customer with a link to accept or decline (UF-41); the quote and a linked deal show on the contact's timeline.
 6. A quote past its validity date becomes **expired** the next morning.
 

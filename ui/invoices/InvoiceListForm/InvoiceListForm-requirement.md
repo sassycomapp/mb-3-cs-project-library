@@ -2,7 +2,7 @@
 title: "InvoiceListForm-requirement"
 status: draft
 doc-id: "mb-478a2c6f"
-updated: "2026-11-25"
+updated: "2026-12-08"
 ---
 # InvoiceListForm — Screen Requirement
 
@@ -22,7 +22,7 @@ updated: "2026-11-25"
 |---|---|---|---|---|---|
 | Page title | `m3.Heading` (`hdg_invoices`) | "Invoices", `headline-large` | `page-title` | — | `invoices.title` |
 | Search field | `m3.SearchBar` (`srch_invoices`) | Search by invoice number or customer name (DESIGN.md InvoiceListForm) | — | — | `invoices.search` |
-| Status filter | `m3.DropdownMenu` (`dd_status_filter`) | All, Draft, Sent, Paid, Overdue, Cancelled (DESIGN.md InvoiceListForm) | `outlined-select` | — | `invoices.filter.status` |
+| Status filter | `m3.DropdownMenu` (`dd_status_filter`) | All, Draft, Sent, Partly paid, Paid, Overdue, Cancelled (DESIGN.md InvoiceListForm) | `outlined-select` | — | `invoices.filter.status` |
 | Create Invoice button | `m3.Button` (`btn_create_invoice`, filled) | "+ Create Invoice" opens InvoiceEditorForm in create mode (DESIGN.md InvoiceListForm) | `primary-button` | — | `invoices.create` |
 | Invoice grid | Anvil `DataGrid` (`dg_invoices`) | Number, customer, issue date, due date, total, amount paid, status | — | mobile | — |
 | Invoice row | Anvil `DataRowPanel` (`drp_invoice_*`) | One invoice per row | — | — | — |
@@ -81,6 +81,7 @@ Per the access matrix.
 | `invoices.row.edit` | Edit |
 | `invoices.status.draft` | Draft |
 | `invoices.status.sent` | Sent |
+| `invoices.status.partially_paid` | Partly paid |
 | `invoices.status.paid` | Paid |
 | `invoices.status.overdue` | Overdue |
 | `invoices.status.cancelled` | Cancelled |

@@ -2,7 +2,7 @@
 title: "OnboardingForm-requirement"
 status: draft
 doc-id: "mb-7aee072a"
-updated: "2026-11-25"
+updated: "2026-12-08"
 ---
 # OnboardingForm — Screen Requirement
 
@@ -28,9 +28,9 @@ updated: "2026-11-25"
 | Step 2 — App Language | `m3.DropdownMenu` (`dd_ob_language`) | The choice of the languages whose translation is complete; English preselected; saves `business_profile.app_language` | `outlined-select` | — | `profile.app_language` |
 | Step 3 — Business Profile | `m3.Button` (`btn_ob_business_profile`, filled) | Links to Settings → Business Profile; the AI helper offers the first website text | `primary-button` | — | `onboarding.step3.configure` |
 | Step 4 — Brand Palette | `m3.Button` (`btn_ob_palette`, filled) | Links to Settings → Brand Palette; Professional Blue applies until a palette is chosen | `primary-button` | — | `onboarding.step4.configure` |
-| Step 5 — System Currency | `m3.DropdownMenu` (`dd_ob_currency`) + `m3.Button` (`btn_confirm_currency`, filled) | Dropdown plus confirm button. Required. Locked once the first booking or invoice exists | `outlined-select` | — | `currency.system.select` |
+| Step 5 — Tax country | `m3.DropdownMenu` (`dd_ob_tax_country`) + `m3.Button` (`btn_confirm_tax_country`, filled) | Required. Sets the system currency, rate source and rate timing, fixed once confirmed; EU countries see the ECB rate notice | `outlined-select` | — | `onboarding.tax_country.select` |
 | Step 6 — Legal Acknowledgement | `m3.Text` (`cb_legal_ack` on `m3.Checkbox`), `m3.Checkbox` (`cb_data_governance_ack`), `m3.Button` (`btn_confirm_legal`, filled) | The two checkboxes plus confirm (DESIGN.md Step 6); the button is enabled only when both are ticked; recorded once, cannot be reversed | — | mobile | the checkboxes' texts in section 7 |
-| Step 7 — Payment Gateway | `m3.Button` (`btn_ob_gateway`, filled) | Links to Settings → Payment Gateways; bookings that take payment stay unavailable until a gateway is connected | `primary-button` | — | `onboarding.step7.configure` |
+| Step 7 — Payment Gateway | `m3.Button` (`btn_ob_gateway`, filled) | Links to Settings → Payment Gateways; required to finish: a Stripe account settling in the system currency, with Stripe Tax | `primary-button` | — | `onboarding.step7.configure` |
 | Step 8 — Connect the Domain | `onboarding.OnboardingForm.DomainStep` (local step form) | The DNS records with a live status per record; the MX confirmation dialog appears before the domain's email moves into the Team Inbox | — | mobile | — |
 | Step 9 — Import Contacts | `onboarding.OnboardingForm.ImportStep` (local step form) | CSV upload, source tool selector, column mapping table, preview, Import. Skippable | — | mobile | — |
 | Step 10 — Completion | `m3.Heading` + `m3.Text` + `m3.Button` (`btn_go_to_dashboard`, filled) | "Go to Dashboard": sets `onboarding_status = "completed"`, `onboarding_completed = True`, navigates to the Dashboard | `headline-small` | mobile | `onboarding.complete.title` |
@@ -42,7 +42,7 @@ updated: "2026-11-25"
 
 | Element | Table | Column |
 |---|---|---|
-| Step state | `business_profile` | `onboarding_status`, `onboarding_completed`, `onboarding_completed_at`, `app_language`, `system_currency`, `legal_ack_accepted`, `legal_ack_accepted_at`, `data_governance_ack_accepted`, `data_governance_ack_accepted_at` |
+| Step state | `business_profile` | `onboarding_status`, `onboarding_completed`, `onboarding_completed_at`, `app_language`, `tax_country`, `system_currency`, `rate_source`, `rate_timing`, `legal_ack_accepted`, `legal_ack_accepted_at`, `data_governance_ack_accepted`, `data_governance_ack_accepted_at` |
 | The wizard's state | `server_settings/onboarding_service` | the step state and completion |
 | Resume | `business_profile.onboarding_status` | an Owner who leaves returns to the next unfinished step (UF-02) |
 
@@ -52,7 +52,7 @@ updated: "2026-11-25"
 |---|---|---|---|
 | Resume | `form_show` → `resume_onboarding` | `onboarding_service` state (`server_settings/onboarding_service`) | The wizard opens at the next unfinished step |
 | Save a step | `btn_ob_continue_click` | `onboarding_service` save | The step is saved when completed; the wizard moves forward |
-| Confirm the currency | `btn_confirm_currency_click` | `settings_service` currency functions | The currency is confirmed; step 5's Continue enables after confirmation |
+| Confirm the tax country | `btn_confirm_tax_country_click` | `settings_service` currency functions | The four values are stored and fixed; step 5's Continue enables |
 | Confirm the acknowledgement | `btn_confirm_legal_click` | the acknowledgement recording (SR-09) | Both flags and their timestamps are recorded; cannot be reversed; recorded in the instance and in App 5 |
 | Open Settings | `btn_ob_business_profile_click` / `btn_ob_palette_click` / `btn_ob_gateway_click` | None | The Settings tab opens; the Owner returns with Return to Onboarding |
 | Complete | `btn_go_to_dashboard_click` | `onboarding_service` complete | `onboarding_status = "completed"`; the Dashboard opens, where the sample data banner shows |
@@ -80,6 +80,8 @@ updated: "2026-11-25"
 Owner only (the wizard's scope in the access matrix).
 
 ## 7. Text
+
+Step 5 phrase keys: `onboarding.tax_country.select` (Your tax country), `onboarding.tax_country.confirm` (Confirm tax country), `onboarding.tax_country.warning` (This sets your system currency and cannot be changed.).
 
 | Phrase key | English text |
 |---|---|

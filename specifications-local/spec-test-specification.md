@@ -1,13 +1,13 @@
 ---
 title: "spec-test-specification"
 doc-id: "mb-d8dcf41a"
-updated: "2026-11-30"
+updated: "2026-12-08"
 ---
 # Mybizz CS — Test Specification (Canonical)
 
 **Date:** 2026-06-16
 **Source:** CEO review 2026-06-15 Section 6, Engineering review 2026-06-16
-**Authority:** Build plan test framework, [[[default:adr-global/adr-anvil-platform-constraints|Anvil Platform Constraints and Design Boundaries]]](C:/dev/project-library-global/adr-global/adr-anvil-platform-constraints.md) ADR, [[[default:adr-global/adr-form-architecture-and-state|Form Architecture and State Management]]](C:/dev/project-library-global/adr-global/adr-form-architecture-and-state.md) ADR, Webhook Architecture ADR, [[[default:adr-global/adr-dependency-based-not-multi-tenant|Dependency-Based Architecture, Not Multi-Tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md) ADR
+**Authority:** Build plan test framework, [[[default:adr-global/adr-anvil-platform-constraints|Anvil Platform Constraints and Design Boundaries]]](C:/dev/project-library-global/adr-global/adr-anvil-platform-constraints.md) ADR, [[[default:adr-global/adr-form-architecture-and-state|Form Architecture and State Management]]](C:/dev/project-library-global/adr-global/adr-form-architecture-and-state.md) ADR, [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md), [[[default:adr-global/adr-dependency-based-not-multi-tenant|Dependency-Based Architecture, Not Multi-Tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md) ADR
 
 **Note:** General testing methodology (the Level 1/2/3 model, pure-function characteristics, the
 Uplink safety protocol, generic test structure/naming, common test patterns) lives in
@@ -52,7 +52,7 @@ service selection to payment confirmation"
 
 **Data validation:**
 - Booking amount matches service price
-- Currency matches the customer's currency (the local currency of the customer's market, otherwise `business_profile.system_currency`); `system_amount` matches the gateway's pay-in amount
+- Currency matches the display currency of the client's storefront setting; `system_amount` matches the amount actually received
 - Timezone conversion is correct (stored UTC, displayed in client timezone)
 - Contact has correct email, phone, name from intake form
 
@@ -243,7 +243,7 @@ forms/tabs"
 | Palette | ✅ | ✅ | ❌ | ❌ |
 | System Currency | ✅ | ❌ | ❌ | ❌ |
 | Legal Acknowledgement | ✅ | ❌ | ❌ | ❌ |
-| Local Currencies | ✅ | ✅ | ❌ | ❌ |
+| Storefront Currency | ✅ | ✅ | ❌ | ❌ |
 | Payment Gateway | ✅ | ❌ | ❌ | ❌ |
 | Services | ✅ | ✅ | ❌ | ❌ |
 | Users & Permissions | ✅ | ❌ | ❌ | ❌ |
@@ -303,9 +303,11 @@ Each test runs against App 1 with the test suite's mail catcher in place of Amaz
 | 4.17 | F-25 language | Run `ts_scan` (ST-14) | Every Designer text is a phrase key; every key exists in every offered language with the same placeholders |
 | 4.18 | F-01 two-factor | Sign in as each role without a second factor | Sign-in is refused; with the second factor it succeeds; the Owner with only an authenticator app enrolled is refused the Vault and refunds |
 | 4.19 | F-02 Vault reset | As Owner, Reset Vault code and follow the emailed link | The next Vault open asks for enrolment; no stored secret changed; the reset is in `activity_log` |
-| 4.20 | F-15 PayPal | In PayPal's sandbox: pay a booking; alter the amount in the browser; capture twice; close the browser after approval | The server's amount is charged; one payment row with `gateway_fee`; the closed-browser order is captured by the webhook |
-| 4.21 | F-15 PayPal | Turn on ISK as a local currency for Iceland | PayPal shows as unavailable for ISK in Settings, and checkout for Iceland offers card payment only |
+| 4.20 | Retired | — | — |
+| 4.21 | Retired | — | — |
 | 4.22 | F-37 referral kit | As Owner on the annual plan, open Settings → Plan and billing; share the LinkedIn post; switch on the badge and the pop-up; open the public website twice in one visit | The tab shows the mock-up invoice from `plan_summary`; the post carries the referral link and the discount line; the badge shows in the footer; the pop-up shows once in the visit and sets no cookie; a Manager does not see the tab | BR-10 |
+
+The financial tests of every build are LG-08 to LG-14 and ST-15 in the [[[default:test-suite/ts-catalogue|Test Suite — Catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md).
 
 ---
 

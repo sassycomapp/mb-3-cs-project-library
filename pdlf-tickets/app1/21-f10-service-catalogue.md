@@ -4,8 +4,15 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-6d8e4eee"
-updated: "2026-11-17"
+updated: "2026-12-08"
 ---
+
+## Financial realignment (2026-12-08)
+
+Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where the text below differs, this section applies.
+
+- Services carry a Stripe tax code and the cancellation policy: `free_cancel_hours`, `refund_percentage`, `no_show_forfeit_deposit`
+- Prices are entered once, in the system currency, excluding tax; there are no local prices
 
 ## Description
 
@@ -15,7 +22,7 @@ updated: "2026-11-17"
 ### Forms
 
 - `services.ServicesForm` — the admin service list
-- `services.ServiceEditorForm` — pricing model (`duration`/`unit`), price (in the system currency), local prices (one per local currency, `service_local_prices`), duration, hourly rate, providers, meeting types, travel buffer, group flag, required resources, payment option, deposit, payment terms, intake schema, images, video, active flag
+- `services.ServiceEditorForm` — pricing model (`duration`/`unit`), price (in the system currency), tax code, cancellation policy, duration, hourly rate, providers, meeting types, travel buffer, group flag, required resources, payment option, deposit, payment terms, intake schema, images, video, active flag
 - `services.ServiceViewerForm`
 - `services.ServiceCategoriesForm`
 - `services.ResourceListForm` — rooms and equipment (Services → Resources)
@@ -39,6 +46,6 @@ updated: "2026-11-17"
 ### Security criteria
 
 - B1, B2 — Owner/Manager edit; every team member views (`ServicesForm` scope all for team roles)
-- AC-S1 — every function decorated; money fields are numbers of whole cents of the system currency (schema Rules)
+- AC-S1 — every function decorated; money fields are numbers of whole minor units of the system currency (schema Rules)
 
 ## Comments
