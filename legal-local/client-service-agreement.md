@@ -1,7 +1,7 @@
 ---
 title: "client-service-agreement"
 doc-id: "mb-d77a1bda"
-updated: "2026-11-17"
+updated: "2026-12-10"
 ---
 # Mybizz Consulting Services — Client Service Agreement
 
@@ -13,8 +13,8 @@ The agreement between Mybizz and the client: the service, the fee, the client's 
 
 ## Fees
 
-- The subscription is £119 a month, before tax, for each client instance, charged at the fixed price for the client's currency: £119, $149, C$199, €139 or CHF 139. The client pays monthly, in advance.
-- On the annual plan, the client pays 10 times the monthly price for 12 months, in advance: £1,190, $1,490, C$1,990, €1,390 or CHF 1,390.
+- The subscription is £119 a month, before tax, for each client instance, charged at the fixed price for the client's currency: £119, $149, C$199 or €139. The client pays monthly, in advance.
+- On the annual plan, the client pays 10 times the monthly price for 12 months, in advance: £1,190, $1,490, C$1,990 or €1,390.
 - Assisted setup, if the client buys it, is one month's price, paid once.
 - A client on the annual plan earns one month's price off its next annual renewal for each new client that joins on the annual plan through its referral, up to 5 months per renewal. Further confirmed referrals are kept in reserve and carried to the next renewal. A refund of a referred client's first annual payment cancels the month it earned. A client that leaves, or moves to the monthly plan, loses its credits, and a credit is never paid in cash.
 - The referral kit that Mybizz supplies must be used as supplied, with its statement that the client gains a discount when someone joins.
