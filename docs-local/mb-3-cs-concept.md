@@ -206,7 +206,7 @@ That total does not include a team email inbox, voice access, backups, legal pag
 
 | | HoneyBook Premium | GoHighLevel Starter | **Mybizz CS** |
 |---|---|---|---|
-| Price per month | $129, plus a website at $23 | $97, plus $97 for unlimited AI | **$149 (£119 in the UK)** |
+| Price per month | $129, plus a website at $23 | $97, plus $97 for unlimited AI | **£119** |
 | Same price at any team size | no — 10 people maximum | yes | **yes** |
 | Payments through any gateway, no processor markup | no — 2.9% + $0.25 through HoneyBook | — | **yes** |
 | No usage billing (SMS, calls, AI) | — | no — billed per use | **yes** |
@@ -220,7 +220,7 @@ That total does not include a team email inbox, voice access, backups, legal pag
 
 | | Booksy | Vagaro | Mindbody | **Mybizz CS** |
 |---|---|---|---|---|
-| Base price | $29.99/mo | about $30/mo | $99–$699/mo | **$149/mo (£119 in the UK)** |
+| Base price | $29.99/mo | about $30/mo | $99–$699/mo | **£119/mo** |
 | Per-team-member fee | +$20/person | +$10/calendar | included | **included** |
 | Processing fee | 2.49–2.69% | 2.2–3.5% | 3.5% | **gateway rate only** |
 | Marketplace commission | up to $49.99/mo (Boost) | none | 20% new customer | **none** |
@@ -517,7 +517,7 @@ Every new client starts with three months of sample data for a business in the c
 
 ### 9.1 Price
 
-**£119 per client per month**, or **£1,190 a year** on the annual plan, before tax, charged in the client's own currency at a fixed price: £119, $149, C$199 or €139 a month, and 10 times that for a year ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md)). One price for every client. Unlimited team members are included. There is no commission on bookings or payments, and no add-on: AI, voice, email, accounts and hosting are all in the price.
+**£119 per client per month**, or **£1,190 a year** on the annual plan (pay for 10 months, get 2 months free), before tax ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md)). One price for every client. Unlimited team members are included. There is no commission on bookings or payments, and no add-on: AI, voice, email, accounts and hosting are all in the price.
 
 ### 9.2 Billing model
 

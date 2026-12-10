@@ -9,7 +9,7 @@ Every feature a client of Mybizz CS receives, by category. This list is the sing
 
 ## 1. Price and terms
 
-- £119 a month, or £1,190 a year on the annual plan, one flat price, charged in the client's own currency: £119, $149, C$199 or €139 a month.
+- £119 a month, or £1,190 a year on the annual plan, one flat price.
 - Unlimited team members at no extra cost.
 - Month-to-month, with no contract; cancel at any time, effective at the end of the paid month.
 - No add-ons: AI, voice, email, accounts and hosting are all included.
