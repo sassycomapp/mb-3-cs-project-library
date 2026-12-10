@@ -7,7 +7,7 @@ doc-id: "mb-39a3af53"
 
 The schema of every Mybizz application is held once, in [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md) in `project-library-global`. This document records which of its tables and columns Mybizz CS applies.
 
-**Tables applied:** 75
+**Tables applied:** 94
 
 A table marked with explicit columns is shared with another application; only the columns listed are applied. Every other table is applied with all of its columns.
 
@@ -57,6 +57,25 @@ A table marked with explicit columns is shared with another application; only th
 | CRM and Marketing | `contact_campaigns` | All columns |
 | CRM and Marketing | `automation_rules` | All columns |
 | CRM and Marketing | `automation_runs` | All columns |
+| Selling | `shop_settings` | `shop_open`, `sells_to`, `governing_law_country`, `default_stock_location_id`, `low_stock_threshold`, `digital_download_limit`, `digital_link_days`, `order_confirmation_note`, `created_at`, `updated_at` |
+| Selling | `shop_counters` | All columns |
+| Selling | `products` | `title`, `handle`, `subtitle`, `description`, `kind`, `status`, `brand`, `category_ids`, `collection_id`, `tags`, `thumbnail_id`, `tax_code`, `seo_title`, `seo_description`, `featured`, `sort_order`, `published_at`, `created_at`, `updated_at`, `metadata` |
+| Selling | `product_options` | All columns |
+| Selling | `product_option_values` | All columns |
+| Selling | `product_variants` | `product_id`, `title`, `option_value_ids`, `sku`, `barcode`, `price`, `compare_at_price`, `manage_stock`, `allow_backorder`, `low_stock_threshold`, `download_file_id`, `image_ids`, `status`, `sort_order`, `created_at`, `updated_at`, `metadata` |
+| Selling | `product_images` | All columns |
+| Selling | `product_categories` | All columns |
+| Selling | `product_collections` | All columns |
+| Selling | `stock_locations` | All columns |
+| Selling | `stock_levels` | All columns |
+| Selling | `stock_reservations` | `variant_id`, `location_id`, `quantity`, `order_item_id`, `status`, `expires_at`, `created_at`, `updated_at` |
+| Selling | `stock_movements` | `variant_id`, `location_id`, `change`, `reason`, `order_item_id`, `note`, `user_id`, `created_at` |
+| Selling | `sales_zones` | All columns |
+| Selling | `consumer_rule_sets` | All columns |
+| Selling | `shipping_options` | `zone_id`, `name`, `kind` (`collection` only), `price`, `pickup_location_id`, `is_active`, `sort_order`, `created_at`, `updated_at` |
+| Selling | `shop_orders` | `order_number`, `contact_id`, `email`, `channel`, `buyer_type`, `status`, `payment_status`, `fulfilment_status`, `billing_address`, `zone_id`, `currency`, `shipping_option_id`, `shipping_name`, `prices_include_tax`, `items_subtotal`, `tax_total`, `total`, `refunded_total`, `system_amount`, `tax_reference`, `consumer_rule_set_id`, `digital_waiver_accepted_at`, `payment_ids`, `invoice_ids`, `credit_note_ids`, `customer_note`, `internal_note`, `created_by`, `placed_at`, `completed_at`, `cancelled_at`, `cancel_reason`, `created_at`, `updated_at`, `metadata` |
+| Selling | `order_items` | `order_id`, `variant_id`, `product_title`, `variant_title`, `sku`, `kind`, `quantity`, `unit_price`, `tax_code`, `tax_rate`, `tax_amount`, `line_total`, `download_count`, `download_expires_at`, `created_at`, `updated_at` |
+| Selling | `order_disputes` | All columns |
 | Sales | `companies` | All columns |
 | Sales | `deals` | All columns |
 | Sales | `quotes` | All columns |

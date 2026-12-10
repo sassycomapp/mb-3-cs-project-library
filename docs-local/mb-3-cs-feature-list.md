@@ -101,13 +101,24 @@ Every feature a client of Mybizz CS receives, by category. This list is the sing
 - Fixed-price orders, paid online, tracked as ordered, in progress or delivered.
 - Time tracking per provider, customer and service. Billable time turns into invoice lines.
 
-## 11. Sales
+## 11. Products and counter sales
+
+The selling module shared with Mybizz Shop (F-S01, F-S03, F-S07, F-S08).
+
+- A catalogue of physical and digital products, with options such as size and colour, images and categories.
+- Stock counted per location, with a low-stock alert and a history of every change.
+- Products sold online for collection or as downloads, and at the counter by team members, on one order or invoice together with services and packages.
+- Digital products delivered as download links with a download limit and an expiry date.
+- Each product carries its Stripe tax code, so services, physical goods and digital items are taxed correctly on the same sale.
+- Shipping and courier delivery of goods are Mybizz Shop features.
+
+## 12. Sales
 
 - Deals pipeline: sales stages from lead to won or lost, with values and owners.
 - Companies: a business customer with several contacts.
 - Quotes: a priced quote that the customer accepts online, which becomes an invoice.
 
-## 12. Invoicing and payments
+## 13. Invoicing and payments
 
 - Automatic invoices from bookings, orders, packages, time and accepted quotes.
 - Manual invoices for any other work.
@@ -117,9 +128,11 @@ Every feature a client of Mybizz CS receives, by category. This list is the sing
 - PDF invoices, sent by email.
 - Payment recording and refunds.
 - Stripe is the only online gateway, with test and live modes.
+- Three ways to pay: online by Stripe Checkout; at the counter by a QR code that opens Stripe Checkout on the customer's phone, or on an optional Stripe card reader; cash, cheque or bank transfer to the client's own account, recorded by hand.
+- No recurring billing: a service contract is sold as a package, a fixed-price order or an accepted quote.
 - One system currency for the books, reports and tax returns; the storefront shows the system currency, one nominated currency, or the currency of the customer's region.
 
-## 13. CRM and contacts
+## 14. CRM and contacts
 
 - One record per person (Lead, Customer or Inactive), with a full activity timeline, including every email.
 - Lifetime value, total bookings, average spend and last contact date.
@@ -127,7 +140,7 @@ Every feature a client of Mybizz CS receives, by category. This list is the sing
 - Ready-made segments, plus a custom segment builder.
 - CSV import and export.
 
-## 14. Email
+## 15. Email
 
 - Unlimited email addresses on the client's own domain: personal (`john@abc.com`) and desk (`help@`, `marketing@`, `accounts@`).
 - A Team Inbox inside Mybizz: each team member sees their own address and their team's desks.
@@ -143,20 +156,20 @@ Every feature a client of Mybizz CS receives, by category. This list is the sing
 - Old emails kept in the client's own storage, searchable, and part of the client's data on exit.
 - No email account to set up and no email bill.
 
-## 15. Lead capture and funnels
+## 16. Lead capture and funnels
 
 - Lead capture forms that create the lead and the contact together.
 - Leads tracked from source to paying customer.
 - New leads enrolled automatically in sequences.
 - Blog post → landing page → booking as one connected funnel.
 
-## 16. Tasks and automation
+## 17. Tasks and automation
 
 - Manual tasks linked to contacts.
 - Automatic tasks, such as "follow up an enquiry that did not book" or "ask for a review after an appointment".
 - Automation rules: when an event happens and conditions are met, Mybizz creates a task, sends an email or enrols a contact in a sequence.
 
-## 17. Reviews and legal pages
+## 18. Reviews and legal pages
 
 - An email asks each customer for a star rating and a comment after the appointment.
 - The client approves each review before it shows on the website.
@@ -165,12 +178,12 @@ Every feature a client of Mybizz CS receives, by category. This list is the sing
 - Customers accept the Terms and the Privacy Policy with a tick box whenever they book, order, buy, pay, sign up or accept a quote.
 - A cookie banner asks every visitor before any map or video sets its cookies, and every choice is recorded.
 
-## 18. Customer portal
+## 19. Customer portal
 
 - Customers sign in to see My Dashboard, My Bookings, My Packages, My Invoices, My Reviews and Account.
 - Customers book, reschedule, pay, accept quotes and update their own details.
 
-## 19. Dashboard and reports
+## 20. Dashboard and reports
 
 - Revenue, bookings and customer totals, compared period on period.
 - Trend charts and an activity feed.
@@ -178,7 +191,7 @@ Every feature a client of Mybizz CS receives, by category. This list is the sing
 - PDF and CSV export.
 - Reports scheduled by email.
 
-## 20. AI assistant
+## 21. AI assistant
 
 - One AI helper on every relevant page, in a floating window.
 - Ten assists:
@@ -197,7 +210,7 @@ Every feature a client of Mybizz CS receives, by category. This list is the sing
 - Client sentiment and booking insights work from the first day on sample data, and on the client's own data once the sample data is cleared.
 - The application never depends on the AI.
 
-## 21. Voice (WhatsUp)
+## 22. Voice (WhatsUp)
 
 - Works from any phone browser, saved as a home-screen shortcut. No app to install.
 - Speak to any AI assist instead of typing.
@@ -209,21 +222,21 @@ Every feature a client of Mybizz CS receives, by category. This list is the sing
 - Voice form filling: say "New booking — Sarah Johnson, Swedish massage, Friday 2pm" and the form fills itself. Nothing is saved until the user confirms. This works for bookings, contacts, invoices, tasks, quotes and deals.
 - Business intelligence by voice: ask about best services, top clients, clients who haven't booked in 60 days, retention, the best campaign, the busiest days or popular time slots, or whether the business is on track. Answers are worked out from the client's own figures, and no customer name is ever sent to the AI.
 
-## 22. Sample data
+## 23. Sample data
 
 - A new client starts with three months of sample data for a business in the client's own trade, so every report, AI assist and voice question shows results from day one.
 - A banner on every screen shows when sample data is present.
 - The Owner clears all the sample data with one button, and everything the client created stays.
 - Sample data never sends an email, takes a payment or appears in the client's accounts export.
 
-## 23. Accounts
+## 24. Accounts
 
 - Built-in accounts: invoices, payments, refunds and expenses in one place, with a photo of every receipt.
 - Reports: profit and loss by month, outstanding invoices, tax collected and tax paid, and customer statements.
 - One-click export to Wave, Xero or QuickBooks: one button for each, downloading the period's full books, ready to import.
 - No accounting subscription needed.
 
-## 24. Data ownership and backups
+## 25. Data ownership and backups
 
 - Backups, history, emails and attachments are kept in the client's own Cloudflare R2 storage, each in its own folder: daily and weekly backups, history, the activity log, payment messages, emails, receipts and exports.
 - Backups run daily: the last 7 daily and 4 weekly backups are kept.
@@ -232,14 +245,14 @@ Every feature a client of Mybizz CS receives, by category. This list is the sing
 - All data exports as CSV at any time.
 - On leaving, the client gets a full export and the decrypted Vault in its own R2 storage.
 
-## 25. Security and compliance
+## 26. Security and compliance
 
 - The Vault: an encrypted store for every credential. Each view needs an authenticator-app code, and the owner is emailed on every access.
 - Full audit trail of every significant action.
 - Each client is in its own app with its own database, completely separate from every other client.
 - Aligned with the UK GDPR, the client's own privacy law and PCI DSS.
 
-## 26. Design and ease of use
+## 27. Design and ease of use
 
 - Material Design 3, refined for a polished look.
 - Eight brand palettes, changeable at any time.
@@ -248,20 +261,20 @@ Every feature a client of Mybizz CS receives, by category. This list is the sing
 - Every feature has a short help video, opened from its tooltip in a pop-up, shown in the language the client chose for the app.
 - The client chooses the app's language: English, French, German, Spanish or Italian. Screens, emails and help videos all follow that choice. English is available at launch, and the other languages follow one at a time.
 
-## 27. Hosting and updates
+## 28. Hosting and updates
 
 - Each client runs in its own app with its own database, hosted by Mybizz.
 - Improvements reach every client automatically, with nothing for the client to install.
 - Mybizz monitors each client's health around the clock.
 
-## 28. Support
+## 29. Support
 
 - A Help button in every app sends a ticket or feedback straight to Mybizz.
 - Response within 24 hours on business days.
 - A problem that stops the business is acknowledged within 4 business hours.
 - Mybizz is alerted when a client goes quiet (14 days with no team-member sign-in, or 30 days with no bookings), so the founder can step in.
 
-## 29. Plan, billing and referrals
+## 30. Plan, billing and referrals
 
 - A Plan and billing tab in Settings shows the plan, the next renewal date and a mock-up of the next annual invoice.
 - On the annual plan, every business that joins on the annual plan through the client's referral link takes one month off the client's next renewal, up to 5 months. Further referrals are kept for the renewal after.

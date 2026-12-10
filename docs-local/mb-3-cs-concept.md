@@ -332,13 +332,21 @@ Mybizz CS is built with every feature below. Each feature carries the same numbe
 - Billable, uninvoiced time is turned into invoice lines
 - Hours reported per provider, per customer and per service
 
+**F-S01, F-S03, F-S07, F-S08 Products and counter sales** (the selling module shared with Mybizz Shop)
+- A catalogue of physical and digital products, with options such as size and colour, images and categories: a studio's retail shelf, a consultant's learning materials, a content creator's ready-made downloads
+- Stock counted per location, with a low-stock alert and a history of every change
+- Products sold online for collection from the client's premises or as downloads, and at the counter by team members, on one order or invoice together with services and packages
+- Digital products delivered as download links with a download limit and an expiry date
+- Each product carries its Stripe tax code; services, physical goods and digital items are taxed correctly on the same sale
+- Shipping and courier delivery of goods are Mybizz Shop features
+
 **F-15 Invoicing and payments**
 - A Paid Invoice on every advance payment; a Balance Invoice on completion when a balance is due; manual invoices for any other work; invoices from time entries, orders, packages and accepted quotes
 - Payment terms on every invoice (for example, due on receipt or 30 days), with a default set by the client; overdue invoices trigger a reminder to the customer
 - Tax calculated by Stripe Tax; the client's tax registration number on invoices
 - Invoice lifecycle: draft, sent, partly paid, paid, overdue; only a draft can be cancelled; corrections by Credit Note; automatic sequential numbering
 - PDF invoices, email delivery, payment recording, refunds
-- Stripe as the only online gateway; test and live modes; bank transfer, cheque and cash recorded by hand
+- Stripe as the only online gateway; test and live modes; at the counter, card payment by a QR code that opens Stripe Checkout on the customer's phone, or on an optional Stripe card reader; bank transfer to the client's own account, cheque and cash recorded by hand
 
 **F-16 System and display currencies**
 - One system currency, derived from the tax country at onboarding and fixed, for books, reports and tax returns
@@ -594,7 +602,7 @@ Onboarding is streamlined and self-serving: the wizard takes a client from regis
 
 The following are not part of Mybizz CS:
 
-- Product catalogue, shopping cart, inventory management, shipping
+- Shipping and courier delivery of goods (Mybizz Shop)
 - Hotel and guest room reservations, and hospitality table bookings
 - Membership tiers, subscription access control, recurring billing for client businesses
 - A multi-vertical feature toggle system
