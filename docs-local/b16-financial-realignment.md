@@ -34,7 +34,7 @@ Superseded rules the gate was passed on: a second online gateway; local currenci
 
 - Remove: `local_currencies`, `service_local_prices`.
 - Add: `exchange_rates`, `credit_notes`, `credit_note_items`, `financial_audit_log`.
-- Change `business_profile`: fixed `tax_country`, `rate_source`, `rate_timing`; `stripe_tax_complete_active`; storefront currency mode, rounding and margin.
+- Change `business_profile`: fixed `tax_country`, `rate_source`, `rate_timing`; storefront currency mode, rounding and margin.
 - Change `invoice`: `pdf_url` replaced by `pdf_r2_key` and `einvoice_xml_r2_key`; add `exchange_rate`, `exchange_rate_source`, `tax_amount_system`, `tax_calculation_id`, `tax_transaction_id`, `customer_tax_id`, `reverse_charge`, `supply_date`.
 - Change `invoice_items`: add `line_type`, `tax_code`, `discount_amount`.
 - Change `payments`: add `kind`, `actual_rate`, `realised_fx_gain_loss`, `original_payment_id`, `balance_transaction_id`, `payout_id`, status `awaiting_conversion`; remove the second gateway's fields.
