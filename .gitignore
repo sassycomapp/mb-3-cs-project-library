@@ -35,3 +35,6 @@ graphify-out/
 # Reference platform material: research only, never committed
 reference-platform-local/*
 !reference-platform-local/README.md
+
+# Archive folders stay on the PC only
+archive/

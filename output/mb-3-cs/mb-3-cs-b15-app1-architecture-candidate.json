@@ -94,7 +94,7 @@
       "id": "gateways",
       "type": "external",
       "label": "Payment Gateways",
-      "sublabel": "Stripe, Paystack, PayPal",
+      "sublabel": "Stripe",
       "pos": [
         680,
         120
@@ -269,9 +269,6 @@
       "items": [
         "stripe_secret_key",
         "stripe_webhook_secret",
-        "paystack_secret_key",
-        "paypal_client_secret",
-        "paypal_webhook_id",
         "aws_access_key_id",
         "aws_secret_access_key",
         "ses_smtp_password",
@@ -285,7 +282,7 @@
       "dot": "cyan",
       "title": "Inbound endpoints",
       "items": [
-        "/_/api/webhooks/{stripe,paystack,paypal}",
+        "/_/api/webhooks/{stripe}",
         "/_/api/email/{inbound,events,unsubscribe}",
         "/_/api/blog-image/{slug}",
         "/management/{health,status,suspend,unsuspend,push-notification,push-update-alert}"

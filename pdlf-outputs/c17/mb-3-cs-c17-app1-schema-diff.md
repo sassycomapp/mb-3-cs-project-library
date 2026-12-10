@@ -1,6 +1,6 @@
 ---
 title: "mb-3-cs-c17-app1-schema-diff"
-updated: "2026-11-17"
+updated: "2026-12-10"
 doc-id: "mb-0047a810"
 ---
 # Step 17 — Schema Difference List (run app1)
@@ -303,10 +303,6 @@ Added by prompts P6, P7, P11, P13a and the folded amendment of 2026-11-06 (`crea
 | Column | Type |
 |---|---|
 | `created_at` | datetime |
-| `paypal_client_id` | string |
-| `paypal_connected` | bool |
-| `paypal_connected_at` | datetime |
-| `paypal_test_mode` | bool |
 | `updated_at` | datetime |
 
 ### `privacy_policy`
@@ -541,8 +537,6 @@ Applied through `anvil.yaml` and Resolve, each checked by name by David before i
 | Column | Current type |
 |---|---|
 | `active_gateway` | string |
-| `paystack_connected` | bool |
-| `paystack_connected_at` | datetime |
 
 ### `privacy_policy` (log row: P14)
 

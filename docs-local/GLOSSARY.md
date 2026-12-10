@@ -1,7 +1,7 @@
 ---
 title: "GLOSSARY"
 doc-id: "mb-614e0345"
-updated: "2026-12-08"
+updated: "2026-12-10"
 ---
 # Mybizz Consulting Services
 
@@ -170,7 +170,7 @@ The client's one currency for books, reports and tax returns, chosen at onboardi
 _Avoid_: base currency, default currency, account currency.
 
 **Display currency** *(common)*:
-The currency a customer sees and pays in, set by the client's storefront choice: the system currency, one nominated currency for all regions, or region-by-region currency. The system currency is unchanged (F-16).
+The currency a customer sees and pays in, set by the client's storefront choice: the system currency, one nominated currency, or the currency of the customer's region. The system currency is unchanged (F-16).
 _Avoid_: local currency, second currency.
 
 **Invoice** *(trade)*:

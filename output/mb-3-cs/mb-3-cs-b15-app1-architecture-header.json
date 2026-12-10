@@ -12,7 +12,7 @@
     "app3": "blank_client_template - the provisioning clone source; schema, startup, dependency",
     "app4": "client instance - schema, startup module, dependency; nothing else",
     "app5": "Mybizz management - registry, push notifications, AI gateway",
-    "gateways": "Stripe, Paystack, PayPal; card data never touches the instance",
+    "gateways": "Stripe; card data never touches the instance",
     "ses": "Amazon SES/SNS/S3 - every email received and sent",
     "r2": "the client's own R2 bucket - cold data and backups",
     "groq": "AI and speech - reached only through App 5"

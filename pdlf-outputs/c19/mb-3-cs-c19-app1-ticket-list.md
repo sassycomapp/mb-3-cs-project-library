@@ -3,7 +3,7 @@ title: "mb-3-cs-c19-app1-ticket-list"
 document: Step 19 ticket list — mb-3-cs c19 app1
 state: The approved ticket breakdown, in build order, after David's three corrections
 doc-id: "mb-dee4d4b1"
-updated: "2026-11-25"
+updated: "2026-12-10"
 ---
 
 # Step 19 — Ticket List (run app1, route Application)
@@ -28,7 +28,6 @@ The order is the plan's sequence; a ticket starts when its blockers are complete
 | 12 | `12-component-clause-builder` | F-22 | components.ClauseBuilder | 2, 4 |
 | 13 | `13-component-share-panel` | F-21 | components.SharePanelComponent | 2, 4 |
 | 14 | `14-component-reader-share` | F-21 | components.ReaderShareComponent | 2 |
-| 15 | `15-component-paypal-button` | F-15 | components.PayPalButtonComponent | 2, 4 |
 | 16 | `16-f01-accounts-roles-access` | F-01 | auth.LoginForm, PasswordResetForm, TwoFactorForm, SetPasswordForm (SignupForm deleted, C2) | 1, 2, 3 |
 | 17 | `17-f02-vault` | F-02 | settings.VaultForm | 3, 16 |
 | 18 | `18-f05-settings-hub` | F-05 | settings.SettingsForm (+7 local tabs), settings.UserManagementForm | 16, 3 |

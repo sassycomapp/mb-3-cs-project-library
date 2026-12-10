@@ -3,7 +3,7 @@ title: "mb-3-cs-c22-app1-receipt"
 document: Step 22 Receipt — mb-3-cs c22 app1
 state: Generated from ledger steps row id 15; snapshot 2026-11-25
 doc-id: "mb-035f3e02"
-updated: "2026-11-25"
+updated: "2026-12-10"
 ---
 
 # Step Receipt — mb-3-cs — Step 22 — app1
@@ -86,7 +86,7 @@ Muscle:  Information dominant: the whole theme read first (base-inventory, all 3
          adr-role-property-assignment-mechanism, adr-anvil-platform-constraints,
          adr-anvil-extras-exclusion, adr-data-access-patterns,
          adr-real-time-and-background-tasks, adr-document-frontmatter-and-identity,
-         adr-single-contacts-table, adr-system-currency-selection-and-immutability,
+         adr-single-contacts-table, adr-immutable-system-currency-and-dynamic-storefront-currency-localization,
          adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture,
          adr-payment-gateway-configuration-is-a-settings-function-and-is-rbac-governed,
          adr-payment-gateway-mutability, adr-payment-security-boundary-vault,

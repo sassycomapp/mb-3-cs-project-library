@@ -1,7 +1,7 @@
 ---
 title: "business-requirements-document"
 doc-id: "mb-c29418ec"
-updated: "2026-12-08"
+updated: "2026-12-10"
 ---
 # Mybizz CS — Business Requirements Document (BRD)
 
@@ -136,7 +136,7 @@ Every objective BO-1 to BO-8 is satisfied by at least one requirement; every req
 | # | Assumption or constraint | Certainty |
 |---|---|---|
 | AC-1 | **Multi-instance model:** the project uses the dependency-based five-app model — App 1 development, App 2 `master_template`, App 3 `blank_client_template`, App 4 one instance per client, App 5 management (reference section 1). This governs every downstream document | [CLEAR] |
-| AC-2 | **Currency:** one system currency, derived from the tax country at onboarding and fixed, for books, reports and tax returns; the client prices every service and package in the system currency; the storefront displays and charges in the system currency, one nominated currency for all regions, or region-by-region currency, converted daily at the official rate with optional rounding and margin; each payment is recorded at the system-currency amount actually received; refunds are paid in the currency the customer paid in | [CLEAR] |
+| AC-2 | **Currency:** one system currency, derived from the tax country at onboarding and fixed, for books, reports and tax returns; the client prices every service and package in the system currency; the storefront displays and charges in the system currency, one nominated currency, or the currency of the customer's region, converted daily at the official rate with optional rounding and margin; each payment is recorded at the system-currency amount actually received; refunds are paid in the currency the customer paid in | [CLEAR] |
 | AC-3 | **Time zones:** one IANA time zone per instance; UTC storage; conversion at display time | [CLEAR] |
 | AC-4 | **Platform:** Anvil.works, full-stack Python, with the Material 3 theme; client instances on the Anvil App Server, which builds and extends each client's tables from App 3's table definitions; a release only adds tables and nullable columns | [CLEAR] |
 | AC-5 | **Hosting:** Apps 1, 2, 3 and 5 on Mybizz's Anvil Business account; every client instance in its own container on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud managed PostgreSQL service (`spec-client-instance-hosting`) | [CLEAR] |

@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-config"
 doc-id: "mb-00ff9b58"
-updated: "2026-11-25"
+updated: "2026-12-10"
 ---
 # mb-3-cs-config — state
 
@@ -40,7 +40,7 @@ The one table of every repository, local path, GitHub repository, GBrain source 
 | `docs-local/GLOSSARY.md` | the business's glossary: 131 terms, written at Step 16, marked common/trade |
 | `adr-local/` | five accepted ADRs — `adr-blank-client-template`, `adr-crm-package-replaces-marketing`, `adr-schema-scope-reduction`, `adr-common-feature-reads-trade-data`, `adr-plan-summary-display-text` (the last two from Step 16) |
 | `docs-local/design/app1/` | `design-doc.md`, `test-plan.md`, `access-matrix.yaml`, `threat-model.md` — current through Step 21 |
-| `docs-standard-local/authoritative-schema.md` | 71 tables, current (mirrors the 2026-11-06 amendment and F-37's `plan_summary`) |
+| `docs-local/mb-3-cs-schema-scope.md` | The 75 tables and columns Mybizz CS applies, from `project-library-global/docs-platform/authoritative-schema.md` |
 | `docs-local/schema-migration-log.md` | prompts P1–P14 recorded; unapplied (App 1 holds 44 tables); applied by David through Resolve |
 | `pdlf-outputs/` | `a01`–`c21` hold this run's outputs; `b13` holds no `app1` rows (the step is not used) |
 | `docs-local/DESIGN.md` | the design system, written at Step 20 under the theme law (`m3-custom-theme` rules every value) |

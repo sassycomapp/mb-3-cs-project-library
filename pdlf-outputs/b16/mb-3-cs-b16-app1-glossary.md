@@ -1,7 +1,7 @@
 ---
 title: "GLOSSARY"
 doc-id: "mb-f61d5b5c"
-updated: "2026-11-12"
+updated: "2026-12-10"
 ---
 # Mybizz Consulting Services
 
@@ -182,7 +182,7 @@ One line of a quote — description, quantity, unit price, amount — optionally
 _Avoid_: row, charge.
 
 **Payment** *(trade)*:
-One record of money actually taken or received — by card gateway, PayPal, cash, bank transfer or other — for a booking, order, package or invoice; pending, succeeded or failed; carrying the gateway's reference and fee when the gateway took it; never deleted. Every amount is the server's, never the browser's.
+One record of money actually taken or received — by card gateway, cash, bank transfer or other — for a booking, order, package or invoice; pending, succeeded or failed; carrying the gateway's reference and fee when the gateway took it; never deleted. Every amount is the server's, never the browser's.
 _Avoid_: transaction (the gateway's own word), charge.
 
 **Refund** *(trade)*:
@@ -195,7 +195,7 @@ _Avoid_: down payment, part payment.
 
 **Payment option** *(trade)*:
 What a service or order offers the customer for paying: pay in full, deposit, pay on the day, invoiced, or from a customer package.
-_Avoid_: payment method (the method is card, PayPal, cash and the like), payment plan.
+_Avoid_: payment method (the method is card, cash and the like), payment plan.
 
 **Expense** *(common)*:
 Money the client's business has spent: supplier, amount with its tax, receipt image kept in the client's storage; recorded or void, and a void expense is left out of every report and export; never deleted.

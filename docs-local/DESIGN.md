@@ -1,7 +1,7 @@
 ---
 title: "DESIGN"
 doc-id: "mb-190df6bf"
-updated: "2026-12-08"
+updated: "2026-12-10"
 ---
 # Mybizz CS — DESIGN
 
@@ -409,7 +409,7 @@ This section defines the primary implementation-facing forms and pages in the My
 | Business Profile | Name, description, email, phone, address, timezone, app language, entity type, logo, social links, accreditations, home and services video addresses | Owner, Manager |
 | Brand Palette | Palette selection (PaletteSettingsForm — local component) | Owner, Manager |
 | System Currency | Currency display (read-only, fixed once confirmed in onboarding) | Owner |
-| Storefront Currency | Display mode (system currency, one nominated currency for all regions, or region-by-region currency), rounding and margin | Owner, Manager |
+| Storefront Currency | Display mode (system currency, one nominated currency, or the currency of the customer's region), rounding and margin | Owner, Manager |
 | Legal Acknowledgement | Read-only acknowledgement history | Owner |
 | Payment Gateways | Stripe, test/live mode, Stripe Tax status (secret keys in the Vault) | Owner |
 | Invoicing | Default payment terms, tax label, tax registration number, invoice numbering, default quote validity | Owner |

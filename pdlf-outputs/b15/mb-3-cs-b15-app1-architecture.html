@@ -5118,8 +5118,8 @@
         <text data-detail="context" x="520" y="484" class="t-muted" font-size="9" text-anchor="middle">registry, push, AI gateway</text>
         </g>
 
-        <g id="node-gateways" data-node-id="gateways" data-node-label="Payment Gateways" tabindex="0" role="button" aria-label="Focus Payment Gateways, Stripe, Paystack, PayPal, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="Stripe, Paystack, PayPal" data-node-context="Architecture component">
-          <title>Payment Gateways · Stripe, Paystack, PayPal · Architecture component</title>
+        <g id="node-gateways" data-node-id="gateways" data-node-label="Payment Gateways" tabindex="0" role="button" aria-label="Focus Payment Gateways, Stripe, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="Stripe" data-node-context="Architecture component">
+          <title>Payment Gateways · Stripe · Architecture component</title>
           <rect x="680" y="120" width="150" height="60" rx="6" class="c-mask"/>
           <rect x="680" y="120" width="150" height="60" rx="6" class="c-external" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(686 126) scale(0.6875)">
@@ -5127,7 +5127,7 @@
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="755" y="148" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Payment Gateways</text>
-        <text data-detail="context" x="755" y="164" class="t-muted" font-size="9" text-anchor="middle">Stripe, Paystack, PayPal</text>
+        <text data-detail="context" x="755" y="164" class="t-muted" font-size="9" text-anchor="middle">Stripe</text>
         </g>
 
         <g id="node-ses" data-node-id="ses" data-node-label="Amazon SES" tabindex="0" role="button" aria-label="Focus Amazon SES, SNS, S3 — eu-west-1, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="SNS, S3 — eu-west-1" data-node-context="Architecture component">
@@ -5457,9 +5457,6 @@
         <ul>
           <li>&bull; stripe_secret_key</li>
           <li>&bull; stripe_webhook_secret</li>
-          <li>&bull; paystack_secret_key</li>
-          <li>&bull; paypal_client_secret</li>
-          <li>&bull; paypal_webhook_id</li>
           <li>&bull; aws_access_key_id</li>
           <li>&bull; aws_secret_access_key</li>
           <li>&bull; ses_smtp_password</li>
@@ -5476,7 +5473,7 @@
           <h3>Inbound endpoints</h3>
         </div>
         <ul>
-          <li>&bull; /_/api/webhooks/{stripe,paystack,paypal}</li>
+          <li>&bull; /_/api/webhooks/{stripe}</li>
           <li>&bull; /_/api/email/{inbound,events,unsubscribe}</li>
           <li>&bull; /_/api/blog-image/{slug}</li>
           <li>&bull; /management/{health,status,suspend,unsuspend,push-notification,push-update-alert}</li>

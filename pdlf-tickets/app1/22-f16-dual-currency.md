@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-926ed6a9"
-updated: "2026-12-08"
+updated: "2026-12-10"
 ---
 
 ## Description
@@ -14,8 +14,8 @@ updated: "2026-12-08"
 
 ### Forms
 
-- `settings.SettingsForm` Storefront Currency tab (Owner, Manager): system currency read-only; display mode (system currency, one nominated currency for all regions, or region-by-region currency); rounding and margin
-- The public website's country selector, for region-by-region mode
+- `settings.SettingsForm` Storefront Currency tab (Owner, Manager): system currency read-only; display mode (system currency, one nominated currency, or the currency of the customer's region); rounding and margin
+- The public website's country selector, for customer-region mode
 
 ### Server functions
 

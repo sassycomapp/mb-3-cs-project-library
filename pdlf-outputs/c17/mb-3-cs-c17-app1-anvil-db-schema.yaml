@@ -2629,22 +2629,6 @@ db_schema:
       type: datetime
     - admin_ui: {width: 200}
       client_hidden: false
-      name: paypal_client_id
-      type: string
-    - admin_ui: {width: 200}
-      client_hidden: false
-      name: paypal_test_mode
-      type: bool
-    - admin_ui: {width: 200}
-      client_hidden: false
-      name: paypal_connected
-      type: bool
-    - admin_ui: {width: 200}
-      client_hidden: false
-      name: paypal_connected_at
-      type: datetime
-    - admin_ui: {width: 200}
-      client_hidden: false
       name: created_at
       type: datetime
     - admin_ui: {width: 200}

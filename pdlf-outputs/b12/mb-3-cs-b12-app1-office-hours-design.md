@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-b12-app1-office-hours-design"
 doc-id: "mb-601323c5"
-updated: "2026-11-03"
+updated: "2026-12-10"
 ---
 # Design: Mybizz CS — complete business platform for consulting and service businesses
 
@@ -89,7 +89,7 @@ Approach B — because the documents fix the scope and the architecture (PRD §7
 - App 5 built and running before the first paying client (BRD §8 dependencies; D6).
 - The schema migration applied by David through Resolve (schema-migration-log.md).
 - AC-6 and AC-14 resolved before launch; OQ-2 proved in App 1 before Step 31 (PRD §9).
-- Outside services per integration-architecture.md (Stripe, Paystack, PayPal, Amazon SES, Cloudflare R2 and DNS, Groq through App 5).
+- Outside services per integration-architecture.md (Stripe, Amazon SES, Cloudflare R2 and DNS, Groq through App 5).
 
 ## The Assignment
 

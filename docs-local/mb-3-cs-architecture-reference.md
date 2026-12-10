@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-reference"
 doc-id: "mb-7d6be180"
-updated: "2026-12-08"
+updated: "2026-12-10"
 ---
 # Mybizz CS — Architecture Reference
 
@@ -13,7 +13,7 @@ Every feature carries the number and name it has in `mb-3-cs-concept.md` section
 
 | Subject | Home |
 |---|---|
-| Data tables and fields | `docs-standard-local/authoritative-schema.md` |
+| Data tables and fields | `project-library-global/docs-platform/authoritative-schema.md` (the tables Mybizz CS applies: `docs-local/mb-3-cs-schema-scope.md`) |
 | User flows | `docs-local/user-flows.md` |
 | Design system | `docs-local/DESIGN.md`; palette colour values in `m3-custom-theme` |
 | Custom components | `docs-standard-local/custom-component-requirements-matrix.md` |
@@ -370,9 +370,9 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `invoices/`, `server_payments/`. Integration patterns: [[[default:specifications-global/spec-integration|Integration Specification]]](C:/dev/project-library-global/specifications-global/spec-integration.md).
 
 ### F-16 System and display currencies
-- The rule: one system currency, derived from the tax country at onboarding and fixed, for books, reports and tax returns; the client prices every service and package in it; the storefront shows and charges the system currency, one nominated currency for all regions, or region-by-region currency; refunds are paid in the currency the customer paid in.
+- The rule: one system currency, derived from the tax country at onboarding and fixed, for books, reports and tax returns; the client prices every service and package in it; the storefront shows and charges the system currency, one nominated currency, or the currency of the customer's region; refunds are paid in the currency the customer paid in.
 - Settings → Storefront Currency (Owner, Manager): the display mode, rounding and margin. Other currencies are recalculated daily at the official rate.
-- In region-by-region mode the customer's country sets the currency; the public website has a country selector. Bookings, orders, quotes, invoices and payments carry `currency`.
+- In customer-region mode the customer's country sets the currency; the public website has a country selector. Bookings, orders, quotes, invoices and payments carry `currency`.
 - Invoices are valued at the official rate on issue; payments hold the amount actually received as `system_amount`; the difference is a realised exchange gain or loss.
 - The system currency is fixed once confirmed in onboarding.
 

@@ -1,7 +1,7 @@
 ---
 title: "threat-model"
 doc-id: "mb-04fdb70a"
-updated: "2026-11-07"
+updated: "2026-12-10"
 ---
 
 # Mybizz CS — Threat Model (App 1, run app1)
@@ -10,7 +10,7 @@ Written at Step 15 by `secure-software-engineering` at its threat-model phase, o
 
 ## System Overview
 
-A client instance receives the schema, one startup module and `master_template` as its dependency; all logic runs in server code the client's browser reaches only through server functions and HTTP endpoints. Outside services: the card gateways and PayPal, Amazon SES/SNS/S3, Cloudflare R2, App 5 (management, AI gateway, Help). The full surface: §23.4's service table and §23.7's endpoints.
+A client instance receives the schema, one startup module and `master_template` as its dependency; all logic runs in server code the client's browser reaches only through server functions and HTTP endpoints. Outside services: the card gateways, Amazon SES/SNS/S3, Cloudflare R2, App 5 (management, AI gateway, Help). The full surface: §23.4's service table and §23.7's endpoints.
 
 ## Assets
 
@@ -45,8 +45,8 @@ Trust changes at every `anvil.server.call()`: the client-supplied value is untru
 ### B2 — Role → role within the instance
 Vertical escalation from a lower role to a higher one. Governing: `sec-privilege-escalation`, `spec-security-architecture` §1. Owner: **the application**. Threats: a decorator written broader than the role table; a Client-Uplink call as any role succeeding on a higher-role function. Controls: decorators match the five-role table exactly; the Owner's high-value functions refuse while a non-FIDO2 factor is enrolled; navigation hides what a role cannot use (never the enforcement). Verification: IN-02 as every role, IN-03, SC-08, ST-12, BR-03. Residual: none recorded.
 
-### B3 — Server ⇄ payment gateways (Stripe, Paystack, PayPal)
-Money boundary both directions. Governing: `sec-payment-gateway-trust-boundary`, `sec-payment-manipulation`, `adr-webhook-architecture`. Owner: **the application**; Anvil provides TLS. Threats: amount manipulation from the browser, forged or replayed webhooks, double capture or refund, card data touching the instance, payment-page script tampering. Controls: every amount read from the database, never a parameter; signature verified before any payload is used (Stripe/Paystack headers; PayPal's verify-webhook-signature call with `paypal_webhook_id`); `webhook_log` idempotency by the gateway's event id; PayPal captures and refunds carry a `PayPal-Request-Id`; card data never held — SAQ A; the payment-page script list approved and checked at every release; reconciliation every 5 minutes (D4). Verification: IN-06, IN-07, SC-10, test 4.20. Residual: gateway-side acceptance is outside the instance (test-mode gateways at Level 2/3).
+### B3 — Server ⇄ payment gateways (Stripe)
+Money boundary both directions. Governing: `sec-payment-gateway-trust-boundary`, `sec-payment-manipulation`, `adr-webhook-architecture`. Owner: **the application**; Anvil provides TLS. Threats: amount manipulation from the browser, forged or replayed webhooks, double capture or refund, card data touching the instance, payment-page script tampering. Controls: every amount read from the database, never a parameter; signature verified before any payload is used (Stripe header); `webhook_log` idempotency by the gateway's event id; card data never held — SAQ A; the payment-page script list approved and checked at every release; reconciliation every 5 minutes (D4). Verification: IN-06, IN-07, SC-10, test 4.20. Residual: gateway-side acceptance is outside the instance (test-mode gateways at Level 2/3).
 
 ### B4 — Server ⇄ Amazon SES, SNS, S3
 Email boundary both directions. Governing: `sec-email-service-trust-boundary` — **the boundary is Amazon SES with SNS-signed events, never Brevo** (David's Step 15 decision; the document's Brevo wording is corrected after Step 15 and its rules apply unchanged here) — and `adr-brevo-email-and-crm`. Owner: **the application**. Threats: a forged SNS notification creating a false email or suppression, spam/virus delivery, sending-reputation abuse, address harvesting from bounces. Controls: SNS signature checked with Amazon's signing certificate; the subscription confirmation accepted only for the client's own topic; virus-failed mail never stored, spam/DMARC-failed to Spam; suppression honoured within scope; scoped AWS keys (send from and read the client's prefix only); DKIM/SPF/DMARC written at provisioning. Verification: IN-07, IN-09, ST-09, tests 4.1–4.5. Residual: none recorded.

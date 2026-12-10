@@ -1,7 +1,7 @@
 ---
 title: "integration-architecture"
 doc-id: "mb-af335781"
-updated: "2026-12-08"
+updated: "2026-12-10"
 ---
 # Mybizz CS — Integration Architecture
 
@@ -61,7 +61,7 @@ A booking whose online payment has not yet succeeded is held as `pending` for 15
 
 ### Currency
 
-The rule (F-16): one system currency, derived from the tax country at onboarding and fixed. The client prices every service and package in the system currency. The storefront displays and charges in the system currency, one nominated currency for all regions, or region-by-region currency, converted daily at the official rate with optional rounding and margin ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md)). Each payment row records `amount` and `currency` (what the customer paid) and `system_amount` (what was actually received). A refund is made in the payment's currency; the difference is a realised exchange gain or loss. Webhook and precision rules: [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md).
+The rule (F-16): one system currency, derived from the tax country at onboarding and fixed. The client prices every service and package in the system currency. The storefront displays and charges in the system currency, one nominated currency, or the currency of the customer's region, converted daily at the official rate with optional rounding and margin ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md)). Each payment row records `amount` and `currency` (what the customer paid) and `system_amount` (what was actually received). A refund is made in the payment's currency; the difference is a realised exchange gain or loss. Webhook and precision rules: [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md).
 
 ---
 

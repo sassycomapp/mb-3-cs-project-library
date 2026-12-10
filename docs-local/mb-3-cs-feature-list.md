@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-feature-list"
 doc-id: "mb-46a56ee7"
-updated: "2026-12-08"
+updated: "2026-12-10"
 ---
 # Mybizz CS — Feature List
 
@@ -117,7 +117,7 @@ Every feature a client of Mybizz CS receives, by category. This list is the sing
 - PDF invoices, sent by email.
 - Payment recording and refunds.
 - Stripe is the only online gateway, with test and live modes.
-- One system currency for the books, reports and tax returns; the storefront shows the system currency, one nominated currency for all regions, or region-by-region currency.
+- One system currency for the books, reports and tax returns; the storefront shows the system currency, one nominated currency, or the currency of the customer's region.
 
 ## 13. CRM and contacts
 

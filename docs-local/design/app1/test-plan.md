@@ -1,7 +1,7 @@
 ---
 title: "test-plan"
 doc-id: "mb-2a09f0d3"
-updated: "2026-11-18"
+updated: "2026-12-10"
 ---
 
 # Mybizz CS — Test Plan (App 1, run app1)
@@ -25,7 +25,7 @@ Written at Step 15 in the shape of `spec-testing-methodology-standards` §6, fro
 | 9 | Confirmation screen | booking id, date, time, service, provider; calendar invite attached to the email |
 
 **Performance gate:** steps 1–9 under 3 seconds on a standard connection.
-**Data checks:** amount = the service's price in the customer's currency, in whole cents; currency = the customer's currency (the local currency of the customer's market, otherwise `business_profile.system_currency`); `system_amount` = the gateway's pay-in amount; times stored UTC, displayed in the client's IANA zone; the contact created or matched, never duplicated.
+**Data checks:** amount = the service's price in the customer's currency, in whole cents; currency = the customer's currency (the storefront currency for the customer's country, otherwise `business_profile.system_currency`); `system_amount` = the gateway's pay-in amount; times stored UTC, displayed in the client's IANA zone; the contact created or matched, never duplicated.
 
 **Edge cases:** existing contact books (no duplicate); provider unavailable (clear message, alternatives); double-booking and the payment hold have their own sections (§2 and §3); a full group session; a resource clash.
 
@@ -88,7 +88,7 @@ Written at Step 15 in the shape of `spec-testing-methodology-standards` §6, fro
 
 ## 6. Server-side amounts (§22 row 6)
 
-Every gateway and PayPal amount is read from the database, never the browser; a repeated PayPal capture records one payment (`PayPal-Request-Id`); a second quote acceptance changes nothing (`/quote/{token}`); PayPal is unavailable for ISK. **Tests:** `IN-06`; SR-17a, SR-26, SR-56; test 4.20–4.21.
+Every gateway amount is read from the database, never the browser; a second quote acceptance changes nothing (`/quote/{token}`). **Tests:** `IN-06`; SR-17a, SR-26, SR-56; test 4.20–4.21.
 
 ## 7. Role enforcement (§22 row 7)
 

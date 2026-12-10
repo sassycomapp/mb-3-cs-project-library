@@ -1,6 +1,6 @@
 ---
 title: "mb-3-cs-c17-app1-instructions"
-updated: "2026-11-17"
+updated: "2026-12-10"
 doc-id: "mb-0854e03b"
 ---
 # Step 17 — David's Instructions (run app1): Part A, by hand
@@ -68,12 +68,9 @@ Renaming only renames the column and keeps its data.
 
 Per the migration log's 2026-11-10 row, these are deleted **by hand (Part A)**,
 before any prompt. App 1 holds development data only; the data in these columns
-is not needed. Stripe is the card gateway and PayPal is optional; a customer
-chooses between them at checkout.
+is not needed. Stripe is the card gateway.
 
 1. Delete `active_gateway`
-2. Delete `paystack_connected`
-3. Delete `paystack_connected_at`
 
 Each deletion is confirmed by name inside the wizard before the next runs.
 

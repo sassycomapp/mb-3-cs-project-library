@@ -2,7 +2,7 @@
 title: "mb-3-cs-c22-app1-requirement-index"
 status: draft
 doc-id: "mb-7a90a7e6"
-updated: "2026-11-25"
+updated: "2026-12-10"
 ---
 # Step 22 — Requirement Index (run app1, route Application)
 
@@ -33,7 +33,6 @@ Decisions recorded at Step 22 (David's):
 | 13 | components.ClauseBuilder | 12 | [[[mb-3-cs-project-library:ui/components/clausebuilder/clausebuilder-requirement]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/ui/components/ClauseBuilder/ClauseBuilder-requirement.md) | added |
 | 14 | components.SharePanelComponent | 13 | [[[mb-3-cs-project-library:ui/components/sharepanelcomponent/sharepanelcomponent-requirement]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/ui/components/SharePanelComponent/SharePanelComponent-requirement.md) | added |
 | 15 | components.ReaderShareComponent | 14 | [[[mb-3-cs-project-library:ui/components/readersharecomponent/readersharecomponent-requirement]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/ui/components/ReaderShareComponent/ReaderShareComponent-requirement.md) | added |
-| 16 | components.PayPalButtonComponent | 15 | [[[mb-3-cs-project-library:ui/components/paypalbuttoncomponent/paypalbuttoncomponent-requirement]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/ui/components/PayPalButtonComponent/PayPalButtonComponent-requirement.md) | added |
 | 17 | auth.LoginForm | 16 | [[[mb-3-cs-project-library:ui/auth/loginform/loginform-requirement]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/ui/auth/LoginForm/LoginForm-requirement.md) | present |
 | 18 | auth.PasswordResetForm | 16 | [[[mb-3-cs-project-library:ui/auth/passwordresetform/passwordresetform-requirement]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/ui/auth/PasswordResetForm/PasswordResetForm-requirement.md) | present |
 | 19 | auth.TwoFactorForm | 16 | [[[mb-3-cs-project-library:ui/auth/twofactorform/twofactorform-requirement]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/ui/auth/TwoFactorForm/TwoFactorForm-requirement.md) | present |

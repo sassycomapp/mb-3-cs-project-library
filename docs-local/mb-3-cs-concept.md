@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-concept"
 doc-id: "mb-f23e1822"
-updated: "2026-12-08"
+updated: "2026-12-10"
 ---
 # Mybizz CS — Concept
 
@@ -343,7 +343,7 @@ Mybizz CS is built with every feature below. Each feature carries the same numbe
 **F-16 System and display currencies**
 - One system currency, derived from the tax country at onboarding and fixed, for books, reports and tax returns
 - The client prices every service and package in the system currency
-- The storefront shows and charges the system currency, one nominated currency for all regions, or region-by-region currency, chosen on the Settings page
+- The storefront shows and charges the system currency, one nominated currency, or the currency of the customer's region, chosen on the Settings page
 - Other currencies are converted daily at the official rate, with the client's rounding and margin
 - Each payment is recorded at the system-currency amount actually received
 - Refunds are paid in the currency the customer paid in

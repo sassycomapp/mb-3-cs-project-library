@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-explainer"
 doc-id: "mb-dc62ff9a"
-updated: "2026-12-08"
+updated: "2026-12-10"
 ---
 # Mybizz CS — Architecture Explainer
 
@@ -151,7 +151,7 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 **F-15 Invoicing and payments.** Any payment made in advance produces a paid invoice at once; when the work is completed, a second invoice is raised only if money is still owed. Invoices also come from accepted quotes, time entries, orders, packages or by hand. Each carries payment terms; an unpaid invoice past its due date becomes overdue and the customer is reminded. An issued invoice is never changed: a correction or refund is a Credit Note. Stripe is the only online gateway and Stripe Tax works out the tax. The server sets every amount, so it can never be changed in the browser. Stripe's fee is recorded, so the accounts show what the business really received.
 
-**F-16 System and display currencies.** The business keeps books, reports and tax returns in one system currency, set by the tax country at onboarding and never changed. The client prices everything in it. On the Settings page the client chooses what customers see and pay in: the system currency, one nominated currency for all regions, or region-by-region currency. Other currencies are converted daily at the official rate. Each payment enters the books at the amount actually received, so the books match the bank.
+**F-16 System and display currencies.** The business keeps books, reports and tax returns in one system currency, set by the tax country at onboarding and never changed. The client prices everything in it. On the Settings page the client chooses what customers see and pay in: the system currency, one nominated currency, or the currency of the customer's region. Other currencies are converted daily at the official rate. Each payment enters the books at the amount actually received, so the books match the bank.
 
 **F-28 Accounts.** The app already holds every invoice, payment and refund, so adding expenses, each with a photo of its receipt, makes it a complete record of the business's money. Reports show profit and loss by month, what is owed, the tax collected and paid, and a statement per customer. One click exports everything in the formats Wave, Xero and QuickBooks import, so the client's accountant can use any system, and the client pays for no accounting subscription.
 
