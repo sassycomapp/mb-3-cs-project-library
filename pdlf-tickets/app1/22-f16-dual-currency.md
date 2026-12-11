@@ -1,15 +1,15 @@
 ---
-title: "22 — F-16 System and display currencies"
+title: "22 — G-34 System and display currencies"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-926ed6a9"
-updated: "2026-12-10"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-16 System and display currencies (architecture reference §12 F-16; the immutable system currency and exchange rate source ADRs; FR-16; SR-31). Rewritten 2026-12-08 per `docs-local/b16-financial-realignment.md`.
+**Feature:** G-34 System and display currencies (architecture reference §12 G-34; the immutable system currency and exchange rate source ADRs; FR-16; SR-31). Rewritten 2026-12-08 per `docs-local/b16-financial-realignment.md`.
 **Depends on:** 18 (the currency tab), 21 (services).
 
 ### Forms

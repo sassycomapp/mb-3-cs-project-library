@@ -4,12 +4,12 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-508143a5"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** The shared client code every form imports (scaffold-spec `shared/`; F-25 translation engine; F-31).
+**Feature:** The shared client code every form imports (scaffold-spec `shared/`; G-06 translation engine; G-10).
 **Depends on:** None (can start immediately).
 
 ### Forms
@@ -34,7 +34,7 @@ updated: "2026-11-17"
 
 ### Acceptance tests
 
-- `ST-14` — the translation engine translates every fixed text; language gating per F-25
+- `ST-14` — the translation engine translates every fixed text; language gating per G-06
 - `ST-05`, `LG-06` — code rules; relative imports only
 
 ### Security criteria

@@ -2,7 +2,7 @@
 title: "BlogListListTemplate-requirement"
 status: draft
 doc-id: "mb-d124a790"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # BlogListListTemplate — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `blog.BlogListForm.BlogListListTemplate` |
-| Purpose | The list-with-thumbnail blog listing: row-based layout with image and content split (ticket 36, F-21; DESIGN.md Blog List Views) |
+| Purpose | The list-with-thumbnail blog listing: row-based layout with image and content split (ticket 36, G-30; DESIGN.md Blog List Views) |
 | Screen type and width | Public page — 900 px (a view of the blog listing) |
 | Layout | Hosted by `blog.BlogListForm` |
 | Route | None — a local template |

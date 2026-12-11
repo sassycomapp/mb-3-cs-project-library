@@ -2,7 +2,7 @@
 title: "SettingsForm-requirement"
 status: draft
 doc-id: "mb-8e3ab5cc"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # SettingsForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `settings.SettingsForm` |
-| Purpose | The single tabbed form for all configuration after onboarding: 15 tabs shown by role per the access matrix `settings_tabs`, with "Return to Onboarding" in the header while onboarding is in progress (ticket 18, F-05; DESIGN.md SettingsForm) |
+| Purpose | The single tabbed form for all configuration after onboarding: 15 tabs shown by role per the access matrix `settings_tabs`, with "Return to Onboarding" in the header while onboarding is in progress (ticket 18, G-04; DESIGN.md SettingsForm) |
 | Screen type and width | Settings — 1000 px, tabs and panels (spec-ui-standards section 7) |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation and from the onboarding wizard's links |
@@ -40,7 +40,7 @@ updated: "2026-12-08"
 | Plan and billing tab panel | `settings.SettingsForm.PlanBillingTab` (local form) | Built as a placeholder at ticket 18, completed at ticket 48 | — | — | — |
 | Help icon | `components.HelpTooltipComponent` (help entry `settings.hub`) | The feature's tooltip and help video beside the title | — | — | `help.settings.hub.tooltip` |
 
-The tab list is the one in `mb-3-cs-architecture-reference.md` F-05; a tab a role may not use is hidden, never disabled (ticket 18, B1).
+The tab list is the one in `mb-3-cs-architecture-reference.md` G-04; a tab a role may not use is hidden, never disabled (ticket 18, B1).
 
 ## 3. Data
 
@@ -123,4 +123,4 @@ The shell opens for Owner and Manager; each tab's scope is the access matrix's `
 | UF-28 Clause Builder | The Legal Pages tab |
 | UF-33 Restoring or viewing data | The Data tab |
 | UF-45 / UF-46 Plan and billing | The Plan and billing tab |
-| UF-44 Trying the demo apps | In demo mode the Vault, Users and Permissions and Domain tabs are read-only (architecture reference F-36) |
+| UF-44 Trying the demo apps | In demo mode the Vault, Users and Permissions and Domain tabs are read-only (architecture reference G-14) |

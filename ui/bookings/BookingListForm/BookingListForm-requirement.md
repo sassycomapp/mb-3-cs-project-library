@@ -2,7 +2,7 @@
 title: "BookingListForm-requirement"
 status: draft
 doc-id: "mb-5a68fb59"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # BookingListForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `bookings.BookingListForm` |
-| Purpose | The admin booking list: search and filters, the booking table per DESIGN.md's columns, and the two primary actions (ticket 24, F-11) |
+| Purpose | The admin booking list: search and filters, the booking table per DESIGN.md's columns, and the two primary actions (ticket 24, G-31) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation |

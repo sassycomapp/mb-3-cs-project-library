@@ -2,7 +2,7 @@
 title: "MyQuotesForm-requirement"
 status: draft
 doc-id: "mb-624a4920"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # MyQuotesForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `portal.MyQuotesForm` |
-| Purpose | The customer's quotes: view, download PDF, accept or decline (ticket 39, F-24; UF-29 step 5, UF-41) |
+| Purpose | The customer's quotes: view, download PDF, accept or decline (ticket 39, G-25; UF-29 step 5, UF-41) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.CustomerLayout` |
 | Route | None — opened by the portal routing |

@@ -1,15 +1,15 @@
 ---
-title: "47 — F-34 Mybizz management (instance side)"
+title: "47 — G-12 Mybizz management (instance side)"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-611caab5"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-34 Mybizz management app — the instance side (architecture reference §1 App 5, §12 F-34; UF-36, UF-37; ADR `mybizz-management-visibility`; `spec-api-specification` management endpoints; SR-53, SR-53a, SR-54; FR-34). App 5 itself is built in its own run; this ticket is what a client instance exposes to it.
+**Feature:** G-12 Mybizz management app — the instance side (architecture reference §1 App 5, §12 G-12; UF-36, UF-37; ADR `mybizz-management-visibility`; `spec-api-specification` management endpoints; SR-53, SR-53a, SR-54; FR-34). App 5 itself is built in its own run; this ticket is what a client instance exposes to it.
 **Depends on:** 04 (the outbound App 5 route and retry queue), 03 (foundation).
 
 ### Forms

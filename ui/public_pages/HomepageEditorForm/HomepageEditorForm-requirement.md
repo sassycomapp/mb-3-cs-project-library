@@ -2,7 +2,7 @@
 title: "HomepageEditorForm-requirement"
 status: draft
 doc-id: "mb-848cad51"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # HomepageEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `public_pages.HomepageEditorForm` |
-| Purpose | Layout selection, hero, intro, services showcase, video section, testimonials, trust strip, final call to action — the shared section inventory, no Features element; auto-save every 30 seconds (ticket 34, F-07; UF-17) |
+| Purpose | Layout selection, hero, intro, services showcase, video section, testimonials, trust strip, final call to action — the shared section inventory, no Features element; auto-save every 30 seconds (ticket 34, CS-05; UF-17) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Content & Website → Pages → Homepage) |

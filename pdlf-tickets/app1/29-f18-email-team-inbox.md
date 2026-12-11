@@ -1,15 +1,15 @@
 ---
-title: "29 — F-18 Email and the Team Inbox"
+title: "29 — G-18 Email and the Team Inbox"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-13b0b9f6"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-18 Email (UF-35, UF-39; `spec-team-inbox.md` in full; `integration-architecture.md` Email; ADR `brevo-email-and-crm` — Amazon SES for every email, the CRM built in, Brevo and Zoho are errors; SR-34, SR-35, SR-35a–c; FR-18).
+**Feature:** G-18 Email (UF-35, UF-39; `spec-team-inbox.md` in full; `integration-architecture.md` Email; ADR `brevo-email-and-crm` — Amazon SES for every email, the CRM built in, Brevo and Zoho are errors; SR-34, SR-35, SR-35a–c; FR-18).
 **Depends on:** 04 (the `email_service` seam), 20 (contacts — Add as lead), 16 (auth).
 
 ### Forms

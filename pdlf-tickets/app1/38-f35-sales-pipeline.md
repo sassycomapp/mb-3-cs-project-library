@@ -1,15 +1,15 @@
 ---
-title: "38 — F-35 Sales pipeline, companies and quotes"
+title: "38 — G-17 Sales pipeline, companies and quotes"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-c7ad56f8"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-35 Sales pipeline, companies and quotes (UF-40, UF-41; DESIGN.md Sales Design — DealBoardForm, QuoteEditorForm, QuoteAcceptPage, quote status badges; SR-56, SR-57; FR-35). Trade feature.
+**Feature:** G-17 Sales pipeline, companies and quotes (UF-40, UF-41; DESIGN.md Sales Design — DealBoardForm, QuoteEditorForm, QuoteAcceptPage, quote status badges; SR-56, SR-57; FR-35). Trade feature.
 **Depends on:** 20 (contacts and companies), 23 (acceptance creates the invoice), 02 (shared client).
 
 ### Forms

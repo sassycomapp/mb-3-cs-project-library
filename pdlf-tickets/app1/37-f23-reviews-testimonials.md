@@ -1,15 +1,15 @@
 ---
-title: "37 — F-23 Reviews and testimonials"
+title: "37 — G-24 Reviews and testimonials"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-2794637e"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-23 Reviews and testimonials (UF-27; SR-39; FR-23). Trade feature (the review of a booking).
+**Feature:** G-24 Reviews and testimonials (UF-27; SR-39; FR-23). Trade feature (the review of a booking).
 **Depends on:** 24 (bookings completed trigger the request), 08 (StarRatingComponent), 20 (contacts).
 
 ### Forms

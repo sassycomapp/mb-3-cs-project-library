@@ -2,7 +2,7 @@
 title: "MyReviewsForm-requirement"
 status: draft
 doc-id: "mb-96129520"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # MyReviewsForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `portal.MyReviewsForm` |
-| Purpose | The customer's reviews: reviews written and pending review requests (ticket 39, F-24; UF-29 step 7) |
+| Purpose | The customer's reviews: reviews written and pending review requests (ticket 39, G-25; UF-29 step 7) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.CustomerLayout` |
 | Route | None — opened by the portal routing |

@@ -2,7 +2,7 @@
 title: "EmailCampaignEditorForm-requirement"
 status: draft
 doc-id: "mb-76e03c26"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # EmailCampaignEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `crm.EmailCampaignEditorForm` |
-| Purpose | The campaign editor: type from the ready-made sequences or blank, the sequence preview with delays, the trigger, and activation (ticket 29, F-18; UF-23) |
+| Purpose | The campaign editor: type from the ready-made sequences or blank, the sequence preview with delays, the trigger, and activation (ticket 29, G-18; UF-23) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `crm.EmailCampaignListForm` |

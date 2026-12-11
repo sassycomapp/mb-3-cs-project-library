@@ -2,7 +2,7 @@
 title: "InvoicingTab-requirement"
 status: draft
 doc-id: "mb-e96e73ca"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # InvoicingTab — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `settings.SettingsForm.InvoicingTab` |
-| Purpose | The Settings → Invoicing tab: default payment terms, tax label, tax registration number, invoice numbering, default quote validity (ticket 18, F-05; architecture reference F-05) |
+| Purpose | The Settings → Invoicing tab: default payment terms, tax label, tax registration number, invoice numbering, default quote validity (ticket 18, G-04; architecture reference G-04) |
 | Screen type and width | Settings panel inside `settings.SettingsForm` (1000 px) |
 | Layout | Hosted by `settings.SettingsForm` |
 | Route | None — a local tab of the hub |
@@ -24,8 +24,8 @@ updated: "2026-12-08"
 | Payment terms field | `m3.TextBox` (`txt_payment_terms`, type `number`, outlined) | The default days until an invoice is due; 0 = due on receipt | `outlined-input` | — | `invoicing.payment_terms` |
 | Tax label field | `m3.TextBox` (`txt_tax_label`, outlined) | The name shown on invoices, for example VAT, GST or Sales Tax | `outlined-input` | — | `invoicing.tax_label` |
 | Tax registration field | `m3.TextBox` (`txt_tax_registration`, outlined) | Shown on invoices when set | `outlined-input` | — | `invoicing.tax_registration` |
-| Numbering display | `m3.Text` (`text_numbering`) | The next invoice and quote numbers (`INV-{year}-{sequence}`, `QT-{year}-{sequence}`); numbering is automatic and not editable (architecture reference F-15) | `body-small` | — | `invoicing.numbering` |
-| Quote validity field | `m3.TextBox` (`txt_quote_validity`, type `number`, outlined) | The default quote validity in days (F-35: validity date default from Settings → Invoicing) | `outlined-input` | — | `invoicing.quote_validity` |
+| Numbering display | `m3.Text` (`text_numbering`) | The next invoice and quote numbers (`INV-{year}-{sequence}`, `QT-{year}-{sequence}`); numbering is automatic and not editable (architecture reference G-32) | `body-small` | — | `invoicing.numbering` |
+| Quote validity field | `m3.TextBox` (`txt_quote_validity`, type `number`, outlined) | The default quote validity in days (G-17: validity date default from Settings → Invoicing) | `outlined-input` | — | `invoicing.quote_validity` |
 | Save button | `m3.Button` (`btn_save_invoicing`, filled) | The tab's one filled action | `primary-button` | — | `invoicing.save` |
 | Saved confirmation | `m3.Snackbar` (Python class, in code) | Confirms the save | — | — | `invoicing.saved` |
 | Help icon | `components.HelpTooltipComponent` (help entry `settings.invoicing`) | The tab's tooltip and help video | — | — | `help.settings.invoicing.tooltip` |

@@ -2,7 +2,7 @@
 title: "ServicesForm-requirement"
 status: draft
 doc-id: "mb-d89db74e"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # ServicesForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `services.ServicesForm` |
-| Purpose | The admin service list: the catalogue of bookable and deliverable services, with categories and resources at hand (ticket 21, F-10) |
+| Purpose | The admin service list: the catalogue of bookable and deliverable services, with categories and resources at hand (ticket 21, CS-01) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation |

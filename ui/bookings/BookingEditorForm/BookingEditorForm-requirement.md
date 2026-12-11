@@ -2,7 +2,7 @@
 title: "BookingEditorForm-requirement"
 status: draft
 doc-id: "mb-3db71daa"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # BookingEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `bookings.BookingEditorForm` |
-| Purpose | Create or edit a booking from the admin side: customer, service, provider, resource, times, meeting type, notes (ticket 24, F-11; UF-11) |
+| Purpose | Create or edit a booking from the admin side: customer, service, provider, resource, times, meeting type, notes (ticket 24, G-31; UF-11) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the calendar's empty-slot click and `bookings.BookingListForm` |

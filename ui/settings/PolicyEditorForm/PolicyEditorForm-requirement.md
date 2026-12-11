@@ -2,7 +2,7 @@
 title: "PolicyEditorForm-requirement"
 status: draft
 doc-id: "mb-5026b033"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # PolicyEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `settings.PolicyEditorForm` |
-| Purpose | Settings → Legal Pages: the document type selector and the ClauseBuilder for all three documents (ticket 40, F-22; UF-28; DESIGN.md PolicyEditorForm) |
+| Purpose | Settings → Legal Pages: the document type selector and the ClauseBuilder for all three documents (ticket 40, G-26; UF-28; DESIGN.md PolicyEditorForm) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels (hosted in the Legal Pages tab) |
 | Layout | `layouts.AdminLayout` (opened from the Legal Pages tab) |
 | Route | None — opened from `settings.SettingsForm` |

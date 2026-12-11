@@ -2,7 +2,7 @@
 title: "tmpl_day_event-requirement"
 status: draft
 doc-id: "mb-c95ee6e2"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # tmpl_day_event — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `bookings.BookingCalendarForm.tmpl_day_event` |
-| Purpose | One booking in the day view (ticket 24, F-11; spec-calendar-feature section 4.3) |
+| Purpose | One booking in the day view (ticket 24, G-31; spec-calendar-feature section 4.3) |
 | Screen type and width | Card in a grid — 320 px, embedded |
 | Layout | Item template of the day view's `rp_day_events` |
 | Route | None — an item template |

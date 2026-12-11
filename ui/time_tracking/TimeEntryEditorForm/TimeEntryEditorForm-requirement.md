@@ -2,7 +2,7 @@
 title: "TimeEntryEditorForm-requirement"
 status: draft
 doc-id: "mb-6ac62919"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # TimeEntryEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `time_tracking.TimeEntryEditorForm` |
-| Purpose | Manual entry and the start/stop timer (ticket 28, F-14; UF-13) |
+| Purpose | Manual entry and the start/stop timer (ticket 28, CS-04; UF-13) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `time_tracking.TimeEntryListForm` |

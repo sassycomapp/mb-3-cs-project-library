@@ -1,7 +1,7 @@
 ---
 title: "spec-ai-implementation"
 doc-id: "mb-c145dbbc"
-updated: "2026-11-11"
+updated: "2026-12-11"
 ---
 # Mybizz AI Implementation Specification
 
@@ -366,7 +366,7 @@ Two further AI functions use the same helper, request layer and prompt pattern a
 
 ### Website text (edit mode)
 
-In edit mode on a website page, a landing page or a published blog post (architecture reference F-06), the user selects a text element and opens the AI helper. The helper offers: write this text, rewrite it shorter, rewrite it warmer, rewrite it more professional, and translate it into the app language. The result replaces the selected text when the user accepts it; nothing is published until the user presses Save. During onboarding, the same function writes the first website text from the business profile.
+In edit mode on a website page, a landing page or a published blog post (architecture reference G-27), the user selects a text element and opens the AI helper. The helper offers: write this text, rewrite it shorter, rewrite it warmer, rewrite it more professional, and translate it into the app language. The result replaces the selected text when the user accepts it; nothing is published until the user presses Save. During onboarding, the same function writes the first website text from the business profile.
 
 ### Social captions
 

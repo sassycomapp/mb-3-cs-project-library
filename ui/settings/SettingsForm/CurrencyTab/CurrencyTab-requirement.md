@@ -2,7 +2,7 @@
 title: "CurrencyTab-requirement"
 status: draft
 doc-id: "mb-ac4d6cd0"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # CurrencyTab — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `settings.SettingsForm.CurrencyTab` |
-| Purpose | Storefront Currency: shows the fixed system currency and sets the currency customers see and pay in (tickets 18 and 22, F-16) |
+| Purpose | Storefront Currency: shows the fixed system currency and sets the currency customers see and pay in (tickets 18 and 22, G-34) |
 | Screen type and width | Settings panel inside `settings.SettingsForm` (1000 px) |
 | Layout | Hosted by `settings.SettingsForm` |
 | Route | None — a local tab of the hub |

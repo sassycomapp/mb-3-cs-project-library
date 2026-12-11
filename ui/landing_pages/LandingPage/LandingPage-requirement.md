@@ -2,7 +2,7 @@
 title: "LandingPage-requirement"
 status: draft
 doc-id: "mb-4aa32f2d"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # LandingPage — Screen Requirement
 
@@ -11,9 +11,9 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `landing_pages.LandingPage` |
-| Purpose | The public landing page at `/landing/{slug}`, on the blank layout with no header or footer; its content is edited in edit mode (ticket 30, F-08; UF-18, UF-20) |
+| Purpose | The public landing page at `/landing/{slug}`, on the blank layout with no header or footer; its content is edited in edit mode (ticket 30, G-28; UF-18, UF-20) |
 | Screen type and width | Public page — 900 px, full width: content sections |
-| Layout | `layouts.BlankLayout` (DESIGN.md F-08: on a blank layout with no header or footer) |
+| Layout | `layouts.BlankLayout` (DESIGN.md G-28: on a blank layout with no header or footer) |
 | Route | `/landing/{slug}` — Anvil Routing (`@router.route`); the form reads its parameters from `routing_context.params` and sets title, description and Open Graph tags in `Route.meta` (spec-sm-syndication section 5; ticket 30) |
 
 ## 2. Elements
@@ -27,7 +27,7 @@ updated: "2026-11-25"
 | Video section | `components.VideoDisplayComponent` | The VSL template's video; consent-gated | — | mobile | — |
 | Capture form panel | `m3.Card` (`card_capture`, elevated) | The capture form's fields | `elevated-card` | mobile | — |
 | Capture fields | `m3.TextBox` (`txt_lead_name`, type `email` `txt_lead_email`, type `tel` `txt_lead_phone`) | The form fields from `lead_captures.form_fields` | `outlined-input` | mobile | the capture's own labels (client content) |
-| Submit button | `m3.Button` (`btn_submit_lead`, filled) | The capture's primary action; the Privacy Policy is linked beside it (F-22: the lead-capture forms link to the Privacy Policy beside the submit button) | `primary-button` | — | the capture's own submit label |
+| Submit button | `m3.Button` (`btn_submit_lead`, filled) | The capture's primary action; the Privacy Policy is linked beside it (G-26: the lead-capture forms link to the Privacy Policy beside the submit button) | `primary-button` | — | the capture's own submit label |
 | Privacy Policy link | `m3.Link` (`lnk_lead_privacy`) | Beside the submit button | `tertiary-button` | — | `consent.terms.link_privacy` |
 | Thank-you message | `m3.Text` (`text_lead_thanks`, hidden) | "A thank-you message is shown" after submission (UF-20 step 5) | `body-medium` | — | `landing.thanks` |
 | Edit mode host | `components.EditModeComponent` | Placed once on every landing page template; visible only to a signed-in Owner or Manager (ticket 11) | — | — | `editmode.button` |

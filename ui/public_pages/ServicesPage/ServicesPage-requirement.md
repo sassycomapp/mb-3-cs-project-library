@@ -2,7 +2,7 @@
 title: "ServicesPage-requirement"
 status: draft
 doc-id: "mb-9f83dd82"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # ServicesPage — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `public_pages.ServicesPage` |
-| Purpose | The public services listing: the active services grouped by category, with their prices and the video section (ticket 33, F-06, F-10) |
+| Purpose | The public services listing: the active services grouped by category, with their prices and the video section (ticket 33, G-27, CS-01) |
 | Screen type and width | Public page — 900 px, full width: content sections |
 | Layout | `layouts.PublicLayout` |
 | Route | `/services` — Anvil Routing; `Route.meta` sets the share tags. The booking and order flows' entry point (UF-05–UF-10) |

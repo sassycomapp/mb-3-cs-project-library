@@ -2,7 +2,7 @@
 title: "PackageEditorForm-requirement"
 status: draft
 doc-id: "mb-baefaddf"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # PackageEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `packages.PackageEditorForm` |
-| Purpose | Create or edit a package: the service it bundles, session count, price, expiry (ticket 27, F-13) |
+| Purpose | Create or edit a package: the service it bundles, session count, price, expiry (ticket 27, CS-03) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `packages.PackageListForm` |

@@ -1,15 +1,15 @@
 ---
-title: "36 — F-21 Blog and content"
+title: "36 — G-30 Blog and content"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-339672ce"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-21 Blog and content (UF-16, UF-42; `spec-sm-syndication.md` in full; SR-37, SR-37a; FR-21).
+**Feature:** G-30 Blog and content (UF-16, UF-42; `spec-sm-syndication.md` in full; SR-37, SR-37a; FR-21).
 **Depends on:** 33 (edit mode and pages), 13 (SharePanelComponent), 14 (ReaderShareComponent), 09 (AI captions and the AI helper in the editor).
 
 ### Forms

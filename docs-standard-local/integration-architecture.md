@@ -1,7 +1,7 @@
 ---
 title: "integration-architecture"
 doc-id: "mb-af335781"
-updated: "2026-12-10"
+updated: "2026-12-11"
 ---
 # Mybizz CS — Integration Architecture
 
@@ -15,16 +15,16 @@ Every outside service the application uses, and how it is connected.
 
 | Service | Used for | Account owner | Credentials kept in |
 |---|---|---|---|
-| Stripe | Card payments, global (F-15) | Client | Client's Vault |
-| Amazon SES, SNS and S3 | Every email received and sent: Team Inbox, transactional, marketing and system email (F-18) | Mybizz; one SES tenant per client | Client's Vault (scoped keys); App 5 (account access) |
-| Cloudflare R2 | Backups, history, webhook payloads, old emails, attachments, receipts, exports (F-29) | Client: a free Cloudflare account on the client's own email address; Mybizz is a member with R2 access | Client's Vault |
-| Cloudflare DNS | The client's domain records for the website and email (F-03, F-18) | Client, in the same Cloudflare account; Mybizz is a member with the DNS role | App 5 only |
-| Groq | AI text, speech-to-text, natural-sounding speech (F-26, F-27) | Mybizz | App 5 only |
-| Google Maps embed | Optional map (F-06) | Client | none (embed address in `business_profile`) |
-| Video hosts | YouTube, Vimeo, Dailymotion, direct addresses (F-09); loaded only after cookie consent | Client | none |
-| Help videos | Mybizz's help and explainer videos, one file per language, at `media.mybizz.live` (F-25); no cookie-setting Cloudflare feature is enabled there | Mybizz: a Mybizz-owned Cloudflare R2 bucket | none |
+| Stripe | Card payments, global (G-32) | Client | Client's Vault |
+| Amazon SES, SNS and S3 | Every email received and sent: Team Inbox, transactional, marketing and system email (G-18) | Mybizz; one SES tenant per client | Client's Vault (scoped keys); App 5 (account access) |
+| Cloudflare R2 | Backups, history, webhook payloads, old emails, attachments, receipts, exports (G-08) | Client: a free Cloudflare account on the client's own email address; Mybizz is a member with R2 access | Client's Vault |
+| Cloudflare DNS | The client's domain records for the website and email (G-03, G-18) | Client, in the same Cloudflare account; Mybizz is a member with the DNS role | App 5 only |
+| Groq | AI text, speech-to-text, natural-sounding speech (G-22, G-23) | Mybizz | App 5 only |
+| Google Maps embed | Optional map (G-27) | Client | none (embed address in `business_profile`) |
+| Video hosts | YouTube, Vimeo, Dailymotion, direct addresses (G-29); loaded only after cookie consent | Client | none |
+| Help videos | Mybizz's help and explainer videos, one file per language, at `media.mybizz.live` (G-06); no cookie-setting Cloudflare feature is enabled there | Mybizz: a Mybizz-owned Cloudflare R2 bucket | none |
 
-Every credential a client instance uses is encrypted in the client's Vault (F-02). Mybizz's own AI keys and AWS account access never reach a client instance.
+Every credential a client instance uses is encrypted in the client's Vault (G-02). Mybizz's own AI keys and AWS account access never reach a client instance.
 
 ---
 
@@ -38,10 +38,10 @@ Every credential a client instance uses is encrypted in the client's Vault (F-02
 ### One payment service
 
 - Client code and other server modules never call Stripe. Every payment operation goes through `server_payments/payment_service` and `stripe_gateway`.
-- Money logic runs in server modules only; card data never touches the instance (PCI DSS, F-30).
+- Money logic runs in server modules only; card data never touches the instance (PCI DSS, G-09).
 - All payments go to the business's own Stripe account. There are no per-provider payment accounts.
 
-### Payment options (F-11, F-12, F-15)
+### Payment options (G-31, CS-02, G-32)
 
 | Option | Taken at booking or ordering | Then |
 |---|---|---|
@@ -55,13 +55,13 @@ A booking whose online payment has not yet succeeded is held as `pending` for 15
 
 ### Recording payments and refunds
 
-- Every payment, refund and chargeback is a row in `payments`: by Stripe, or recorded manually (cash, bank transfer, cheque).
-- Stripe's fee is recorded on the payment's row (`fee`), from the balance transaction. The accounts show the gross payment as income and the fee as an expense, and the accounting export carries both (F-28).
+- Every payment, refund and chargeback is a row in `payments`: by Stripe, or recorded manually (cash, bank transfer).
+- Stripe's fee is recorded on the payment's row (`fee`), from the balance transaction. The accounts show the gross payment as income and the fee as an expense, and the accounting export carries both (G-35).
 - Refunds are full or partial and issue a Credit Note ([[[default:adr-global/adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes]]](C:/dev/project-library-global/adr-global/adr-single-tax-point-invoice-trigger-post-issue-immutability-and-credit-notes.md)).
 
 ### Currency
 
-The rule (F-16): one system currency, derived from the tax country at onboarding and fixed. The client prices every service and package in the system currency. The storefront displays and charges in the system currency, one nominated currency, or the currency of the customer's region, converted daily at the official rate with optional rounding and margin ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md)). Each payment row records `amount` and `currency` (what the customer paid) and `system_amount` (what was actually received). A refund is made in the payment's currency; the difference is a realised exchange gain or loss. Webhook and precision rules: [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md).
+The rule (G-34): one system currency, derived from the tax country at onboarding and fixed. The client prices every service and package in the system currency. The storefront displays and charges in the system currency, one nominated currency, or the currency of the customer's region, converted daily at the official rate with optional rounding and margin ([[[default:adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization]]](C:/dev/project-library-global/adr-global/adr-immutable-system-currency-and-dynamic-storefront-currency-localization.md)). Each payment row records `amount` and `currency` (what the customer paid) and `system_amount` (what was actually received). A refund is made in the payment's currency; the difference is a realised exchange gain or loss. Webhook and precision rules: [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md).
 
 ---
 
@@ -81,7 +81,7 @@ Every email of a client instance, received and sent, goes through **Amazon SES**
 - **Credentials:** the instance's AWS keys (`aws_access_key_id`, `aws_secret_access_key`) allow sending only from the client's domain and reading only the client's S3 prefix; `ses_smtp_password` is derived from them. All three are written by App 5 into the Vault.
 - **Events:** SES reports deliveries, bounces, complaints, opens and clicks to `/_/api/email/events` through SNS. A hard bounce or a complaint adds the address to `email_suppressions` (scope `all`); an unsubscribe adds it with scope `marketing`.
 - **Unsubscribe:** every marketing email carries an unsubscribe link and the `List-Unsubscribe` and `List-Unsubscribe-Post` headers, served by `/_/api/email/unsubscribe`.
-- **Demo mode:** with `config.demo_mode` on, `email_service` sends every email to the signed-in visitor's own address (F-36).
+- **Demo mode:** with `config.demo_mode` on, `email_service` sends every email to the signed-in visitor's own address (G-14).
 - **Mybizz's own email:** the welcome email at registration (UF-01) and client billing are sent by App 5 from Mybizz's own domain through SES, never from a client's domain.
 - **Limits:** each client's SES tenant carries SES's standard reputation policy, which pauses that client's sending alone. Marketing email is capped at 25,000 a month and all email at 50,000 a month per client, with warnings at 20,000 and 40,000. Two CloudWatch alarms watch Mybizz's whole SES account ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md); [[[default:specifications-global/spec-integration|Integration Specification]]](C:/dev/project-library-global/specifications-global/spec-integration.md) section 2.6).
 - **Received email files** are deleted from S3 once processed; an S3 lifecycle rule deletes any left after 7 days.
@@ -91,7 +91,7 @@ Every email of a client instance, received and sent, goes through **Amazon SES**
 
 ## CRM
 
-- The CRM is Mybizz CS's own: the `contacts` and `companies` tables and the contact timeline (`contact_events`). It is the single record of each person (F-17, F-35).
+- The CRM is Mybizz CS's own: the `contacts` and `companies` tables and the contact timeline (`contact_events`). It is the single record of each person (G-16, G-17).
 - A booking, order, enquiry, landing page capture or received email creates or updates the contact in the same server call (`server_customers/contact_service`).
 - Every email to and from a contact is linked to the contact and shown on the timeline.
 - Unsubscribes, opens and clicks reported by SES update the contact's email preference and the campaign metrics.
@@ -118,7 +118,7 @@ Every email of a client instance, received and sent, goes through **Amazon SES**
 | Email bodies older than 90 days | `email/messages/{address}/{year}/{month}/` | Nightly, by `inbound_tasks` | the `email_messages` row as an index |
 | Email attachments | `email/attachments/` | On receipt or send | their R2 keys in `email_messages.attachments` |
 | Expense receipts | `expenses/receipts/` | On save | `expenses.receipt_r2_key` |
-| Published legal documents | `legal/{document}/v{version}.html` | At every publish (F-22) | the current version in `config.legal_versions` |
+| Published legal documents | `legal/{document}/v{version}.html` | At every publish (G-26) | the current version in `config.legal_versions` |
 | Consent and acceptance records older than 30 days | `consents/{document}/{year}/{month}/` | Nightly, by `audit_archive_tasks`; cookie files deleted after 2 years, acceptance files after 7 years | the last 30 days of `consents` |
 | CSV and accounting exports, the exit export | `exports/` | On request | nothing |
 
@@ -129,7 +129,7 @@ Every email of a client instance, received and sent, goes through **Amazon SES**
 
 ## AI and Speech
 
-- Every AI text, speech-to-text and natural-sounding speech request goes from `server_ai/ai_request_layer` to App 5, with the instance's Bearer token. App 5 holds Mybizz's Groq keys, calls Groq and records each client's usage (F-26, F-27).
+- Every AI text, speech-to-text and natural-sounding speech request goes from `server_ai/ai_request_layer` to App 5, with the instance's Bearer token. App 5 holds Mybizz's Groq keys, calls Groq and records each client's usage (G-22, G-23).
 - App 5 passes each AI and speech request to Groq and returns the result without storing or logging its content; it records only each client's usage counts. Mybizz's Groq organisation has Zero Data Retention switched on, so Groq keeps no copy either.
 - Browser speech synthesis is the default spoken voice; Groq TTS is used for the natural-sounding voice.
 - An AI failure returns a clear message and leaves the form working.
@@ -155,7 +155,7 @@ Any operation expected to run longer than 22 seconds is an `@anvil.server.backgr
 | Task | Module | Schedule | Purpose |
 |---|---|---|---|
 | Heartbeat to App 5 | `server_management/heartbeat_tasks` | Every 15 minutes | Health, release version, schema fingerprint, task status (`observability-requirements.md`) |
-| Usage report to App 5 | `server_management/heartbeat_tasks` | Daily | Row count, storage, email volume, heavy-job activity, last team-member sign-in, last booking date (F-33, F-34) |
+| Usage report to App 5 | `server_management/heartbeat_tasks` | Daily | Row count, storage, email volume, heavy-job activity, last team-member sign-in, last booking date (G-11, G-12) |
 | Payment hold expiry | `server_bookings/booking_tasks` | Every 5 minutes | Release `pending` bookings older than 15 minutes, with their slot and resource |
 | Webhook reconciliation | `server_payments/webhook_tasks` | Every 5 minutes | Retry `webhook_log` rows not yet processed; a late payment for a released booking follows the late-payment rule (`DESIGN.md`, Booking Status Lifecycle) |
 | Appointment reminders | `server_bookings/booking_tasks` | Every 15 minutes | Send the 24-hour and 1-hour reminders that fall due, each once |
@@ -174,8 +174,8 @@ Any operation expected to run longer than 22 seconds is an `@anvil.server.backgr
 | Audit archive to R2 | `server_storage/audit_archive_tasks` | Daily 01:30 | Move `activity_log` entries older than 30 days to the bucket |
 | Consent archive to R2 | `server_storage/audit_archive_tasks` | Daily 01:40 | Move `consents` rows older than 30 days to the bucket; delete cookie files older than 2 years and acceptance files older than 7 years |
 | Email archive and Trash | `server_inbox/inbound_tasks` | Daily 01:45 | Move email bodies older than 90 days to the bucket; delete Trash older than 30 days |
-| Demo reset (demo apps only) | `server_shared/demo_service` | Daily 00:30 | Empty every table, reload the demo's sample data, remove demo sign-ins (F-36) |
-| Scheduled reports | `server_analytics/summary_tasks` | Daily 06:00 | Email the reports each user has scheduled (F-04) |
+| Demo reset (demo apps only) | `server_shared/demo_service` | Daily 00:30 | Empty every table, reload the demo's sample data, remove demo sign-ins (G-14) |
+| Scheduled reports | `server_analytics/summary_tasks` | Daily 06:00 | Email the reports each user has scheduled (G-05) |
 
 Times are in the business's time zone.
 
@@ -211,15 +211,15 @@ Scheduled tasks belong to the app that runs them. They are set up in App 3 (`bla
 ## Domain and Provisioning
 
 - Every client instance runs on the client's own domain, which the client registers and owns; the domain carries the website and every email address of the client (concept section 9.7).
-- At onboarding step 8, App 5 writes the website `A` record and the email records in the client's Cloudflare DNS (or the Owner copies them into another domain provider), and the instance's environment is switched to the custom domain (F-06, F-18).
+- At onboarding step 8, App 5 writes the website `A` record and the email records in the client's Cloudflare DNS (or the Owner copies them into another domain provider), and the instance's environment is switched to the custom domain (G-27, G-18).
 - The website record is proxied through Cloudflare, with the web application firewall, DDoS protection and bot blocking switched on in the client's Cloudflare account. The email records stay unproxied.
 - `mybizz.live` is Mybizz's own website and holds the demo apps (`demo.mybizz.live`, `try.mybizz.live`). Client instances are not given `mybizz.live` subdomains.
-- Every client has unlimited email addresses on its own domain, in the Team Inbox (F-18).
+- Every client has unlimited email addresses on its own domain, in the Team Inbox (G-18).
 - Provisioning steps: `mb-3-cs-architecture-reference.md` section 5, UF-01, [[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md).
 
 ---
 
-## Accounting Export (F-28)
+## Accounting Export (G-35)
 
 Finance & Reports → Accounts → Export has one period (From and To dates, the last calendar month by default) and three buttons: **Download for Wave**, **Download for Xero** and **Download for QuickBooks**. Each button runs a background task in `server_accounts/` that writes one ZIP file into the client's bucket (`exports/accounting-{package}-{from}-{to}.zip`) and downloads it. The ZIP holds the period's full books, laid out in that package's own import format, and a `README.txt` that names, in order, the screen of the package on which each file is imported.
 

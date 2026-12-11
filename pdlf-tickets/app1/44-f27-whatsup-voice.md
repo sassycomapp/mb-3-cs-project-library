@@ -1,15 +1,15 @@
 ---
-title: "44 — F-27 WhatsUp voice"
+title: "44 — G-23 WhatsUp voice"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-4ee59047"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-27 WhatsUp voice (UF-31; `spec-ai-implementation.md` — the voice module, tiers 1–5, proactive briefings, conversational follow-up, natural-sounding voice, browser compatibility; SR-45, SR-45a; FR-27).
+**Feature:** G-23 WhatsUp voice (UF-31; `spec-ai-implementation.md` — the voice module, tiers 1–5, proactive briefings, conversational follow-up, natural-sounding voice, browser compatibility; SR-45, SR-45a; FR-27).
 **Depends on:** 43 (the AI layer's rules and assists), 02 (shared client).
 
 ### Forms

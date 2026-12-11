@@ -1,15 +1,15 @@
 ---
-title: "31 — F-19 Lead capture and marketing funnel"
+title: "31 — G-20 Lead capture and marketing funnel"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-adbcd84e"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-19 Lead capture and marketing funnel (UF-20; ADR `lead-capture-simultaneous-creation`; SR-33; FR-19).
+**Feature:** G-20 Lead capture and marketing funnel (UF-20; ADR `lead-capture-simultaneous-creation`; SR-33; FR-19).
 **Depends on:** 30 (landing pages host the capture forms), 29 (the welcome sequence enrolment), 20 (contacts).
 
 ### Forms

@@ -2,7 +2,7 @@
 title: "AIHelperComponent-requirement"
 status: draft
 doc-id: "mb-ba2646e2"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # AIHelperComponent — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `components.AIHelperComponent` |
-| Purpose | The one reusable AI helper: a trigger button on the host form, a floating window with the assist selector, the working area and the result area, result actions, voice input and spoken output (ticket 09, F-26, F-27) |
+| Purpose | The one reusable AI helper: a trigger button on the host form, a floating window with the assist selector, the working area and the result area, result actions, voice input and spoken output (ticket 09, G-22, G-23) |
 | Screen type and width | Custom component; the floating window opens over the current page without navigation, in the host's viewport |
 | Layout | A component form built from theme components; every request goes through the shared AI request layer in `server_ai/`, routed through App 5 |
 | Route | None — a component |
@@ -29,7 +29,7 @@ updated: "2026-11-25"
 | Generate button | `m3.Button` (`btn_generate`, filled) | The request's one primary action | `primary-button` | — | `ai.generate` |
 | Result area | Anvil `ColumnPanel` (`col_ai_result`) | The generated result, readable and editable before use | — | mobile | — |
 | Result text | `m3.Text` (`text_ai_result`) | The generated text | `body-medium` | — | — |
-| Spoken-output button | `m3.IconButton` (`ibtn_speak`, icon `mi:volume_up`) | Browser SpeechSynthesis by default; Groq TTS where the natural-sounding voice is on (F-27) | `icon-button` | — | `ai.speak_result` |
+| Spoken-output button | `m3.IconButton` (`ibtn_speak`, icon `mi:volume_up`) | Browser SpeechSynthesis by default; Groq TTS where the natural-sounding voice is on (G-23) | `icon-button` | — | `ai.speak_result` |
 | Copy action | `m3.Button` (`btn_copy`, text) | Low-emphasis action (spec-ui-standards section 8.1) | `tertiary-button` | — | `ai.result.copy` |
 | Insert action | `m3.Button` (`btn_insert`, outlined) | Places the result into the host field the component was opened from | `secondary-button` | — | `ai.result.insert` |
 | Replace action | `m3.Button` (`btn_replace`, text) | Replaces the host field's content | `tertiary-button` | — | `ai.result.replace` |
@@ -112,6 +112,6 @@ The helper is placed on the host forms whose roles the access matrix allows; UF-
 |---|---|
 | UF-30 Using the AI helper | The whole flow: open, switch assist, fill, generate, insert |
 | UF-31 WhatsUp voice | Voice input is tier 1 of the same component; the mobile view is `ai.WhatsUpForm` |
-| UF-16 Content management and edit mode | The website-text function in edit mode uses this helper (F-06, F-08, F-21) |
+| UF-16 Content management and edit mode | The website-text function in edit mode uses this helper (G-27, G-28, G-30) |
 | UF-42 Sharing a blog post | The social caption assist runs through this component's request layer |
 | UF-43 Clearing the sample data | Assists 9 and 10 move from sample data to the client's own data when it is cleared |

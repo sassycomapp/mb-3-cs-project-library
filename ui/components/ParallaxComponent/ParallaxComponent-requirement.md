@@ -2,7 +2,7 @@
 title: "ParallaxComponent-requirement"
 status: draft
 doc-id: "mb-a5d2600b"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # ParallaxComponent — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `components.ParallaxComponent` |
-| Purpose | The parallax hero of the homepage, About, Services and the landing pages: a background image moving at a different speed from the foreground on scroll (ticket 07, F-09) |
+| Purpose | The parallax hero of the homepage, About, Services and the landing pages: a background image moving at a different speed from the foreground on scroll (ticket 07, G-29) |
 | Screen type and width | Custom component (embedded in a host's hero section); its width is its host's |
 | Layout | A component form built from theme components and minimal `anvil.js` (never `eval`); disabled when the device requests reduced motion |
 | Route | None — a component |

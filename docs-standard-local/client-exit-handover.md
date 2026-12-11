@@ -1,7 +1,7 @@
 ---
 title: "client-exit-handover"
 doc-id: "mb-bbb82062"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # Mybizz CS — Offboarding Procedure
 
@@ -14,7 +14,7 @@ How a client leaves Mybizz with all of its data, and how Mybizz removes everythi
 ## 1. When it applies
 
 - The monthly plan runs month to month with no contract, and the annual plan runs for the year paid. A client can leave at any time; the subscription ends at the end of the month or year already paid.
-- The Owner asks to leave by a support ticket (F-32) or by email to Mybizz. Only the Owner can ask.
+- The Owner asks to leave by a support ticket (G-07) or by email to Mybizz. Only the Owner can ask.
 - Mybizz confirms the request with the Owner by email before any step below.
 
 ## 2. What the client keeps
@@ -29,7 +29,7 @@ The client's Cloudflare account and its R2 bucket are already the client's: the 
 | `audit/{year}/{month}/` | The archived `activity_log` |
 | `webhooks/{service}/{year}/{month}/` | Raw webhook payloads |
 | `email/messages/`, `email/attachments/` | Email bodies and attachments moved out of the instance |
-| `expenses/receipts/` | Expense receipts (F-28) |
+| `expenses/receipts/` | Expense receipts (G-35) |
 
 The client's domain is also the client's own, registered by the client.
 
@@ -38,7 +38,7 @@ The client's domain is also the client's own, registered by the client.
 | # | Step | Done by |
 |---|---|---|
 | 1 | Confirm the request with the Owner by email; record it in App 5 against the client | Mybizz |
-| 2 | Run the exit export from App 5. The instance writes into `exports/`: every data table as CSV, every email still in the instance with its attachments, the accounting export in Wave, Xero and QuickBooks formats (F-28), the instance's `encryption_key`, and the Vault's contents in decrypted form | App 5 and the instance |
+| 2 | Run the exit export from App 5. The instance writes into `exports/`: every data table as CSV, every email still in the instance with its attachments, the accounting export in Wave, Xero and QuickBooks formats (G-35), the instance's `encryption_key`, and the Vault's contents in decrypted form | App 5 and the instance |
 | 3 | The Owner opens the bucket in the Cloudflare dashboard and confirms by email that the export is there and opens | Owner |
 | 4 | Mybizz's Cloudflare user leaves the client's Cloudflare account. This ends Mybizz's bucket token and its DNS access. The account and everything in it stay the client's | Mybizz |
 | 5 | App 5 removes the SES DNS records from the client's domain if the Owner asks (DKIM, MAIL FROM, SPF, DMARC, MX), before step 4; otherwise the Owner removes them | App 5 or Owner |

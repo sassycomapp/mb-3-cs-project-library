@@ -1,7 +1,7 @@
 ---
 title: "business-requirements-document"
 doc-id: "mb-c29418ec"
-updated: "2026-12-10"
+updated: "2026-12-11"
 ---
 # Mybizz CS — Business Requirements Document (BRD)
 
@@ -12,7 +12,7 @@ Why the business needs the application and what it must achieve for the business
 **Status:** Draft
 **Date:** 2026-10-31
 **Author:** Mybizz founder
-**Derived from:** `mb-3-cs-concept.md` (the concept) and `mb-3-cs-architecture-reference.md`. Where this document and the concept differ on a business decision, the concept is correct. Feature numbers F-01 to F-37 are those of the concept; the client-facing feature list is `mb-3-cs-feature-list.md`.
+**Derived from:** `mb-3-cs-concept.md` (the concept) and `mb-3-cs-architecture-reference.md`. Where this document and the concept differ on a business decision, the concept is correct. Feature numbers are those of the suite feature register, as the concept uses them; the client-facing feature list is `mb-3-cs-feature-list.md`.
 
 **Certainty tags:** `[CLEAR]` stated explicitly; `[PARTIAL]` direction set, specifics not; `[INFERRED]` judgment, not yet confirmed; `[MISSING]` a known gap.
 
@@ -71,10 +71,10 @@ Mybizz CS gives a consulting or service business one complete, private online pl
 
 - A complete platform for consulting businesses and service businesses, on the ground or in the cloud or both: teams of every size, with unlimited team members, and solo practitioners (concept section 4).
 - Every way such a business delivers work: at its premises, at the customer's location, online live, as delivered work, and to groups (concept section 4.3).
-- All 37 features of concept section 7 (F-01 to F-37), including AI assistance with all ten assists, WhatsUp voice tiers 1 to 5, and the sample data of concept section 8.
+- All 37 features of concept section 7, including AI assistance with all ten assists, WhatsUp voice tiers 1 to 5, and the sample data of concept section 8.
 - One isolated application instance per client, on the client's own domain, in its own container with its own database.
 - Five app languages: English at launch; French, German, Spanish and Italian added one at a time.
-- Two demo apps for prospects (F-36).
+- Two demo apps for prospects (G-14).
 - The Mybizz management app (App 5), built and running before the first paying client.
 - Available from launch in the United States, Canada, the United Kingdom and the European Union, with the United Kingdom as Mybizz's home market.
 
@@ -98,7 +98,7 @@ Mybizz CS gives a consulting or service business one complete, private online pl
 |---|---|---|---|---|
 | BR-1 | A client's customers can book every meeting type online — at the business, at the customer's location, video or phone call — and group sessions, with a room or equipment where needed — without phoning | BO-1 | Must | [CLEAR] |
 | BR-2 | A client can sell fixed-price delivered work and session packages online | BO-1 | Must | [CLEAR] |
-| BR-3 | A client gets paid by the payment option set per service — in full, deposit, on the day, or invoice with payment terms — through Stripe, or recorded by hand for bank transfer and cheque | BO-1, BO-8 | Must | [CLEAR] |
+| BR-3 | A client gets paid by the payment option set per service — in full, deposit, on the day, or invoice with payment terms — through Stripe, or recorded by hand for bank transfer and cash | BO-1, BO-8 | Must | [CLEAR] |
 | BR-4 | A client issues professional invoices with payment terms and its own tax setting, automatically on completion, from time worked, and manually | BO-1 | Must | [CLEAR] |
 | BR-5 | A client has a professional website on its own domain, with homepage templates, a blog, landing pages and legal pages, edited on the page itself without a web designer, and shares every blog post to social media in one tap | BO-1 | Must | [CLEAR] |
 | BR-6 | A client keeps one record per customer, created automatically from bookings, orders, enquiries, captures and emails, with companies, segments and CSV import and export | BO-1, BO-4 | Must | [CLEAR] |
@@ -176,7 +176,7 @@ Every objective BO-1 to BO-8 is satisfied by at least one requirement; every req
 | A Hetzner server or location failure, or a lost Ubicloud service, stops clients | Low | High | Standby database from the first client; **Rebuild server**; nightly R2 copies; the rebuild procedure in `deployment-procedures.md`, tested before the first paying client (AC-6) | [CLEAR] |
 | The Anvil App Server behaves differently from Anvil's hosted service | Medium | High | One pinned App Server version; the full test suite on the release image before every release (AC-6) | [CLEAR] |
 | Mybizz's Anvil account fails or is compromised; releases and provisioning stop | Low | Medium | Client instances keep running; account-level procedures in `deployment-procedures.md`; two-factor authentication | [CLEAR] |
-| Founder capacity: every ticket lands with the founder | Medium | High | Self-service help on every screen (F-25), a target under 2 tickets per client per month, at-risk alerts (F-34) | [CLEAR] |
+| Founder capacity: every ticket lands with the founder | Medium | High | Self-service help on every screen (G-06), a target under 2 tickets per client per month, at-risk alerts (G-12) | [CLEAR] |
 | Early churn: a client who sees no value in the first weeks leaves quietly | Medium | Medium | At-risk alerts, the onboarding wizard with help videos, sample data showing every report from the first day, the demo apps before purchase | [CLEAR] |
 | Competitors copy features | Medium | Medium | One price for the whole team in each market's own currency, founder-direct support, an ownership architecture marketplaces cannot offer | [CLEAR] |
 | Cost per client rises (hosting, email, AI, voice) | Medium | Medium | Usage recorded in App 5, monthly review | [CLEAR] |

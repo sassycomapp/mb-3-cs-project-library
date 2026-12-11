@@ -2,7 +2,7 @@
 title: "ClauseBuilder-requirement"
 status: draft
 doc-id: "mb-109bd9b5"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # ClauseBuilder — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `components.ClauseBuilder` |
-| Purpose | The shared clause editor for the three legal documents: category selection, seeded clauses (editable, not deletable), custom clauses (editable and deletable), clause editing, drag reordering and switching clauses on or off (ticket 12, F-22) |
+| Purpose | The shared clause editor for the three legal documents: category selection, seeded clauses (editable, not deletable), custom clauses (editable and deletable), clause editing, drag reordering and switching clauses on or off (ticket 12, G-26) |
 | Screen type and width | Custom component hosted by `settings.PolicyEditorForm` (Settings → Legal Pages, 1000 px) |
 | Layout | A component form built from theme components; parameterised by document type (`privacy_policy`, `t_and_c`, `cookie_policy`) |
 | Route | None — a component |

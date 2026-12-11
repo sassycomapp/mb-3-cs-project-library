@@ -4,12 +4,12 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-b96eec93"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-06, F-08, F-21 (edit mode); shared custom component 8 of 11.
+**Feature:** G-27, G-28, G-30 (edit mode); shared custom component 8 of 11.
 **Depends on:** 02 (phrase keys), 09 (the AI helper offered for text).
 
 ### Forms

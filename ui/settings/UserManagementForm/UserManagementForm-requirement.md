@@ -2,7 +2,7 @@
 title: "UserManagementForm-requirement"
 status: draft
 doc-id: "mb-6237ae5a"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # UserManagementForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `settings.UserManagementForm` |
-| Purpose | Users and Permissions: invite team members, assign roles, deactivate and reactivate (ticket 18, F-05, F-01; UF-03) |
+| Purpose | Users and Permissions: invite team members, assign roles, deactivate and reactivate (ticket 18, G-04, G-01; UF-03) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid (spec-ui-standards section 7) |
 | Layout | `layouts.AdminLayout` (opened from the Users and Permissions tab) |
 | Route | None — opened from `settings.SettingsForm` |
@@ -125,4 +125,4 @@ Owner only (access matrix `settings.UserManagementForm`).
 | Flow | Part this form plays |
 |---|---|
 | UF-03 Staff invitation and sign-in | The whole flow: invite, role, provider services and schedule, address and desks; role changes and deactivation |
-| UF-44 Trying the demo apps | In demo mode this form is read-only (architecture reference F-36) |
+| UF-44 Trying the demo apps | In demo mode this form is read-only (architecture reference G-14) |

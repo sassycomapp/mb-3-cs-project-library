@@ -1,7 +1,7 @@
 ---
 title: "GLOSSARY"
 doc-id: "mb-614e0345"
-updated: "2026-12-10"
+updated: "2026-12-11"
 ---
 # Mybizz Consulting Services
 
@@ -82,7 +82,7 @@ A prospect signed in to a demo app, whose account is removed at the nightly rese
 _Avoid_: test user, sample user.
 
 **Package** *(trade)*:
-A named bundle of sessions of one service that a client's business offers for sale. The concept and architecture documents keep the feature's name, Session packages (F-13).
+A named bundle of sessions of one service that a client's business offers for sale. The concept and architecture documents keep the feature's name, Session packages (CS-03).
 _Avoid_: session credit, membership.
 
 **Customer package** *(trade)*:
@@ -166,11 +166,11 @@ _Avoid_: timesheet, hours log.
 ### Money
 
 **System currency** *(common)*:
-The client's one currency for books, reports and tax returns, chosen at onboarding and fixed once confirmed; every price is set in the system currency (F-16).
+The client's one currency for books, reports and tax returns, chosen at onboarding and fixed once confirmed; every price is set in the system currency (G-34).
 _Avoid_: base currency, default currency, account currency.
 
 **Display currency** *(common)*:
-The currency a customer sees and pays in, set by the client's storefront choice: the system currency, one nominated currency, or the currency of the customer's region. The system currency is unchanged (F-16).
+The currency a customer sees and pays in, set by the client's storefront choice: the system currency, one nominated currency, or the currency of the customer's region. The system currency is unchanged (G-34).
 _Avoid_: local currency, second currency.
 
 **Invoice** *(trade)*:
@@ -194,7 +194,7 @@ One line of a quote — description, quantity, unit price, amount — optionally
 _Avoid_: row, charge.
 
 **Payment** *(trade)*:
-One record of money actually taken or received — by Stripe, bank transfer, cheque or cash — against an invoice; pending, succeeded, awaiting conversion or failed; carrying Stripe's reference and fee when Stripe took it; never deleted. Every amount is the server's, never the browser's.
+One record of money actually taken or received — by Stripe, bank transfer or cash — against an invoice; pending, succeeded, awaiting conversion or failed; carrying Stripe's reference and fee when Stripe took it; never deleted. Every amount is the server's, never the browser's.
 _Avoid_: transaction (the gateway's own word), charge.
 
 **Refund** *(trade)*:
@@ -546,7 +546,7 @@ The record of every notification attempt: channel, status, tries, error.
 _Avoid_: email log (that is sent email's own record), audit.
 
 **Morning briefing** *(common)*:
-The user's optional spoken morning summary — today's bookings, outstanding invoices, overdue tasks, new leads, flagged items — switched on or off per user (F-27).
+The user's optional spoken morning summary — today's bookings, outstanding invoices, overdue tasks, new leads, flagged items — switched on or off per user (G-23).
 _Avoid_: daily digest, wake-up call.
 
 **At-risk alert** *(common)*:

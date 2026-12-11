@@ -2,7 +2,7 @@
 title: "LandingPageListForm-requirement"
 status: draft
 doc-id: "mb-13eea6bb"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # LandingPageListForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `landing_pages.LandingPageListForm` |
-| Purpose | The landing pages list with their views and conversions (ticket 30, F-08; UF-18) |
+| Purpose | The landing pages list with their views and conversions (ticket 30, G-28; UF-18) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Content & Website → Landing Pages) |

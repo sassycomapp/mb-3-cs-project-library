@@ -1,11 +1,11 @@
 ---
 title: "spec-calendar-feature"
 doc-id: "mb-2e6a1c57"
-updated: "2026-11-10"
+updated: "2026-12-11"
 ---
 # Mybizz CS — Calendar Feature Specification
 
-**Feature:** F-11 Bookings and scheduling — the booking calendar
+**Feature:** G-31 Bookings and scheduling — the booking calendar
 **Package:** `bookings/` (client), `server_bookings/` (server)
 **Authority:** Build specification for the booking calendar. Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct. Flows: `user-flows.md` UF-05 to UF-08 and UF-11.
 
@@ -18,7 +18,7 @@ updated: "2026-11-10"
 - Pure Anvil and Material 3 only: no Anvil Extras, no custom JavaScript, no external libraries, minimal custom CSS.
 - Every view is rendered dynamically from data; no hardcoded day or time components.
 - Only components [[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) allows are used; component names follow [[[default:specifications-global/spec-nomenclature|Nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md).
-- No hardcoded colours: every colour comes from theme tokens (F-31).
+- No hardcoded colours: every colour comes from theme tokens (G-10).
 
 ---
 

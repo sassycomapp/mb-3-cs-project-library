@@ -1,15 +1,15 @@
 ---
-title: "25 — F-04 Dashboard and analytics"
+title: "25 — G-05 Dashboard and analytics"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-666d1ef2"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-04 Dashboard and analytics (UF-11, UF-25, UF-43; SR-10; FR-04; test specification §4.10, §4.11). Common feature reading trade tables through its own server functions (ADR `common-feature-reads-trade-data`).
+**Feature:** G-05 Dashboard and analytics (UF-11, UF-25, UF-43; SR-10; FR-04; test specification §4.10, §4.11). Common feature reading trade tables through its own server functions (ADR `common-feature-reads-trade-data`).
 **Depends on:** 23 (invoicing — revenue data), 24 (bookings), 29 (email — campaign metrics for the marketing dashboard).
 
 ### Forms

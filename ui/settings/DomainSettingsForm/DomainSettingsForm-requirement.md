@@ -2,7 +2,7 @@
 title: "DomainSettingsForm-requirement"
 status: draft
 doc-id: "mb-ce514344"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # DomainSettingsForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `settings.DomainSettingsForm` |
-| Purpose | Settings → Domain: the status of the client's domain for the website and email — one row per DNS record with its live status, Check Now, and the refresh while open (ticket 29, F-18, F-03; DESIGN.md DomainSettingsForm) |
+| Purpose | Settings → Domain: the status of the client's domain for the website and email — one row per DNS record with its live status, Check Now, and the refresh while open (ticket 29, G-18, G-03; DESIGN.md DomainSettingsForm) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` (opened from the Domain tab) |
 | Route | None — opened from `settings.SettingsForm` |

@@ -2,7 +2,7 @@
 title: "BlogPostForm-requirement"
 status: draft
 doc-id: "mb-7b146f85"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # BlogPostForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `blog.BlogPostForm` |
-| Purpose | The public blog post: the three post templates loaded by `blog_posts.template`, reader share buttons, comments and the pullquote (ticket 36, F-21) |
+| Purpose | The public blog post: the three post templates loaded by `blog_posts.template`, reader share buttons, comments and the pullquote (ticket 36, G-30) |
 | Screen type and width | Public page — 900 px, full width: content sections |
 | Layout | `layouts.PublicLayout` |
 | Route | `/blog/{slug}` — Anvil Routing; `Route.meta` sets the share tags (spec-sm-syndication section 5) |
@@ -25,7 +25,7 @@ updated: "2026-11-25"
 | Title | `m3.Heading` (`hdg_post_title`) | The post's title | `headline-large` | — | — |
 | Reader share | `components.ReaderShareComponent` | The reader share buttons below the post title and at the end of the post (ticket 14) | — | mobile | — |
 | Pullquote | `m3.Heading` (`hdg_post_pullquote`) | The post's pullquote, styled by the type role (`blog_posts.pullquote`) | `headline-small` | mobile | — |
-| Comments section | `m3.Card` (`card_comments`, outlined) | The approved comments; shown only where comments are switched on (F-21; `business_profile.enable_comments`) | `surface-card` | mobile | — |
+| Comments section | `m3.Card` (`card_comments`, outlined) | The approved comments; shown only where comments are switched on (G-30; `business_profile.enable_comments`) | `surface-card` | mobile | — |
 | Comment row | `m3.ListItem` (`li_comment_*`) | Commenter name, date, comment text | — | — | — |
 | Comment form fields | `m3.TextBox` (`txt_comment_name`), `m3.TextBox` (`txt_comment_email`, type `email`), `m3.TextArea` (`txt_comment_text`) | The visitor's comment | `outlined-input` | mobile | `blog.comment.name`, `blog.comment.email`, `blog.comment.text` |
 | Comment submit button | `m3.Button` (`btn_submit_comment`, filled) | Submits the comment for approval | `primary-button` | — | `blog.comment.submit` |

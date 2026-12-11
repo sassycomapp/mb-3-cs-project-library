@@ -2,7 +2,7 @@
 title: "InvoiceListForm-requirement"
 status: draft
 doc-id: "mb-478a2c6f"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # InvoiceListForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `invoices.InvoiceListForm` |
-| Purpose | Invoice discovery and status awareness: search, filter by status, row actions, and the create action (ticket 23, F-15; DESIGN.md InvoiceListForm Scope) |
+| Purpose | Invoice discovery and status awareness: search, filter by status, row actions, and the create action (ticket 23, G-32; DESIGN.md InvoiceListForm Scope) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation |

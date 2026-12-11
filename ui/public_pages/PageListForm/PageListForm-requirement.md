@@ -2,7 +2,7 @@
 title: "PageListForm-requirement"
 status: draft
 doc-id: "mb-82a50abb"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # PageListForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `public_pages.PageListForm` |
-| Purpose | The admin pages list: name, SEO title, address and published state (ticket 33, F-06; UF-16) |
+| Purpose | The admin pages list: name, SEO title, address and published state (ticket 33, G-27; UF-16) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Content & Website → Pages) |

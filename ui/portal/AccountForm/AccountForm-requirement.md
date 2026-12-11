@@ -2,7 +2,7 @@
 title: "AccountForm-requirement"
 status: draft
 doc-id: "mb-fc03bc35"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # AccountForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `portal.AccountForm` |
-| Purpose | The customer's account: profile, password, email preferences, morning briefing switch (ticket 39, F-24; UF-29 step 8) |
+| Purpose | The customer's account: profile, password, email preferences, morning briefing switch (ticket 39, G-25; UF-29 step 8) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.CustomerLayout` |
 | Route | None — opened by the portal routing |
@@ -28,8 +28,8 @@ updated: "2026-11-25"
 | Password panel | `m3.Card` (`card_password`, outlined) | Change password | `surface-card` | mobile | — |
 | Change password button | `m3.Button` (`btn_change_password`, outlined) | Opens the password change (the current password required; credential changes send a notice, SC-04) | `secondary-button` | — | `account.change_password` |
 | Preferences panel | `m3.Card` (`card_preferences`, outlined) | Email preferences | `surface-card` | mobile | — |
-| Morning briefing switch | `m3.Switch` (`sw_briefing`) | The spoken morning briefing, switched on or off per user (F-27; `users.preferences.morning_briefing`) | — | — | `account.briefing` |
-| Notification preferences note | `m3.Text` (`text_pref_note`) | The notification preferences are the engine's per-channel choices (F-18) | `body-small` | — | `account.preferences_note` |
+| Morning briefing switch | `m3.Switch` (`sw_briefing`) | The spoken morning briefing, switched on or off per user (G-23; `users.preferences.morning_briefing`) | — | — | `account.briefing` |
+| Notification preferences note | `m3.Text` (`text_pref_note`) | The notification preferences are the engine's per-channel choices (G-18) | `body-small` | — | `account.preferences_note` |
 | Save button | `m3.Button` (`btn_save_account`, filled) | Saves the profile | `primary-button` | — | `profile.save` |
 | Help icon | `components.HelpTooltipComponent` (help entry `portal.account`) | The feature's tooltip and help video | — | — | `help.portal.account.tooltip` |
 

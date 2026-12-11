@@ -2,7 +2,7 @@
 title: "LeadCaptureForm-requirement"
 status: draft
 doc-id: "mb-d5ee0800"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # LeadCaptureForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `crm.LeadCaptureForm` |
-| Purpose | The admin lead-capture form editor: the three kinds, trigger settings, form fields, offer text (ticket 31, F-19; UF-20) |
+| Purpose | The admin lead-capture form editor: the three kinds, trigger settings, form fields, offer text (ticket 31, G-20; UF-20) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Customers & Marketing → Lead Capture) |

@@ -1,6 +1,6 @@
 ---
 title: "b16-financial-realignment"
-updated: "2026-12-10"
+updated: "2026-12-11"
 doc-id: "mb-4b717e66"
 ---
 # Gate 16 Delta Addendum: Financial Realignment (mb-3-cs, App 1)
@@ -17,7 +17,7 @@ Superseded rules the gate was passed on: a second online gateway; local currenci
 
 | Requirement | Replaced by |
 |---|---|
-| FR-15 Invoicing and payments | Stripe only, with Stripe Tax (Tax Complete optional); one tax point; issued invoices never change; Credit Notes `CN-{YYYY}-{SEQ}`; EN 16931 XML; Xero, QuickBooks, Wave and CSV exports |
+| FR-15 Invoicing and payments | Stripe only, with Stripe Tax Basic (Tax Complete not offered); one tax point; issued invoices never change; Credit Notes `CN-{YYYY}-{SEQ}`; EN 16931 XML; Xero, QuickBooks, Wave and CSV exports |
 | FR-16 System and local currencies | System currency derived from tax country and fixed; storefront display in system currency, one nominated currency, or the currency of the customer's region; daily conversion at the official rate with optional rounding and margin |
 | SR-17a Second-gateway orders | Withdrawn. The rule that the server sets every amount stays |
 | SR-20 Invoice on completion | An advance payment issues a Paid Invoice at once; completion issues a Balance Invoice only when a balance is due. The review task and request are unchanged |
@@ -53,12 +53,12 @@ Column detail: master implementation plan, section 5.
 | Item | Change |
 |---|---|
 | Shared components | Remove the second gateway's button component; add currency selector and tax-inclusive label |
-| F-03 Onboarding | Locks on tax country, system currency, rate source and timing; Stripe account and Stripe Tax checks; EU notice |
-| F-05 Settings | Storefront Currency tab replaces local currencies; Stripe credentials rotated by the Owner with a second factor |
-| F-10, F-11 Services and bookings | Cancellation policy fields; Paid Invoice on advance payment; Credit Note on refund |
-| F-15 Invoicing and payments | Rebuilt on the Financial ADRs |
-| F-16 Currencies | Official rate ingestion and daily price recalculation replace manual price tables |
-| F-28, F-29 Accounts and data | Exchange gain and loss line; four exports; R2 paths for XML and Credit Note PDFs |
+| G-03 Onboarding | Locks on tax country, system currency, rate source and timing; Stripe account and Stripe Tax checks; EU notice |
+| G-04 Settings | Storefront Currency tab replaces local currencies; Stripe credentials rotated by the Owner with a second factor |
+| CS-01, G-31 Services and bookings | Cancellation policy fields; Paid Invoice on advance payment; Credit Note on refund |
+| G-32 Invoicing and payments | Rebuilt on the Financial ADRs |
+| G-34 Currencies | Official rate ingestion and daily price recalculation replace manual price tables |
+| G-35, G-08 Accounts and data | Exchange gain and loss line; four exports; R2 paths for XML and Credit Note PDFs |
 | New screens | Credit Note list and viewer; Storefront Currency settings; offline and awaiting-conversion payment entry |
 | Step 19 flows, `access-matrix.yaml`, `ui/` | Updated for the items above |
 

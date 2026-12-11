@@ -2,7 +2,7 @@
 title: "OrderFlowForm-requirement"
 status: draft
 doc-id: "mb-babbe78c"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # OrderFlowForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `orders.OrderFlowForm` |
-| Purpose | The customer order for delivered work: details, brief (text and attachments), payment by the service's payment option; submits once (ticket 26, F-12; UF-09) |
+| Purpose | The customer order for delivered work: details, brief (text and attachments), payment by the service's payment option; submits once (ticket 26, CS-02; UF-09) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.PublicLayout` (entered from a `unit`-priced service's public page) |
 | Route | Opened from the public service page |

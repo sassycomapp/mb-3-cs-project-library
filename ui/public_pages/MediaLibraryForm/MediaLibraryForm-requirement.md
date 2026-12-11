@@ -2,7 +2,7 @@
 title: "MediaLibraryForm-requirement"
 status: draft
 doc-id: "mb-3624c91f"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # MediaLibraryForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `public_pages.MediaLibraryForm` |
-| Purpose | Content & Website → Media: the media library the pages, services and blog draw from (ticket 33, F-06) |
+| Purpose | Content & Website → Media: the media library the pages, services and blog draw from (ticket 33, G-27) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Content & Website → Media) |
@@ -39,7 +39,7 @@ updated: "2026-11-25"
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
 | Load the library | `form_show` → `load_media` | `page_content_service` media read (`server_settings/page_content_service`) | The grid arrives |
-| Upload | `fu_media_upload_change` | `page_content_service` media save | The files are stored in `files` (F-06: images are uploaded to `files`) |
+| Upload | `fu_media_upload_change` | `page_content_service` media save | The files are stored in `files` (G-27: images are uploaded to `files`) |
 | Delete | `ibtn_delete_media_*_click` | `page_content_service` media delete | An unused file is removed; one in use is refused with a message |
 
 ## 5. Empty State

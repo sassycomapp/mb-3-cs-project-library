@@ -1,15 +1,15 @@
 ---
-title: "43 — F-26 AI assistance"
+title: "43 — G-22 AI assistance"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-87c74219"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-26 AI assistance (UF-30; `spec-ai-implementation.md` in full — architectural model, ten assists, rollout phases, data-dependent assists, sample data, further AI functions, data flow, technical approach, risks and guardrails, development sequence; SR-42–SR-44b; FR-26).
+**Feature:** G-22 AI assistance (UF-30; `spec-ai-implementation.md` in full — architectural model, ten assists, rollout phases, data-dependent assists, sample data, further AI functions, data flow, technical approach, risks and guardrails, development sequence; SR-42–SR-44b; FR-26).
 **Depends on:** 09 (AIHelperComponent and the request layer's contract), 25 (the dashboard's summaries the data-dependent assists read).
 
 ### Forms

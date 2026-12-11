@@ -2,7 +2,7 @@
 title: "StarRatingComponent-requirement"
 status: draft
 doc-id: "mb-42565efd"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # StarRatingComponent — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `components.StarRatingComponent` |
-| Purpose | The star rating for reviews and testimonials, in input mode (one to five stars, pointer and keyboard) and display mode (read-only stars plus the rating as text) (ticket 08, F-23) |
+| Purpose | The star rating for reviews and testimonials, in input mode (one to five stars, pointer and keyboard) and display mode (read-only stars plus the rating as text) (ticket 08, G-24) |
 | Screen type and width | Custom component (embedded in ReviewSubmitForm, ReviewViewerForm, the homepage testimonials and My Reviews); its width is its host's |
 | Layout | A component form built from theme components; filled stars Primary, empty stars Outline, tokens only |
 | Route | None — a component |

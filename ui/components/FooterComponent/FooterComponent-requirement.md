@@ -2,7 +2,7 @@
 title: "FooterComponent-requirement"
 status: draft
 doc-id: "mb-fd1820bf"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # FooterComponent — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `components.FooterComponent` |
-| Purpose | The shared footer on every public page: logo, accreditations, social links, contact details, the policy links, the Cookie settings link, the referral badge and the optional Google Maps embed that loads only after cookie consent (ticket 05, F-06, F-37) |
+| Purpose | The shared footer on every public page: logo, accreditations, social links, contact details, the policy links, the Cookie settings link, the referral badge and the optional Google Maps embed that loads only after cookie consent (ticket 05, G-27, G-13) |
 | Screen type and width | Custom component (embedded at the bottom of every public page inside PublicLayout); its width is its host's |
 | Layout | A component form built from theme components; identical on every public page (custom-component-requirements-matrix, FooterComponent) |
 | Route | None — a component |
@@ -30,7 +30,7 @@ updated: "2026-11-25"
 | Terms and Conditions link | `m3.Link` (`lnk_terms`) | Links to the published Terms and Conditions page | — | — | `footer.policy.terms` |
 | Cookie Policy link | `m3.Link` (`lnk_cookie_policy`) | Links to the published Cookie Policy page | — | — | `footer.policy.cookie` |
 | Cookie settings link | `m3.Link` (`lnk_cookie_settings`) | Opens the cookie banner again and shows the visitor's consent number (DESIGN.md Cookie Banner) | — | — | `footer.policy.cookie_settings` |
-| Referral badge | Anvil `Image` (`img_referral_badge`, hidden) | Shown only while `business_profile.referral_badge_on` is True (F-37); the badge carries the client's referral link | — | — | `footer.referral.badge` |
+| Referral badge | Anvil `Image` (`img_referral_badge`, hidden) | Shown only while `business_profile.referral_badge_on` is True (G-13); the badge carries the client's referral link | — | — | `footer.referral.badge` |
 | Report-abuse line | `m3.Text` (`text_abuse`) | The fixed line "Report abuse: abuse@mybizz.live", linked as an email address, in the footer's smallest text style; cannot be removed or edited by the client (DESIGN.md, Shared Section Inventory 8) | `body-small` | — | — |
 | Map container | Anvil `ColumnPanel` (`col_map`) | Holds the Google Maps embed; hidden when `business_profile.google_maps_embed_url` is empty | — | mobile | — |
 | Map placeholder | `m3.Card` (`card_map_consent`, outlined) | Before consent, the placeholder names Google Maps with a Load button (ticket 05; pol-legal-documents-and-consent) | `surface-card` | — | — |
@@ -59,7 +59,7 @@ updated: "2026-11-25"
 | Open a social address | `ibtn_<platform>_click` | — | The business's social address opens in a new tab |
 | Load the map | `btn_map_load_click` | `record_consent` (`server_settings/policy_service`) | A `consents` row records the choice if none exists; the embed then loads (the map loads only after the visitor accepts cookies) |
 | Reopen the cookie banner | `lnk_cookie_settings_click` | `record_consent` | The banner opens again and shows the visitor's consent number |
-| Open the referral link | `img_referral_badge_click` | — | Mybizz's registration opens with the client's referral code filled in (F-37) |
+| Open the referral link | `img_referral_badge_click` | — | Mybizz's registration opens with the client's referral code filled in (G-13) |
 
 ## 5. Empty State
 

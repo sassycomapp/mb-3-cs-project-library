@@ -2,7 +2,7 @@
 title: "RevenueReportForm-requirement"
 status: draft
 doc-id: "mb-06b5dc16"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # RevenueReportForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `analytics.RevenueReportForm` |
-| Purpose | Reports, PDF and CSV export, scheduled reports (ticket 25, F-04) |
+| Purpose | Reports, PDF and CSV export, scheduled reports (ticket 25, G-05) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Finance & Reports → Reports) |

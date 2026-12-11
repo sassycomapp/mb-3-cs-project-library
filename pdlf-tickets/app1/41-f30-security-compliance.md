@@ -1,15 +1,15 @@
 ---
-title: "41 — F-30 Security and compliance"
+title: "41 — G-09 Security and compliance"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-de9d8adb"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-30 Security and compliance (`spec-regulatory-compliance-baseline`; `spec-security-architecture`; SR-49; FR-30; pol-legal-documents-and-consent).
+**Feature:** G-09 Security and compliance (`spec-regulatory-compliance-baseline`; `spec-security-architecture`; SR-49; FR-30; pol-legal-documents-and-consent).
 **Depends on:** 33 (the public pages host the banner), 40 (the legal documents exist to reference), 03 (rate limits), 16 (auth).
 
 ### Forms

@@ -2,7 +2,7 @@
 title: "TwoFactorForm-requirement"
 status: draft
 doc-id: "mb-28a71416"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # TwoFactorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `auth.TwoFactorForm` |
-| Purpose | Enrol a second factor; enter the code or use the security key at sign-in (ticket 16, F-01; SC-02) |
+| Purpose | Enrol a second factor; enter the code or use the security key at sign-in (ticket 16, G-01; SC-02) |
 | Screen type and width | Sign-in — 400 px, centred card |
 | Layout | `layouts.BlankLayout` |
 | Route | None — opened by the sign-in step and by the enrolment step of first sign-in |
@@ -31,7 +31,7 @@ updated: "2026-11-25"
 | Enrolment QR (authenticator) | Anvil `Image` (`img_qr`) | The authenticator's QR code | — | — | — |
 | Enrolment confirm button | `m3.Button` (`btn_confirm_enrol`, filled) | Confirms the enrolment | `primary-button` | — | `auth.2fa.enrol_confirm` |
 | Error text | `m3.Text` (`text_2fa_error`, hidden) | A wrong code's message; the field clears | `body-small` | — | `auth.2fa.error` |
-| Lost-factor link | `m3.Link` (`lnk_lost_factor`) | Anvil's reset by email (architecture reference F-01: a lost second factor is reset by the user through Anvil's reset by email) | `tertiary-button` | — | `auth.2fa.lost` |
+| Lost-factor link | `m3.Link` (`lnk_lost_factor`) | Anvil's reset by email (architecture reference G-01: a lost second factor is reset by the user through Anvil's reset by email) | `tertiary-button` | — | `auth.2fa.lost` |
 
 ## 3. Data
 

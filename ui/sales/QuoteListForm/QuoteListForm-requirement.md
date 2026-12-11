@@ -2,7 +2,7 @@
 title: "QuoteListForm-requirement"
 status: draft
 doc-id: "mb-2bd93691"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # QuoteListForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `sales.QuoteListForm` |
-| Purpose | The quotes list with their statuses (ticket 38, F-35; UF-40) |
+| Purpose | The quotes list with their statuses (ticket 38, G-17; UF-40) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Sales & Operations → Quotes) |

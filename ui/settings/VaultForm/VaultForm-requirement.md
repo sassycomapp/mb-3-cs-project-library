@@ -2,7 +2,7 @@
 title: "VaultForm-requirement"
 status: draft
 doc-id: "mb-6924bf2a"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # VaultForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `settings.VaultForm` |
-| Purpose | The Owner-only Vault UI: TOTP on every open with no remembered session, enrolment on first open, the secrets list with masked values, add and replace, and the Reset Vault code path (ticket 17, F-02; DESIGN.md VaultForm) |
+| Purpose | The Owner-only Vault UI: TOTP on every open with no remembered session, enrolment on first open, the secrets list with masked values, add and replace, and the Reset Vault code path (ticket 17, G-02; DESIGN.md VaultForm) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels (spec-ui-standards section 7) |
 | Layout | `layouts.AdminLayout` (the Vault link is Owner-only) |
 | Route | None — opened from the admin navigation |

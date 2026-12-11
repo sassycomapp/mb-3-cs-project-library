@@ -1,15 +1,15 @@
 ---
-title: "39 — F-24 Customer portal"
+title: "39 — G-25 Customer portal"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-d1ee3609"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-24 Customer portal (UF-29; scaffold-spec portal package and CustomerLayout menu; SR-40; FR-24). Common feature reading trade tables through its own server functions (ADR `common-feature-reads-trade-data`).
+**Feature:** G-25 Customer portal (UF-29; scaffold-spec portal package and CustomerLayout menu; SR-40; FR-24). Common feature reading trade tables through its own server functions (ADR `common-feature-reads-trade-data`).
 **Depends on:** 16 (customer sign-in), 24 (bookings), 27 (packages), 23 (invoices), 37 (reviews), 38 (quotes).
 
 ### Forms

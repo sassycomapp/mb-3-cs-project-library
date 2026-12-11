@@ -4,12 +4,12 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-7add45ee"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** The server foundation every server function stands on (design doc §23.2 seams; F-01 enforcement point; F-02's one-module rule).
+**Feature:** The server foundation every server function stands on (design doc §23.2 seams; G-01 enforcement point; G-02's one-module rule).
 **Depends on:** None (can start immediately).
 
 ### Forms
@@ -18,7 +18,7 @@ updated: "2026-11-17"
 
 ### Server functions / modules
 
-- `server_auth/rbac` — the role decorators (Owner, Manager, Admin, Staff, Customer) every callable wears; the enforcement point of F-01
+- `server_auth/rbac` — the role decorators (Owner, Manager, Admin, Staff, Customer) every callable wears; the enforcement point of G-01
 - `server_shared/config` — read/write of `config` keys; sequence keys and feature switches; transactions inside
 - `server_shared/constants`, `server_shared/exceptions`, `server_shared/logging_config`, `server_shared/validators`
 - `server_shared/time_utils` — the one UTC ↔ business-time-zone converter; client code never converts

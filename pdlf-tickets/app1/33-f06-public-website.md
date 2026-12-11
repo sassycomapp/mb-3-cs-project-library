@@ -1,15 +1,15 @@
 ---
-title: "33 — F-06 Public website"
+title: "33 — G-27 Public website"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-d21be74d"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-06 Public website (UF-16, UF-19; `spec-sm-syndication.md` Route.meta tags; SR-12, SR-12a; FR-06).
+**Feature:** G-27 Public website (UF-16, UF-19; `spec-sm-syndication.md` Route.meta tags; SR-12, SR-12a; FR-06).
 **Depends on:** 01 (PublicLayout), 05 (FooterComponent), 11 (EditModeComponent), 02 (shared client), 20 (contacts for the enquiry).
 
 ### Forms

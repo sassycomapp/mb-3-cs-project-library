@@ -2,7 +2,7 @@
 title: "AdminLayout-requirement"
 status: draft
 doc-id: "mb-5ce20563"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # AdminLayout — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `layouts.AdminLayout` |
-| Purpose | The admin shell every signed-in team page sits on: the expressive navigation rail with the admin menu per architecture reference section 9, the three always-available controls (tooltips, help videos, dashboard), notifications, the user menu, sign out, and the sample-data banner (ticket 01, F-31, F-25) |
+| Purpose | The admin shell every signed-in team page sits on: the expressive navigation rail with the admin menu per architecture reference section 9, the three always-available controls (tooltips, help videos, dashboard), notifications, the user menu, sign out, and the sample-data banner (ticket 01, G-10, G-06) |
 | Screen type and width | Layout (shell) built on the theme's `m3.Layouts.NavigationRailLayout`; it hosts every admin screen, and each page form's own screen type sets its width (spec-ui-standards section 7) |
 | Layout | `m3.Layouts.NavigationRailLayout`, `rail_style="expressive"`, `rail_adaptive=True` (DESIGN.md AdminLayout: the expressive rail, expanded on wide windows); `show_sidesheet=True` for guided flows |
 | Route | None — opened with `open_form()` from the layouts package; every admin page form names AdminLayout as its layout |
@@ -169,7 +169,7 @@ English texts follow the brand voice: direct, honest, empathetic, confident but 
 | Notifications and the unread badge | `master_template` help entry `layout.notifications` |
 | The help-videos menu itself | `master_template` help entry `layout.help_videos` |
 
-Every process's video address is held per language in `master_template` (ticket 10; F-25), played through `components.HelpTooltipComponent`'s dialog.
+Every process's video address is held per language in `master_template` (ticket 10; G-06), played through `components.HelpTooltipComponent`'s dialog.
 
 ## 9. User Flows
 

@@ -2,7 +2,7 @@
 title: "QuoteEditorForm-requirement"
 status: draft
 doc-id: "mb-cc159a04"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # QuoteEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `sales.QuoteEditorForm` |
-| Purpose | As InvoiceEditorForm, with the validity date in place of payment terms; lines typed or from services, tax from Stripe Tax; actions Save Draft and Send Quote (ticket 38, F-35; DESIGN.md Sales Design) |
+| Purpose | As InvoiceEditorForm, with the validity date in place of payment terms; lines typed or from services, tax from Stripe Tax; actions Save Draft and Send Quote (ticket 38, G-17; DESIGN.md Sales Design) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `sales.QuoteListForm` and the deal's Create Quote |
@@ -35,7 +35,7 @@ updated: "2026-12-08"
 | Save Draft button | `m3.Button` (`btn_quote_save_draft`, filled) | The primary action (DESIGN.md Sales Design: actions Save Draft and Send Quote) | `primary-button` | — | `invoices.save_draft` |
 | Send Quote button | `m3.Button` (`btn_send_quote`, outlined) | Sends; the PDF is emailed to the customer with a link to accept or decline | `secondary-button` | — | `quotes.send` |
 | Cancel button | `m3.Button` (`btn_cancel_quote`, text) | Returns to the list | `tertiary-button` | — | `editmode.bar.cancel` |
-| AI helper trigger | `components.AIHelperComponent` (trigger) | The proposal generator assist drafts the quote (F-26) | — | — | `ai.open` |
+| AI helper trigger | `components.AIHelperComponent` (trigger) | The proposal generator assist drafts the quote (G-22) | — | — | `ai.open` |
 | Help icon | `components.HelpTooltipComponent` (help entry `sales.quote_editor`) | The feature's tooltip and help video | — | — | `help.sales.quote_editor.tooltip` |
 
 ## 3. Data

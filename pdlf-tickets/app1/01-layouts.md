@@ -4,12 +4,12 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-41450162"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** The application shell every page sits on (scaffold-spec Layouts; architecture reference §9; F-31, F-25).
+**Feature:** The application shell every page sits on (scaffold-spec Layouts; architecture reference §9; G-10, G-06).
 **Depends on:** None (can start immediately).
 
 The five layout forms with the admin and customer menus, the three always-available controls, and the sample-data banner. This is the first ticket of the build order (mo-ui-production §3): every page form sits on a layout.

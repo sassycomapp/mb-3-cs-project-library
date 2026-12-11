@@ -2,7 +2,7 @@
 title: "BlogListForm-requirement"
 status: draft
 doc-id: "mb-ad38b21b"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # BlogListForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `blog.BlogListForm` |
-| Purpose | The public blog listing in the tiled grid or list-with-thumbnail view, loaded by `business_profile.blog_list_view` (ticket 36, F-21) |
+| Purpose | The public blog listing in the tiled grid or list-with-thumbnail view, loaded by `business_profile.blog_list_view` (ticket 36, G-30) |
 | Screen type and width | Public page — 900 px, full width: content sections |
 | Layout | `layouts.PublicLayout` |
 | Route | `/blog` — Anvil Routing; `Route.meta` sets the share tags |
@@ -22,7 +22,7 @@ updated: "2026-11-25"
 |---|---|---|---|---|---|
 | Page container | Anvil `ColumnPanel` (`col_blog_list`) | The page's one content column | — | mobile | — |
 | Template host | Anvil `ColumnPanel` (`col_blog_template`) | The local template chosen by `business_profile.blog_list_view` | — | mobile | — |
-| Category filter | `m3.DropdownMenu` (`dd_blog_category`, `allow_none=True`) | The posts' filing categories (F-21: categories) | `outlined-select` | — | `blog.filter.category` |
+| Category filter | `m3.DropdownMenu` (`dd_blog_category`, `allow_none=True`) | The posts' filing categories (G-30: categories) | `outlined-select` | — | `blog.filter.category` |
 | Footer | `components.FooterComponent` | The shared footer | — | — | — |
 | Edit mode host | `components.EditModeComponent` | Placed once on the page (ticket 11) | — | — | `editmode.button` |
 

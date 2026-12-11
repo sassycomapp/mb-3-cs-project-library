@@ -4,12 +4,12 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-1fe69d1a"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-09, F-25; shared custom component 3 of 11.
+**Feature:** G-29, G-06; shared custom component 3 of 11.
 **Depends on:** 02 (phrase keys).
 
 ### Forms

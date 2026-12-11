@@ -2,7 +2,7 @@
 title: "ContactViewerForm-requirement"
 status: draft
 doc-id: "mb-c25e0f67"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # ContactViewerForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `crm.ContactViewerForm` |
-| Purpose | The contact's record: statistics, company, the activity timeline, deals, quotes, active campaigns, packages, open invoices and quick actions (ticket 20, F-17; UF-21) |
+| Purpose | The contact's record: statistics, company, the activity timeline, deals, quotes, active campaigns, packages, open invoices and quick actions (ticket 20, G-16; UF-21) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the contact grid and from the Team Inbox's contact link |
@@ -27,14 +27,14 @@ updated: "2026-11-25"
 | Quick actions menu | `m3.SplitButton` (`split_quick`, text "Actions") | The quick actions: new booking, new quote, new deal, new task, send email (UF-21 quick actions) | — | — | `crm.contact.quick_actions` |
 | Statistics panel | `m3.Card` (`card_stats`, outlined) | Total spent, total transactions, average order value, last contact date (UF-21 statistics) | `surface-card` | mobile | — |
 | Company panel | `m3.Card` (`card_company`, outlined) | The linked company and its link | `surface-card` | mobile | — |
-| Timeline panel | `m3.Card` (`card_timeline`, outlined) | The contact's timeline: contact events in order (F-17) | `surface-card` | mobile | — |
-| Timeline row | `m3.ListItem` (`li_event_*`, leading_icon per event type) | One event per row: type icon, headline, supporting text, trailing date; every email to and from the contact is on the timeline (F-17, F-18) | — | — | — |
+| Timeline panel | `m3.Card` (`card_timeline`, outlined) | The contact's timeline: contact events in order (G-16) | `surface-card` | mobile | — |
+| Timeline row | `m3.ListItem` (`li_event_*`, leading_icon per event type) | One event per row: type icon, headline, supporting text, trailing date; every email to and from the contact is on the timeline (G-16, G-18) | — | — | — |
 | Deals panel | `m3.Card` (`card_deals`, outlined) | The contact's deals | `surface-card` | mobile | — |
 | Quotes panel | `m3.Card` (`card_quotes`, outlined) | The contact's quotes | `surface-card` | mobile | — |
 | Campaigns panel | `m3.Card` (`card_campaigns`, outlined) | Active campaigns the contact is enrolled in | `surface-card` | mobile | — |
 | Packages panel | `m3.Card` (`card_packages`, outlined) | The contact's customer packages and their balances | `surface-card` | mobile | — |
 | Open invoices panel | `m3.Card` (`card_invoices`, outlined) | Open invoices | `surface-card` | mobile | — |
-| AI helper trigger | `components.AIHelperComponent` (trigger) | The client sentiment summary assist (assist 9) reads this contact's history (F-26) | — | — | `ai.open` |
+| AI helper trigger | `components.AIHelperComponent` (trigger) | The client sentiment summary assist (assist 9) reads this contact's history (G-22) | — | — | `ai.open` |
 | Help icon | `components.HelpTooltipComponent` (help entry `crm.contact_viewer`) | The feature's tooltip and help video | — | — | `help.crm.contact_viewer.tooltip` |
 
 ## 3. Data

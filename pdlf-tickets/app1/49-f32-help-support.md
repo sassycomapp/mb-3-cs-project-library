@@ -1,15 +1,15 @@
 ---
-title: "49 — F-32 Help, support tickets and feedback"
+title: "49 — G-07 Help, support tickets and feedback"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-e56745f7"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-32 Help, support tickets and feedback (UF-34; SR-51; FR-32). Support data lives in App 5 (`adr-schema-scope-reduction`: no `tickets` tables in the instance).
+**Feature:** G-07 Help, support tickets and feedback (UF-34; SR-51; FR-32). Support data lives in App 5 (`adr-schema-scope-reduction`: no `tickets` tables in the instance).
 **Depends on:** 47 (the management surface and the App 5 route), 04 (the retry queue).
 
 ### Forms

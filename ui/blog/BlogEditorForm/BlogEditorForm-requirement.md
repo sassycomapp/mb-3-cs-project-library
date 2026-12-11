@@ -2,7 +2,7 @@
 title: "BlogEditorForm-requirement"
 status: draft
 doc-id: "mb-29173a9b"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # BlogEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `blog.BlogEditorForm` |
-| Purpose | Write and publish a post: the rich text editor, layout, excerpt, category, tags, featured image, video, SEO settings, Publish Now / Save Draft / Schedule (ticket 36, F-21; UF-16) |
+| Purpose | Write and publish a post: the rich text editor, layout, excerpt, category, tags, featured image, video, SEO settings, Publish Now / Save Draft / Schedule (ticket 36, G-30; UF-16) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `blog.BlogAdminListForm` |
@@ -39,7 +39,7 @@ updated: "2026-11-25"
 | Save Draft button | `m3.Button` (`btn_save_draft_post`, outlined) | Saves as `draft` | `secondary-button` | — | `invoices.save_draft` |
 | Schedule action | `m3.DatePicker` (`dp_schedule_at`) + `m3.TimePicker` (`tp_schedule_time`) + `m3.Button` (`btn_schedule_post`, outlined) | Schedule (date and time); the post publishes at its time by background task | `outlined-date` | mobile | `blog.editor.schedule` |
 | Share trigger | the host's Share button after publishing | Opens `components.SharePanelComponent` (ticket 13) | — | — | `blog.admin.share` |
-| AI helper trigger | `components.AIHelperComponent` (trigger) | The blog post drafts assist drafts the post (F-26) | — | — | `ai.open` |
+| AI helper trigger | `components.AIHelperComponent` (trigger) | The blog post drafts assist drafts the post (G-22) | — | — | `ai.open` |
 | Help icon | `components.HelpTooltipComponent` (help entry `blog.editor`) | The feature's tooltip and help video | — | — | `help.blog.editor.tooltip` |
 
 ## 3. Data

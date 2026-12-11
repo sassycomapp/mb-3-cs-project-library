@@ -2,7 +2,7 @@
 title: "AutomationEditorForm-requirement"
 status: draft
 doc-id: "mb-f84e1646"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # AutomationEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `crm.AutomationEditorForm` |
-| Purpose | Create or edit an automation rule: trigger event, conditions, actions, switch on (ticket 32, F-20; UF-26) |
+| Purpose | Create or edit an automation rule: trigger event, conditions, actions, switch on (ticket 32, G-21; UF-26) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `crm.AutomationListForm` |

@@ -2,7 +2,7 @@
 title: "PasswordResetForm-requirement"
 status: draft
 doc-id: "mb-7e462c30"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # PasswordResetForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `auth.PasswordResetForm` |
-| Purpose | Request a password-reset link by email; the link opens `auth.SetPasswordForm` (ticket 16, F-01) |
+| Purpose | Request a password-reset link by email; the link opens `auth.SetPasswordForm` (ticket 16, G-01) |
 | Screen type and width | Sign-in — 400 px, centred card |
 | Layout | `layouts.BlankLayout` |
 | Route | None — opened from `auth.LoginForm` |

@@ -2,7 +2,7 @@
 title: "ServiceEditorForm-requirement"
 status: draft
 doc-id: "mb-86199005"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # ServiceEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `services.ServiceEditorForm` |
-| Purpose | Create or edit a service: pricing model, price, duration, hourly rate, tax code, cancellation policy, providers, meeting types, travel buffer, group flag, required resources, payment option, deposit, payment terms, intake schema, images, video, active flag (ticket 21, F-10) |
+| Purpose | Create or edit a service: pricing model, price, duration, hourly rate, tax code, cancellation policy, providers, meeting types, travel buffer, group flag, required resources, payment option, deposit, payment terms, intake schema, images, video, active flag (ticket 21, CS-01) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `services.ServicesForm` |
@@ -30,7 +30,7 @@ updated: "2026-12-08"
 | Pricing model selector | `m3.ButtonGroup` (`bgrp_pricing`, connected, single) | `duration` (bookable time) / `unit` (delivered work) — the choice drives the rest of the form | — | mobile | `services.pricing_model` |
 | Price field | `m3.TextBox` (`txt_price`, type `number`, outlined) | The price excluding tax, in whole minor units of the system currency (schema Rules) | `outlined-input` | — | `services.price` |
 | Duration field | `m3.TextBox` (`txt_duration`, type `number`, outlined) | Minutes; shown for `duration` services | `outlined-input` | — | `services.duration` |
-| Hourly rate field | `m3.TextBox` (`txt_hourly_rate`, type `number`, outlined) | The default rate for time entries (F-14) | `outlined-input` | — | `services.hourly_rate` |
+| Hourly rate field | `m3.TextBox` (`txt_hourly_rate`, type `number`, outlined) | The default rate for time entries (CS-04) | `outlined-input` | — | `services.hourly_rate` |
 | Tax code selector | `m3.DropdownMenu` (`dd_tax_code`) | The Stripe tax code of the service; required | `outlined-select` | — | `services.tax_code` |
 | Delivery panel | `m3.Card` (`card_delivery`, outlined) | Providers, meeting types, travel, group, resources | `surface-card` | mobile | — |
 | Providers selector | `m3.DropdownMenu` (`dd_providers`) | The providers who deliver the service (`services.providers`, links → users) | `outlined-select` | — | `services.providers` |
@@ -51,7 +51,7 @@ updated: "2026-12-08"
 | Images | `m3.FileLoader` (`fu_images`, `multiple=True`) | The service's images (`services.images`) | — | — | `services.images` |
 | Video address field | `m3.TextBox` (`txt_video_url`) | Empty hides the video; type detected on save | `outlined-input` | — | `services.video` |
 | Active switch | `m3.Switch` (`sw_active`) | Only active services are public (`services.is_active`) | — | — | `services.active` |
-| AI helper trigger | `components.AIHelperComponent` (trigger) | The service description generator assist drafts the description (F-26) | — | — | `ai.open` |
+| AI helper trigger | `components.AIHelperComponent` (trigger) | The service description generator assist drafts the description (G-22) | — | — | `ai.open` |
 | Save button | `m3.Button` (`btn_save_service`, filled) | Saves the service | `primary-button` | — | `services.save` |
 | Cancel button | `m3.Button` (`btn_cancel_service`, text) | Returns without saving | `tertiary-button` | — | `editmode.bar.cancel` |
 | Help icon | `components.HelpTooltipComponent` (help entry `services.editor`) | The feature's tooltip and help video | — | — | `help.services.editor.tooltip` |

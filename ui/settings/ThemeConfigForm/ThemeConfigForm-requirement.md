@@ -2,7 +2,7 @@
 title: "ThemeConfigForm-requirement"
 status: draft
 doc-id: "mb-3d2f1a03"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # ThemeConfigForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `settings.ThemeConfigForm` |
-| Purpose | Settings → Theme: the public website's header style (ticket 33, F-06; DESIGN.md ThemeConfigForm) |
+| Purpose | Settings → Theme: the public website's header style (ticket 33, G-27; DESIGN.md ThemeConfigForm) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels (hosted in the Theme tab) |
 | Layout | `layouts.AdminLayout` (opened from the Theme tab) |
 | Route | None — opened from `settings.SettingsForm` |

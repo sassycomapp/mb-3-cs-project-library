@@ -2,7 +2,7 @@
 title: "PaletteSettingsForm-requirement"
 status: draft
 doc-id: "mb-262c60b2"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # PaletteSettingsForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `settings.SettingsForm.PaletteSettingsForm` |
-| Purpose | The Brand Palette tab: each of the eight palettes with its samples and target fit; choosing previews live across the screen; Save stores the choice (ticket 18, F-31; DESIGN.md Palette Selector Requirements) |
+| Purpose | The Brand Palette tab: each of the eight palettes with its samples and target fit; choosing previews live across the screen; Save stores the choice (ticket 18, G-10; DESIGN.md Palette Selector Requirements) |
 | Screen type and width | Settings panel inside `settings.SettingsForm` (1000 px) |
 | Layout | Hosted by `settings.SettingsForm`; a local component used only in this tab (custom-component-requirements-matrix, PaletteSettingsForm) |
 | Route | None — a local tab of the hub |

@@ -2,7 +2,7 @@
 title: "BlogListTiledTemplate-requirement"
 status: draft
 doc-id: "mb-83f5d668"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # BlogListTiledTemplate — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `blog.BlogListForm.BlogListTiledTemplate` |
-| Purpose | The tiled grid blog listing: multi-column grid on desktop, card-based (ticket 36, F-21; DESIGN.md Blog List Views) |
+| Purpose | The tiled grid blog listing: multi-column grid on desktop, card-based (ticket 36, G-30; DESIGN.md Blog List Views) |
 | Screen type and width | Public page — 900 px (a view of the blog listing) |
 | Layout | Hosted by `blog.BlogListForm` |
 | Route | None — a local template |

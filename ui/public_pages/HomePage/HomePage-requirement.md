@@ -2,7 +2,7 @@
 title: "HomePage-requirement"
 status: draft
 doc-id: "mb-843f7b1b"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # HomePage — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `public_pages.HomePage` |
-| Purpose | The public home page: the four template variants loaded by `business_profile.homepage_template`, the shared section inventory, the footer and the cookie banner (tickets 33 and 34, F-06, F-07) |
+| Purpose | The public home page: the four template variants loaded by `business_profile.homepage_template`, the shared section inventory, the footer and the cookie banner (tickets 33 and 34, G-27, CS-05) |
 | Screen type and width | Public page — 900 px, full width: content sections |
 | Layout | `layouts.PublicLayout` |
 | Route | `/` — Anvil Routing (`@router.route`); `Route.meta` sets the title, description and Open Graph tags |
@@ -24,7 +24,7 @@ updated: "2026-11-25"
 | Template host | Anvil `ColumnPanel` (`col_template`) | The local template chosen by `business_profile.homepage_template` (Classic, Services, Booking, Minimalist) | — | mobile | — |
 | Hero | `components.ParallaxComponent` | The shared section inventory's hero (DESIGN.md Shared Section Inventory 1) | — | mobile | — |
 | Services showcase | `m3.Carousel` (`car_services`, layout `hero`) + the service card grid | The theme's Carousel in the hero layout plus the service card grid (DESIGN.md Shared Section Inventory 2); the carousel advances on a Timer calling `next()`, with a pause/play `m3.IconButton`; rotation stops for good when the visitor moves it, and does not start under reduced motion | `surface-card` | mobile | — |
-| Carousel timer | Anvil `Timer` (`tmr_carousel`, 6 s) | Advances the carousel every 6 seconds (architecture reference F-09) | — | — | — |
+| Carousel timer | Anvil `Timer` (`tmr_carousel`, 6 s) | Advances the carousel every 6 seconds (architecture reference G-29) | — | — | — |
 | Pause button | `m3.IconButton` (`ibtn_carousel_pause`, icon `mi:pause`) | The pause/play control | `icon-button` | — | `public.carousel.pause` |
 | Intro section | `m3.Heading` + `m3.Text` | Short text section with heading and body (Shared Section Inventory 3) | `headline-small`, `body-large` | mobile | — |
 | Video story | `components.VideoDisplayComponent` | Bound to `business_profile.home_video_url`; hidden when no URL is configured (Shared Section Inventory 4) | — | mobile | — |
@@ -33,7 +33,7 @@ updated: "2026-11-25"
 | CTA band | `m3.Card` (`card_cta`, elevated) with `m3.Heading`, `m3.Text`, `m3.Button` | Headline, explanatory text, primary button, optional secondary action (Shared Section Inventory 7) | `elevated-card` | mobile | `public.cta.button` |
 | Footer | `components.FooterComponent` | The shared footer across all public pages (Shared Section Inventory 8) | — | — | — |
 | Edit mode host | `components.EditModeComponent` | Placed once on the page; visible only to a signed-in Owner or Manager (ticket 11) | — | — | `editmode.button` |
-| Section visibility | component `visible` in code | Optional sections render only when configured: video (an address is set), services carousel (active services exist) (architecture reference F-07) | — | — | — |
+| Section visibility | component `visible` in code | Optional sections render only when configured: video (an address is set), services carousel (active services exist) (architecture reference CS-05) | — | — | — |
 
 ## 3. Data
 

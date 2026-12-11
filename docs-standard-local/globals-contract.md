@@ -1,7 +1,7 @@
 ---
 title: "globals-contract"
 doc-id: "mb-0542088e"
-updated: "2026-11-10"
+updated: "2026-12-11"
 ---
 # Mybizz CS — globals.py Contract
 
@@ -20,7 +20,7 @@ This document defines every shared state variable in `client_code/shared/globals
 
 **Rules:**
 - Every form reads a variable with `getattr(globals, 'var_name', None)` and handles `None`. A variable is never assumed to be set.
-- `globals.py` holds selections and cached display data only. It never holds credentials, tokens, prices used for payment, or anything the server must trust: the server re-reads every record and re-checks every rule from its own data (F-01, F-30).
+- `globals.py` holds selections and cached display data only. It never holds credentials, tokens, prices used for payment, or anything the server must trust: the server re-reads every record and re-checks every rule from its own data (G-01, G-09).
 - Every value is cleared on sign-out.
 - Data passed between the steps of one form (onboarding, the Sidesheet flows) stays in that form's `self.item`; `globals.py` is used only when the state crosses forms.
 

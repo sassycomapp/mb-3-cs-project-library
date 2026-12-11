@@ -2,7 +2,7 @@
 title: "TeamInboxForm-requirement"
 status: draft
 doc-id: "mb-25fbf588"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # TeamInboxForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `inbox.TeamInboxForm` |
-| Purpose | The Team Inbox: addresses and folders, message list, conversation — three panes on desktop, one pane at a time with a back button on a phone (ticket 29, F-18; DESIGN.md Team Inbox Design; spec-team-inbox section 6) |
+| Purpose | The Team Inbox: addresses and folders, message list, conversation — three panes on desktop, one pane at a time with a back button on a phone (ticket 29, G-18; DESIGN.md Team Inbox Design; spec-team-inbox section 6) |
 | Screen type and width | List — 1200 px, three panes (the Team Inbox's own pattern per DESIGN.md) |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation |

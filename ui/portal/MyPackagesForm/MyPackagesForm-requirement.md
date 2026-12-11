@@ -2,7 +2,7 @@
 title: "MyPackagesForm-requirement"
 status: draft
 doc-id: "mb-1fb0527a"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # MyPackagesForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `portal.MyPackagesForm` |
-| Purpose | The customer's packages: balance and expiry (ticket 39, F-24; UF-29 step 4) |
+| Purpose | The customer's packages: balance and expiry (ticket 39, G-25; UF-29 step 4) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.CustomerLayout` |
 | Route | None — opened by the portal routing |

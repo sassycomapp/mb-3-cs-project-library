@@ -2,7 +2,7 @@
 title: "PublicLayout-requirement"
 status: draft
 doc-id: "mb-b20b4518"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # PublicLayout — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `layouts.PublicLayout` |
-| Purpose | The public website's shell: the header with the site menu, the FooterComponent slot, and the cookie banner's home on every public page (ticket 01, F-06) |
+| Purpose | The public website's shell: the header with the site menu, the FooterComponent slot, and the cookie banner's home on every public page (ticket 01, G-27) |
 | Screen type and width | Layout (shell) built on the theme's `m3.Layouts.NavigationDrawerLayout`; it hosts every public page, each of which is a Public page at 900 px (spec-ui-standards section 7) |
 | Layout | `m3.Layouts.NavigationDrawerLayout` with the navigation drawer closed on desktop (the header links navigate) and the drawer available on a phone |
 | Route | None — the routed public pages (`@router.route` of Anvil's Routing dependency) name PublicLayout as their layout |

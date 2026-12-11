@@ -2,7 +2,7 @@
 title: "HomePageBookingTemplate-requirement"
 status: draft
 doc-id: "mb-7d1d6360"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # HomePageBookingTemplate — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `public_pages.HomePage.HomePageBookingTemplate` |
-| Purpose | The Booking-focused homepage variant: Hero (strong booking CTA) → CTA band → Trust strip → Services showcase → Testimonials → Video (optional) → Intro (short reinforcing) → Footer (ticket 34, F-07; DESIGN.md Template Differentiation Matrix) |
+| Purpose | The Booking-focused homepage variant: Hero (strong booking CTA) → CTA band → Trust strip → Services showcase → Testimonials → Video (optional) → Intro (short reinforcing) → Footer (ticket 34, CS-05; DESIGN.md Template Differentiation Matrix) |
 | Screen type and width | Public page — 900 px (a section order of the home page) |
 | Layout | Hosted by `public_pages.HomePage` |
 | Route | None — a local template of the home page |

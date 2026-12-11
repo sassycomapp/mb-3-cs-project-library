@@ -1,15 +1,15 @@
 ---
-title: "40 — F-22 Clause Builder (the feature)"
+title: "40 — G-26 Clause Builder (the feature)"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-d97d7179"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-22 Clause Builder (UF-28; ADR `legal-policy-responsibility-acknowledgement-and-clause-builder-architecture`; SR-38; FR-22). One legal-documents system covers the Cookie Policy, the Privacy Policy and the Terms and Conditions (decision D8).
+**Feature:** G-26 Clause Builder (UF-28; ADR `legal-policy-responsibility-acknowledgement-and-clause-builder-architecture`; SR-38; FR-22). One legal-documents system covers the Cookie Policy, the Privacy Policy and the Terms and Conditions (decision D8).
 **Depends on:** 12 (ClauseBuilder component), 18 (the Legal Pages tab host).
 
 ### Forms

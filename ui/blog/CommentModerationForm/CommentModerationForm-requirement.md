@@ -2,7 +2,7 @@
 title: "CommentModerationForm-requirement"
 status: draft
 doc-id: "mb-bf245afb"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # CommentModerationForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `blog.CommentModerationForm` |
-| Purpose | Blog → Comments: approve, mark as spam or delete (ticket 36, F-21; UF-16) |
+| Purpose | Blog → Comments: approve, mark as spam or delete (ticket 36, G-30; UF-16) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation |

@@ -2,7 +2,7 @@
 title: "LandingPageEditorForm-requirement"
 status: draft
 doc-id: "mb-01dd1311"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # LandingPageEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `landing_pages.LandingPageEditorForm` |
-| Purpose | Create and configure a landing page: template, basic settings, content editing on the page itself, preview, publish (ticket 30, F-08; UF-18) |
+| Purpose | Create and configure a landing page: template, basic settings, content editing on the page itself, preview, publish (ticket 30, G-28; UF-18) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `landing_pages.LandingPageListForm` |
@@ -25,7 +25,7 @@ updated: "2026-11-25"
 | Title field | `m3.TextBox` (`txt_landing_title`, outlined) | The page's title | `outlined-input` | — | `landing.page_title` |
 | Address field | `m3.TextBox` (`txt_landing_slug`, outlined) | Generated, unique (UF-18 step 2) | `outlined-input` | — | `landing.slug` |
 | Status selector | `m3.DropdownMenu` (`dd_landing_status`) | Draft or published | `outlined-select` | — | `landing.status` |
-| Content note | `m3.Text` (`text_landing_content_note`) | The content is edited on the page itself in edit mode (UF-18 step 3; F-06) | `body-medium` | — | `landing.content_note` |
+| Content note | `m3.Text` (`text_landing_content_note`) | The content is edited on the page itself in edit mode (UF-18 step 3; G-27) | `body-medium` | — | `landing.content_note` |
 | Preview button | `m3.Button` (`btn_preview_landing`, outlined) | Preview on the blank layout — no header or footer (UF-18 step 4) | `secondary-button` | — | `landing.preview` |
 | Publish button | `m3.Button` (`btn_publish_landing`, filled) | Publish → validated, saved, the shareable address shown (UF-18 step 5) | `primary-button` | — | `landing.publish` |
 | Share address display | `m3.TextBox` (`txt_landing_url`, outlined, read-only) | The shareable address, with a copy button | `outlined-input` | — | `landing.url` |

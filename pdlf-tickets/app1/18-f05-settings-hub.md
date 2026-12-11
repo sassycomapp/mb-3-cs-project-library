@@ -1,10 +1,10 @@
 ---
-title: "18 — F-05 Settings Hub"
+title: "18 — G-04 Settings Hub"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-7a5cc03f"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 
 ## Financial realignment (2026-12-08)
@@ -17,13 +17,13 @@ Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where 
 
 ## Description
 
-**Feature:** F-05 Settings Hub (DESIGN.md SettingsForm — 15 tabs, RBAC visibility; scaffold-spec settings package; SR-11; FR-05). Configuration, never code, in a client instance (common aspect 3; design doc §23.3).
+**Feature:** G-04 Settings Hub (DESIGN.md SettingsForm — 15 tabs, RBAC visibility; scaffold-spec settings package; SR-11; FR-05). Configuration, never code, in a client instance (common aspect 3; design doc §23.3).
 **Depends on:** 16 (auth and roles), 03 (foundation).
 
 ### Forms
 
 - `settings.SettingsForm` — the 15-tab hub, tabs shown by role per the access matrix `settings_tabs`
-- Local tabs (in SettingsForm's folder): `PaletteSettingsForm` (Brand Palette, F-31), `BusinessProfileTab` (incl. app language), `CurrencyTab` (Storefront Currency, completed at ticket 22), `InvoicingTab` (payment terms, numbering, quote validity), `FeatureSwitchesTab`, `DataTab` (placeholder — completed at ticket 46), `PlanBillingTab` (placeholder — completed at ticket 48)
+- Local tabs (in SettingsForm's folder): `PaletteSettingsForm` (Brand Palette, G-10), `BusinessProfileTab` (incl. app language), `CurrencyTab` (Storefront Currency, completed at ticket 22), `InvoicingTab` (payment terms, numbering, quote validity), `FeatureSwitchesTab`, `DataTab` (placeholder — completed at ticket 46), `PlanBillingTab` (placeholder — completed at ticket 48)
 - `settings.UserManagementForm` — Users and Permissions: invite, role change, deactivate/reactivate (UF-03)
 - `settings.ThemeConfigForm`, `settings.EmailSettingsForm`, `settings.DomainSettingsForm`, `settings.PaymentGatewayForm`, `settings.PolicyEditorForm` are built with their features (tickets 33, 29, 29, 23, 40); this ticket creates the tab hosts that open them
 

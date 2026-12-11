@@ -2,7 +2,7 @@
 title: "ContactImportForm-requirement"
 status: draft
 doc-id: "mb-2e696513"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # ContactImportForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `crm.ContactImportForm` |
-| Purpose | CSV import with column mapping — the same mapping as onboarding step 9 (ticket 20, F-17, F-03; SR-08a) |
+| Purpose | CSV import with column mapping — the same mapping as onboarding step 9 (ticket 20, G-16, G-03; SR-08a) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `crm.ContactListForm` |

@@ -2,7 +2,7 @@
 title: "ServiceCategoriesForm-requirement"
 status: draft
 doc-id: "mb-98dfefd2"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # ServiceCategoriesForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `services.ServiceCategoriesForm` |
-| Purpose | Manage the service categories the catalogue and the public Services page group by (ticket 21, F-10) |
+| Purpose | Manage the service categories the catalogue and the public Services page group by (ticket 21, CS-01) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `services.ServicesForm` |

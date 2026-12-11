@@ -1,10 +1,10 @@
 ---
-title: "26 — F-12 Orders for delivered work"
+title: "26 — CS-02 Orders for delivered work"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-49cadba9"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 
 ## Financial realignment (2026-12-08)
@@ -16,7 +16,7 @@ Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where 
 
 ## Description
 
-**Feature:** F-12 Orders for delivered work (UF-09, UF-12; SR-23; FR-12). Trade feature.
+**Feature:** CS-02 Orders for delivered work (UF-09, UF-12; SR-23; FR-12). Trade feature.
 **Depends on:** 21 (services), 23 (payments), 20 (contacts).
 
 ### Forms

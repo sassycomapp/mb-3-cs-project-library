@@ -2,7 +2,7 @@
 title: "ServiceDetailPage-requirement"
 status: draft
 doc-id: "mb-8a47cd59"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # ServiceDetailPage — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `public_pages.ServiceDetailPage` |
-| Purpose | A service's public page: everything a visitor needs before booking or ordering (ticket 33, F-06, F-10) |
+| Purpose | A service's public page: everything a visitor needs before booking or ordering (ticket 33, G-27, CS-01) |
 | Screen type and width | Public page — 900 px, full width: content sections |
 | Layout | `layouts.PublicLayout` |
 | Route | `/services/{slug}` — Anvil Routing; `Route.meta` sets the share tags |

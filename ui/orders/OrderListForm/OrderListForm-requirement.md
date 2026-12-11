@@ -2,7 +2,7 @@
 title: "OrderListForm-requirement"
 status: draft
 doc-id: "mb-06a82d7a"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # OrderListForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `orders.OrderListForm` |
-| Purpose | The admin order list with its statuses (ticket 26, F-12; UF-12) |
+| Purpose | The admin order list with its statuses (ticket 26, CS-02; UF-12) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Sales & Operations → Orders) |

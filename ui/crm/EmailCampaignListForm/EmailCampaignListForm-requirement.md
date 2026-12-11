@@ -2,7 +2,7 @@
 title: "EmailCampaignListForm-requirement"
 status: draft
 doc-id: "mb-7df82c78"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # EmailCampaignListForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `crm.EmailCampaignListForm` |
-| Purpose | The campaigns dashboard: active campaigns with enrolled count and performance; entry to the campaign editor and the broadcast editor (ticket 29, F-18; UF-23; added to ticket 29 by David's Step 22 decision) |
+| Purpose | The campaigns dashboard: active campaigns with enrolled count and performance; entry to the campaign editor and the broadcast editor (ticket 29, G-18; UF-23; added to ticket 29 by David's Step 22 decision) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Customers & Marketing → Campaigns) |

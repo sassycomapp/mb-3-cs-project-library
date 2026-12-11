@@ -1,15 +1,15 @@
 ---
-title: "16 — F-01 Accounts, roles and access"
+title: "16 — G-01 Accounts, roles and access"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-dce32bf3"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-01 Accounts, roles and access (order 2 — auth). Requirements: concept §7; architecture reference §12 F-01; UF-03, UF-38; `spec-security`, `spec-security-architecture`; SR-01–SR-05; FR-01.
+**Feature:** G-01 Accounts, roles and access (order 2 — auth). Requirements: concept §7; architecture reference §12 G-01; UF-03, UF-38; `spec-security`, `spec-security-architecture`; SR-01–SR-05; FR-01.
 **Depends on:** 01 (layouts), 02 (shared client), 03 (rbac).
 
 ### Forms

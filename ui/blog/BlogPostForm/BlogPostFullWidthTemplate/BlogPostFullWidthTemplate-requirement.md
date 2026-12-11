@@ -2,7 +2,7 @@
 title: "BlogPostFullWidthTemplate-requirement"
 status: draft
 doc-id: "mb-44f48ad5"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # BlogPostFullWidthTemplate — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `blog.BlogPostForm.BlogPostFullWidthTemplate` |
-| Purpose | The full-width immersive blog post: full-width visual treatment, pullquotes and generous line height (ticket 36, F-21; DESIGN.md Blog Post Templates) |
+| Purpose | The full-width immersive blog post: full-width visual treatment, pullquotes and generous line height (ticket 36, G-30; DESIGN.md Blog Post Templates) |
 | Screen type and width | Public page — 900 px (a template of the blog post) |
 | Layout | Hosted by `blog.BlogPostForm` |
 | Route | None — a local template |

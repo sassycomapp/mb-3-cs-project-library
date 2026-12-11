@@ -1,15 +1,15 @@
 ---
-title: "52 — F-33 Hosting"
+title: "52 — G-11 Hosting"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-a136aefd"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-33 Hosting (architecture reference §4, §12 F-33; common aspects 2 and 10; BRD AC-5, AC-6, AC-7, AC-8, AC-12; ADR `tiers-model`; FR-33; SR-52). The last ticket: it proves the application fits the client instance's limits.
+**Feature:** G-11 Hosting (architecture reference §4, §12 G-11; common aspects 2 and 10; BRD AC-5, AC-6, AC-7, AC-8, AC-12; ADR `tiers-model`; FR-33; SR-52). The last ticket: it proves the application fits the client instance's limits.
 **Depends on:** 47 (the usage report and heartbeat carry the figures).
 
 ### Forms

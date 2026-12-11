@@ -2,7 +2,7 @@
 title: "PlanBillingTab-requirement"
 status: draft
 doc-id: "mb-736c419c"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # PlanBillingTab — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `settings.SettingsForm.PlanBillingTab` |
-| Purpose | The Settings → Plan and billing tab: the plan and next renewal, the mock-up invoice, and the referral kit on the annual plan (tickets 18 and 48, F-37; UF-45, UF-46) |
+| Purpose | The Settings → Plan and billing tab: the plan and next renewal, the mock-up invoice, and the referral kit on the annual plan (tickets 18 and 48, G-13; UF-45, UF-46) |
 | Screen type and width | Settings panel inside `settings.SettingsForm` (1000 px) |
 | Layout | Hosted by `settings.SettingsForm` |
 | Route | None — a local tab of the hub |
@@ -34,11 +34,11 @@ updated: "2026-11-25"
 | Monthly-plan offer | `m3.Card` (`card_annual_offer`, outlined) | On the monthly plan, the annual plan's offer and how to move to it through Paddle's customer portal (UF-45 step 4) | `surface-card` | mobile | — |
 | Referral kit section | Anvil `ColumnPanel` (`col_referral_kit`) | The referral kit, annual plan only (UF-46) | — | mobile | — |
 | Referral link row | `m3.TextBox` (`txt_referral_link`, outlined, read-only) + `m3.IconButton` (`ibtn_copy_referral`, icon `mi:content_copy`) | The client's referral link with a copy button (`plan_summary.referral_link`; empty on the monthly plan) | `outlined-input` | — | `plan.kit.link`, `plan.kit.copy` |
-| Social post buttons | `m3.Button` (`btn_kit_linkedin`, `btn_kit_facebook`, `btn_kit_x`, `btn_kit_whatsapp`, outlined) | The ready-made posts; each copies the post and opens the platform's share window as the blog's Share panel does (F-21) | `secondary-button` | — | `plan.kit.share.<platform>` |
+| Social post buttons | `m3.Button` (`btn_kit_linkedin`, `btn_kit_facebook`, `btn_kit_x`, `btn_kit_whatsapp`, outlined) | The ready-made posts; each copies the post and opens the platform's share window as the blog's Share panel does (G-30) | `secondary-button` | — | `plan.kit.share.<platform>` |
 | Email banner switch | `m3.Switch` (`sw_referral_banner`) | Adds the email banner to campaign emails, sequences and broadcasts (`business_profile.referral_banner_in_emails`) | — | — | `plan.kit.banner` |
 | Website badge switch | `m3.Switch` (`sw_referral_badge`) | Shows the badge in the public website's footer (`business_profile.referral_badge_on`) | — | — | `plan.kit.badge` |
 | Pop-up switch | `m3.Switch` (`sw_referral_popup`) | Shows the pop-up once per visit on the public website (`business_profile.referral_popup_on`) | — | — | `plan.kit.popup` |
-| Kit hint | `m3.Text` (`text_kit_hint`) | Every kit item carries the referral link and the line that the client gains a discount when someone joins (F-37) | `body-small` | — | `plan.kit.hint` |
+| Kit hint | `m3.Text` (`text_kit_hint`) | Every kit item carries the referral link and the line that the client gains a discount when someone joins (G-13) | `body-small` | — | `plan.kit.hint` |
 | Help icon | `components.HelpTooltipComponent` (help entry `settings.plan`) | The tab's tooltip and help video | — | — | `help.settings.plan.tooltip` |
 
 ## 3. Data

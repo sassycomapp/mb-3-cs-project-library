@@ -1,7 +1,7 @@
 ---
 title: "SettlementEntryForm-requirement"
 status: draft
-updated: "2026-12-08"
+updated: "2026-12-11"
 doc-id: "mb-14b35e43"
 ---
 # SettlementEntryForm — Screen Requirement
@@ -11,7 +11,7 @@ doc-id: "mb-14b35e43"
 | Item | Value |
 |---|---|
 | Module path | `invoices.SettlementEntryForm` |
-| Purpose | Record money received outside Stripe (bank transfer, cheque, cash), or complete a Stripe payment that is awaiting conversion, with the amount actually received in the system currency (F-15, F-16) |
+| Purpose | Record money received outside Stripe (bank transfer, cash), or complete a Stripe payment that is awaiting conversion, with the amount actually received in the system currency (G-32, G-34) |
 | Screen type and width | Dialog content — opened over the invoice or payment list |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `invoices.InvoiceViewerForm` or `invoices.PaymentListForm` |
@@ -21,9 +21,9 @@ doc-id: "mb-14b35e43"
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
 | Heading | `m3.Heading` (`hdg_settlement`) | "Record settlement" | `headline-small` | — | — |
-| Method selector | `m3.DropdownMenu` (`dd_settle_method`, hidden for awaiting conversion) | Bank transfer, cheque, cash | `outlined-select` | — | `invoices.payment_method` |
+| Method selector | `m3.DropdownMenu` (`dd_settle_method`, hidden for awaiting conversion) | Bank transfer, cash | `outlined-select` | — | `invoices.payment_method` |
 | Settlement date | `m3.DatePicker` (`dp_settle_date`, outlined) | When the money arrived | `outlined-date` | — | `settlement.date` |
-| Reference field | `m3.TextBox` (`txt_settle_reference`, outlined) | Bank or cheque reference | `outlined-input` | — | `settlement.reference` |
+| Reference field | `m3.TextBox` (`txt_settle_reference`, outlined) | Bank reference | `outlined-input` | — | `settlement.reference` |
 | Amount paid field | `m3.TextBox` (`txt_settle_amount`, type `number`, outlined) | In the invoice currency | `outlined-input` | — | `invoices.payment_amount` |
 | Amount received field | `m3.TextBox` (`txt_settle_system_amount`, type `number`, outlined) | In the system currency, as on the bank statement | `outlined-input` | — | `settlement.system_amount` |
 | Save button | `m3.Button` (`btn_settle_save`, filled) | Records the settlement | `primary-button` | — | `settlement.save` |
@@ -76,7 +76,7 @@ Per the access matrix.
 
 | Process | Help video |
 |---|---|
-| Recording a bank transfer or cheque | `master_template` help entry `invoices.settlement` — played in the app language |
+| Recording a bank transfer or cash | `master_template` help entry `invoices.settlement` — played in the app language |
 
 ## 9. User Flows
 

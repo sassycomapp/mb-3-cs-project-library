@@ -2,7 +2,7 @@
 title: "DataTab-requirement"
 status: draft
 doc-id: "mb-3ce19390"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # DataTab — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `settings.SettingsForm.DataTab` |
-| Purpose | The Settings → Data tab: history view from the client's R2 bucket, export all data as CSV, Clear sample data (tickets 18 and 46, F-29; UF-33) |
+| Purpose | The Settings → Data tab: history view from the client's R2 bucket, export all data as CSV, Clear sample data (tickets 18 and 46, G-08; UF-33) |
 | Screen type and width | Settings panel inside `settings.SettingsForm` (1000 px) |
 | Layout | Hosted by `settings.SettingsForm` |
 | Route | None — a local tab of the hub |

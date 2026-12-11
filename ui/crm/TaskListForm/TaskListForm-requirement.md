@@ -2,7 +2,7 @@
 title: "TaskListForm-requirement"
 status: draft
 doc-id: "mb-cc11bf5b"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # TaskListForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `crm.TaskListForm` |
-| Purpose | Tasks by due date, filtered by owner and status; complete with a timestamp (ticket 32, F-20; UF-26) |
+| Purpose | Tasks by due date, filtered by owner and status; complete with a timestamp (ticket 32, G-21; UF-26) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Customers & Marketing → Tasks) |

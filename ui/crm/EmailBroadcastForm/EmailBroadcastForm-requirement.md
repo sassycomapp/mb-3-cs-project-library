@@ -2,7 +2,7 @@
 title: "EmailBroadcastForm-requirement"
 status: draft
 doc-id: "mb-72c198f6"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # EmailBroadcastForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `crm.EmailBroadcastForm` |
-| Purpose | The broadcast editor: recipients, sender, the email editor or a template, preview, test, send or schedule, and the results (ticket 29, F-18; UF-24) |
+| Purpose | The broadcast editor: recipients, sender, the email editor or a template, preview, test, send or schedule, and the results (ticket 29, G-18; UF-24) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `crm.EmailCampaignListForm` |

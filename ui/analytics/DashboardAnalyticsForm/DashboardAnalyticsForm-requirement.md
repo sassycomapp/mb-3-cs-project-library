@@ -2,7 +2,7 @@
 title: "DashboardAnalyticsForm-requirement"
 status: draft
 doc-id: "mb-7118c47e"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # DashboardAnalyticsForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `analytics.DashboardAnalyticsForm` |
-| Purpose | Revenue by service and by provider (ticket 25, F-04; UF-25's detailed reports) |
+| Purpose | Revenue by service and by provider (ticket 25, G-05; UF-25's detailed reports) |
 | Screen type and width | Dashboard — 1200 px, full width: metric cards |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Finance & Reports → Analytics) |

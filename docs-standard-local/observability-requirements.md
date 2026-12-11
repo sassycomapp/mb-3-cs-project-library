@@ -1,7 +1,7 @@
 ---
 title: "observability-requirements"
 doc-id: "mb-4a65dade"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 # Mybizz CS — Observability Requirements
 
@@ -41,7 +41,7 @@ logger.info("payment_recorded", extra={"function": "record_payment", "invoice_id
 - Function entry and exit at DEBUG, with argument names and row ids only, never values.
 - Every call to an outside service (gateway, Amazon SES, R2, App 5) at INFO, with its duration.
 - Every caught and re-raised exception at ERROR, and written to `error_log`.
-- Never logged: credentials, keys, tokens, card data, passwords, TOTP codes, the content of Vault entries, the content of emails, or customer personal data beyond row ids (UK GDPR, the client's own privacy law, F-30).
+- Never logged: credentials, keys, tokens, card data, passwords, TOTP codes, the content of Vault entries, the content of emails, or customer personal data beyond row ids (UK GDPR, the client's own privacy law, G-09).
 
 ### Log levels
 
@@ -86,7 +86,7 @@ Dashboards and reports read summary tables, never compute on page load ([[[defau
 
 | Condition | Alert |
 |---|---|
-| Every Vault access | Email to the Owner (F-02) |
+| Every Vault access | Email to the Owner (G-02) |
 | 5 failed Vault codes | Vault locked for 15 minutes; email to the Owner |
 | An integration call (Amazon SES, R2) still failing after its retries | Email to the Owner and a notice on the Dashboard |
 | A DNS record of the client's domain no longer live | Notice on the Dashboard and in Settings → Domain |
@@ -101,7 +101,7 @@ App 5 shows every client instance on one dashboard: last heartbeat, release vers
 - An instance's error count in one hour above its threshold.
 - A background task failing on three consecutive runs.
 - Payment failures above 10% of payment attempts in one day.
-- A support ticket of type problem that stops a client's business, unacknowledged after 4 business hours (F-32).
+- A support ticket of type problem that stops a client's business, unacknowledged after 4 business hours (G-07).
 - A client's SES tenant paused by its reputation policy: App 5 notifies the client and Mybizz.
 - Either CloudWatch alarm on Mybizz's SES account: bounce rate above 4% or complaint rate above 0.08%.
 - A client reaching any hard limit of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md).
@@ -111,13 +111,13 @@ App 5 shows every client instance on one dashboard: last heartbeat, release vers
 
 **Warning — watch:**
 - An instance's release version differs from `master_template`'s current release.
-- A container resized to 2 GiB, or the database service resized at 60 clients ([[[default:adr-global/adr-automatic-resizing]]](C:/dev/project-library-global/adr-global/adr-automatic-resizing.md)) (F-33).
+- A container resized to 2 GiB, or the database service resized at 60 clients ([[[default:adr-global/adr-automatic-resizing]]](C:/dev/project-library-global/adr-global/adr-automatic-resizing.md)) (G-11).
 - A client reaching any warning level of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md).
 - A client domain's registration expiring within 30 days.
-- A demo app's nightly reset failed (F-36).
+- A demo app's nightly reset failed (G-14).
 - A background task running longer than twice its usual time.
 
-**At-risk (F-34):** no team-member sign-in for 14 days; no bookings for 30 days; a support ticket unanswered for 3 days.
+**At-risk (G-12):** no team-member sign-in for 14 days; no bookings for 30 days; a support ticket unanswered for 3 days.
 
 ---
 
@@ -136,7 +136,7 @@ App 5 shows every client instance on one dashboard: last heartbeat, release vers
 
 | Record | Kept in the instance | Then |
 |---|---|---|
-| `activity_log` (audit) | 30 days | Moved to the client's R2 bucket nightly; kept there for the life of the client (F-29) |
+| `activity_log` (audit) | 30 days | Moved to the client's R2 bucket nightly; kept there for the life of the client (G-08) |
 | `health_log` | 30 days | Deleted |
 | `error_log` | 90 days | Deleted |
 | `webhook_log` rows | 90 days | Deleted; the payloads stay in R2 |

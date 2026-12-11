@@ -2,7 +2,7 @@
 title: "MyInvoicesForm-requirement"
 status: draft
 doc-id: "mb-f32a7882"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # MyInvoicesForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `portal.MyInvoicesForm` |
-| Purpose | The customer's invoices: view, download PDF, see credit notes, pay online (ticket 39, F-24; UF-29 step 6) |
+| Purpose | The customer's invoices: view, download PDF, see credit notes, pay online (ticket 39, G-25; UF-29 step 6) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.CustomerLayout` |
 | Route | None — opened by the portal routing |

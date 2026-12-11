@@ -2,7 +2,7 @@
 title: "BookingFlowForm-requirement"
 status: draft
 doc-id: "mb-827fa3ed"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # BookingFlowForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `bookings.BookingFlowForm` |
-| Purpose | The customer booking flow, steps 1–7, three server round trips maximum ending in one `confirm_booking` (ticket 24, F-11; DESIGN.md 7-Step Booking Flow; adr-form-architecture-and-state) |
+| Purpose | The customer booking flow, steps 1–7, three server round trips maximum ending in one `confirm_booking` (ticket 24, G-31; DESIGN.md 7-Step Booking Flow; adr-form-architecture-and-state) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels (the flow's step panels) |
 | Layout | `layouts.PublicLayout` (entered from `/services`; the flow is reachable by every role, SignedOut included) |
 | Route | Opened from the public service pages; the source (blog, landing page, social, direct) is carried through (UF-20 funnel) |

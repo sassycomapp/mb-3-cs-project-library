@@ -2,7 +2,7 @@
 title: "DealBoardForm-requirement"
 status: draft
 doc-id: "mb-1242df0c"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # DealBoardForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `sales.DealBoardForm` |
-| Purpose | The sales pipeline: one column per stage, each with its count and total value; deal cards; a list view with the same filters behind a view toggle (ticket 38, F-35; DESIGN.md Sales Design) |
+| Purpose | The sales pipeline: one column per stage, each with its count and total value; deal cards; a list view with the same filters behind a view toggle (ticket 38, G-17; DESIGN.md Sales Design) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Sales & Operations → Deals) |

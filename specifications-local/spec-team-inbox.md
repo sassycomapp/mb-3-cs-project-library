@@ -1,7 +1,7 @@
 ---
 title: "spec-team-inbox"
 doc-id: "mb-17a38acb"
-updated: "2026-11-12"
+updated: "2026-12-11"
 ---
 # Mybizz CS — Team Inbox and Email Specification
 
@@ -101,7 +101,7 @@ SES reports every bounce, complaint, delivery, open and click to the instance's 
 
 ## 8. Campaigns
 
-Campaigns, broadcasts and sequences (F-18) are written in the email editor and sent through SES like every other email:
+Campaigns, broadcasts and sequences (G-18) are written in the email editor and sent through SES like every other email:
 
 - Each recipient receives the email individually, in batches that stay within the SES sending rate.
 - Every marketing email carries an unsubscribe link and the `List-Unsubscribe` and `List-Unsubscribe-Post` headers, so mail providers show a one-click unsubscribe; the link and the one-click request are handled by the endpoint `/_/api/email/unsubscribe`.
@@ -154,4 +154,4 @@ App 5 holds the SES account, creates each client's SES tenant, domain identity, 
 | `DESIGN.md` | TeamInboxForm and Settings → Email |
 | `user-flows.md` | Reading, replying, managing addresses, connecting the domain |
 | `spec-ai-implementation.md` | AI assist 6, email response suggestions |
-| `mb-3-cs-architecture-reference.md` | F-18 Email |
+| `mb-3-cs-architecture-reference.md` | G-18 Email |

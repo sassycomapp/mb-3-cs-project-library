@@ -1,10 +1,10 @@
 ---
-title: "51 — F-03 Registration, onboarding and setup"
+title: "51 — G-03 Registration, onboarding and setup"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-86b0678c"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 
 ## Financial realignment (2026-12-08)
@@ -17,8 +17,8 @@ Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where 
 
 ## Description
 
-**Feature:** F-03 Registration, onboarding and setup (UF-01, UF-02; architecture reference §5, §12 F-03; `spec-client-activation-runbook`; `spec-onboarding-implementation-plan` — the project's 10-step wizard governs; FR-03; SR-08, SR-08a, SR-08b, SR-09). Built last of the features because its ten steps use each of the parts before it.
-**Depends on:** 17 (Vault — the gateway step), 18 (Settings links), 19 (design system), 20 (contact import), 22 (F-16 currency step), 23 (payments step), 29 (email addresses and domain), 33 (public website), 40 (legal acknowledgement), 42 (help language), 43 (the AI helper's website text).
+**Feature:** G-03 Registration, onboarding and setup (UF-01, UF-02; architecture reference §5, §12 G-03; `spec-client-activation-runbook`; `spec-onboarding-implementation-plan` — the project's 10-step wizard governs; FR-03; SR-08, SR-08a, SR-08b, SR-09). Built last of the features because its ten steps use each of the parts before it.
+**Depends on:** 17 (Vault — the gateway step), 18 (Settings links), 19 (design system), 20 (contact import), 22 (G-34 currency step), 23 (payments step), 29 (email addresses and domain), 33 (public website), 40 (legal acknowledgement), 42 (help language), 43 (the AI helper's website text).
 
 ### Forms
 

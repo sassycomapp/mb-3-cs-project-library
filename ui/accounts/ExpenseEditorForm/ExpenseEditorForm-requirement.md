@@ -2,7 +2,7 @@
 title: "ExpenseEditorForm-requirement"
 status: draft
 doc-id: "mb-cfdcaff8"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # ExpenseEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `accounts.ExpenseEditorForm` |
-| Purpose | Record an expense: date, supplier, category, amount, tax included, payment method, notes, and the receipt area with Take Photo (on a phone) and Upload (ticket 45, F-28; UF-32; DESIGN.md Accounts Design) |
+| Purpose | Record an expense: date, supplier, category, amount, tax included, payment method, notes, and the receipt area with Take Photo (on a phone) and Upload (ticket 45, G-35; UF-32; DESIGN.md Accounts Design) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `accounts.ExpenseListForm` |

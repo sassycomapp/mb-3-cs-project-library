@@ -2,7 +2,7 @@
 title: "VslTemplate-requirement"
 status: draft
 doc-id: "mb-95796126"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # VslTemplate — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `landing_pages.LandingPage.VslTemplate` |
-| Purpose | The Video Sales Letter landing page template: the video up front, then the offer and the capture form (ticket 30, F-08; UF-18, UF-20) |
+| Purpose | The Video Sales Letter landing page template: the video up front, then the offer and the capture form (ticket 30, G-28; UF-18, UF-20) |
 | Screen type and width | Public page — 900 px (a section set of the landing page) |
 | Layout | Hosted by `landing_pages.LandingPage` |
 | Route | None — a local template of the landing page |
@@ -25,7 +25,7 @@ updated: "2026-11-25"
 | Body text | `m3.Text` (`text_vsl_body`) | The offer's text | `body-large` | — | — |
 | Capture form | `m3.Card` (`card_vsl_form`, elevated) | The capture fields from `lead_captures.form_fields`, below the video | `elevated-card` | mobile | — |
 | Submit button | `m3.Button` (`btn_vsl_submit`, filled) | The capture's primary action | `primary-button` | — | the capture's own label |
-| Privacy Policy link | `m3.Link` (`lnk_vsl_privacy`) | Beside the submit button (F-22) | `tertiary-button` | — | `consent.terms.link_privacy` |
+| Privacy Policy link | `m3.Link` (`lnk_vsl_privacy`) | Beside the submit button (G-26) | `tertiary-button` | — | `consent.terms.link_privacy` |
 
 ## 3. Data
 

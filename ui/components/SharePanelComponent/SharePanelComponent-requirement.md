@@ -2,7 +2,7 @@
 title: "SharePanelComponent-requirement"
 status: draft
 doc-id: "mb-c4dc0e27"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # SharePanelComponent — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `components.SharePanelComponent` |
-| Purpose | The share panel opened by Share on a published post: the post preview, one AI-written caption per platform (editable and regenerable), and the platform share buttons (ticket 13, F-21) |
+| Purpose | The share panel opened by Share on a published post: the post preview, one AI-written caption per platform (editable and regenerable), and the platform share buttons (ticket 13, G-30) |
 | Screen type and width | Custom component opened as a side sheet on desktop and full width on a phone (DESIGN.md Share Panel) |
 | Layout | A component form built from theme components; property: the blog post row |
 | Route | None — a component |

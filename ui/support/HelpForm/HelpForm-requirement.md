@@ -2,7 +2,7 @@
 title: "HelpForm-requirement"
 status: draft
 doc-id: "mb-fdfa8737"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # HelpForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `support.HelpForm` |
-| Purpose | Problem or feedback: subject, message, optional screenshot; the reference number shown on send; replies appear in the Help view with an email when Mybizz replies (ticket 49, F-32; UF-34) |
+| Purpose | Problem or feedback: subject, message, optional screenshot; the reference number shown on send; replies appear in the Help view with an email when Mybizz replies (ticket 49, G-07; UF-34) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` (the Help item in the admin navigation) |
 | Route | None — opened from the admin navigation |

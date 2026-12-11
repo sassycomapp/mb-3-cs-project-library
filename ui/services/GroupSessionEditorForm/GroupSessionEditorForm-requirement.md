@@ -2,7 +2,7 @@
 title: "GroupSessionEditorForm-requirement"
 status: draft
 doc-id: "mb-035a25d1"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # GroupSessionEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `services.GroupSessionEditorForm` |
-| Purpose | Sessions of a group service: date, time, provider, place limit, location or call link (ticket 21, F-11; UF-07 set-up) |
+| Purpose | Sessions of a group service: date, time, provider, place limit, location or call link (ticket 21, G-31; UF-07 set-up) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the group service's record |

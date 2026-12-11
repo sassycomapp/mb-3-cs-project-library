@@ -1,15 +1,15 @@
 ---
-title: "20 — F-17 CRM and contacts"
+title: "20 — G-16 CRM and contacts"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-3f94590b"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-17 CRM and contacts (UF-21, UF-22; ADRs `single-contacts-table`, `lead-capture-simultaneous-creation`; SR-32; FR-17). Client package `crm/`, server package `server_customers/` (ADR `crm-package-replaces-marketing`).
+**Feature:** G-16 CRM and contacts (UF-21, UF-22; ADRs `single-contacts-table`, `lead-capture-simultaneous-creation`; SR-32; FR-17). Client package `crm/`, server package `server_customers/` (ADR `crm-package-replaces-marketing`).
 **Depends on:** 16 (auth), 03 (foundation).
 
 ### Forms

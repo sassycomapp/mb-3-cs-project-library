@@ -2,7 +2,7 @@
 title: "BookingViewerForm-requirement"
 status: draft
 doc-id: "mb-3e8a74d3"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # BookingViewerForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `bookings.BookingViewerForm` |
-| Purpose | The booking's record with the status-appropriate actions: edit, reschedule, mark completed, mark no-show, cancel, view invoice (ticket 24, F-11; DESIGN.md Booking Status table) |
+| Purpose | The booking's record with the status-appropriate actions: edit, reschedule, mark completed, mark no-show, cancel, view invoice (ticket 24, G-31; DESIGN.md Booking Status table) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the calendar and `bookings.BookingListForm` |
@@ -25,7 +25,7 @@ updated: "2026-11-25"
 | Details panel | `m3.Card` (`card_details`, outlined) | Customer, service, provider, resource, meeting type, address, times, places, payment status, notes | `surface-card` | mobile | — |
 | Action row | Anvil `FlowPanel` (`flow_actions`) | The status-appropriate buttons per DESIGN.md's status table | — | mobile | — |
 | Edit button | `m3.Button` (`btn_edit_booking`, outlined) | Pending only | `secondary-button` | — | `invoices.row.edit` |
-| Reschedule button | `m3.Button` (`btn_reschedule`, outlined) | Pending, Confirmed; reschedule without cancellation (F-11) | `secondary-button` | — | `bookings.reschedule` |
+| Reschedule button | `m3.Button` (`btn_reschedule`, outlined) | Pending, Confirmed; reschedule without cancellation (G-31) | `secondary-button` | — | `bookings.reschedule` |
 | Mark Completed button | `m3.Button` (`btn_mark_completed`, filled) | Confirmed; triggers the invoice (or balance invoice) and the review request (UF-11) | `primary-button` | — | `bookings.mark_completed` |
 | Mark No-Show button | `m3.Button` (`btn_mark_no_show`, outlined) | Confirmed; closes the booking and records the no-show on the contact (UF-11) | `secondary-button` | — | `bookings.mark_no_show` |
 | Cancel button | `m3.Button` (`btn_cancel_booking`, outlined) | Pending, Confirmed; frees the slot and any resource, returns a package session where the window allows | `secondary-button` | — | `bookings.row.cancel` |

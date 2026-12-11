@@ -1,15 +1,15 @@
 ---
-title: "17 — F-02 The Vault"
+title: "17 — G-02 The Vault"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-f3cebfe7"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-02 The Vault (UF-04; `spec-vault-system`; ADR `payment-security-boundary-vault`; SR-06, SR-07; FR-02).
+**Feature:** G-02 The Vault (UF-04; `spec-vault-system`; ADR `payment-security-boundary-vault`; SR-06, SR-07; FR-02).
 **Depends on:** 03 (the one `vault_service`), 16 (auth and step-up).
 
 ### Forms

@@ -2,7 +2,7 @@
 title: "WhatsUpForm-requirement"
 status: draft
 doc-id: "mb-0b80ad1a"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # WhatsUpForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `ai.WhatsUpForm` |
-| Purpose | The mobile voice view, opened from the home-screen shortcut (`/whatsup`, signed-in team members only): tap the microphone and speak; the transcription, the intent and the follow-up session (ticket 44, F-27; UF-31) |
+| Purpose | The mobile voice view, opened from the home-screen shortcut (`/whatsup`, signed-in team members only): tap the microphone and speak; the transcription, the intent and the follow-up session (ticket 44, G-23; UF-31) |
 | Screen type and width | Editor, viewer, form — compact mobile view (the voice view's own compact pattern; the flow's answers use body-large for speech-following readability) |
 | Layout | `layouts.BlankLayout` (the voice view is chrome-free) |
 | Route | `/whatsup` — Anvil Routing; signed-in team members only (ticket 44) |
@@ -38,8 +38,8 @@ updated: "2026-11-25"
 |---|---|---|
 | Voice content | — | Nothing stored or logged anywhere (pass-through only; ticket 44) |
 | The briefing | `bookings`, `invoice`, `tasks`, `leads` | the briefing function's reads |
-| The session context | component state | the short context window held in the component state (F-27) |
-| Tier 5 figures | the summary tables | the analysis functions' figures; every person's name replaced by a placeholder label before the figures go to the AI layer (F-27) |
+| The session context | component state | the short context window held in the component state (G-23) |
+| Tier 5 figures | the summary tables | the analysis functions' figures; every person's name replaced by a placeholder label before the figures go to the AI layer (G-23) |
 
 ## 4. Actions
 

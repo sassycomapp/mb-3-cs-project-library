@@ -2,7 +2,7 @@
 title: "BlankLayout-requirement"
 status: draft
 doc-id: "mb-029fba4a"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # BlankLayout — Screen Requirement
 
@@ -24,7 +24,7 @@ updated: "2026-11-25"
 | Content slot | the layout's `content` slot | The hosted form fills the whole viewport | — | — | — |
 | Landing-page edit-mode host | `components.EditModeComponent` (hidden by default) | Placed by the landing pages (ticket 11: every landing page template carries it); visible only to a signed-in Owner or Manager | — | — | `editmode.button` |
 
-The layout adds no chrome of its own: no app bar, no navigation, no footer. A landing page hosted here is chrome-free by design (DESIGN.md F-08).
+The layout adds no chrome of its own: no app bar, no navigation, no footer. A landing page hosted here is chrome-free by design (DESIGN.md G-28).
 
 ## 3. Data
 

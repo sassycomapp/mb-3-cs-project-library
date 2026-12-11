@@ -1,10 +1,10 @@
 ---
-title: "46 — F-29 Data, backups and history"
+title: "46 — G-08 Data, backups and history"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-e0e7e44d"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 
 ## Financial realignment (2026-12-08)
@@ -16,7 +16,7 @@ Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where 
 
 ## Description
 
-**Feature:** F-29 Data, backups and history (UF-33; `integration-architecture.md` Client Storage; ADR `client-r2-storage-and-exit-handover`; SR-47, SR-48; FR-29).
+**Feature:** G-08 Data, backups and history (UF-33; `integration-architecture.md` Client Storage; ADR `client-r2-storage-and-exit-handover`; SR-47, SR-48; FR-29).
 **Depends on:** 04 (`r2_service`), 03 (foundation), 17 (the Vault's keys).
 
 ### Forms

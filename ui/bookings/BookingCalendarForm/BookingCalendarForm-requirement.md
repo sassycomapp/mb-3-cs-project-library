@@ -2,7 +2,7 @@
 title: "BookingCalendarForm-requirement"
 status: draft
 doc-id: "mb-5924c3d7"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # BookingCalendarForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `bookings.BookingCalendarForm` |
-| Purpose | The booking calendar's controller: toolbar, view switching, date navigation, filters, data loading and the 60-second refresh, per `spec-calendar-feature.md` in full (ticket 24, F-11) |
+| Purpose | The booking calendar's controller: toolbar, view switching, date navigation, filters, data loading and the 60-second refresh, per `spec-calendar-feature.md` in full (ticket 24, G-31) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Bookings → Calendar) and `bookings.BookingListForm`'s Calendar View |

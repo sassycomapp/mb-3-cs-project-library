@@ -1,15 +1,15 @@
 ---
-title: "19 — F-31 Design system"
+title: "19 — G-10 Design system"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-076ba193"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-31 Design system (DESIGN.md in full; `m3-custom-theme.md` §4 and the theme's usage guide; `anvil-ui-build-standard.md`; the design ADRs; FR-31; SR-50).
+**Feature:** G-10 Design system (DESIGN.md in full; `m3-custom-theme.md` §4 and the theme's usage guide; `anvil-ui-build-standard.md`; the design ADRs; FR-31; SR-50).
 **Depends on:** 01 (layouts), 02 (shared client), 18 (the Brand Palette tab).
 
 ### Forms

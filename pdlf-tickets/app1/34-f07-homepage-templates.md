@@ -1,15 +1,15 @@
 ---
-title: "34 — F-07 Homepage templates"
+title: "34 — CS-05 Homepage templates"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-08fa1142"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-07 Homepage templates (UF-17; DESIGN.md Homepage Template Variants — shared section inventory, differentiation matrix, video visibility rule; SR-13; FR-07).
+**Feature:** CS-05 Homepage templates (UF-17; DESIGN.md Homepage Template Variants — shared section inventory, differentiation matrix, video visibility rule; SR-13; FR-07).
 **Depends on:** 33 (the public pages), 06 (VideoDisplayComponent), 07 (ParallaxComponent), 08 (StarRatingComponent).
 
 ### Forms

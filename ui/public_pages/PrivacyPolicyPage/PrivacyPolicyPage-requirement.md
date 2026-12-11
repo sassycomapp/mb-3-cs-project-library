@@ -2,7 +2,7 @@
 title: "PrivacyPolicyPage-requirement"
 status: draft
 doc-id: "mb-20103fa6"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # PrivacyPolicyPage — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `public_pages.PrivacyPolicyPage` |
-| Purpose | The public page that renders the Owner's Privacy Policy: the clauses grouped by category in order (ticket 33, F-22; DESIGN.md PrivacyPolicyPage) |
+| Purpose | The public page that renders the Owner's Privacy Policy: the clauses grouped by category in order (ticket 33, G-26; DESIGN.md PrivacyPolicyPage) |
 | Screen type and width | Public page — 900 px, full width: content sections |
 | Layout | `layouts.PublicLayout` |
 | Route | `/privacy-policy` — Anvil Routing; `Route.meta` sets the share tags |

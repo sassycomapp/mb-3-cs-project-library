@@ -2,7 +2,7 @@
 title: "HomePageMinimalistTemplate-requirement"
 status: draft
 doc-id: "mb-4ec6276b"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # HomePageMinimalistTemplate — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `public_pages.HomePage.HomePageMinimalistTemplate` |
-| Purpose | The Minimalist homepage variant: Hero (concise) → Intro (very brief) → Trust strip (compact) → CTA band → Footer; hides the carousel, full services grid, full testimonials and video, uses fewer text blocks and more whitespace (ticket 34, F-07; DESIGN.md Template Differentiation Matrix) |
+| Purpose | The Minimalist homepage variant: Hero (concise) → Intro (very brief) → Trust strip (compact) → CTA band → Footer; hides the carousel, full services grid, full testimonials and video, uses fewer text blocks and more whitespace (ticket 34, CS-05; DESIGN.md Template Differentiation Matrix) |
 | Screen type and width | Public page — 900 px (a section order of the home page) |
 | Layout | Hosted by `public_pages.HomePage` |
 | Route | None — a local template of the home page |

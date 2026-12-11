@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-feature-list"
 doc-id: "mb-46a56ee7"
-updated: "2026-12-10"
+updated: "2026-12-11"
 ---
 # Mybizz CS — Feature List
 
@@ -103,7 +103,7 @@ Every feature a client of Mybizz CS receives, by category. This list is the sing
 
 ## 11. Products and counter sales
 
-The selling module shared with Mybizz Shop (F-S01, F-S03, F-S07, F-S08).
+The selling module shared with Mybizz Shop (G-38, G-39, G-40, G-41, G-42).
 
 - A catalogue of physical and digital products, with options such as size and colour, images and categories.
 - Stock counted per location, with a low-stock alert and a history of every change.
@@ -128,7 +128,7 @@ The selling module shared with Mybizz Shop (F-S01, F-S03, F-S07, F-S08).
 - PDF invoices, sent by email.
 - Payment recording and refunds.
 - Stripe is the only online gateway, with test and live modes.
-- Three ways to pay: online by Stripe Checkout; at the counter by a QR code that opens Stripe Checkout on the customer's phone, or on an optional Stripe card reader; cash, cheque or bank transfer to the client's own account, recorded by hand.
+- Three ways to pay: online by Stripe Checkout; at the counter by a QR code that opens Stripe Checkout on the customer's phone; cash or bank transfer to the client's own account, recorded by hand.
 - No recurring billing: a service contract is sold as a package, a fixed-price order or an accepted quote.
 - One system currency for the books, reports and tax returns; the storefront shows the system currency, one nominated currency, or the currency of the customer's region.
 

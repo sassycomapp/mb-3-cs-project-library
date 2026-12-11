@@ -2,7 +2,7 @@
 title: "FeatureSwitchesTab-requirement"
 status: draft
 doc-id: "mb-c8d7cdee"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # FeatureSwitchesTab — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `settings.SettingsForm.FeatureSwitchesTab` |
-| Purpose | The Settings → Feature Switches tab: `marketing_enabled`, `blog_enabled` and blog comments (ticket 18, F-05) |
+| Purpose | The Settings → Feature Switches tab: `marketing_enabled`, `blog_enabled` and blog comments (ticket 18, G-04) |
 | Screen type and width | Settings panel inside `settings.SettingsForm` (1000 px) |
 | Layout | Hosted by `settings.SettingsForm` |
 | Route | None — a local tab of the hub |

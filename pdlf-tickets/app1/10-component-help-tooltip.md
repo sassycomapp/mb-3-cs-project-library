@@ -4,12 +4,12 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-12558d1a"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-25 (in-app help); shared custom component 7 of 11.
+**Feature:** G-06 (in-app help); shared custom component 7 of 11.
 **Depends on:** 02 (phrase keys), 06 (the video dialog plays through `VideoDisplayComponent`).
 
 ### Forms

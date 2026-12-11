@@ -2,7 +2,7 @@
 title: "VideoDisplayComponent-requirement"
 status: draft
 doc-id: "mb-112f8d2d"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # VideoDisplayComponent — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `components.VideoDisplayComponent` |
-| Purpose | The one video embed for the homepage, the services page, ServiceViewerForm, blog posts and the help-video dialog: display only, consent-gated for outside services, hidden when no address is set (ticket 06, F-09, F-25) |
+| Purpose | The one video embed for the homepage, the services page, ServiceViewerForm, blog posts and the help-video dialog: display only, consent-gated for outside services, hidden when no address is set (ticket 06, G-29, G-06) |
 | Screen type and width | Custom component (embedded); its width is its host's |
 | Layout | A component form built from theme components; no source selector or address input inside it (custom-component-requirements-matrix, VideoDisplayComponent) |
 | Route | None — a component |
@@ -83,4 +83,4 @@ The component plays whatever its host shows; consent gating is by visitor choice
 | UF-16 Content management and edit mode | The host forms' video sections (homepage, services page, blog post) |
 | UF-05–UF-10 Booking and orders | The services page's and service viewer's video sections |
 | UF-25 Homepage customisation | The video story section of the homepage templates; the section hides when the address is empty |
-| F-25 Help | The help-video dialog plays `media.mybizz.live` videos with no consent (decision D6) |
+| G-06 Help | The help-video dialog plays `media.mybizz.live` videos with no consent (decision D6) |

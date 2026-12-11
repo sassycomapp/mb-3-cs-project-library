@@ -2,7 +2,7 @@
 title: "ContactEditorForm-requirement"
 status: draft
 doc-id: "mb-9962ac12"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # ContactEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `crm.ContactEditorForm` |
-| Purpose | Create or edit a contact: identity, status, tags, notes and preferences (ticket 20, F-17) |
+| Purpose | Create or edit a contact: identity, status, tags, notes and preferences (ticket 20, G-16) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `crm.ContactListForm` |
@@ -26,7 +26,7 @@ updated: "2026-11-25"
 | Last name field | `m3.TextBox` (`txt_last_name`, outlined) | The last name | `outlined-input` | — | `crm.contact.last_name` |
 | Email field | `m3.TextBox` (`txt_email`, type `email`, outlined) | The matching key for automatic creation; may be empty for walk-ins (schema) | `outlined-input` | — | `crm.contact.email` |
 | Phone field | `m3.TextBox` (`txt_phone`, type `tel`, outlined) | The phone | `outlined-input` | — | `crm.contact.phone` |
-| Company selector | `m3.DropdownMenu` (`dd_company`, `allow_none=True`) | The optional company (F-35) | `outlined-select` | — | `crm.contact.company` |
+| Company selector | `m3.DropdownMenu` (`dd_company`, `allow_none=True`) | The optional company (G-17) | `outlined-select` | — | `crm.contact.company` |
 | Address panel | `m3.Card` (`card_address`, outlined) | The address shown on invoices (`contacts.address`) | `surface-card` | mobile | — |
 | Address fields | `m3.TextBox` (`txt_address_line_1`, `txt_address_line_2`, `txt_city`, `txt_region`, `txt_postal_code`, `txt_country`) | The address keys the schema's `address` simpleObject holds | `outlined-input` | — | `profile.address_1`, `profile.address_2`, `profile.city`, `crm.contact.region`, `profile.postal_code`, `profile.country` |
 | CRM panel | `m3.Card` (`card_crm`, outlined) | Status, tags and notes | `surface-card` | mobile | — |

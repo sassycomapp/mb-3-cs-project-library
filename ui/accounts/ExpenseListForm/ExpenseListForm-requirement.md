@@ -2,7 +2,7 @@
 title: "ExpenseListForm-requirement"
 status: draft
 doc-id: "mb-c4f2b05a"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # ExpenseListForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `accounts.ExpenseListForm` |
-| Purpose | The expenses list with their statuses (ticket 45, F-28; UF-32) |
+| Purpose | The expenses list with their statuses (ticket 45, G-35; UF-32) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Finance & Reports → Expenses) |

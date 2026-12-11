@@ -4,12 +4,12 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-f9fd83a8"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-22 (the Clause Builder component); shared custom component 9 of 11.
+**Feature:** G-26 (the Clause Builder component); shared custom component 9 of 11.
 **Depends on:** 02 (phrase keys), 04 (`r2_service` for the published copies).
 
 ### Forms

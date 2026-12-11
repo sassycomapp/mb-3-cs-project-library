@@ -1,10 +1,10 @@
 ---
-title: "23 — F-15 Invoicing and payments"
+title: "23 — G-32 Invoicing and payments"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-49be0b95"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 
 ## Financial realignment (2026-12-08)
@@ -18,8 +18,8 @@ Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where 
 
 ## Description
 
-**Feature:** F-15 Invoicing and payments (UF-14, UF-15; `integration-architecture.md` Payment Gateways, Recording payments and refunds, Currency; `spec-integration`; DESIGN.md Invoice Design; the Financial ADRs and `payment-security-boundary-vault`; SR-17, SR-17b, SR-26–SR-30; FR-15). Trade feature; the gateway service layer itself is common aspect 6 (ticket 04).
-**Depends on:** 04 (seams), 16 (auth), 18 (settings), 20 (contacts), 22 (F-16 currency).
+**Feature:** G-32 Invoicing and payments (UF-14, UF-15; `integration-architecture.md` Payment Gateways, Recording payments and refunds, Currency; `spec-integration`; DESIGN.md Invoice Design; the Financial ADRs and `payment-security-boundary-vault`; SR-17, SR-17b, SR-26–SR-30; FR-15). Trade feature; the gateway service layer itself is common aspect 6 (ticket 04).
+**Depends on:** 04 (seams), 16 (auth), 18 (settings), 20 (contacts), 22 (G-34 currency).
 
 ### Forms
 
@@ -32,7 +32,7 @@ Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where 
 - `server_payments/invoice_pdf` — reportlab, server-side (stored in private R2)
 - `server_payments/refund_service` — `approve_refund` (Owner/Manager, step-up; full or part; through the original gateway where the payment was online; never exceeds the payment)
 - `server_payments/invoice_tasks` — the nightly overdue task with the reminder
-- Payment recording (manual methods: bank transfer, cheque, cash) and the webhook application logic completing the handlers of ticket 04; Stripe completion beyond the seam; the `payment_config` hard-fail guard
+- Payment recording (manual methods: bank transfer, cash) and the webhook application logic completing the handlers of ticket 04; Stripe completion beyond the seam; the `payment_config` hard-fail guard
 
 ### Tables
 

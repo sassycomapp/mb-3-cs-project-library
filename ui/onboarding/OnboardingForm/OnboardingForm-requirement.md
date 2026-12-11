@@ -2,7 +2,7 @@
 title: "OnboardingForm-requirement"
 status: draft
 doc-id: "mb-7aee072a"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # OnboardingForm — Screen Requirement
 
@@ -11,9 +11,9 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `onboarding.OnboardingForm` |
-| Purpose | The resumable 10-step wizard with a progress indicator and a short help video on every step; each step saves when completed; bidirectional navigation; resume at the next unfinished step (ticket 51, F-03; UF-02) |
+| Purpose | The resumable 10-step wizard with a progress indicator and a short help video on every step; each step saves when completed; bidirectional navigation; resume at the next unfinished step (ticket 51, G-03; UF-02) |
 | Screen type and width | Onboarding — 600 px, centred card with a step indicator (spec-ui-standards section 7) |
-| Layout | `layouts.AdminLayout` (the wizard runs on the rail layout with a Sidesheet per architecture reference F-03) |
+| Layout | `layouts.AdminLayout` (the wizard runs on the rail layout with a Sidesheet per architecture reference G-03) |
 | Route | None — opened at the Owner's first sign-in while `business_profile.onboarding_status` is `in_progress`, and from Settings' Return to Onboarding |
 
 ## 2. Elements

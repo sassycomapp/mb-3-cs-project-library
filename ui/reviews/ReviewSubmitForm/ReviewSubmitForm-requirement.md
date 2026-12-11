@@ -2,7 +2,7 @@
 title: "ReviewSubmitForm-requirement"
 status: draft
 doc-id: "mb-91c228a5"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # ReviewSubmitForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `reviews.ReviewSubmitForm` |
-| Purpose | The public review page at `/review/{token}`: star rating (1–5) and comment (ticket 37, F-23; UF-27) |
+| Purpose | The public review page at `/review/{token}`: star rating (1–5) and comment (ticket 37, G-24; UF-27) |
 | Screen type and width | Public page — 900 px (the review page; a single card, comfortably laid out) |
 | Layout | `layouts.BlankLayout` (the token page is a standalone public page) |
 | Route | `/review/{token}` — Anvil Routing (`reviews.request_token`); the token page is intentionally public (access matrix) |

@@ -2,7 +2,7 @@
 title: "BlogPostTwoColumnTemplate-requirement"
 status: draft
 doc-id: "mb-d3151b33"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # BlogPostTwoColumnTemplate — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `blog.BlogPostForm.BlogPostTwoColumnTemplate` |
-| Purpose | The two-column blog post with sidebar: main article plus sidebar (ticket 36, F-21; DESIGN.md Blog Post Templates) |
+| Purpose | The two-column blog post with sidebar: main article plus sidebar (ticket 36, G-30; DESIGN.md Blog Post Templates) |
 | Screen type and width | Public page — 900 px (a template of the blog post) |
 | Layout | Hosted by `blog.BlogPostForm` |
 | Route | None — a local template |

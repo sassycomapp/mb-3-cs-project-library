@@ -2,7 +2,7 @@
 title: "AvailabilitySettingsForm-requirement"
 status: draft
 doc-id: "mb-b1ffc43b"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # AvailabilitySettingsForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `bookings.AvailabilitySettingsForm` |
-| Purpose | Business hours, provider schedules, blocked dates and exceptions (ticket 24, F-11) |
+| Purpose | Business hours, provider schedules, blocked dates and exceptions (ticket 24, G-31) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Services → Availability) |

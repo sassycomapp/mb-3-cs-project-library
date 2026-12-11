@@ -2,7 +2,7 @@
 title: "HelpTooltipComponent-requirement"
 status: draft
 doc-id: "mb-9afdfcd2"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # HelpTooltipComponent — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `components.HelpTooltipComponent` |
-| Purpose | The in-app help control placed beside a feature's heading or field on every admin screen and every onboarding step: a help icon that opens the feature's tooltip and, from it, the feature's help video (ticket 10, F-25) |
+| Purpose | The in-app help control placed beside a feature's heading or field on every admin screen and every onboarding step: a help icon that opens the feature's tooltip and, from it, the feature's help video (ticket 10, G-06) |
 | Screen type and width | Custom component (embedded); its size is the help icon's touch target |
 | Layout | A component form built from theme components; `help_key` is set in code by the host |
 | Route | None — a component |

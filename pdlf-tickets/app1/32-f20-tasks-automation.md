@@ -1,15 +1,15 @@
 ---
-title: "32 — F-20 Tasks and automation"
+title: "32 — G-21 Tasks and automation"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-cc5f28d9"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-20 Tasks and automation (UF-26; SR-36; FR-20).
+**Feature:** G-21 Tasks and automation (UF-26; SR-36; FR-20).
 **Depends on:** 20 (contacts), 29 (the send-email action), 23 (the invoice-overdue trigger).
 
 ### Forms

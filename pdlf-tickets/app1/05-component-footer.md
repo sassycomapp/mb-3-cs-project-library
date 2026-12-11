@@ -4,12 +4,12 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-1fe96fdf"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-06 (public website footer); shared custom component 2 of 11 (custom-component-requirements-matrix).
+**Feature:** G-27 (public website footer); shared custom component 2 of 11 (custom-component-requirements-matrix).
 **Depends on:** 01 (PublicLayout hosts it), 02 (phrase keys).
 
 ### Forms

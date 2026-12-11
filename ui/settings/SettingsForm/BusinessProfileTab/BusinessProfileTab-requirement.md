@@ -2,7 +2,7 @@
 title: "BusinessProfileTab-requirement"
 status: draft
 doc-id: "mb-814f572d"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # BusinessProfileTab — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `settings.SettingsForm.BusinessProfileTab` |
-| Purpose | The Settings → Business Profile tab: the business's name, description, contact details, timezone, app language, entity type, logo, social links, accreditations and the video addresses (ticket 18, F-05) |
+| Purpose | The Settings → Business Profile tab: the business's name, description, contact details, timezone, app language, entity type, logo, social links, accreditations and the video addresses (ticket 18, G-04) |
 | Screen type and width | Settings panel inside `settings.SettingsForm` (1000 px) |
 | Layout | Hosted by `settings.SettingsForm` |
 | Route | None — a local tab of the hub |
@@ -29,7 +29,7 @@ updated: "2026-11-25"
 | Phone field | `m3.TextBox` (`txt_phone`, type `tel`, outlined) | Required, E.164 format | `outlined-input` | — | `profile.phone` |
 | Address fields | `m3.TextBox` (`txt_address_line_1`, `txt_address_line_2`, `txt_city`, `txt_country`, `txt_postal_code`) | The address shown on invoices | `outlined-input` | — | `profile.address_1`, `profile.address_2`, `profile.city`, `profile.country`, `profile.postal_code` |
 | Timezone selector | `m3.DropdownMenu` (`dd_timezone`) | Required, valid IANA timezone; the value the datetimes display in (adr-timezone-utc-storage-display-conversion) | `outlined-select` | — | `profile.timezone` |
-| App language selector | `m3.DropdownMenu` (`dd_app_language`) | The languages whose translation is complete (F-25); a change reloads the application in the new language | `outlined-select` | — | `profile.app_language` |
+| App language selector | `m3.DropdownMenu` (`dd_app_language`) | The languages whose translation is complete (G-06); a change reloads the application in the new language | `outlined-select` | — | `profile.app_language` |
 | Entity type selector | `m3.RadioGroupPanel` (`rg_entity`) with `m3.RadioButton` (`rb_individual`, `rb_business`) | `individual` / `business` | — | mobile | `profile.entity.individual`, `profile.entity.business` |
 | Logo upload | `m3.FileLoader` (`fu_logo`) | The admin-area and invoice logo (`business_profile.logo`) | — | — | `profile.logo` |
 | Public logo upload | `m3.FileLoader` (`fu_business_logo`) | The public website's logo (`business_profile.business_logo`) | — | — | `profile.business_logo` |
@@ -38,7 +38,7 @@ updated: "2026-11-25"
 | Home video address field | `m3.TextBox` (`txt_home_video_url`) | The homepage video; empty hides the section; the type is detected on save | `outlined-input` | — | `profile.home_video` |
 | Services video address field | `m3.TextBox` (`txt_services_video_url`) | The services page video; empty hides the section | `outlined-input` | — | `profile.services_video` |
 | Google Maps address field | `m3.TextBox` (`txt_maps_url`) | The map on Contact and in the footer; empty hides the map | `outlined-input` | — | `profile.maps` |
-| AI helper trigger | `components.AIHelperComponent` (trigger) | The bio/profile writer assist drafts the description and the first website text from the profile (F-26; onboarding step 3) | — | — | `ai.open` |
+| AI helper trigger | `components.AIHelperComponent` (trigger) | The bio/profile writer assist drafts the description and the first website text from the profile (G-22; onboarding step 3) | — | — | `ai.open` |
 | Save button | `m3.Button` (`btn_save_profile`, filled) | The tab's one filled action | `primary-button` | — | `profile.save` |
 | Saved confirmation | `m3.Snackbar` (Python class, in code) | Confirms the save | — | — | `profile.saved` |
 | Help icon | `components.HelpTooltipComponent` (help entry `settings.business_profile`) | The tab's tooltip and help video | — | — | `help.settings.business_profile.tooltip` |

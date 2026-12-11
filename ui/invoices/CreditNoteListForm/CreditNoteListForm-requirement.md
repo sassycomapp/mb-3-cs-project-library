@@ -1,7 +1,7 @@
 ---
 title: "CreditNoteListForm-requirement"
 status: draft
-updated: "2026-12-08"
+updated: "2026-12-11"
 doc-id: "mb-3a27a920"
 ---
 # CreditNoteListForm — Screen Requirement
@@ -11,7 +11,7 @@ doc-id: "mb-3a27a920"
 | Item | Value |
 |---|---|
 | Module path | `invoices.CreditNoteListForm` |
-| Purpose | Every credit note, newest first, with search (F-15) |
+| Purpose | Every credit note, newest first, with search (G-32) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation |

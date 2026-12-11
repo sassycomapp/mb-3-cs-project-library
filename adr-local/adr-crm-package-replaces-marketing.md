@@ -1,7 +1,7 @@
 ---
 title: "adr-crm-package-replaces-marketing"
 doc-id: "mb-6bc802c4"
-updated: "2026-11-18"
+updated: "2026-12-11"
 ---
 # Package Name: crm/ for CRM and Marketing Forms
 
@@ -12,7 +12,7 @@ updated: "2026-11-18"
 
 ## Context
 
-In Mybizz CS, CRM and marketing are one concern: contacts, companies, segments, tasks, automations, campaigns, broadcasts and lead capture all work on the same contact records (F-17 to F-20, F-35). The client-side package that holds these forms needs one name that every document, prompt and agent uses.
+In Mybizz CS, CRM and marketing are one concern: contacts, companies, segments, tasks, automations, campaigns, broadcasts and lead capture all work on the same contact records (G-16, G-17, G-19, G-20, G-21). The client-side package that holds these forms needs one name that every document, prompt and agent uses.
 
 ---
 

@@ -2,7 +2,7 @@
 title: "EmailSettingsForm-requirement"
 status: draft
 doc-id: "mb-0da9c6e9"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # EmailSettingsForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `settings.EmailSettingsForm` |
-| Purpose | Settings → Email: the client's email addresses, desks, signatures, auto-replies and the default sender (ticket 29, F-18; UF-39; DESIGN.md EmailSettingsForm) |
+| Purpose | Settings → Email: the client's email addresses, desks, signatures, auto-replies and the default sender (ticket 29, G-18; UF-39; DESIGN.md EmailSettingsForm) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` (opened from the Email tab) |
 | Route | None — opened from `settings.SettingsForm` |

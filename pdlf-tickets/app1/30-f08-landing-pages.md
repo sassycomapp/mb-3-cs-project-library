@@ -1,15 +1,15 @@
 ---
-title: "30 — F-08 Landing pages"
+title: "30 — G-28 Landing pages"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-b33fe6af"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-08 Landing pages (UF-18; SR-14; FR-08).
+**Feature:** G-28 Landing pages (UF-18; SR-14; FR-08).
 **Depends on:** 11 (EditModeComponent), 02 (shared client), 20 (contacts for conversion counts' context).
 
 ### Forms

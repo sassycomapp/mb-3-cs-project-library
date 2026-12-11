@@ -2,7 +2,7 @@
 title: "BookingCalendarDayForm-requirement"
 status: draft
 doc-id: "mb-b09d9136"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # BookingCalendarDayForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `bookings.BookingCalendarForm.BookingCalendarDayForm` |
-| Purpose | The day view of the booking calendar: the day's bookings and blocked periods in time order (ticket 24, F-11; spec-calendar-feature section 4.3) |
+| Purpose | The day view of the booking calendar: the day's bookings and blocked periods in time order (ticket 24, G-31; spec-calendar-feature section 4.3) |
 | Screen type and width | List — 1200 px |
 | Layout | Hosted by `bookings.BookingCalendarForm`'s content panel |
 | Route | None — a view form of the calendar |

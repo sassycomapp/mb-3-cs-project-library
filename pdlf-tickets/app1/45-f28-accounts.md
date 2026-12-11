@@ -1,10 +1,10 @@
 ---
-title: "45 — F-28 Accounts"
+title: "45 — G-35 Accounts"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-3581d99d"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 
 ## Financial realignment (2026-12-08)
@@ -16,7 +16,7 @@ Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where 
 
 ## Description
 
-**Feature:** F-28 Accounts (UF-32; SR-46; FR-28). Common feature reading trade tables through its own server functions (ADR `common-feature-reads-trade-data`).
+**Feature:** G-35 Accounts (UF-32; SR-46; FR-28). Common feature reading trade tables through its own server functions (ADR `common-feature-reads-trade-data`).
 **Depends on:** 23 (invoices and payments feed the reports), 03 (foundation), 04 (R2 for receipts).
 
 ### Forms

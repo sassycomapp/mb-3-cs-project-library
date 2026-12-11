@@ -2,7 +2,7 @@
 title: "ActivityFeed-requirement"
 status: draft
 doc-id: "mb-9314067c"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # ActivityFeed — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `dashboard.DashboardForm.ActivityFeed` |
-| Purpose | The dashboard's activity feed: the latest significant actions (ticket 25, F-04) |
+| Purpose | The dashboard's activity feed: the latest significant actions (ticket 25, G-05) |
 | Screen type and width | Card in a grid — 320 px, embedded |
 | Layout | A local component of `dashboard.DashboardForm`; moved to this module path when DashboardForm is built (David's Step 22 rule) |
 | Route | None — a local component |

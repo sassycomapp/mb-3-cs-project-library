@@ -2,7 +2,7 @@
 title: "LoginForm-requirement"
 status: draft
 doc-id: "mb-1352dda1"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # LoginForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `auth.LoginForm` |
-| Purpose | The app's own sign-in screen and the startup form: routes by role before `init_components()`; signs the user in with password and second factor (ticket 16, F-01) |
+| Purpose | The app's own sign-in screen and the startup form: routes by role before `init_components()`; signs the user in with password and second factor (ticket 16, G-01) |
 | Screen type and width | Sign-in — 400 px, centred card (spec-ui-standards section 7) |
 | Layout | `layouts.BlankLayout` |
 | Route | None — the startup form named in `anvil.yaml` (ticket 16) |
@@ -30,7 +30,7 @@ updated: "2026-11-25"
 | Forgot-password link | `m3.Link` (`lnk_forgot`) | Opens `auth.PasswordResetForm` | `tertiary-button` | — | `auth.signin.forgot` |
 | Error text | `m3.Text` (`text_signin_error`, hidden) | The failed sign-in message; identical wording for unknown email and wrong password (ticket 16, B7) | `body-small` | — | `auth.signin.error` |
 | Lockout notice | `m3.Text` (`text_lockout`, hidden) | Shown while the sign-in rate limiter holds the account or address | `body-small` | — | `auth.signin.locked` |
-| Help icon | `components.HelpTooltipComponent` (help entry `auth.signin`) | The feature's tooltip and help video beside the heading (F-25) | — | — | `help.auth.signin.tooltip` |
+| Help icon | `components.HelpTooltipComponent` (help entry `auth.signin`) | The feature's tooltip and help video beside the heading (G-06) | — | — | `help.auth.signin.tooltip` |
 
 Routing in `__init__` (before `init_components()`, architecture reference section 10): team member → `dashboard.DashboardForm` in AdminLayout (Owner → `onboarding.OnboardingForm` while `business_profile.onboarding_status` is `in_progress`); Customer → the portal in CustomerLayout; a public address → the route; signed out → this form. `open_form()` in `__init__` is always followed by `return`. Startup theming calls (`m3x_theming.apply_saved()`, `set_palette`, `set_mode("system")`) are completed at ticket 19 (ticket 16).
 

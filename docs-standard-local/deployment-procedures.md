@@ -1,7 +1,7 @@
 ---
 title: "deployment-procedures"
 doc-id: "mb-f46b55a9"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 # Mybizz CS — Deployment Procedures
 
@@ -23,7 +23,7 @@ How a release moves from App 1 through App 2 and the release image to the client
 | Release image — `mb-3-cs-app4` | App 3, App 2 and `m3` on the pinned Anvil App Server, built once per release, stored under the release tag | GitHub's container registry |
 | App 4 — `[client-name]-cs` | Each client instance: one container running the release image, with its own database | A Mybizz Hetzner application server and Mybizz's Ubicloud database service |
 | Test client instance | A client instance of its own, holding test data only | A Mybizz Hetzner application server and Mybizz's Ubicloud database service |
-| Demo apps — `demo.mybizz.live`, `try.mybizz.live` | Two instances of the release for prospects (F-36), reset nightly | Mybizz's Anvil Business account |
+| Demo apps — `demo.mybizz.live`, `try.mybizz.live` | Two instances of the release for prospects (G-14), reset nightly | Mybizz's Anvil Business account |
 | App 5 — `mb-3-cs-app5` | Receives heartbeats and usage reports; runs the New client, Release and Remove actions; sends release notes | Mybizz's Anvil Business account |
 
 ### The update flow
@@ -169,7 +169,7 @@ The structure has two levels of risk:
 | Scenario | Detection | Recovery | Prevention |
 |---|---|---|---|
 | Anvil account suspended | Email from Anvil; App 1, App 2 and App 5 unavailable | Client instances keep running; contact Anvil support at once; releases and provisioning wait | Billing kept current with a backup payment method; Anvil terms followed |
-| One client container fails | Heartbeats from its instance stop; App 5 raises a critical alert | Docker restarts it; if it does not recover, App 5 recreates the container from the current release image | Container memory watched in App 5 (F-33) |
+| One client container fails | Heartbeats from its instance stop; App 5 raises a critical alert | Docker restarts it; if it does not recover, App 5 recreates the container from the current release image | Container memory watched in App 5 (G-11) |
 | Database primary fails | Database errors in heartbeats | Ubicloud promotes the standby automatically; clients are back within minutes | Standby from the first client |
 | One application server fails | The heartbeats of every client on that server stop | App 5's **Rebuild server** action: a new server, and each client's container recreated from the release image; no data lost | Two free places kept on the servers; Hetzner server backups |
 | Hetzner location outage | Every client's heartbeats stop; UptimeRobot reports App 5's status endpoint fault | **Rebuild server** for each server in Falkenstein | Release images in GitHub's registry; settings and keys in App 5's Vault |

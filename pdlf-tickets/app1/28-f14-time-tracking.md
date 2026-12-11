@@ -1,15 +1,15 @@
 ---
-title: "28 — F-14 Time tracking"
+title: "28 — CS-04 Time tracking"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-e9a1f8d9"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-14 Time tracking (UF-13; SR-25; FR-14). Trade feature.
+**Feature:** CS-04 Time tracking (UF-13; SR-25; FR-14). Trade feature.
 **Depends on:** 23 (invoice lines), 21 (services' hourly rate), 16 (auth).
 
 ### Forms

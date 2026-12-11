@@ -2,7 +2,7 @@
 title: "AboutPage-requirement"
 status: draft
 doc-id: "mb-fb6b3b03"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # AboutPage — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `public_pages.AboutPage` |
-| Purpose | The public About page: the business's story, credentials and team presence, editable in edit mode (ticket 33, F-06) |
+| Purpose | The public About page: the business's story, credentials and team presence, editable in edit mode (ticket 33, G-27) |
 | Screen type and width | Public page — 900 px, full width: content sections |
 | Layout | `layouts.PublicLayout` |
 | Route | `/about` — Anvil Routing; `Route.meta` sets the title, description and Open Graph tags |
@@ -31,7 +31,7 @@ updated: "2026-11-25"
 
 | Element | Table | Column |
 |---|---|---|
-| Page content | `pages` | `components` (one entry per editable element, keyed by element id; written by edit mode, F-06) |
+| Page content | `pages` | `components` (one entry per editable element, keyed by element id; written by edit mode, G-27) |
 | Accreditations | `business_profile` | `accreditations` |
 
 ## 4. Actions

@@ -1,10 +1,10 @@
 ---
-title: "24 — F-11 Bookings and scheduling"
+title: "24 — G-31 Bookings and scheduling"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-3e14d048"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 
 ## Financial realignment (2026-12-08)
@@ -16,7 +16,7 @@ Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where 
 
 ## Description
 
-**Feature:** F-11 Bookings and scheduling (UF-05–UF-08, UF-11; `spec-calendar-feature.md` in full; DESIGN.md Booking Design; SR-15–SR-22; FR-11). Trade feature — the product's core.
+**Feature:** G-31 Bookings and scheduling (UF-05–UF-08, UF-11; `spec-calendar-feature.md` in full; DESIGN.md Booking Design; SR-15–SR-22; FR-11). Trade feature — the product's core.
 **Depends on:** 21 (services), 23 (payments), 09 (AI helper on the calendar), 20 (contacts).
 
 ### Forms

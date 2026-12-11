@@ -2,7 +2,7 @@
 title: "QuoteAcceptPage-requirement"
 status: draft
 doc-id: "mb-a8a2f542"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # QuoteAcceptPage — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `sales.QuoteAcceptPage` |
-| Purpose | The public quote page at `/quote/{token}`: the quote laid out like the invoice PDF, Accept (filled) and Decline (outlined), the unticked acceptance box, and the confirmation with the invoice's payment link (ticket 38, F-35; DESIGN.md Sales Design; UF-41) |
+| Purpose | The public quote page at `/quote/{token}`: the quote laid out like the invoice PDF, Accept (filled) and Decline (outlined), the unticked acceptance box, and the confirmation with the invoice's payment link (ticket 38, G-17; DESIGN.md Sales Design; UF-41) |
 | Screen type and width | Public page — 900 px (the quote page; a single document card) |
 | Layout | `layouts.BlankLayout` (the token page is a standalone public page) |
 | Route | `/quote/{token}` — Anvil Routing (`quotes.accept_token`); the token page is intentionally public |

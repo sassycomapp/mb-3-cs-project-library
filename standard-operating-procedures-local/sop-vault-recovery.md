@@ -1,13 +1,13 @@
 ---
 title: "sop-vault-recovery"
 doc-id: "mb-fc887091"
-updated: "2026-11-06"
+updated: "2026-12-11"
 ---
 # Mybizz CS — Vault Recovery Procedure
 
 How a user gets back in after losing a second factor: the sign-in second factor of any user, or the Owner's Vault authenticator. Both are self-service; Mybizz takes no part.
 
-**Authority:** `vault-implementation.md`, `mb-3-cs-architecture-reference.md` (F-01, F-02), [[[default:specifications-global/spec-security|Security Specification]]](C:/dev/project-library-global/specifications-global/spec-security.md), [[[default:specifications-global/spec-vault-system|The Vault System]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md). Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
+**Authority:** `vault-implementation.md`, `mb-3-cs-architecture-reference.md` (G-01, G-02), [[[default:specifications-global/spec-security|Security Specification]]](C:/dev/project-library-global/specifications-global/spec-security.md), [[[default:specifications-global/spec-vault-system|The Vault System]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md). Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
 
 ---
 

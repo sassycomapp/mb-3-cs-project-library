@@ -2,7 +2,7 @@
 title: "InvoiceViewerForm-requirement"
 status: draft
 doc-id: "mb-157a238b"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # InvoiceViewerForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `invoices.InvoiceViewerForm` |
-| Purpose | The invoice's record with every architecturally defined field, and the status-appropriate actions: edit, send, record payment, refund, credit note, cancel a draft, download PDF (ticket 23, F-15; DESIGN.md InvoiceViewerForm Completeness) |
+| Purpose | The invoice's record with every architecturally defined field, and the status-appropriate actions: edit, send, record payment, refund, credit note, cancel a draft, download PDF (ticket 23, G-32; DESIGN.md InvoiceViewerForm Completeness) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `invoices.InvoiceListForm` |
@@ -32,14 +32,14 @@ updated: "2026-12-08"
 | Action row | Anvil `FlowPanel` (`flow_actions`) | The status-appropriate buttons (DESIGN.md's status table) | — | mobile | — |
 | Edit button | `m3.Button` (`btn_edit`, outlined) | Draft only | `secondary-button` | — | `invoices.row.edit` |
 | Send button | `m3.Button` (`btn_send`, outlined) | Draft only | `secondary-button` | — | `invoices.send` |
-| Record Payment button | `m3.Button` (`btn_record_payment`, filled) | Sent, Partly paid, Overdue; the manual recording of bank transfer, cheque or cash (UF-14) | `primary-button` | — | `invoices.record_payment` |
+| Record Payment button | `m3.Button` (`btn_record_payment`, filled) | Sent, Partly paid, Overdue; the manual recording of bank transfer or cash (UF-14) | `primary-button` | — | `invoices.record_payment` |
 | Refund button | `m3.Button` (`btn_refund`, outlined) | Paid or Partly paid; full or part refund, with its credit note (UF-14) | `secondary-button` | — | `invoices.refund` |
 | Credit Note button | `m3.Button` (`btn_credit_note`, outlined) | Any issued invoice; corrects it without changing it | `secondary-button` | — | `invoices.credit_note` |
 | Cancel Invoice button | `m3.Button` (`btn_cancel_invoice`, text) | Draft only | `tertiary-button` | — | `invoices.cancel` |
 | Download PDF button | `m3.Button` (`btn_download_pdf`, outlined) | Every status; the private PDF through a short-lived link (`invoice.pdf_r2_key`) | `secondary-button` | — | `invoices.download` |
 | Download e-invoice button | `m3.Button` (`btn_download_xml`, outlined, hidden) | Shown when the invoice has an EN 16931 XML file | `secondary-button` | — | `invoices.download_xml` |
-| Record payment dialog | `m3.Dialog` (`dlg_record_payment`) | Method (bank transfer, cheque, cash), amount, notes | — | — | `invoices.record_payment.title` |
-| Method selector | `m3.DropdownMenu` (`dd_payment_method`) | `bank_transfer` / `cheque` / `cash` (schema) | `outlined-select` | — | `invoices.payment_method` |
+| Record payment dialog | `m3.Dialog` (`dlg_record_payment`) | Method (bank transfer, cash), amount, notes | — | — | `invoices.record_payment.title` |
+| Method selector | `m3.DropdownMenu` (`dd_payment_method`) | `bank_transfer` / `cash` (schema) | `outlined-select` | — | `invoices.payment_method` |
 | Amount field | `m3.TextBox` (`txt_payment_amount`, type `number`, outlined) | The amount received | `outlined-input` | — | `invoices.payment_amount` |
 | Refund dialog | `m3.Dialog` (`dlg_refund`) | Full or part; the refund is processed through the original gateway or recorded manually (UF-14) | — | — | `invoices.refund.title` |
 | Refund amount field | `m3.TextBox` (`txt_refund_amount`, type `number`, outlined) | Never exceeds the payment (LG-04) | `outlined-input` | — | `invoices.refund_amount` |
@@ -102,7 +102,6 @@ Per the access matrix.
 | `invoices.payment_method` | Method |
 | `invoices.payment_method.cash` | Cash |
 | `invoices.payment_method.bank_transfer` | Bank transfer |
-| `invoices.payment_method.cheque` | Cheque |
 | `invoices.payment_amount` | Amount |
 | `invoices.refund` | Refund |
 | `invoices.refund.title` | Refund this payment |

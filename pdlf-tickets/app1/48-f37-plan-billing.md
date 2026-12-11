@@ -1,15 +1,15 @@
 ---
-title: "48 — F-37 Plan, billing and referrals"
+title: "48 — G-13 Plan, billing and referrals"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-308b26aa"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-37 Plan, billing and referrals (UF-45, UF-46; ADR `tiers-model`; `spec-client-billing` §4.1; `spec-api-specification` `/management/plan-summary`; SR-65, SR-66; FR-40). Common feature (Mybizz's own billing of the client).
+**Feature:** G-13 Plan, billing and referrals (UF-45, UF-46; ADR `tiers-model`; `spec-client-billing` §4.1; `spec-api-specification` `/management/plan-summary`; SR-65, SR-66; FR-40). Common feature (Mybizz's own billing of the client).
 **Depends on:** 18 (the PlanBillingTab host), 47 (the plan-summary management endpoint writes the row).
 
 ### Forms

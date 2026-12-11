@@ -1,15 +1,15 @@
 ---
-title: "35 — F-09 Visual and media presentation"
+title: "35 — G-29 Visual and media presentation"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-2e1ff7f6"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-09 Visual and media presentation (custom-component-requirements-matrix: VideoDisplayComponent, ParallaxComponent; `m3.Carousel`; FR-09).
+**Feature:** G-29 Visual and media presentation (custom-component-requirements-matrix: VideoDisplayComponent, ParallaxComponent; `m3.Carousel`; FR-09).
 **Depends on:** 06 (VideoDisplayComponent), 07 (ParallaxComponent).
 
 ### Forms

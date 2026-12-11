@@ -2,7 +2,7 @@
 title: "DomainStep-requirement"
 status: draft
 doc-id: "mb-6566675c"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # DomainStep — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `onboarding.OnboardingForm.DomainStep` |
-| Purpose | Onboarding step 8: the list of website and email DNS records with a live status per record; App 5 writes them in the client's Cloudflare DNS, or the Owner copies them into another provider; the MX confirmation dialog (ticket 51, F-03; UF-02 step 8) |
+| Purpose | Onboarding step 8: the list of website and email DNS records with a live status per record; App 5 writes them in the client's Cloudflare DNS, or the Owner copies them into another provider; the MX confirmation dialog (ticket 51, G-03; UF-02 step 8) |
 | Screen type and width | Onboarding — 600 px centred card (the wizard's step panel; the record list may widen to the card's content) |
 | Layout | Hosted by `onboarding.OnboardingForm`'s step card |
 | Route | None — a local step of the wizard |

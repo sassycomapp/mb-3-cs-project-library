@@ -1,7 +1,7 @@
 ---
 title: "CreditNoteViewerForm-requirement"
 status: draft
-updated: "2026-12-08"
+updated: "2026-12-11"
 doc-id: "mb-ae8b6c39"
 ---
 # CreditNoteViewerForm — Screen Requirement
@@ -11,7 +11,7 @@ doc-id: "mb-ae8b6c39"
 | Item | Value |
 |---|---|
 | Module path | `invoices.CreditNoteViewerForm` |
-| Purpose | One credit note, read-only, with its PDF; a credit note is never changed or deleted (F-15) |
+| Purpose | One credit note, read-only, with its PDF; a credit note is never changed or deleted (G-32) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `invoices.CreditNoteListForm` or `invoices.InvoiceViewerForm` |

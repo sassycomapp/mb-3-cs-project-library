@@ -2,7 +2,7 @@
 title: "ComposeForm-requirement"
 status: draft
 doc-id: "mb-302109d8"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # ComposeForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `inbox.ComposeForm` |
-| Purpose | New email, reply and forward: the compose side sheet on desktop and full screen on a phone, with drafts saved automatically and the AI draft reply (ticket 29, F-18; UF-35; DESIGN.md Team Inbox Design) |
+| Purpose | New email, reply and forward: the compose side sheet on desktop and full screen on a phone, with drafts saved automatically and the AI draft reply (ticket 29, G-18; UF-35; DESIGN.md Team Inbox Design) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels (as the side sheet's content) |
 | Layout | Hosted by `inbox.TeamInboxForm`'s sidesheet (the layout's sidesheet per spec-ui-standards section 8.7) |
 | Route | None — opened from the Team Inbox |

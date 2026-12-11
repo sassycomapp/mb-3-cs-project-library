@@ -2,7 +2,7 @@
 title: "ContactPage-requirement"
 status: draft
 doc-id: "mb-ab9e43aa"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # ContactPage — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `public_pages.ContactPage` |
-| Purpose | The public Contact page: the enquiry form into the CRM, the business's details and the optional Google Maps embed (ticket 33, F-06; UF-19) |
+| Purpose | The public Contact page: the enquiry form into the CRM, the business's details and the optional Google Maps embed (ticket 33, G-27; UF-19) |
 | Screen type and width | Public page — 900 px, full width: content sections |
 | Layout | `layouts.PublicLayout` |
 | Route | `/contact` — Anvil Routing; `Route.meta` sets the share tags |
@@ -29,7 +29,7 @@ updated: "2026-11-25"
 | Email field | `m3.TextBox` (`txt_enquiry_email`, type `email`, outlined) | Required | `outlined-input` | — | `booking.flow.email` |
 | Phone field | `m3.TextBox` (`txt_enquiry_phone`, type `tel`, outlined) | Optional | `outlined-input` | — | `booking.flow.phone` |
 | Message field | `m3.TextArea` (`txt_enquiry_message`, outlined, `character_limit=1000`) | Required, up to 1,000 characters (UF-19) | `outlined-input` | — | `enquiry.message` |
-| Submit button | `m3.Button` (`btn_send_enquiry`, filled) | The form's primary action; the Privacy Policy is linked beside it (F-22) | `primary-button` | — | `enquiry.send` |
+| Submit button | `m3.Button` (`btn_send_enquiry`, filled) | The form's primary action; the Privacy Policy is linked beside it (G-26) | `primary-button` | — | `enquiry.send` |
 | Privacy Policy link | `m3.Link` (`lnk_enquiry_privacy`) | Beside the submit button | `tertiary-button` | — | `consent.terms.link_privacy` |
 | Thank-you message | `m3.Text` (`text_enquiry_thanks`, hidden) | The form resets and shows a thank-you message (UF-19 step 5) | `body-medium` | — | `enquiry.thanks` |
 | Error text | `m3.Text` (`text_enquiry_error`, hidden) | Says what to fix (spec-ui-standards section 13.5) | `body-small` | — | `enquiry.error` |

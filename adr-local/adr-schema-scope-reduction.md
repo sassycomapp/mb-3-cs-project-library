@@ -1,7 +1,7 @@
 ---
 title: "adr-schema-scope-reduction"
 doc-id: "mb-d146fc2b"
-updated: "2026-11-12"
+updated: "2026-12-11"
 ---
 # Schema Scope — Tables In and Out of a Mybizz CS Client Instance
 
@@ -12,7 +12,7 @@ updated: "2026-11-12"
 
 ## Context
 
-A Mybizz CS client instance holds only the tables its features need (F-01 to F-37 of `mb-3-cs-concept.md`). Every table is a maintenance cost: Anvil cannot change a schema by code, so each table and column has to be kept by hand in App 1, App 3 and every client instance (`deployment-procedures.md`, Schema Migration). Some data a business might hold is either out of the product's scope or kept elsewhere: in App 5, in the client's R2 bucket, or in an existing table.
+A Mybizz CS client instance holds only the tables its features need (the features of `mb-3-cs-concept.md` section 7). Every table is a maintenance cost: Anvil cannot change a schema by code, so each table and column has to be kept by hand in App 1, App 3 and every client instance (`deployment-procedures.md`, Schema Migration). Some data a business might hold is either out of the product's scope or kept elsewhere: in App 5, in the client's R2 bucket, or in an existing table.
 
 ---
 
@@ -24,24 +24,24 @@ A Mybizz CS client instance holds only the tables its features need (F-01 to F-3
 
 | Table | Reason |
 |---|---|
-| `tickets`, `ticket_messages` | Support tickets and their replies are held by App 5, the Mybizz management app (F-32); the instance sends a Help message and reads replies through the management endpoints. Clients' own customers have no ticket system; they use the contact form |
-| `kb_articles`, `kb_categories` | A knowledge base is out of scope (concept section 14); in-app help is tooltips that open help videos (F-25), held in `master_template` |
-| `events`, `event_registrations` | Events management is out of scope (concept section 14); a class or workshop is a group session (`group_sessions`, F-11) and an event sign-up is an Event Registration landing page (F-08) |
-| `backups` | Backups are written to the client's own R2 bucket (F-29); no table records them |
-| `translations` | Screen text in five languages is code in `master_template` (`shared/translations/`), so every client receives new and corrected translations with each release (F-25) |
+| `tickets`, `ticket_messages` | Support tickets and their replies are held by App 5, the Mybizz management app (G-07); the instance sends a Help message and reads replies through the management endpoints. Clients' own customers have no ticket system; they use the contact form |
+| `kb_articles`, `kb_categories` | A knowledge base is out of scope (concept section 14); in-app help is tooltips that open help videos (G-06), held in `master_template` |
+| `events`, `event_registrations` | Events management is out of scope (concept section 14); a class or workshop is a group session (`group_sessions`, G-31) and an event sign-up is an Event Registration landing page (G-28) |
+| `backups` | Backups are written to the client's own R2 bucket (G-08); no table records them |
+| `translations` | Screen text in five languages is code in `master_template` (`shared/translations/`), so every client receives new and corrected translations with each release (G-06) |
 | `customers` | Every person is one row of `contacts` ([[[default:adr-global/adr-single-contacts-table\|Single Contacts Table]]](C:/dev/project-library-global/adr-global/adr-single-contacts-table.md) ADR) |
 
 ### Tables that are part of a client instance for these reasons
 
 | Table | Reason |
 |---|---|
-| `reviews`, `testimonials` | Reviews and testimonials are a feature (F-23) |
-| `resources` | Rooms and equipment are booked with an appointment where a service needs them (F-11). Providers are not resources: a provider is a user with `is_provider` set, linked as `provider_id` |
-| `expenses`, `expense_categories` | Built-in accounts are a feature (F-28) |
-| `companies`, `deals`, `quotes`, `quote_items` | Sales is a feature (F-35) |
-| `email_addresses`, `email_messages`, `email_suppressions` | The Team Inbox and email are a feature (F-18) |
+| `reviews`, `testimonials` | Reviews and testimonials are a feature (G-24) |
+| `resources` | Rooms and equipment are booked with an appointment where a service needs them (G-31). Providers are not resources: a provider is a user with `is_provider` set, linked as `provider_id` |
+| `expenses`, `expense_categories` | Built-in accounts are a feature (G-35) |
+| `companies`, `deals`, `quotes`, `quote_items` | Sales is a feature (G-17) |
+| `email_addresses`, `email_messages`, `email_suppressions` | The Team Inbox and email are a feature (G-18) |
 | `sample_rows` | The record of the sample data, so that clearing it removes only sample rows |
-| `cookie_policy`, `consents` | The Cookie Policy is the Clause Builder's third legal document, and every cookie choice and acceptance of the legal documents is recorded (F-22, F-30) |
+| `cookie_policy`, `consents` | The Cookie Policy is the Clause Builder's third legal document, and every cookie choice and acceptance of the legal documents is recorded (G-26, G-09) |
 | `notifications`, `user_preferences`, `delivery_logs` | The notification engine every client instance inherits (`spec-mastertemplate-notification-system`) |
 
 ### Rule for any new table

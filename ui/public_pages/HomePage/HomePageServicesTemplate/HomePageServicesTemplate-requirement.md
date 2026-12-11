@@ -2,7 +2,7 @@
 title: "HomePageServicesTemplate-requirement"
 status: draft
 doc-id: "mb-5597d6ac"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # HomePageServicesTemplate — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `public_pages.HomePage.HomePageServicesTemplate` |
-| Purpose | The Services-first homepage variant: Hero (shorter) → Services showcase → Trust strip → Testimonials → Intro (shorter) → CTA band → Video (optional) → Footer (ticket 34, F-07; DESIGN.md Template Differentiation Matrix) |
+| Purpose | The Services-first homepage variant: Hero (shorter) → Services showcase → Trust strip → Testimonials → Intro (shorter) → CTA band → Video (optional) → Footer (ticket 34, CS-05; DESIGN.md Template Differentiation Matrix) |
 | Screen type and width | Public page — 900 px (a section order of the home page) |
 | Layout | Hosted by `public_pages.HomePage` |
 | Route | None — a local template of the home page |

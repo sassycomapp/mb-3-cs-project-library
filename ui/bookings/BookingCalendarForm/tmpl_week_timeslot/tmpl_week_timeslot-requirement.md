@@ -2,7 +2,7 @@
 title: "tmpl_week_timeslot-requirement"
 status: draft
 doc-id: "mb-82fabeb1"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # tmpl_week_timeslot — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `bookings.BookingCalendarForm.tmpl_week_timeslot` |
-| Purpose | One time row label in the week view's time column (ticket 24, F-11; spec-calendar-feature section 4.2) |
+| Purpose | One time row label in the week view's time column (ticket 24, G-31; spec-calendar-feature section 4.2) |
 | Screen type and width | Card in a grid — 320 px, embedded |
 | Layout | Item template of the week view's `rp_time_labels` |
 | Route | None — an item template |

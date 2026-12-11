@@ -2,7 +2,7 @@
 title: "EditModeComponent-requirement"
 status: draft
 doc-id: "mb-d40a0072"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # EditModeComponent — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `components.EditModeComponent` |
-| Purpose | In-place editing of a published public page, landing page or blog post: the Edit button, the edit-mode marks, in-place editing of text, image and video, the AI helper for text, and one server call that saves every change (ticket 11, F-06, F-08, F-21) |
+| Purpose | In-place editing of a published public page, landing page or blog post: the Edit button, the edit-mode marks, in-place editing of text, image and video, the AI helper for text, and one server call that saves every change (ticket 11, G-27, G-28, G-30) |
 | Screen type and width | Custom component (embedded once on each public page, landing page template and blog post template); its width is its host's |
 | Layout | A component form built from theme components; the host form registers its editable elements and the content record they belong to |
 | Route | None — a component |

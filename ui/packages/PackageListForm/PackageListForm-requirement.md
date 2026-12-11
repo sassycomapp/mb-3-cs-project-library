@@ -2,7 +2,7 @@
 title: "PackageListForm-requirement"
 status: draft
 doc-id: "mb-b2c85ca8"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # PackageListForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `packages.PackageListForm` |
-| Purpose | The package definitions and the customers' purchased packages (ticket 27, F-13; UF-10) |
+| Purpose | The package definitions and the customers' purchased packages (ticket 27, CS-03; UF-10) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Sales & Operations → Packages) |

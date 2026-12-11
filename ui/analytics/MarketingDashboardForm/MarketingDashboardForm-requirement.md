@@ -2,7 +2,7 @@
 title: "MarketingDashboardForm-requirement"
 status: draft
 doc-id: "mb-dc3a50c4"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # MarketingDashboardForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `analytics.MarketingDashboardForm` |
-| Purpose | Marketing metrics, return on investment, alerts (ticket 25, F-04; UF-25) |
+| Purpose | Marketing metrics, return on investment, alerts (ticket 25, G-05; UF-25) |
 | Screen type and width | Dashboard — 1200 px, full width: metric cards |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Finance & Reports → Analytics → Marketing) |

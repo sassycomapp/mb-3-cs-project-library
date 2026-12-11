@@ -2,7 +2,7 @@
 title: "ImportStep-requirement"
 status: draft
 doc-id: "mb-77c634ff"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # ImportStep — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `onboarding.OnboardingForm.ImportStep` |
-| Purpose | Onboarding step 9: CSV upload, source tool selector (HubSpot, Mailchimp, Acuity, Other), column mapping table, preview of the first rows, Import. Skippable (ticket 51, F-03; UF-02 step 9) |
+| Purpose | Onboarding step 9: CSV upload, source tool selector (HubSpot, Mailchimp, Acuity, Other), column mapping table, preview of the first rows, Import. Skippable (ticket 51, G-03; UF-02 step 9) |
 | Screen type and width | Onboarding — 600 px centred card (the mapping table widens to the card's content) |
 | Layout | Hosted by `onboarding.OnboardingForm`'s step card |
 | Route | None — a local step of the wizard |

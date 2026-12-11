@@ -2,7 +2,7 @@
 title: "ReaderShareComponent-requirement"
 status: draft
 doc-id: "mb-48e52d9e"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # ReaderShareComponent — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `components.ReaderShareComponent` |
-| Purpose | The reader share buttons on the public blog post: Facebook, LinkedIn, WhatsApp and Copy link, below the post title and at the end of the post (ticket 14, F-21; DESIGN.md Share Panel) |
+| Purpose | The reader share buttons on the public blog post: Facebook, LinkedIn, WhatsApp and Copy link, below the post title and at the end of the post (ticket 14, G-30; DESIGN.md Share Panel) |
 | Screen type and width | Custom component (embedded in the blog post templates); its width is its host's |
 | Layout | A component form built from theme components |
 | Route | None — a component |

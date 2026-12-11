@@ -2,7 +2,7 @@
 title: "TermsConditionsPage-requirement"
 status: draft
 doc-id: "mb-19a9a902"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # TermsConditionsPage — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `public_pages.TermsConditionsPage` |
-| Purpose | The public page that renders the Owner's Terms and Conditions, as `PrivacyPolicyPage` renders the Privacy Policy (ticket 33, F-22; DESIGN.md TermsConditionsPage) |
+| Purpose | The public page that renders the Owner's Terms and Conditions, as `PrivacyPolicyPage` renders the Privacy Policy (ticket 33, G-26; DESIGN.md TermsConditionsPage) |
 | Screen type and width | Public page — 900 px, full width: content sections |
 | Layout | `layouts.PublicLayout` |
 | Route | `/terms` — Anvil Routing; `Route.meta` sets the share tags |

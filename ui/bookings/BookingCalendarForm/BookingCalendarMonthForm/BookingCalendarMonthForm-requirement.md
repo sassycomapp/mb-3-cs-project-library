@@ -2,7 +2,7 @@
 title: "BookingCalendarMonthForm-requirement"
 status: draft
 doc-id: "mb-01b4401a"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # BookingCalendarMonthForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `bookings.BookingCalendarForm.BookingCalendarMonthForm` |
-| Purpose | The month view of the booking calendar (ticket 24, F-11; spec-calendar-feature section 4.1) |
+| Purpose | The month view of the booking calendar (ticket 24, G-31; spec-calendar-feature section 4.1) |
 | Screen type and width | List — 1200 px (the calendar's own width) |
 | Layout | Hosted by `bookings.BookingCalendarForm`'s content panel |
 | Route | None — a view form of the calendar |

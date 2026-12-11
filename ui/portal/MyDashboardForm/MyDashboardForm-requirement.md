@@ -2,7 +2,7 @@
 title: "MyDashboardForm-requirement"
 status: draft
 doc-id: "mb-cf6e800c"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # MyDashboardForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `portal.MyDashboardForm` |
-| Purpose | The customer's portal home: upcoming bookings, package balances, open quotes, invoices due (ticket 39, F-24; UF-29) |
+| Purpose | The customer's portal home: upcoming bookings, package balances, open quotes, invoices due (ticket 39, G-25; UF-29) |
 | Screen type and width | Dashboard — 1200 px, full width: metric cards |
 | Layout | `layouts.CustomerLayout` |
 | Route | None — opened by the portal routing |

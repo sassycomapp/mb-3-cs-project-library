@@ -2,7 +2,7 @@
 title: "CompanyViewerForm-requirement"
 status: draft
 doc-id: "mb-4b868ccd"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # CompanyViewerForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `crm.CompanyViewerForm` |
-| Purpose | A company's details and its contacts, deals, quotes and invoices (ticket 20, F-35; UF-21) |
+| Purpose | A company's details and its contacts, deals, quotes and invoices (ticket 20, G-17; UF-21) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `crm.CompanyListForm` |

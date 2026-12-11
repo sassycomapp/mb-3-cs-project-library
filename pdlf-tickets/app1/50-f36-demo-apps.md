@@ -1,15 +1,15 @@
 ---
-title: "50 — F-36 Demo apps"
+title: "50 — G-14 Demo apps"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-f8170b8e"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-36 Demo apps (UF-44; ADR `no-free-trial`; SR-58; FR-36). The demo flag inside an app (the two demo instances are configured copies, not separate code).
+**Feature:** G-14 Demo apps (UF-44; ADR `no-free-trial`; SR-58; FR-36). The demo flag inside an app (the two demo instances are configured copies, not separate code).
 **Depends on:** 03 (`demo_service`), 29 (email redirect), 23 (test-mode payments), 43 (the sample data the demo shows).
 
 ### Forms

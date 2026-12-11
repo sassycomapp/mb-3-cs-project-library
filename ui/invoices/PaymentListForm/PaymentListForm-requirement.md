@@ -2,7 +2,7 @@
 title: "PaymentListForm-requirement"
 status: draft
 doc-id: "mb-6c16d498"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # PaymentListForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `invoices.PaymentListForm` |
-| Purpose | Every payment, refund and chargeback in one list, with its Stripe reference and fee (ticket 23, F-15, F-28) |
+| Purpose | Every payment, refund and chargeback in one list, with its Stripe reference and fee (ticket 23, G-32, G-35) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Finance & Reports → Payments) |
@@ -22,7 +22,7 @@ updated: "2026-12-08"
 |---|---|---|---|---|---|
 | Page title | `m3.Heading` (`hdg_payments`) | "Payments", `headline-large` | `page-title` | — | `payments.title` |
 | Kind filter | `m3.DropdownMenu` (`dd_kind_filter`) | All, Payments, Refunds, Chargebacks | `outlined-select` | — | `payments.filter.kind` |
-| Method filter | `m3.DropdownMenu` (`dd_method_filter`, `allow_none=True`) | Stripe, Bank transfer, Cheque, Cash | `outlined-select` | — | `payments.filter.method` |
+| Method filter | `m3.DropdownMenu` (`dd_method_filter`, `allow_none=True`) | Stripe, Bank transfer, Cash | `outlined-select` | — | `payments.filter.method` |
 | Search field | `m3.SearchBar` (`srch_payments`) | Search by customer or reference | — | — | `payments.search` |
 | Payments grid | Anvil `DataGrid` (`dg_payments`) | Date, kind, customer, invoice or booking, method, amount, fee, status | — | mobile | — |
 | Payment row | Anvil `DataRowPanel` (`drp_payment_*`) | One payment or refund per row | — | — | — |
@@ -80,7 +80,6 @@ Per the access matrix.
 | `payments.method.stripe` | Stripe |
 | `payments.method.cash` | Cash |
 | `payments.method.bank_transfer` | Bank transfer |
-| `payments.method.cheque` | Cheque |
 | `payments.status.pending` | Pending |
 | `payments.status.succeeded` | Succeeded |
 | `payments.status.awaiting_conversion` | Awaiting conversion |
@@ -100,4 +99,4 @@ Per the access matrix.
 |---|---|
 | UF-14 Invoices, payment terms and refunds | Every payment and refund, by Stripe or by hand |
 | UF-15 Payment webhooks | Gateway payments appear with their references |
-| UF-32 Expenses and accounts | The gateway fees shown here feed the accounts reports (F-28) |
+| UF-32 Expenses and accounts | The gateway fees shown here feed the accounts reports (G-35) |

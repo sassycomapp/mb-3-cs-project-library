@@ -2,7 +2,7 @@
 title: "CompanyListForm-requirement"
 status: draft
 doc-id: "mb-8d898bfc"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # CompanyListForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `crm.CompanyListForm` |
-| Purpose | The list of business customers: their details and their contacts, deals, quotes and invoices (ticket 20, F-35; UF-21 Companies) |
+| Purpose | The list of business customers: their details and their contacts, deals, quotes and invoices (ticket 20, G-17; UF-21 Companies) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation |

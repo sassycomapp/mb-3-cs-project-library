@@ -1,11 +1,11 @@
 ---
 title: "custom-component-requirements-matrix"
 doc-id: "mb-680c4ac6"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # Mybizz CS — Custom Component Requirements Matrix
 
-Every custom component Mybizz CS needs, where each one is used, and why no native Anvil Material 3 component serves. This document is the single home of the component list; `DESIGN.md` defines the tokens, typography and roles every component uses. Feature numbers (F-01 to F-36) are those of `mb-3-cs-concept.md`.
+Every custom component Mybizz CS needs, where each one is used, and why no native Anvil Material 3 component serves. This document is the single home of the component list; `DESIGN.md` defines the tokens, typography and roles every component uses. Feature numbers are those of the suite feature register, as `mb-3-cs-concept.md` uses them.
 
 ---
 
@@ -34,22 +34,22 @@ All custom components:
 
 | Component | Feature | Used in | Uses | Why no native component serves |
 |---|---|---|---|---|
-| VideoDisplayComponent | F-09, F-25 | HomePage, services page, ServiceViewerForm, blog posts, HelpTooltipComponent | 5 | The M3 theme has no video embed; the native YouTube component handles one source only |
-| FooterComponent | F-06 | Every public page (HomePage, About, Contact, Services, Blog listing, Blog post, Privacy Policy, Terms and Conditions, Cookie Policy) | 9 | No footer component; the footer combines logo, credentials, social links, policy links, map and contact |
-| ParallaxComponent | F-09 | HomePage hero, About, Services, landing pages | 4 | No parallax effect |
-| ClauseBuilder | F-22 | PolicyEditorForm for the Privacy Policy, the Terms and Conditions and the Cookie Policy | 3 | No clause-level document editor |
-| AIHelperComponent | F-26, F-27 | Business Profile, ServiceEditorForm, FAQ editor, proposal editor, QuoteEditorForm, BlogEditorForm, Team Inbox compose, InvoiceEditorForm, Clause Builder explainer, ContactViewerForm, BookingCalendar insights, EditModeComponent, SharePanelComponent | 13 | No floating AI assistant with assist selection, voice input and spoken output |
-| StarRatingComponent | F-23 | Customer review form, ReviewViewerForm, homepage testimonials, customer portal My Reviews | 4 | No star rating input or display |
-| HelpTooltipComponent | F-25 | Every feature on every admin screen, every onboarding step | many | `m3.RichTooltip` shows the text and one action, but not the lookup of each feature's help entry in the app language or the user's tooltips switch |
-| EditModeComponent | F-06, F-08, F-21 | Every public page, every landing page template, every blog post template | 15 | No in-place editing of a published page |
-| SharePanelComponent | F-21 | BlogEditorForm, BlogListForm | 2 | No share panel with captions and platform share links |
-| ReaderShareComponent | F-21 | BlogPostClassicTemplate, BlogPostTwoColumnTemplate, BlogPostFullWidthTemplate | 3 | No social share buttons |
+| VideoDisplayComponent | G-29, G-06 | HomePage, services page, ServiceViewerForm, blog posts, HelpTooltipComponent | 5 | The M3 theme has no video embed; the native YouTube component handles one source only |
+| FooterComponent | G-27 | Every public page (HomePage, About, Contact, Services, Blog listing, Blog post, Privacy Policy, Terms and Conditions, Cookie Policy) | 9 | No footer component; the footer combines logo, credentials, social links, policy links, map and contact |
+| ParallaxComponent | G-29 | HomePage hero, About, Services, landing pages | 4 | No parallax effect |
+| ClauseBuilder | G-26 | PolicyEditorForm for the Privacy Policy, the Terms and Conditions and the Cookie Policy | 3 | No clause-level document editor |
+| AIHelperComponent | G-22, G-23 | Business Profile, ServiceEditorForm, FAQ editor, proposal editor, QuoteEditorForm, BlogEditorForm, Team Inbox compose, InvoiceEditorForm, Clause Builder explainer, ContactViewerForm, BookingCalendar insights, EditModeComponent, SharePanelComponent | 13 | No floating AI assistant with assist selection, voice input and spoken output |
+| StarRatingComponent | G-24 | Customer review form, ReviewViewerForm, homepage testimonials, customer portal My Reviews | 4 | No star rating input or display |
+| HelpTooltipComponent | G-06 | Every feature on every admin screen, every onboarding step | many | `m3.RichTooltip` shows the text and one action, but not the lookup of each feature's help entry in the app language or the user's tooltips switch |
+| EditModeComponent | G-27, G-28, G-30 | Every public page, every landing page template, every blog post template | 15 | No in-place editing of a published page |
+| SharePanelComponent | G-30 | BlogEditorForm, BlogListForm | 2 | No share panel with captions and platform share links |
+| ReaderShareComponent | G-30 | BlogPostClassicTemplate, BlogPostTwoColumnTemplate, BlogPostFullWidthTemplate | 3 | No social share buttons |
 
 ### Local components (1)
 
 | Component | Feature | Used in | Reason it is local |
 |---|---|---|---|
-| PaletteSettingsForm | F-31 | Settings → Brand Palette | Used in one place only; onboarding links to the Settings tab instead of embedding it |
+| PaletteSettingsForm | G-10 | Settings → Brand Palette | Used in one place only; onboarding links to the Settings tab instead of embedding it |
 
 ### Not built
 

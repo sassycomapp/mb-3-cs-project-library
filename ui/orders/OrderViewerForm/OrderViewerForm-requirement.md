@@ -2,7 +2,7 @@
 title: "OrderViewerForm-requirement"
 status: draft
 doc-id: "mb-2fa612ad"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # OrderViewerForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `orders.OrderViewerForm` |
-| Purpose | The order's record: brief, status changes, delivery files and message (ticket 26, F-12; UF-12) |
+| Purpose | The order's record: brief, status changes, delivery files and message (ticket 26, CS-02; UF-12) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `orders.OrderListForm` |

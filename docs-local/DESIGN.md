@@ -1,7 +1,7 @@
 ---
 title: "DESIGN"
 doc-id: "mb-190df6bf"
-updated: "2026-12-10"
+updated: "2026-12-11"
 ---
 # Mybizz CS — DESIGN
 
@@ -18,7 +18,7 @@ This document is the design system of Mybizz CS. It is built on **`m3-custom-the
 7. Not used: `Label`, `HtmlTemplate`, `HtmlPanel`, Anvil Extras, and any component outside the theme and `approved_components` ([[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) section 3).
 8. Generic Material 3 rules (accessibility, the `wrap_on` responsive mechanism, state-specification patterns) live in [[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) and are not repeated here.
 9. Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
-10. Feature numbers (F-01 to F-37) are those of `mb-3-cs-concept.md`.
+10. Feature numbers are those of the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`, as `mb-3-cs-concept.md` uses them.
 
 The theme's component facts come from its own documentation in `m3-custom-theme-project-library/docs/` — `base-inventory.md`, `component-inventory.yaml` and `docs/components/<Component>.md` — and from nowhere else. A component property that is not in that documentation does not exist.
 
@@ -353,7 +353,7 @@ This section defines the primary implementation-facing forms and pages in the My
 
 ### OnboardingForm
 
-**Purpose:** Guided first-run experience for new Owners (F-03, flow UF-02).
+**Purpose:** Guided first-run experience for new Owners (G-03, flow UF-02).
 **Architecture:** Onboarding is a separate form, not part of Settings. Configuration that belongs to Settings is done by linking to the Settings tab and returning to onboarding.
 **Wireframe:** `wireframe-onboarding-OnboardingForm.html`.
 
@@ -364,7 +364,7 @@ This section defines the primary implementation-facing forms and pages in the My
 4. Brand Palette — links to Settings → Brand Palette.
 5. Tax country — dropdown plus confirm button. Required. The system currency, rate source and rate timing follow from it; all are fixed once confirmed.
 6. Legal Acknowledgement — two checkboxes plus confirm button. Required. Recorded with a timestamp in the instance and in the Mybizz management app. See [[[default:adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture|Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture]]](C:/dev/project-library-global/adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md) ADR.
-7. Payment Gateway — links to Settings → Payment Gateways. See [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-stripe-tax-complete-delegation.md).
+7. Payment Gateway — links to Settings → Payment Gateways. See [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md).
 8. Connect the Domain — the list of website and email DNS records with a live status per record; App 5 writes them in the client's Cloudflare DNS, or the Owner copies them into another provider. A confirmation dialog appears before the MX record moves the domain's email into the Team Inbox.
 9. Import Contacts — CSV upload, source tool selector (HubSpot, Mailchimp, Acuity, Other), column mapping table, preview of the first rows, Import. Skippable.
 10. Completion — onboarding complete.
@@ -399,8 +399,8 @@ This section defines the primary implementation-facing forms and pages in the My
 
 ### SettingsForm
 
-**Purpose:** Single tabbed form for all configuration after onboarding (F-05).
-**Architecture:** One form with tab-based navigation using the theme's Tabs. The tab list is the one in `mb-3-cs-architecture-reference.md` F-05.
+**Purpose:** Single tabbed form for all configuration after onboarding (G-04).
+**Architecture:** One form with tab-based navigation using the theme's Tabs. The tab list is the one in `mb-3-cs-architecture-reference.md` G-04.
 
 **Tab structure:**
 
@@ -420,7 +420,7 @@ This section defines the primary implementation-facing forms and pages in the My
 | Feature Switches | `marketing_enabled`, `blog_enabled`, blog comments | Owner |
 | Legal Pages | PolicyEditorForm (Clause Builder) | Owner |
 | Data | History view from R2, export all data as CSV, Clear sample data | Owner |
-| Plan and billing | PlanBillingTab: the plan, the next renewal date, the mock-up of the next annual invoice with confirmed referrals deducted and pending referrals listed; on the annual plan, the referral kit (link, social posts, email banner, website badge and pop-up switches) (F-37) | Owner |
+| Plan and billing | PlanBillingTab: the plan, the next renewal date, the mock-up of the next annual invoice with confirmed referrals deducted and pending referrals listed; on the annual plan, the referral kit (link, social posts, email banner, website badge and pop-up switches) (G-13) | Owner |
 
 **Key design rules:**
 - Tab visibility is RBAC-governed; different roles see different tabs.
@@ -468,7 +468,7 @@ This section defines the primary implementation-facing forms and pages in the My
 
 ### EmailSettingsForm
 
-**Purpose:** Settings → Email: the client's email addresses (F-18, flow UF-39). Build detail: `spec-team-inbox.md`.
+**Purpose:** Settings → Email: the client's email addresses (G-18, flow UF-39). Build detail: `spec-team-inbox.md`.
 **Architecture:** Opened from the Email tab. Addresses in `email_addresses`; the default sender in `email_config.default_from_address_id`. The client enters no email credential: Amazon SES is set up by App 5.
 
 **Key design rules:**
@@ -479,7 +479,7 @@ This section defines the primary implementation-facing forms and pages in the My
 
 ### DomainSettingsForm
 
-**Purpose:** Settings → Domain: the status of the client's domain for the website and email (F-03, F-18).
+**Purpose:** Settings → Domain: the status of the client's domain for the website and email (G-03, G-18).
 **Architecture:** Reads `email_config` and the live DNS check from App 5.
 
 **Key design rules:**
@@ -489,7 +489,7 @@ This section defines the primary implementation-facing forms and pages in the My
 
 ### PaymentGatewayForm
 
-**Purpose:** Connect Stripe, the only online gateway (F-15).
+**Purpose:** Connect Stripe, the only online gateway (G-32).
 **Architecture:** Standalone form opened from Settings → Payment Gateways. The Owner rotates Stripe credentials with a second factor. Publishable keys are stored in `payment_config`; secret keys only in the Vault.
 
 **Schema fields (`payment_config`):** `stripe_publishable_key`, `stripe_connected`, `stripe_connected_at`, `test_mode`, `configured_at`.
@@ -532,7 +532,7 @@ This section defines the primary implementation-facing forms and pages in the My
 
 ### PolicyEditorForm
 
-**Purpose:** Settings → Legal Pages: editing the Privacy Policy, the Terms & Conditions and the Cookie Policy with the ClauseBuilder component (F-22).
+**Purpose:** Settings → Legal Pages: editing the Privacy Policy, the Terms & Conditions and the Cookie Policy with the ClauseBuilder component (G-26).
 **Architecture:** Hosted in the Legal Pages tab of Settings. Uses ClauseBuilder as a shared custom component.
 **Wireframe:** `wireframe-settings-PolicyEditorForm.html` (created).
 
@@ -876,8 +876,8 @@ JavaScript stays minimal and is called through `anvil.js` (never `eval`). Approv
 
 - Palette application and the device light/dark watch, done by the theme's module `m3x_theming` (`m3-custom-theme`).
 - Parallax scroll effects.
-- Microphone capture and browser speech synthesis for WhatsUp voice (F-27).
-- Clipboard copy and the device share menu (`navigator.share`) for social media sharing (F-21, `spec-sm-syndication.md`).
+- Microphone capture and browser speech synthesis for WhatsUp voice (G-23).
+- Clipboard copy and the device share menu (`navigator.share`) for social media sharing (G-30, `spec-sm-syndication.md`).
 - Character counters for SEO fields.
 - Back-to-top.
 
@@ -890,7 +890,7 @@ JavaScript stays minimal and is called through `anvil.js` (never `eval`). Approv
 
 ### Text and Language
 
-Every piece of screen text comes from a phrase key in `shared/translations/` (F-25, [[[default:specifications-global/spec-translation|Translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md)); the Designer holds the key, never the words. Layouts allow for translated text up to 40% longer than the English, because French, German, Spanish and Italian run longer: buttons and labels wrap or grow, never cut text off.
+Every piece of screen text comes from a phrase key in `shared/translations/` (G-06, [[[default:specifications-global/spec-translation|Translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md)); the Designer holds the key, never the words. Layouts allow for translated text up to 40% longer than the English, because French, German, Spanish and Italian run longer: buttons and labels wrap or grow, never cut text off.
 
 ### Storage Guidance
 
@@ -930,7 +930,7 @@ These fields support the design. Their home is `authoritative-schema.md`, which 
 
 ## Mybizz Management App
 
-The Mybizz management app (App 5, F-34) is built before launch and uses this design system unchanged: the same theme, tokens, roles, typography and AdminLayout pattern, in the Professional Blue palette.
+The Mybizz management app (App 5, G-12) is built before launch and uses this design system unchanged: the same theme, tokens, roles, typography and AdminLayout pattern, in the Professional Blue palette.
 
 ---
 
@@ -1104,7 +1104,7 @@ The booking flow uses three server round-trips maximum ([[[default:adr-global/ad
 
 ---
 
-## Edit Mode (F-06, F-08, F-21)
+## Edit Mode (G-27, G-28, G-30)
 
 - For an Owner or Manager signed in, every public page, landing page and published blog post shows a floating **Edit** button (the theme's FloatingActionButton, bottom right).
 - In edit mode, every editable text, image and video element gets a dashed `outline` border and a small edit icon on hover and focus; a slim top bar shows "Editing — changes are not live until you save" with **Save** (filled) and **Cancel** (outlined).
@@ -1116,13 +1116,13 @@ The booking flow uses three server round-trips maximum ([[[default:adr-global/ad
 - A full-width banner at the top of every admin screen while sample data exists: info icon, "You are viewing sample data.", and a **Clear sample data** button (Owner only; other roles see the message without the button).
 - Colours: the `secondary-container` and `on-secondary-container` roles. The banner cannot be dismissed while sample data exists.
 
-## Share Panel (F-21)
+## Share Panel (G-30)
 
 - A side sheet opened by **Share** on a published post: the post preview card (featured image, title, excerpt), then one card per platform — Facebook, LinkedIn, WhatsApp, Instagram — each with its editable caption, a **Regenerate** text button and the platform's share button.
 - Tapping a platform shows the theme's snackbar: "Caption copied — paste it into your post."
 - Reader share buttons on the public post: icon buttons for Facebook, LinkedIn, WhatsApp and Copy link, below the post title and at the end of the post.
 
-## Team Inbox Design (F-18)
+## Team Inbox Design (G-18)
 
 - **TeamInboxForm** in AdminLayout, three panes on desktop: addresses and folders (left), message list (middle), message and conversation (right). On a phone, one pane at a time with a back button.
 - Message list rows: sender or recipient, subject, first line, date; unread rows in title weight; star and attachment icons; a checkbox per row for bulk actions, with a bulk action bar that replaces the list header when rows are selected.
@@ -1130,14 +1130,14 @@ The booking flow uses three server round-trips maximum ([[[default:adr-global/ad
 - Compose opens as a side sheet on desktop and full screen on a phone: From selector, To, Cc, Bcc, subject, rich text body, attachments, signature, AI draft button, Send (filled) and Discard (text).
 - Every received email is shown as plain text or as sanitised HTML with remote images blocked until the user selects "Show images".
 
-## Sales Design (F-35)
+## Sales Design (G-17)
 
 - **DealBoardForm:** one column per stage (Lead, Qualified, Proposal, Negotiation, Won, Lost), each with its count and total value; a deal card shows title, contact or company, value, owner and expected close date; cards move by drag or by a stage menu. A list view with the same filters sits behind a view toggle.
 - **QuoteEditorForm:** as InvoiceEditorForm, with the validity date in place of payment terms; actions Save Draft and Send Quote.
 - **QuoteAcceptPage** (public, `/quote/{token}`): the quote laid out like the invoice PDF, with **Accept quote** (filled) and **Decline** (outlined); after acceptance, a confirmation with the invoice's payment link.
 - Quote status badges: draft On Surface Variant, sent `status-pending`, accepted `status-success`, declined `status-error`, expired On Surface Variant.
 
-## Accounts Design (F-28)
+## Accounts Design (G-35)
 
 - **ExpenseEditorForm:** date, supplier, category, amount, tax included, payment method, notes, and a receipt area with Take Photo (on a phone) and Upload; the receipt shows as a thumbnail.
 - **AccountsForm:** tabs Profit and Loss, Outstanding, Tax, Statements, Export; figures in tables with the period selector at the top; Export offers one period (From and To, last month by default) and four buttons: Download for Wave, Download for Xero, Download for QuickBooks, Download CSV. Profit and Loss carries a Realised Exchange Gains and Losses line.

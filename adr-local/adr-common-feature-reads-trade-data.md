@@ -3,11 +3,11 @@ title: "adr-common-feature-reads-trade-data"
 status: Accepted
 date: 2026-11-12
 doc-id: "mb-efe1a942"
-updated: "2026-11-12"
+updated: "2026-12-11"
 ---
 # Common features read trade data
 
-Mybizz applications are a common part and a trade part, and the common part never uses the trade part (`adr-common-and-trade-modules`). We decided that the one-direction rule binds code packages and data — no common package imports a trade package, and no common table holds a link to a trade table — while a feature is marked common when every Mybizz business needs it, and such a common feature may read trade tables through its own server functions to display them: the dashboard (F-04) reads service performance, the accounts reports (F-28) read invoices and expenses, and the customer portal (F-24) reads bookings, quotes, invoices, packages and reviews. A review still reports common code reaching trade code, and any common table linking a trade table, as a finding. The alternative — marking those features trade — would have moved features every business needs out of the project template.
+Mybizz applications are a common part and a trade part, and the common part never uses the trade part (`adr-common-and-trade-modules`). We decided that the one-direction rule binds code packages and data — no common package imports a trade package, and no common table holds a link to a trade table — while a feature is marked common when every Mybizz business needs it, and such a common feature may read trade tables through its own server functions to display them: the dashboard (G-05) reads service performance, the accounts reports (G-35) read invoices and expenses, and the customer portal (G-25) reads bookings, quotes, invoices, packages and reviews. A review still reports common code reaching trade code, and any common table linking a trade table, as a finding. The alternative — marking those features trade — would have moved features every business needs out of the project template.
 
 Marked **common**.
 

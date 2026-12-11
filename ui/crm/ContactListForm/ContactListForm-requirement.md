@@ -2,7 +2,7 @@
 title: "ContactListForm-requirement"
 status: draft
 doc-id: "mb-3c4b5263"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # ContactListForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `crm.ContactListForm` |
-| Purpose | The CRM's contact overview: totals, status breakdown, prebuilt segments, search and the contact grid; bulk actions and CSV import/export (ticket 20, F-17; UF-21) |
+| Purpose | The CRM's contact overview: totals, status breakdown, prebuilt segments, search and the contact grid; bulk actions and CSV import/export (ticket 20, G-16; UF-21) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation |

@@ -1,10 +1,10 @@
 ---
-title: "21 — F-10 Service catalogue"
+title: "21 — CS-01 Service catalogue"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-6d8e4eee"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 
 ## Financial realignment (2026-12-08)
@@ -16,7 +16,7 @@ Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where 
 
 ## Description
 
-**Feature:** F-10 Service catalogue (architecture reference §12 F-10; SR-55; FR-10). Trade feature.
+**Feature:** CS-01 Service catalogue (architecture reference §12 CS-01; SR-55; FR-10). Trade feature.
 **Depends on:** 16 (auth), 03 (foundation).
 
 ### Forms
@@ -41,7 +41,7 @@ Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where 
 ### Acceptance tests
 
 - `SR-55`; `IN-02`, `ST-02` — access and decorators
-- Public prices are the active services' public subset (F-10 public listing is ticket 33's `ServicesPage`)
+- Public prices are the active services' public subset (CS-01 public listing is ticket 33's `ServicesPage`)
 
 ### Security criteria
 

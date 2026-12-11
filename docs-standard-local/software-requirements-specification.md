@@ -1,7 +1,7 @@
 ---
 title: "software-requirements-specification"
 doc-id: "mb-f157e3fc"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # Mybizz CS — Software Requirements Specification (SRS)
 
@@ -59,10 +59,10 @@ Domain terms are defined in `GLOSSARY.md` once Step 16 produces it; until then, 
 Mybizz CS is a dependent-instance application of the five-app model ([[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model (Specification)]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)). App 1 is developed; each release is pushed into App 2; every client instance depends on App 2 and holds only the schema, the startup module and its data. App 5, the Mybizz management app, is a separate application that the instances call through HTTP endpoints. `[CLEAR]`
 
 ### 2.2 Product Functions
-The 37 features F-01 to F-37 of `mb-3-cs-concept.md` section 7, summarised in PRD section 5. `[CLEAR]`
+The 37 features of `mb-3-cs-concept.md` section 7, summarised in PRD section 5. `[CLEAR]`
 
 ### 2.3 User Characteristics
-- Team members are business people, not technical users; every screen must be usable without training, with tooltips that open help videos (F-25), in the app language.
+- Team members are business people, not technical users; every screen must be usable without training, with tooltips that open help videos (G-06), in the app language.
 - Staff use the admin area on desktop and phone; WhatsUp is used on a phone, often on the move.
 - Customers and visitors use the public website and portal on any device, mostly phones.
 - Users include people who rely on keyboard, screen reader or high contrast (WCAG 2.1 AA). `[CLEAR]`

@@ -4,12 +4,12 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-19fcb544"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-21 (social syndication); shared custom component 10 of 11.
+**Feature:** G-30 (social syndication); shared custom component 10 of 11.
 **Depends on:** 02 (phrase keys), 04 (the AI captions are written server-side through the `ai_request_layer`).
 
 ### Forms

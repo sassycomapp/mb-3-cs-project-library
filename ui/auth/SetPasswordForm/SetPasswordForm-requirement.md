@@ -2,7 +2,7 @@
 title: "SetPasswordForm-requirement"
 status: draft
 doc-id: "mb-129edf69"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # SetPasswordForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `auth.SetPasswordForm` |
-| Purpose | Set a password from an emailed link — a new team member, a customer, or a reset (ticket 16, F-01) |
+| Purpose | Set a password from an emailed link — a new team member, a customer, or a reset (ticket 16, G-01) |
 | Screen type and width | Sign-in — 400 px, centred card |
 | Layout | `layouts.BlankLayout` |
 | Route | None — opened from the emailed link's address |

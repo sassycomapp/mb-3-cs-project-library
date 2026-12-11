@@ -2,7 +2,7 @@
 title: "BookingCalendarWeekForm-requirement"
 status: draft
 doc-id: "mb-05f05e61"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # BookingCalendarWeekForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `bookings.BookingCalendarForm.BookingCalendarWeekForm` |
-| Purpose | The week view of the booking calendar: seven days across, times down (ticket 24, F-11; spec-calendar-feature section 4.2) |
+| Purpose | The week view of the booking calendar: seven days across, times down (ticket 24, G-31; spec-calendar-feature section 4.2) |
 | Screen type and width | List — 1200 px |
 | Layout | Hosted by `bookings.BookingCalendarForm`'s content panel |
 | Route | None — a view form of the calendar |

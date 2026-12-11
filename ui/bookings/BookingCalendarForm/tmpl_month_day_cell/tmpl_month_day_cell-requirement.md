@@ -2,7 +2,7 @@
 title: "tmpl_month_day_cell-requirement"
 status: draft
 doc-id: "mb-2762af7e"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # tmpl_month_day_cell — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `bookings.BookingCalendarForm.tmpl_month_day_cell` |
-| Purpose | One day cell in the calendar's month view (ticket 24, F-11; spec-calendar-feature section 4.1) |
+| Purpose | One day cell in the calendar's month view (ticket 24, G-31; spec-calendar-feature section 4.1) |
 | Screen type and width | Card in a grid — 320 px, embedded |
 | Layout | Item template of the month grid's `DataRowPanel` |
 | Route | None — an item template |

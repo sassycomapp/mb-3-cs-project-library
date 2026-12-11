@@ -2,7 +2,7 @@
 title: "TimeEntryListForm-requirement"
 status: draft
 doc-id: "mb-6af2a3c0"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # TimeEntryListForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `time_tracking.TimeEntryListForm` |
-| Purpose | Time entries: filter, select billable entries, create invoice (ticket 28, F-14; UF-13) |
+| Purpose | Time entries: filter, select billable entries, create invoice (ticket 28, CS-04; UF-13) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Finance & Reports → Time Entries) |

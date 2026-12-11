@@ -2,7 +2,7 @@
 title: "InvoiceEditorForm-requirement"
 status: draft
 doc-id: "mb-116f5d35"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # InvoiceEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-08"
 | Item | Value |
 |---|---|
 | Module path | `invoices.InvoiceEditorForm` |
-| Purpose | Create and edit draft invoices: customer, dates, payment terms, currency, line items (typed, or pulled from time entries, an order or a package), and notes (ticket 23, F-15; DESIGN.md InvoiceEditorForm Scope) |
+| Purpose | Create and edit draft invoices: customer, dates, payment terms, currency, line items (typed, or pulled from time entries, an order or a package), and notes (ticket 23, G-32; DESIGN.md InvoiceEditorForm Scope) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from `invoices.InvoiceListForm` |
@@ -54,7 +54,7 @@ updated: "2026-12-08"
 | Load the invoice | `form_show` → `load_invoice` | `invoice_service` read (`server_payments/invoice_service`) | Edit works only on drafts (status must be `draft`) |
 | Save Draft | `btn_save_draft_click` | `create_invoice` (`server_payments/invoice_service`; Owner/Manager) | The invoice is stored with status `draft`; numbering through the `config` sequence keys inside a transaction; tax fixed at issue |
 | Send Invoice | `btn_send_invoice_click` | `create_invoice` + the send path | The PDF is generated server-side (`document_renderer`, stored in private R2) and emailed with a payment link; status `sent` |
-| Pull in time entries | `split_pull_in_item_click` | `invoice_service` read of uninvoiced entries | The entries become lines; they are marked invoiced in the same call that creates the lines (F-14) |
+| Pull in time entries | `split_pull_in_item_click` | `invoice_service` read of uninvoiced entries | The entries become lines; they are marked invoiced in the same call that creates the lines (CS-04) |
 | Pull in an order balance / a package | `split_pull_in_item_click` | `invoice_service` read | The balance line is added |
 | Add a typed line | `btn_add_line_click` | None | A blank line is added |
 | Cancel | `btn_cancel_invoice_click` | None | The list opens without saving |

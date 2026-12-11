@@ -2,7 +2,7 @@
 title: "BlogAdminListForm-requirement"
 status: draft
 doc-id: "mb-d26027e4"
-updated: "2026-11-25"
+updated: "2026-12-11"
 ---
 # BlogAdminListForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-11-25"
 | Item | Value |
 |---|---|
 | Module path | `blog.BlogAdminListForm` |
-| Purpose | The admin blog list: Content & Website → Blog, with Share on each published post (ticket 36, F-21) |
+| Purpose | The admin blog list: Content & Website → Blog, with Share on each published post (ticket 36, G-30) |
 | Screen type and width | List — 1200 px, full width: header, filters, data grid |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation |

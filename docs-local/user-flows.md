@@ -1,11 +1,11 @@
 ---
 title: "user-flows"
 doc-id: "mb-b1292280"
-updated: "2026-12-08"
+updated: "2026-12-11"
 ---
 # Mybizz CS — User Flows
 
-**Authority:** Reference — defines the intended behaviour of every user flow in Mybizz CS. Each flow carries the feature number it belongs to (F-01 to F-37, as in `mb-3-cs-concept.md`). Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
+**Authority:** Reference — defines the intended behaviour of every user flow in Mybizz CS. Each flow carries the feature number it belongs to (the numbers of the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`, as in `mb-3-cs-concept.md`). Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
 **Related ADRs:** [[[default:adr-global/adr-form-architecture-and-state|Form Architecture and State Management]]](C:/dev/project-library-global/adr-global/adr-form-architecture-and-state.md) ADR, [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md)
 
 ---
@@ -39,54 +39,54 @@ updated: "2026-12-08"
 
 | # | Flow | Feature | Actor | Entry point |
 |---|---|---|---|---|
-| UF-01 | Client registration and provisioning | F-03, F-34 | New Client, Mybizz | Mybizz website |
-| UF-02 | Owner onboarding | F-03 | Owner | First sign-in |
-| UF-03 | Staff invitation and sign-in | F-01, F-05 | Owner, Manager, Staff | Settings → Users and Permissions |
-| UF-04 | Opening the Vault | F-02 | Owner | Vault |
-| UF-05 | Services appointment booking | F-11 | Customer | `/services` |
-| UF-06 | Booking at the customer's location | F-11 | Customer | `/services` |
-| UF-07 | Group session booking | F-11 | Customer | `/services` |
-| UF-08 | Booking that needs a room or equipment | F-11 | Customer | `/services` |
-| UF-09 | Ordering delivered work | F-12 | Customer | `/services` |
-| UF-10 | Buying and using a session package | F-13 | Customer | `/services`, customer portal |
-| UF-11 | Admin daily operations | F-04, F-11 | Owner, Manager, Admin, Staff | Dashboard |
-| UF-12 | Managing an order | F-12 | Owner, Admin, Staff | Sales & Operations → Orders |
-| UF-13 | Time tracking and invoicing hours | F-14 | Staff, Owner | Finance & Reports → Time Entries |
-| UF-14 | Invoices, payment terms and refunds | F-15 | Owner, Manager | Finance & Reports → Invoices |
-| UF-15 | Payment webhooks | F-15, F-29 | System | Gateway webhook endpoints |
-| UF-16 | Content management and edit mode | F-06, F-21 | Owner, Manager | Content & Website → Pages, Blog; Edit on a public page |
-| UF-17 | Homepage customisation | F-07, F-09 | Owner | Content & Website → Pages → Homepage |
-| UF-18 | Landing page creation | F-08 | Owner, Manager | Content & Website → Landing Pages |
-| UF-19 | Contact form submission | F-06, F-17, F-20 | Visitor | `/contact` |
-| UF-20 | Lead capture via landing page | F-19 | Campaign Visitor | `/landing/:slug` |
-| UF-21 | Contact management | F-17 | Owner, Manager, Admin | Customers & Marketing → Contacts |
-| UF-22 | Custom segment builder | F-17 | Owner, Manager | Customers & Marketing → Segments |
-| UF-23 | Email campaign setup | F-18 | Owner, Manager | Customers & Marketing → Campaigns |
-| UF-24 | Email broadcast | F-18 | Owner, Manager | Customers & Marketing → Broadcasts |
-| UF-25 | Marketing dashboard | F-04 | Owner, Manager | Finance & Reports → Analytics → Marketing |
-| UF-26 | Tasks and automation rules | F-20 | Owner, Manager, Staff | Customers & Marketing → Tasks, Automations |
-| UF-27 | Reviews and testimonials | F-23 | Customer, Owner | Review email, Customers & Marketing → Reviews |
-| UF-28 | Clause Builder | F-22 | Owner | Settings → Legal Pages |
-| UF-29 | Customer portal | F-24 | Customer | Customer sign-in |
-| UF-30 | Using the AI helper | F-26 | Owner, Manager, Admin, Staff | AI button on a form |
-| UF-31 | WhatsUp voice | F-27 | Owner, Manager, Admin, Staff | Home screen shortcut |
-| UF-32 | Expenses, accounts reports and export | F-28 | Owner, Manager | Finance & Reports → Expenses, Accounts |
-| UF-33 | Restoring or viewing data from R2 | F-29 | Owner, Mybizz | Settings → Data |
-| UF-34 | Help: support tickets and feedback | F-32 | Owner, Manager, Admin, Staff, Mybizz | Help |
-| UF-35 | Team Inbox: reading, replying and managing email | F-18 | Every team member | Inbox |
-| UF-36 | Mybizz acts on an at-risk alert | F-34 | Mybizz | App 5 → Alerts |
-| UF-37 | Release reaches every client | F-34 | Mybizz | App 1 release |
-| UF-38 | Error recovery | F-11, F-15, F-01 | All users | Inline |
-| UF-39 | Email addresses and desks | F-18 | Owner, Manager | Settings → Email |
-| UF-40 | Deals, companies and quotes | F-35 | Owner, Manager, Admin, Staff | Sales & Operations → Deals, Quotes |
-| UF-41 | Customer accepts a quote | F-35, F-24 | Customer | Quote email, customer portal |
-| UF-42 | Sharing a blog post | F-21 | Owner, Manager | Blog → Share |
-| UF-43 | Clearing the sample data | F-04, F-26 | Owner | Dashboard banner, Settings → Data |
-| UF-44 | Trying the demo apps | F-36 | Prospect | `demo.mybizz.live`, `try.mybizz.live` |
+| UF-01 | Client registration and provisioning | G-03, G-12 | New Client, Mybizz | Mybizz website |
+| UF-02 | Owner onboarding | G-03 | Owner | First sign-in |
+| UF-03 | Staff invitation and sign-in | G-01, G-04 | Owner, Manager, Staff | Settings → Users and Permissions |
+| UF-04 | Opening the Vault | G-02 | Owner | Vault |
+| UF-05 | Services appointment booking | G-31 | Customer | `/services` |
+| UF-06 | Booking at the customer's location | G-31 | Customer | `/services` |
+| UF-07 | Group session booking | G-31 | Customer | `/services` |
+| UF-08 | Booking that needs a room or equipment | G-31 | Customer | `/services` |
+| UF-09 | Ordering delivered work | CS-02 | Customer | `/services` |
+| UF-10 | Buying and using a session package | CS-03 | Customer | `/services`, customer portal |
+| UF-11 | Admin daily operations | G-05, G-31 | Owner, Manager, Admin, Staff | Dashboard |
+| UF-12 | Managing an order | CS-02 | Owner, Admin, Staff | Sales & Operations → Orders |
+| UF-13 | Time tracking and invoicing hours | CS-04 | Staff, Owner | Finance & Reports → Time Entries |
+| UF-14 | Invoices, payment terms and refunds | G-32 | Owner, Manager | Finance & Reports → Invoices |
+| UF-15 | Payment webhooks | G-32, G-08 | System | Gateway webhook endpoints |
+| UF-16 | Content management and edit mode | G-27, G-30 | Owner, Manager | Content & Website → Pages, Blog; Edit on a public page |
+| UF-17 | Homepage customisation | CS-05, G-29 | Owner | Content & Website → Pages → Homepage |
+| UF-18 | Landing page creation | G-28 | Owner, Manager | Content & Website → Landing Pages |
+| UF-19 | Contact form submission | G-27, G-16, G-21 | Visitor | `/contact` |
+| UF-20 | Lead capture via landing page | G-20 | Campaign Visitor | `/landing/:slug` |
+| UF-21 | Contact management | G-16 | Owner, Manager, Admin | Customers & Marketing → Contacts |
+| UF-22 | Custom segment builder | G-16 | Owner, Manager | Customers & Marketing → Segments |
+| UF-23 | Email campaign setup | G-18 | Owner, Manager | Customers & Marketing → Campaigns |
+| UF-24 | Email broadcast | G-18 | Owner, Manager | Customers & Marketing → Broadcasts |
+| UF-25 | Marketing dashboard | G-05 | Owner, Manager | Finance & Reports → Analytics → Marketing |
+| UF-26 | Tasks and automation rules | G-21 | Owner, Manager, Staff | Customers & Marketing → Tasks, Automations |
+| UF-27 | Reviews and testimonials | G-24 | Customer, Owner | Review email, Customers & Marketing → Reviews |
+| UF-28 | Clause Builder | G-26 | Owner | Settings → Legal Pages |
+| UF-29 | Customer portal | G-25 | Customer | Customer sign-in |
+| UF-30 | Using the AI helper | G-22 | Owner, Manager, Admin, Staff | AI button on a form |
+| UF-31 | WhatsUp voice | G-23 | Owner, Manager, Admin, Staff | Home screen shortcut |
+| UF-32 | Expenses, accounts reports and export | G-35 | Owner, Manager | Finance & Reports → Expenses, Accounts |
+| UF-33 | Restoring or viewing data from R2 | G-08 | Owner, Mybizz | Settings → Data |
+| UF-34 | Help: support tickets and feedback | G-07 | Owner, Manager, Admin, Staff, Mybizz | Help |
+| UF-35 | Team Inbox: reading, replying and managing email | G-18 | Every team member | Inbox |
+| UF-36 | Mybizz acts on an at-risk alert | G-12 | Mybizz | App 5 → Alerts |
+| UF-37 | Release reaches every client | G-12 | Mybizz | App 1 release |
+| UF-38 | Error recovery | G-31, G-32, G-01 | All users | Inline |
+| UF-39 | Email addresses and desks | G-18 | Owner, Manager | Settings → Email |
+| UF-40 | Deals, companies and quotes | G-17 | Owner, Manager, Admin, Staff | Sales & Operations → Deals, Quotes |
+| UF-41 | Customer accepts a quote | G-17, G-25 | Customer | Quote email, customer portal |
+| UF-42 | Sharing a blog post | G-30 | Owner, Manager | Blog → Share |
+| UF-43 | Clearing the sample data | G-05, G-22 | Owner | Dashboard banner, Settings → Data |
+| UF-44 | Trying the demo apps | G-14 | Prospect | `demo.mybizz.live`, `try.mybizz.live` |
 
 ---
 
-## UF-01 Client registration and provisioning (F-03, F-34)
+## UF-01 Client registration and provisioning (G-03, G-12)
 
 **New Client:**
 1. Registers on the Mybizz website: business name, trade, owner name, owner email, the client's own domain.
@@ -109,7 +109,7 @@ updated: "2026-12-08"
 
 ---
 
-## UF-02 Owner onboarding (F-03)
+## UF-02 Owner onboarding (G-03)
 
 Onboarding is a resumable wizard, separate from Settings, with a progress indicator and a short help video on every step. Each step saves when completed. See [[[default:specifications-global/spec-onboarding-implementation-plan|Mybizz CS Onboarding System - Engineering Plan]]](C:/dev/project-library-global/specifications-global/spec-onboarding-implementation-plan.md).
 
@@ -131,7 +131,7 @@ Onboarding is a resumable wizard, separate from Settings, with a progress indica
 
 ---
 
-## UF-03 Staff invitation and sign-in (F-01, F-05)
+## UF-03 Staff invitation and sign-in (G-01, G-04)
 
 1. Owner or Manager opens Settings → Users and Permissions → Invite.
 2. Enters name, email and role (Manager, Admin or Staff); for Staff, assigns the services the provider delivers and sets the provider's schedule; chooses the invitee's personal email address on the client's domain and the desks the invitee belongs to (UF-39).
@@ -141,7 +141,7 @@ Onboarding is a resumable wizard, separate from Settings, with a progress indica
 
 ---
 
-## UF-04 Opening the Vault (F-02)
+## UF-04 Opening the Vault (G-02)
 
 1. Owner opens Vault; if the last sign-in is older than five minutes, the Owner signs in again with password and second factor.
 2. Enters the current code from the Vault's authenticator app (required every time; no remembered session). On the first open, the Owner enrols the authenticator from a QR code. A lost authenticator is reset by the Owner: Reset Vault code, then the emailed link, then a new enrolment (`sop-vault-recovery.md`).
@@ -150,7 +150,7 @@ Onboarding is a resumable wizard, separate from Settings, with a progress indica
 
 ---
 
-## UF-05 Services appointment booking (F-11)
+## UF-05 Services appointment booking (G-31)
 
 **Entry:** `/services`
 
@@ -174,11 +174,11 @@ Onboarding is a resumable wizard, separate from Settings, with a progress indica
 - **Status:** a booking paid now, or booked on pay on the day or invoice terms, is confirmed at once. A booking whose online payment has not yet succeeded is pending (UF-38).
 - **Clash prevention:** the server checks the slot again at the moment of confirmation; if the slot was taken, the customer is shown the nearest free slots.
 - **Performance:** the flow pre-loads data and batches related operations to keep server calls few ([[[default:adr-global/adr-form-architecture-and-state|Form Architecture and State Management]]](C:/dev/project-library-global/adr-global/adr-form-architecture-and-state.md) ADR). Date and money logic runs on the server only ([[[default:adr-global/adr-anvil-platform-constraints|Anvil Platform Constraints and Design Boundaries]]](C:/dev/project-library-global/adr-global/adr-anvil-platform-constraints.md) ADR).
-- **System:** the booking creates or updates the customer's contact (F-17) and appears on the provider's calendar.
+- **System:** the booking creates or updates the customer's contact (G-16) and appears on the provider's calendar.
 
 ---
 
-## UF-06 Booking at the customer's location (F-11)
+## UF-06 Booking at the customer's location (G-31)
 
 As UF-05, with these differences:
 
@@ -188,7 +188,7 @@ As UF-05, with these differences:
 
 ---
 
-## UF-07 Group session booking (F-11)
+## UF-07 Group session booking (G-31)
 
 **Set-up (Owner or Manager):** Services → a group service → add a session: date, time, provider, place limit, location or call link.
 
@@ -200,7 +200,7 @@ As UF-05, with these differences:
 
 ---
 
-## UF-08 Booking that needs a room or equipment (F-11)
+## UF-08 Booking that needs a room or equipment (G-31)
 
 **Set-up (Owner or Manager):** Services → Resources → add a room or piece of equipment; on the service, mark the resource as required.
 
@@ -208,7 +208,7 @@ As UF-05, with these differences:
 
 ---
 
-## UF-09 Ordering delivered work (F-12)
+## UF-09 Ordering delivered work (CS-02)
 
 **Entry:** `/services` → a service priced per deliverable
 
@@ -221,7 +221,7 @@ The client then manages the order (UF-12).
 
 ---
 
-## UF-10 Buying and using a session package (F-13)
+## UF-10 Buying and using a session package (CS-03)
 
 **Buying:**
 1. Customer selects a package on the service page (for example, 10 sessions) and pays.
@@ -234,7 +234,7 @@ The client then manages the order (UF-12).
 
 ---
 
-## UF-11 Admin daily operations (F-04, F-11)
+## UF-11 Admin daily operations (G-05, G-31)
 
 **Navigation:** the admin menu in `mb-3-cs-architecture-reference.md` section 9.
 
@@ -250,7 +250,7 @@ The client then manages the order (UF-12).
 
 ---
 
-## UF-12 Managing an order (F-12)
+## UF-12 Managing an order (CS-02)
 
 **Entry:** Sales & Operations → Orders
 
@@ -261,7 +261,7 @@ The client then manages the order (UF-12).
 
 ---
 
-## UF-13 Time tracking and invoicing hours (F-14)
+## UF-13 Time tracking and invoicing hours (CS-04)
 
 **Entry:** Finance & Reports → Time Entries
 
@@ -278,7 +278,7 @@ The client then manages the order (UF-12).
 
 ---
 
-## UF-14 Invoices, payment terms and refunds (F-15)
+## UF-14 Invoices, payment terms and refunds (G-32)
 
 **Entry:** Finance & Reports → Invoices
 
@@ -290,13 +290,13 @@ The client then manages the order (UF-12).
 
 **Lifecycle:** draft → sent → paid. An unpaid invoice past its due date becomes **overdue** (set by a nightly task) and the customer receives a reminder. Only a draft can be cancelled; an issued invoice is corrected by a Credit Note.
 
-**Recording payment:** online payments arrive through webhooks (UF-15); payments received another way (bank transfer, cheque, cash) are recorded manually → the invoice is marked paid and a receipt is emailed.
+**Recording payment:** online payments arrive through webhooks (UF-15); payments received another way (bank transfer, cash) are recorded manually → the invoice is marked paid and a receipt is emailed.
 
-**Refunds:** open a paid invoice → Refund (full or part) → the refund is processed through the original gateway, or recorded as a manual refund → a Credit Note is issued → the customer is emailed, and the refund appears in the accounts reports (F-28).
+**Refunds:** open a paid invoice → Refund (full or part) → the refund is processed through the original gateway, or recorded as a manual refund → a Credit Note is issued → the customer is emailed, and the refund appears in the accounts reports (G-35).
 
 ---
 
-## UF-15 Payment webhooks (F-15, F-29)
+## UF-15 Payment webhooks (G-32, G-08)
 
 1. Stripe sends a webhook to the client instance.
 2. The handler verifies the webhook, returns HTTP 200 immediately, and defers the work to a background task (monetary precision and webhook ADR).
@@ -306,7 +306,7 @@ See [[[default:adr-global/adr-real-time-and-background-tasks|Real-Time Updates a
 
 ---
 
-## UF-16 Content management (F-06, F-21)
+## UF-16 Content management (G-27, G-30)
 
 **Editing a page on the page itself (Owner or Manager):** open any public page while signed in → Edit → each text, image and video becomes editable where it sits → select a text and open the AI helper to write or rewrite it → replace an image by uploading a new one → Save publishes at once; Cancel discards. The same edit mode works on landing pages and published blog posts.
 
@@ -318,7 +318,7 @@ See [[[default:adr-global/adr-real-time-and-background-tasks|Real-Time Updates a
 
 ---
 
-## UF-17 Homepage customisation (F-07, F-09)
+## UF-17 Homepage customisation (CS-05, G-29)
 
 **Entry:** Content & Website → Pages → Homepage
 
@@ -335,7 +335,7 @@ Changes auto-save every 30 seconds. The configuration is stored in the `config` 
 
 ---
 
-## UF-18 Landing page creation (F-08)
+## UF-18 Landing page creation (G-28)
 
 **Entry:** Content & Website → Landing Pages
 
@@ -350,7 +350,7 @@ Changes auto-save every 30 seconds. The configuration is stored in the `config` 
 
 ---
 
-## UF-19 Contact form submission (F-06, F-17, F-20)
+## UF-19 Contact form submission (G-27, G-16, G-21)
 
 **Entry:** `/contact`
 
@@ -367,7 +367,7 @@ This is how a customer contacts the business with a question or a problem; there
 
 ---
 
-## UF-20 Lead capture via landing page (F-19)
+## UF-20 Lead capture via landing page (G-20)
 
 **Entry:** `/landing/:slug` — blank layout
 
@@ -384,7 +384,7 @@ This is how a customer contacts the business with a question or a problem; there
 
 ---
 
-## UF-21 Contact management (F-17)
+## UF-21 Contact management (G-16)
 
 **Entry:** Customers & Marketing → Contacts
 
@@ -398,7 +398,7 @@ This is how a customer contacts the business with a question or a problem; there
 
 ---
 
-## UF-22 Custom segment builder (F-17)
+## UF-22 Custom segment builder (G-16)
 
 **Entry:** Customers & Marketing → Segments → New Segment
 
@@ -409,7 +409,7 @@ This is how a customer contacts the business with a question or a problem; there
 
 ---
 
-## UF-23 Email campaign setup (F-18)
+## UF-23 Email campaign setup (G-18)
 
 **Entry:** Customers & Marketing → Campaigns
 
@@ -425,7 +425,7 @@ This is how a customer contacts the business with a question or a problem; there
 
 ---
 
-## UF-24 Email broadcast (F-18)
+## UF-24 Email broadcast (G-18)
 
 **Entry:** Customers & Marketing → Broadcasts
 
@@ -436,7 +436,7 @@ This is how a customer contacts the business with a question or a problem; there
 
 ---
 
-## UF-25 Marketing dashboard (F-04)
+## UF-25 Marketing dashboard (G-05)
 
 **Entry:** Finance & Reports → Analytics → Marketing
 
@@ -448,7 +448,7 @@ This is how a customer contacts the business with a question or a problem; there
 
 ---
 
-## UF-26 Tasks and automation rules (F-20)
+## UF-26 Tasks and automation rules (G-21)
 
 **Tasks — Entry:** Customers & Marketing → Tasks
 1. View tasks by due date, filtered by owner and status.
@@ -463,7 +463,7 @@ This is how a customer contacts the business with a question or a problem; there
 
 ---
 
-## UF-27 Reviews and testimonials (F-23)
+## UF-27 Reviews and testimonials (G-24)
 
 **Customer:**
 1. After an appointment is completed, the customer receives a review request email (and an automatic task is created for the business).
@@ -477,7 +477,7 @@ This is how a customer contacts the business with a question or a problem; there
 
 ---
 
-## UF-28 Clause Builder (F-22)
+## UF-28 Clause Builder (G-26)
 
 **Entry:** Settings → Legal Pages
 
@@ -490,7 +490,7 @@ The client is responsible for the final wording being right for the client's bus
 
 ---
 
-## UF-29 Customer portal (F-24)
+## UF-29 Customer portal (G-25)
 
 **Entry:** customer sign-in on the client's website
 
@@ -507,7 +507,7 @@ Every view shows only the signed-in customer's own records.
 
 ---
 
-## UF-30 Using the AI helper (F-26)
+## UF-30 Using the AI helper (G-22)
 
 1. On a form where AI helps (for example, Business Profile, a service, a blog post, an invoice), the user presses the AI button.
 2. The floating AI window opens over the page with the assist that fits the page already selected; the user can switch assists.
@@ -520,7 +520,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ---
 
-## UF-31 WhatsUp voice (F-27)
+## UF-31 WhatsUp voice (G-23)
 
 **Entry:** the WhatsUp shortcut on the phone's home screen (added once from the app's "Add WhatsUp to home screen" option).
 
@@ -543,7 +543,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ---
 
-## UF-32 Expenses, accounts reports and export (F-28)
+## UF-32 Expenses, accounts reports and export (G-35)
 
 **Recording an expense — Entry:** Finance & Reports → Expenses
 1. New Expense → date, supplier, category, amount, tax included, payment method, notes.
@@ -559,7 +559,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ---
 
-## UF-33 Restoring or viewing data from R2 (F-29)
+## UF-33 Restoring or viewing data from R2 (G-08)
 
 **Viewing history (Owner) — Entry:** Settings → Data
 1. Choose what to view — audit history older than 30 days, webhook records, past backups.
@@ -574,7 +574,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ---
 
-## UF-34 Help: support tickets and feedback (F-32)
+## UF-34 Help: support tickets and feedback (G-07)
 
 **Client user — Entry:** Help
 1. Choose the type — **problem** or **feedback**.
@@ -589,7 +589,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ---
 
-## UF-35 Team Inbox: reading, replying and managing email (F-18)
+## UF-35 Team Inbox: reading, replying and managing email (G-18)
 
 **Entry:** Inbox. Each team member sees their own address and the desks the team member belongs to; Owners see every address. Build detail: `spec-team-inbox.md`.
 
@@ -610,7 +610,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ---
 
-## UF-36 Mybizz acts on an at-risk alert (F-34)
+## UF-36 Mybizz acts on an at-risk alert (G-12)
 
 **Entry:** App 5 → Alerts
 
@@ -621,7 +621,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ---
 
-## UF-37 Release reaches every client (F-34)
+## UF-37 Release reaches every client (G-12)
 
 1. A change is built and tested in App 1 and tagged as a release.
 2. The developer pushes the release into App 2 (`master_template`) (Step 42).
@@ -630,7 +630,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ---
 
-## UF-38 Error recovery (F-11, F-15, F-01)
+## UF-38 Error recovery (G-31, G-32, G-01)
 
 **Payment failure:**
 1. Show the error.
@@ -649,7 +649,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ---
 
-## UF-39 Email addresses and desks (F-18)
+## UF-39 Email addresses and desks (G-18)
 
 **Entry:** Settings → Email (Owner, Manager)
 
@@ -661,7 +661,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ---
 
-## UF-40 Deals, companies and quotes (F-35)
+## UF-40 Deals, companies and quotes (G-17)
 
 **Deals — Entry:** Sales & Operations → Deals
 1. New Deal → title, contact (or company), owner, value, expected close date; the deal starts at stage `lead`.
@@ -675,7 +675,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ---
 
-## UF-41 Customer accepts a quote (F-35, F-24)
+## UF-41 Customer accepts a quote (G-17, G-25)
 
 1. The customer opens the link in the quote email (`/quote/{token}`) or My Quotes in the customer portal.
 2. Reads the quote and selects **Accept** or **Decline**.
@@ -684,7 +684,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ---
 
-## UF-42 Sharing a blog post (F-21)
+## UF-42 Sharing a blog post (G-30)
 
 **Entry:** Blog → a published post → Share (Owner, Manager). Build detail: `spec-sm-syndication.md`.
 
@@ -695,7 +695,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ---
 
-## UF-43 Clearing the sample data (F-04, F-26)
+## UF-43 Clearing the sample data (G-05, G-22)
 
 **Entry:** the sample data banner, or Settings → Data (Owner)
 
@@ -705,7 +705,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ---
 
-## UF-44 Trying the demo apps (F-36)
+## UF-44 Trying the demo apps (G-14)
 
 1. A prospect opens `demo.mybizz.live` (a business full of sample data) or `try.mybizz.live` (an empty Mybizz CS) from the Mybizz website and signs in with the prospect's own email address.
 2. The prospect uses every feature. Every email the app sends goes to the prospect's own address; payments run in test mode with the test card shown on screen.
@@ -714,7 +714,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ---
 
-## UF-45 Plan and billing: the mock-up invoice (F-37)
+## UF-45 Plan and billing: the mock-up invoice (G-13)
 
 **Entry:** Settings → Plan and billing (Owner)
 
@@ -725,7 +725,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ---
 
-## UF-46 Sharing the referral kit (F-37)
+## UF-46 Sharing the referral kit (G-13)
 
 **Entry:** Settings → Plan and billing → Referral kit (Owner, annual plan)
 

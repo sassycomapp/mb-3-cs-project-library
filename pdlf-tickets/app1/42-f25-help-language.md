@@ -1,15 +1,15 @@
 ---
-title: "42 — F-25 Ease of use, in-app help and language"
+title: "42 — G-06 Ease of use, in-app help and language"
 status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-ecf1c03a"
-updated: "2026-11-17"
+updated: "2026-12-11"
 ---
 
 ## Description
 
-**Feature:** F-25 Ease of use, in-app help and language (`spec-translation` in full; SR-41, SR-41a; FR-25; test ST-14).
+**Feature:** G-06 Ease of use, in-app help and language (`spec-translation` in full; SR-41, SR-41a; FR-25; test ST-14).
 **Depends on:** 10 (HelpTooltipComponent), 02 (the translation engine).
 
 ### Forms

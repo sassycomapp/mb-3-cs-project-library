@@ -1,13 +1,13 @@
 ---
 title: "mb-3-cs-architecture-explainer"
 doc-id: "mb-dc62ff9a"
-updated: "2026-12-10"
+updated: "2026-12-11"
 ---
 # Mybizz CS — Architecture Explainer
 
 This document explains, in plain language, how Mybizz CS is built and why it is built that way. It is written for the developer, not for the build agent. The build agent works from `mb-3-cs-architecture-reference.md`, which holds every technical fact; where the two documents ever differ, the reference is correct.
 
-Every feature carries the same number and name as in `mb-3-cs-concept.md` and in the reference (F-01 to F-37).
+Every feature carries the same number and name as in `mb-3-cs-concept.md` and in the reference: the numbers of the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`.
 
 ---
 
@@ -69,7 +69,7 @@ A release only ever adds tables and columns; it never removes or renames one, so
 
 ---
 
-## 6. Data, Backups and History (F-29)
+## 6. Data, Backups and History (G-08)
 
 The client app's database holds what the business is working with now: current bookings, contacts, invoices, recent emails and their current status. Everything that is history — backups, the messages payment and email services send back, older audit records, emails older than 90 days, attachments and receipts — goes to the client's own storage bucket on Cloudflare R2, each kind in its own folder.
 
@@ -81,7 +81,7 @@ Each backup in the bucket is locked for as long as it is kept, so nobody, not ev
 
 ---
 
-## 7. Security (F-01, F-02, F-30)
+## 7. Security (G-01, G-02, G-09)
 
 **Roles.** Every user has one of five roles: Owner, Manager, Admin, Staff or Customer. The screens hide what a role cannot use, but the real protection is on the server: every server function checks the role before it does anything, so a user cannot get around a screen to reach data.
 
@@ -117,93 +117,93 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 ### The client's day-to-day business
 
-**F-01 Accounts, roles and access.** Sign-in, password reset and lockout after repeated failed attempts protect accounts. The five roles decide what each person can see and do, and the server enforces them. Every significant action is written to the audit trail.
+**G-01 Accounts, roles and access.** Sign-in, password reset and lockout after repeated failed attempts protect accounts. The five roles decide what each person can see and do, and the server enforces them. Every significant action is written to the audit trail.
 
-**F-02 The Vault.** One locked place for every key, so keys are never scattered across settings screens (section 7).
+**G-02 The Vault.** One locked place for every key, so keys are never scattered across settings screens (section 7).
 
-**F-03 Registration, onboarding and setup.** Registration happens through Mybizz, which creates the client's reference number and their app (section 4). Inside the app, an onboarding wizard walks the owner through the essentials in a natural order — which language, who you are, how you look, which currency, the legal acknowledgement, how you get paid, connecting your domain, bringing in your existing contacts — with a progress bar and a short help video on every step. Each step is saved, so the owner can stop and come back. The contact import reads the files that HubSpot, Mailchimp, Acuity and other tools export, and matches their columns for the owner. A paid done-for-you setup is available.
+**G-03 Registration, onboarding and setup.** Registration happens through Mybizz, which creates the client's reference number and their app (section 4). Inside the app, an onboarding wizard walks the owner through the essentials in a natural order — which language, who you are, how you look, which currency, the legal acknowledgement, how you get paid, connecting your domain, bringing in your existing contacts — with a progress bar and a short help video on every step. Each step is saved, so the owner can stop and come back. The contact import reads the files that HubSpot, Mailchimp, Acuity and other tools export, and matches their columns for the owner. A paid done-for-you setup is available.
 
-**F-04 Dashboard and analytics.** The dashboard shows revenue, bookings and customers against the previous period. The figures are worked out in the background and stored ready, so the dashboard opens instantly instead of calculating on every visit. Deeper analytics break revenue down by service and provider, show which marketing earns money, export to PDF and CSV, and can be emailed on a schedule.
+**G-05 Dashboard and analytics.** The dashboard shows revenue, bookings and customers against the previous period. The figures are worked out in the background and stored ready, so the dashboard opens instantly instead of calculating on every visit. Deeper analytics break revenue down by service and provider, show which marketing earns money, export to PDF and CSV, and can be emailed on a schedule.
 
-**F-05 Settings Hub.** One place for every setting, in tabs. Each role sees only the tabs it is allowed to change. Feature switches let a business hide what it does not use, such as marketing or the blog, so the menu stays clean.
+**G-04 Settings Hub.** One place for every setting, in tabs. Each role sees only the tabs it is allowed to change. Feature switches let a business hide what it does not use, such as marketing or the blog, so the menu stays clean.
 
 ### The client's public presence
 
-**F-06 Public website.** Every client gets a complete website — home, about, contact, services, blog and legal pages — with no code. An Owner or Manager edits a page on the page itself: Edit makes each text, image and video editable where it sits, the AI helper writes or rewrites any text, and Save publishes at once. The contact form feeds the CRM directly. The site runs on the client's own domain and works on every screen size.
+**G-27 Public website.** Every client gets a complete website — home, about, contact, services, blog and legal pages — with no code. An Owner or Manager edits a page on the page itself: Edit makes each text, image and video editable where it sits, the AI helper writes or rewrites any text, and Save publishes at once. The contact form feeds the CRM directly. The site runs on the client's own domain and works on every screen size.
 
-**F-07 Homepage templates.** Several homepage layouts are built from the same set of sections; a layout simply decides which sections appear and in what order. Sections that have nothing to show, such as video when no video is set, hide themselves.
+**CS-05 Homepage templates.** Several homepage layouts are built from the same set of sections; a layout simply decides which sections appear and in what order. Sections that have nothing to show, such as video when no video is set, hide themselves.
 
-**F-08 Landing pages.** Focused single-purpose pages, with no menu to distract the visitor, for capturing leads, registering for events, or a video sales pitch. Each counts its own visits and conversions. A landing page is set up in its editor and its content is edited on the page itself, as on the website.
+**G-28 Landing pages.** Focused single-purpose pages, with no menu to distract the visitor, for capturing leads, registering for events, or a video sales pitch. Each counts its own visits and conversions. A landing page is set up in its editor and its content is edited on the page itself, as on the website.
 
-**F-09 Visual and media presentation.** A gentle parallax effect on the homepage, rotating showcases, and video from the common video sites, all handled by shared components so they behave the same everywhere.
+**G-29 Visual and media presentation.** A gentle parallax effect on the homepage, rotating showcases, and video from the common video sites, all handled by shared components so they behave the same everywhere.
 
 ### Services, bookings and billing
 
-**F-10 Service catalogue.** A service is priced either by time (a 60-minute session) or by deliverable (a logo). Time-priced services create calendar slots; deliverable-priced services do not. Each service also says how it is delivered: at the business, at the customer's place, online live, as delivered work, or to a group.
+**CS-01 Service catalogue.** A service is priced either by time (a 60-minute session) or by deliverable (a logo). Time-priced services create calendar slots; deliverable-priced services do not. Each service also says how it is delivered: at the business, at the customer's place, online live, as delivered work, or to a group.
 
-**F-11 Bookings and scheduling.** The booking flow runs as one continuous sequence, from choosing a service to paying, without leaving the page. Behind it, the app works out real availability from business hours, each provider's schedule, blocked dates, travel time for visits to customers, places left in group sessions, and whether any needed room or equipment is free. The final check for a clash happens on the server at the moment of booking, so two customers can never take the same slot. Each service decides how the customer pays: in full or a deposit at booking, on the day, or by invoice with payment terms. If an online payment fails, the slot is held for 15 minutes while the customer is sent a payment link, so a slot is never lost to a card problem and never blocked for long. Reminders go out automatically, with the video link where needed.
+**G-31 Bookings and scheduling.** The booking flow runs as one continuous sequence, from choosing a service to paying, without leaving the page. Behind it, the app works out real availability from business hours, each provider's schedule, blocked dates, travel time for visits to customers, places left in group sessions, and whether any needed room or equipment is free. The final check for a clash happens on the server at the moment of booking, so two customers can never take the same slot. Each service decides how the customer pays: in full or a deposit at booking, on the day, or by invoice with payment terms. If an online payment fails, the slot is held for 15 minutes while the customer is sent a payment link, so a slot is never lost to a card problem and never blocked for long. Reminders go out automatically, with the video link where needed.
 
-**F-12 Orders for delivered work.** Work with no appointment, such as a logo or a report, is ordered and paid online, then tracked from ordered to in progress to delivered, with the customer told at each step.
+**CS-02 Orders for delivered work.** Work with no appointment, such as a logo or a report, is ordered and paid online, then tracked from ordered to in progress to delivered, with the customer told at each step.
 
-**F-13 Session packages.** A customer can buy a bundle of sessions up front. Each booking uses one session from the bundle, and both the customer and the business can see what is left.
+**CS-03 Session packages.** A customer can buy a bundle of sessions up front. Each booking uses one session from the bundle, and both the customer and the business can see what is left.
 
-**F-14 Time tracking.** Providers record time worked for a customer — by hand or with a start and stop timer — with the rate and whether it is billable. Billable hours turn into invoice lines, and the same step marks them as invoiced, so time can never be billed twice. Reports show hours and value by provider, customer and service.
+**CS-04 Time tracking.** Providers record time worked for a customer — by hand or with a start and stop timer — with the rate and whether it is billable. Billable hours turn into invoice lines, and the same step marks them as invoiced, so time can never be billed twice. Reports show hours and value by provider, customer and service.
 
-**F-15 Invoicing and payments.** Any payment made in advance produces a paid invoice at once; when the work is completed, a second invoice is raised only if money is still owed. Invoices also come from accepted quotes, time entries, orders, packages or by hand. Each carries payment terms; an unpaid invoice past its due date becomes overdue and the customer is reminded. An issued invoice is never changed: a correction or refund is a Credit Note. Stripe is the only online gateway and Stripe Tax works out the tax. The server sets every amount, so it can never be changed in the browser. Stripe's fee is recorded, so the accounts show what the business really received.
+**G-32 Invoicing and payments.** Any payment made in advance produces a paid invoice at once; when the work is completed, a second invoice is raised only if money is still owed. Invoices also come from accepted quotes, time entries, orders, packages or by hand. Each carries payment terms; an unpaid invoice past its due date becomes overdue and the customer is reminded. An issued invoice is never changed: a correction or refund is a Credit Note. Stripe is the only online gateway and Stripe Tax works out the tax. The server sets every amount, so it can never be changed in the browser. Stripe's fee is recorded, so the accounts show what the business really received.
 
-**F-16 System and display currencies.** The business keeps books, reports and tax returns in one system currency, set by the tax country at onboarding and never changed. The client prices everything in it. On the Settings page the client chooses what customers see and pay in: the system currency, one nominated currency, or the currency of the customer's region. Other currencies are converted daily at the official rate. Each payment enters the books at the amount actually received, so the books match the bank.
+**G-34 System and display currencies.** The business keeps books, reports and tax returns in one system currency, set by the tax country at onboarding and never changed. The client prices everything in it. On the Settings page the client chooses what customers see and pay in: the system currency, one nominated currency, or the currency of the customer's region. Other currencies are converted daily at the official rate. Each payment enters the books at the amount actually received, so the books match the bank.
 
-**F-28 Accounts.** The app already holds every invoice, payment and refund, so adding expenses, each with a photo of its receipt, makes it a complete record of the business's money. Reports show profit and loss by month, what is owed, the tax collected and paid, and a statement per customer. One click exports everything in the formats Wave, Xero and QuickBooks import, so the client's accountant can use any system, and the client pays for no accounting subscription.
+**G-35 Accounts.** The app already holds every invoice, payment and refund, so adding expenses, each with a photo of its receipt, makes it a complete record of the business's money. Reports show profit and loss by month, what is owed, the tax collected and paid, and a statement per customer. One click exports everything in the formats Wave, Xero and QuickBooks import, so the client's accountant can use any system, and the client pays for no accounting subscription.
 
 ### Customers and marketing
 
-**F-17 CRM and contacts.** Every person who deals with the business has one record with their full history, including every email, created automatically from bookings, forms and emails. A contact can belong to a company. Ready-made groupings and a builder for custom groupings let the business target the right people. The whole list can be imported and exported.
+**G-16 CRM and contacts.** Every person who deals with the business has one record with their full history, including every email, created automatically from bookings, forms and emails. A contact can belong to a company. Ready-made groupings and a builder for custom groupings let the business target the right people. The whole list can be imported and exported.
 
-**F-18 Email.** Every email of the business, in and out, travels through one email service, Amazon SES, paid by Mybizz. The client creates as many addresses on the client's domain as the business needs — a personal address for each person, and desk addresses such as help@ or accounts@ shared by a team — and every email to them arrives in the Team Inbox inside the app, where each person sees their own address and their desks, and works it like a full mail program. Emails from known contacts appear on their timelines. The same service sends the business's confirmations, reminders and invoices, and its campaigns, all from the client's own domain and signed so that they reach the inbox. Using one service means one set of domain settings, one place for bounces and unsubscribes, and no email account or bill for the client. Detail: `spec-team-inbox.md`.
+**G-18 Email.** Every email of the business, in and out, travels through one email service, Amazon SES, paid by Mybizz. The client creates as many addresses on the client's domain as the business needs — a personal address for each person, and desk addresses such as help@ or accounts@ shared by a team — and every email to them arrives in the Team Inbox inside the app, where each person sees their own address and their desks, and works it like a full mail program. Emails from known contacts appear on their timelines. The same service sends the business's confirmations, reminders and invoices, and its campaigns, all from the client's own domain and signed so that they reach the inbox. Using one service means one set of domain settings, one place for bounces and unsubscribes, and no email account or bill for the client. Detail: `spec-team-inbox.md`.
 
-**F-19 Lead capture and marketing funnel.** A blog post leads to a landing page, which leads to a booking. A form on the landing page creates the lead and the contact together, so nothing needs converting by hand, and every step records where the person came from.
+**G-20 Lead capture and marketing funnel.** A blog post leads to a landing page, which leads to a booking. A form on the landing page creates the lead and the contact together, so nothing needs converting by hand, and every step records where the person came from.
 
-**F-20 Tasks and automation.** Tasks keep follow-ups from being forgotten. Some are created by hand, some automatically by events, and some by voice. Automation rules let a business say "when this happens, and these conditions are met, do this" — create a task, send an email, start a sequence.
+**G-21 Tasks and automation.** Tasks keep follow-ups from being forgotten. Some are created by hand, some automatically by events, and some by voice. Automation rules let a business say "when this happens, and these conditions are met, do this" — create a task, send an email, start a sequence.
 
-**F-21 Blog and content.** A full blog with three post layouts, search-engine settings per post, categories, view counts and moderated comments. New posts are written in the blog editor; published posts are fixed on the page itself. A Share button sends each published post to Facebook, LinkedIn, WhatsApp or Instagram through each platform's own share window, with an AI-written caption and a full preview, so Mybizz never holds anyone's social media password. Detail: `spec-sm-syndication.md`.
+**G-30 Blog and content.** A full blog with three post layouts, search-engine settings per post, categories, view counts and moderated comments. New posts are written in the blog editor; published posts are fixed on the page itself. A Share button sends each published post to Facebook, LinkedIn, WhatsApp or Instagram through each platform's own share window, with an AI-written caption and a full preview, so Mybizz never holds anyone's social media password. Detail: `spec-sm-syndication.md`.
 
-**F-22 Clause Builder.** Legal pages are built from ready-written clauses that the business edits, arranges and publishes, instead of copying text from the internet.
+**G-26 Clause Builder.** Legal pages are built from ready-written clauses that the business edits, arranges and publishes, instead of copying text from the internet.
 
-**F-23 Reviews and testimonials.** After an appointment the customer is invited to leave a rating and comment. Nothing appears publicly until the business approves it, and approved reviews become the testimonials on the homepage. A new client can also type in testimonials it already has, so the homepage is never empty while reviews build up.
+**G-24 Reviews and testimonials.** After an appointment the customer is invited to leave a rating and comment. Nothing appears publicly until the business approves it, and approved reviews become the testimonials on the homepage. A new client can also type in testimonials it already has, so the homepage is never empty while reviews build up.
 
-**F-24 Customer portal.** Customers sign in to see and manage their own bookings, packages, quotes, invoices, reviews and details. Every request is limited on the server to that customer's own records. Customers contact the business through the contact form; there is no separate ticket system for them.
+**G-25 Customer portal.** Customers sign in to see and manage their own bookings, packages, quotes, invoices, reviews and details. Every request is limited on the server to that customer's own records. Customers contact the business through the contact form; there is no separate ticket system for them.
 
-**F-35 Sales pipeline, companies and quotes.** A team that sells needs to see every opportunity. A deal follows a sale from lead to won or lost, with its value and its owner, so each salesperson works the deals assigned to the salesperson. A company groups the contacts of one business customer. A quote is priced like an invoice, sent by email and accepted online by the customer, and the accepted quote becomes the invoice, so nothing is typed twice.
+**G-17 Sales pipeline, companies and quotes.** A team that sells needs to see every opportunity. A deal follows a sale from lead to won or lost, with its value and its owner, so each salesperson works the deals assigned to the salesperson. A company groups the contacts of one business customer. A quote is priced like an invoice, sent by email and accepted online by the customer, and the accepted quote becomes the invoice, so nothing is typed twice.
 
 ### Help, AI and voice
 
-**F-25 Ease of use, in-app help and language.** Screens follow the order in which a business owner thinks. Each feature's tooltip opens a short help video in a pop-up, so a business owner learns by watching, exactly where the question arises; tooltips can be switched off. The client chooses the app's language — English, French, German, Spanish or Italian — and screens, emails and videos follow it. Every piece of screen text, every email and every document is looked up by a short key from one phrase file per language instead of being typed into the screens, which is what makes a new language possible without rebuilding a screen. AI translates each key from English with a fixed glossary of product terms, and a language is offered only when every key is translated.
+**G-06 Ease of use, in-app help and language.** Screens follow the order in which a business owner thinks. Each feature's tooltip opens a short help video in a pop-up, so a business owner learns by watching, exactly where the question arises; tooltips can be switched off. The client chooses the app's language — English, French, German, Spanish or Italian — and screens, emails and videos follow it. Every piece of screen text, every email and every document is looked up by a short key from one phrase file per language instead of being typed into the screens, which is what makes a new language possible without rebuilding a screen. AI translates each key from English with a fixed glossary of product terms, and a language is offered only when every key is translated.
 
-**F-26 AI assistance.** One AI helper is used everywhere instead of separate AI tools on each page. The helper opens in a floating window over the current page and picks the right assist for that page. Because every assist runs through the same helper and the same server path, the first assist is the hard work and each further assist is mostly a new prompt. AI requests pass through App 5, so Mybizz's AI keys never sit in client apps and Mybizz can see each client's AI use. If the AI fails, the page still works and says so. The assists that need a history of data show their worth from the first day on the sample data (section 11).
+**G-22 AI assistance.** One AI helper is used everywhere instead of separate AI tools on each page. The helper opens in a floating window over the current page and picks the right assist for that page. Because every assist runs through the same helper and the same server path, the first assist is the hard work and each further assist is mostly a new prompt. AI requests pass through App 5, so Mybizz's AI keys never sit in client apps and Mybizz can see each client's AI use. If the AI fails, the page still works and says so. The assists that need a history of data show their worth from the first day on the sample data (section 11).
 
-**F-27 WhatsUp voice.** The owner speaks into their phone's browser; the speech is turned into text on the server and handled by the same AI path as typed requests; the answer is shown and spoken back. This gives voice input to every assist, voice task creation, spoken answers to everyday questions, a short spoken morning briefing, follow-up questions in one conversation, filling in a whole form by speaking it, and business questions that need analysis across the data. For those analysis questions the app works out the figures itself and the AI only puts them into words, with people's names replaced by labels, so no customer name reaches the AI. WhatsUp is a home screen shortcut, not an app, and uses no WhatsApp, so there is no third party to pay or depend on.
+**G-23 WhatsUp voice.** The owner speaks into their phone's browser; the speech is turned into text on the server and handled by the same AI path as typed requests; the answer is shown and spoken back. This gives voice input to every assist, voice task creation, spoken answers to everyday questions, a short spoken morning briefing, follow-up questions in one conversation, filling in a whole form by speaking it, and business questions that need analysis across the data. For those analysis questions the app works out the figures itself and the AI only puts them into words, with people's names replaced by labels, so no customer name reaches the AI. WhatsUp is a home screen shortcut, not an app, and uses no WhatsApp, so there is no third party to pay or depend on.
 
 ### Data, security and design
 
-**F-29 Data, backups and history.** Section 6.
+**G-08 Data, backups and history.** Section 6.
 
-**F-30 Security and compliance.** Section 7.
+**G-09 Security and compliance.** Section 7.
 
-**F-31 Design system.** Every screen is built on Material 3 exactly as `m3-custom-theme` defines it, using the theme's named tokens instead of fixed values. Because colours are tokens, a client can switch between eight palettes and the whole app changes at once; and when a user's device is in dark mode, the app switches to the palette's dark colours by itself, on every screen. The admin area is compact and quick; the public website is warmer and more spacious — the same design system, tuned for two jobs.
+**G-10 Design system.** Every screen is built on Material 3 exactly as `m3-custom-theme` defines it, using the theme's named tokens instead of fixed values. Because colours are tokens, a client can switch between eight palettes and the whole app changes at once; and when a user's device is in dark mode, the app switches to the palette's dark colours by itself, on every screen. The admin area is compact and quick; the public website is warmer and more spacious — the same design system, tuned for two jobs.
 
 ### Mybizz running the business
 
-**F-32 Help, support tickets and feedback.** The Help button in every client app sends a problem or a suggestion straight to App 5, where the founder is notified and replies. A problem that stops a client's business is acknowledged within hours, and the fix reaches every client through App 2. The reply appears back in the client's Help view, so the conversation stays in one place.
+**G-07 Help, support tickets and feedback.** The Help button in every client app sends a problem or a suggestion straight to App 5, where the founder is notified and replies. A problem that stops a client's business is acknowledged within hours, and the fix reaches every client through App 2. The reply appears back in the client's Help view, so the conversation stays in one place.
 
-**F-33 Hosting.** Section 3.
+**G-11 Hosting.** Section 3.
 
-**F-34 Mybizz management app.** Section 2. App 5 is where Mybizz runs Mybizz CS as a business: clients, setup, usage, health, billing, updates, support, and the AI gateway. Each client app regularly reports simple signs of life — when a team member last signed in, when the last booking was made — and App 5 raises an alert when a client goes quiet or a ticket waits too long. That gives the founder the chance to step in before a client leaves.
+**G-12 Mybizz management app.** Section 2. App 5 is where Mybizz runs Mybizz CS as a business: clients, setup, usage, health, billing, updates, support, and the AI gateway. Each client app regularly reports simple signs of life — when a team member last signed in, when the last booking was made — and App 5 raises an alert when a client goes quiet or a ticket waits too long. That gives the founder the chance to step in before a client leaves.
 
 App 5 also looks after the shared resources without the founder watching. When a client app is running short of memory, App 5 gives it more; when the business reaches 60 clients, App 5 enlarges the shared database. Every client has fair-use limits on the shared database, email and AI, set far above heavy use, so one busy or misused client can never slow down or cost the others. App 5 warns the client before a limit, acts at the limit, and tells the founder in one daily summary, with an immediate message only when a decision is needed.
 
-**F-36 Demo apps.** A prospective client tries Mybizz CS before paying, in two apps on Mybizz's own account: one running a business full of sample data, one empty for trying setup. Both reset every night, so a visitor can change anything. Emails really go out, but only to the visitor's own address, and payments run in the gateways' test modes, so the visitor sees everything a customer would and no real money moves.
+**G-14 Demo apps.** A prospective client tries Mybizz CS before paying, in two apps on Mybizz's own account: one running a business full of sample data, one empty for trying setup. Both reset every night, so a visitor can change anything. Emails really go out, but only to the visitor's own address, and payments run in the gateways' test modes, so the visitor sees everything a customer would and no real money moves.
 
-**F-37 Plan, billing and referrals.** The Owner sees the business's own subscription in Settings: the plan, the renewal date and a mock-up of the next annual invoice. App 5 sends these figures to the client's app, because only App 5 talks to Paddle, and the total on the mock-up is Paddle's own preview of the renewal. On the annual plan, every business that joins on the annual plan through the client's referral link takes one month off the client's next renewal, up to 5 months, so the client can see each referral turn from pending to confirmed on its own invoice. Mybizz supplies a referral kit (posts, an email banner, a website badge and a pop-up), so satisfied clients can spread the word in a few clicks. Each kit item says the client gains a discount, because advertising rules require it, and the website badge and pop-up stay off until the client switches them on, because the client's website belongs to the client.
+**G-13 Plan, billing and referrals.** The Owner sees the business's own subscription in Settings: the plan, the renewal date and a mock-up of the next annual invoice. App 5 sends these figures to the client's app, because only App 5 talks to Paddle, and the total on the mock-up is Paddle's own preview of the renewal. On the annual plan, every business that joins on the annual plan through the client's referral link takes one month off the client's next renewal, up to 5 months, so the client can see each referral turn from pending to confirmed on its own invoice. Mybizz supplies a referral kit (posts, an email banner, a website badge and a pop-up), so satisfied clients can spread the word in a few clicks. Each kit item says the client gains a discount, because advertising rules require it, and the website badge and pop-up stay off until the client switches them on, because the client's website belongs to the client.
 
 ---
 
