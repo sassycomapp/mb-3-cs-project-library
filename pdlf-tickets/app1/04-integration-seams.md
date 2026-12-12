@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-0f97960f"
-updated: "2026-12-08"
+updated: "2026-12-12"
 ---
 
 ## Financial realignment (2026-12-08)
@@ -46,7 +46,7 @@ Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where 
 ### Security criteria
 
 - B3 — payment-gateway boundary: amounts read from the database, never a parameter; signature verified before any payload is used; idempotency by the gateway's event id; card data never held (AC-S3, AC-S9, AC-S10)
-- B4 — email boundary: SES with SNS-signed events, never Brevo; scoped AWS keys
+- B4 — email boundary: SES with SNS-signed events, no other email service; scoped AWS keys
 - B5 — the AI route passes content unstored and unlogged (AC-S13)
 - B6 — the bucket token is scoped to the client's own bucket and read only through `vault_service` (AC-S14)
 

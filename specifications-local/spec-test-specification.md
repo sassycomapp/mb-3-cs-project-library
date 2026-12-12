@@ -1,7 +1,7 @@
 ---
 title: "spec-test-specification"
 doc-id: "mb-d8dcf41a"
-updated: "2026-12-11"
+updated: "2026-12-12"
 ---
 # Mybizz CS — Test Specification (Canonical)
 
@@ -156,7 +156,7 @@ tests"
 - User sees "Unable to retrieve credential. Please contact support."
 - Error logged in `health_log` with status `"unhealthy"`
 - No 500 error exposed to user
-- Mybizz_management alerted (if operational)
+- mb-5-mgmt alerted (if operational)
 
 ### 2.6 Contact Deduplication Conflict
 

@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-reference"
 doc-id: "mb-7d6be180"
-updated: "2026-12-11"
+updated: "2026-12-12"
 ---
 # Mybizz CS — Architecture Reference
 
@@ -35,8 +35,8 @@ The five-app model is Mybizz-wide ([[[default:specifications-global/spec-five-ap
 | App 1 | Development workspace | `mb-3-cs-app1` | Mybizz's Anvil Business account | `mb-3-cs-app1.mybizz.live` |
 | App 2 | `master_template` — the published dependency | `mb-3-cs-app2` | Mybizz's Anvil Business account | none |
 | App 3 | `blank_client_template` — the client app | `mb-3-cs-app3` | Mybizz's Anvil Business account | none |
-| App 4 | Client instances, one per client | release image defined in `mb-3-cs-app4` | Hetzner and Ubicloud: one container and one database per client | the client's own domain |
-| App 5 | Mybizz management app | `mb-3-cs-app5` | Mybizz's Anvil Business account | `mb-3-cs-app5.mybizz.live` |
+| App 4 | Client instances, one per client | release image defined in `mb-3-cs-deploy` | Hetzner and Ubicloud: one container and one database per client | the client's own domain |
+| App 5 | Mybizz management app, shared by every project | `mb-5-mgmt` | Mybizz's Anvil Business account | the Mybizz management app's address |
 
 ### App 1 — development workspace
 - All feature development happens here. Holds every data table (development and test data), every form, every server module and all application code.
@@ -64,7 +64,7 @@ The five-app model is Mybizz-wide ([[[default:specifications-global/spec-five-ap
 
 ### App 5 — Mybizz management app
 - Built and running before the first paying client (G-12).
-- Does not depend on client instances. Communicates with client instances through HTTP endpoints secured with a per-client Bearer token ([[[default:specifications-global/spec-api-specification|API Specification (HTTP Endpoints)]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md), [[[default:adr-global/adr-mybizz-management-visibility|Mybizz_management Visibility and Control]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md) ADR).
+- Does not depend on client instances. Communicates with client instances through HTTP endpoints secured with a per-client Bearer token ([[[default:specifications-global/spec-api-specification|API Specification (HTTP Endpoints)]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md), [[[default:adr-global/adr-mybizz-management-visibility|mb-5-mgmt Visibility and Control]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md) ADR).
 - Creates, releases to and removes client instances through each application server's provisioning runner.
 - Client instances expose the management endpoints from their first day.
 
@@ -76,7 +76,29 @@ Every client instance runs App 3 on `master_template`. A form or server module a
 
 - App 3 holds only its startup module, table definitions and scheduled tasks.
 - A change needed for one client is made in App 1, tested on the test client instance, and released into `master_template` (Step 42); every client instance then receives it.
-- App 3's repository and `mb-3-cs-app4` carry a README stating this rule ([[[default:adr-global/adr-client-instance-readme-five-app-system|Mandatory README in Every Client Instance Documenting the Five-App System]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md) ADR); the image build stops if App 3 holds a form or server module.
+- App 3's repository and `mb-3-cs-deploy` carry a README stating this rule ([[[default:adr-global/adr-client-instance-readme-five-app-system|Mandatory README in Every Client Instance Documenting the Five-App System]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md) ADR); the image build stops if App 3 holds a form or server module.
+
+### App 3 and `mb-3-cs-deploy`
+
+The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md). Mybizz-CS's own contents:
+
+| Item | Mybizz-CS |
+|---|---|
+| Tables applied | 96, as [[[mb-3-cs-project-library:docs-local/mb-3-cs-schema-scope]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/docs-local/mb-3-cs-schema-scope.md) sets out |
+| Startup form | `auth.LoginForm` in `master_template` |
+| Anvil dependencies | `master_template`; through it, `m3` (`UGGJBAZUZ74XZ7VU`) and Anvil Routing (`3PIDO5P3H4VPEMPL`) |
+| Users service settings | Email and password; two-factor authentication for every account holder, customers with a portal account included, the Owner on FIDO2 |
+| Python packages | `cryptography` (the Vault), `reportlab` (invoices and quotes) |
+| Container and address | `[client-name]-cs` at the client's own domain |
+
+Scheduled tasks, in addition to those every App 3 holds:
+
+| Task | Schedule (UTC) | Feature |
+|---|---|---|
+| Demo reset: empties every table and reloads the sample data; acts only in a demo instance | Daily at 00:30 | G-14 |
+| Email archive: bodies older than 90 days moved to R2, the row kept as an index | Daily at 03:30 | G-18 |
+| Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | G-32 |
+| Exchange rates: other currencies recalculated at the official rate | Daily at 05:00 | G-34 |
 
 ---
 
@@ -516,7 +538,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Section 4.
 
 ### G-12 Mybizz management app
-- App 5, `mb-3-cs-app5`, built before the first paying client.
+- App 5, `mb-5-mgmt`, built after the four projects and tested live with them before the first client.
 - Functions: client registry and registration (client reference numbers, credentials), provisioning (section 5) including the container and database, R2 bucket, Amazon SES identity and DNS records, usage monitoring (section 4), health monitoring, billing (monthly invoices to clients), release distribution, support tickets and feedback (G-07), the AI and voice gateway (G-22, G-23), the demo apps (G-14).
 - App 5 holds Mybizz's AWS account access (SES, S3, SNS) and Mybizz's Cloudflare user.
 - Operations: the container and database resizes, **Add server**, **Rebuild server**, fair-use enforcement, the **Suspend** action for abuse, the **Rebuild** action, the daily backup check, the domain and certificate check, and the daily summary and immediate messages to Mybizz (section 4; [[[default:adr-global/adr-mybizz-management-visibility|Mybizz Management Visibility]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md)).

@@ -1,7 +1,7 @@
 ---
 title: "adr-blank-client-template"
 doc-id: "mb-8829bc8a"
-updated: "2026-11-10"
+updated: "2026-12-12"
 ---
 # `adr-blank-client-template` ADR — App 3 as the Client App
 
@@ -19,7 +19,7 @@ Every client instance runs on the Anvil App Server, as one container with its ow
 
 ## Decision
 
-**App 3, `mb-3-cs-app3` (`blank_client_template`), is the client app every client instance runs.** It is held on Mybizz's Anvil Business account and built, with `master_template` and `m3`, into the release image defined in `mb-3-cs-app4`.
+**App 3, `mb-3-cs-app3` (`blank_client_template`), is the client app every client instance runs.** It is held on Mybizz's Anvil Business account and built, with `master_template` and `m3`, into the release image defined in `mb-3-cs-deploy`.
 
 ### Contents of App 3
 
@@ -58,7 +58,7 @@ open_form(LoginForm())
 
 ### Schema responsibility
 
-Every schema change is made in App 1, recorded in `schema-migration-log.md`, and written into App 3's table definitions at Step 42. After the first release, a change only adds tables and nullable columns; the table-change check in `mb-3-cs-app4` stops any other. Each client's App Server adds the change when its container starts on the release (`deployment-procedures.md`).
+Every schema change is made in App 1, recorded in `schema-migration-log.md`, and written into App 3's table definitions at Step 42. After the first release, a change only adds tables and nullable columns; the table-change check in `mb-3-cs-deploy` stops any other. Each client's App Server adds the change when its container starts on the release (`deployment-procedures.md`).
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "observability-requirements"
 doc-id: "mb-4a65dade"
-updated: "2026-12-11"
+updated: "2026-12-12"
 ---
 # Mybizz CS — Observability Requirements
 
@@ -9,7 +9,7 @@ What the application logs, measures and alerts on, and how long logs are kept.
 
 **Standard:** [[[default:specifications-global/spec-observability]]](C:/dev/project-library-global/specifications-global/spec-observability.md)
 
-**Authority:** [[[default:adr-global/adr-observability-architecture|Observability Architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md) ADR, [[[default:adr-global/adr-mybizz-management-visibility|Mybizz_management Visibility and Control]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md) ADR. Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
+**Authority:** [[[default:adr-global/adr-observability-architecture|Observability Architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md) ADR, [[[default:adr-global/adr-mybizz-management-visibility|mb-5-mgmt Visibility and Control]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md) ADR. Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
 
 **Model:** each client instance records its own health, errors and audit trail in its own data tables and pushes a heartbeat and a usage report to App 5 on a schedule. App 5 never polls instances; its HTTP endpoints on each instance are for control and on-demand checks. No external monitoring tool is used. Anvil's App Logs, CPU and memory views, and profiling remain in use for investigating a single instance.
 

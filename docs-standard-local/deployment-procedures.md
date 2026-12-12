@@ -1,7 +1,7 @@
 ---
 title: "deployment-procedures"
 doc-id: "mb-f46b55a9"
-updated: "2026-12-11"
+updated: "2026-12-12"
 ---
 # Mybizz CS — Deployment Procedures
 
@@ -20,11 +20,11 @@ How a release moves from App 1 through App 2 and the release image to the client
 | App 1 — `mb-3-cs-app1` | Development and testing; each release is tagged here (`vMAJOR.MINOR.PATCH`) | Mybizz's Anvil Business account |
 | App 2 — `mb-3-cs-app2`, `master_template` | The release: holds exactly App 1's latest released tag | Mybizz's Anvil Business account |
 | App 3 — `mb-3-cs-app3`, `blank_client_template` | The client app: the released table definitions, the startup module and the scheduled tasks | Mybizz's Anvil Business account |
-| Release image — `mb-3-cs-app4` | App 3, App 2 and `m3` on the pinned Anvil App Server, built once per release, stored under the release tag | GitHub's container registry |
+| Release image — `mb-3-cs-deploy` | App 3, App 2 and `m3` on the pinned Anvil App Server, built once per release, stored under the release tag | GitHub's container registry |
 | App 4 — `[client-name]-cs` | Each client instance: one container running the release image, with its own database | A Mybizz Hetzner application server and Mybizz's Ubicloud database service |
 | Test client instance | A client instance of its own, holding test data only | A Mybizz Hetzner application server and Mybizz's Ubicloud database service |
 | Demo apps — `demo.mybizz.live`, `try.mybizz.live` | Two instances of the release for prospects (G-14), reset nightly | Mybizz's Anvil Business account |
-| App 5 — `mb-3-cs-app5` | Receives heartbeats and usage reports; runs the New client, Release and Remove actions; sends release notes | Mybizz's Anvil Business account |
+| App 5 — `mb-5-mgmt` | Receives heartbeats and usage reports; runs the New client, Release and Remove actions; sends release notes | Mybizz's Anvil Business account |
 
 ### The update flow
 
@@ -73,7 +73,7 @@ Each client's App Server builds and extends the client's tables from App 3's tab
 
 1. The first release sets the full schema. Every later release only adds tables and nullable columns; it never removes, renames or retypes a table or column.
 2. Every schema change is made first in App 1 (Step 17), recorded in `schema-migration-log.md`, and written into App 3's table definitions at Step 42.
-3. The table-change check in `mb-3-cs-app4` stops any release that breaks rule 1.
+3. The table-change check in `mb-3-cs-deploy` stops any release that breaks rule 1.
 4. Code that reads a new column handles rows where it is empty.
 5. A column that is no longer used stays in place, unused.
 

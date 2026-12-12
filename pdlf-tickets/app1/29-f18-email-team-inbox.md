@@ -4,12 +4,12 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-13b0b9f6"
-updated: "2026-12-11"
+updated: "2026-12-12"
 ---
 
 ## Description
 
-**Feature:** G-18 Email (UF-35, UF-39; `spec-team-inbox.md` in full; `integration-architecture.md` Email; ADR `brevo-email-and-crm` — Amazon SES for every email, the CRM built in, Brevo and Zoho are errors; SR-34, SR-35, SR-35a–c; FR-18).
+**Feature:** G-18 Email (UF-35, UF-39; `spec-team-inbox.md` in full; `integration-architecture.md` Email; ADR `amazon-ses-email-and-crm` — Amazon SES for every email, the CRM built in, no other email service or outside CRM; SR-34, SR-35, SR-35a–c; FR-18).
 **Depends on:** 04 (the `email_service` seam), 20 (contacts — Add as lead), 16 (auth).
 
 ### Forms
@@ -39,7 +39,7 @@ updated: "2026-12-11"
 
 ### Security criteria
 
-- B4 — the email trust boundary is Amazon SES with SNS-signed events, never Brevo; scoped AWS keys (send from and read the client's prefix only); suppression honoured within scope (hard bounce or complaint suppresses all; unsubscribe marketing only)
+- B4 — the email trust boundary is Amazon SES with SNS-signed events, no other email service; scoped AWS keys (send from and read the client's prefix only); suppression honoured within scope (hard bounce or complaint suppresses all; unsubscribe marketing only)
 - B1 — address visibility per role; `writable_fields.email_messages` (is_read, is_starred, folder) for own addresses and desks only
 - AC-S12 — no email body content in any log
 

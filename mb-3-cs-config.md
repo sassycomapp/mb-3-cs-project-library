@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-config"
 doc-id: "mb-00ff9b58"
-updated: "2026-12-10"
+updated: "2026-12-12"
 ---
 # mb-3-cs-config — state
 
@@ -14,7 +14,7 @@ updated: "2026-12-10"
 
 ## Repositories
 
-The one table of every repository, local path, GitHub repository, GBrain source and hook coverage is `C:\mybizz\mybizz-os-docs\os-reference-docs\repo-organization.md` — this file never repeats it. This library is `sassycomapp/mb-3-cs-project-library`. The code repositories are `mb-3-cs-app1` (development workspace), `mb-3-cs-app3` and `mb-3-cs-app5`; `mb-3-cs-app2` is the release of App 1; `mb-3-cs-app4` exists only once created in the App 3 run.
+The one table of every repository, local path, GitHub repository, GBrain source and hook coverage is `C:\mybizz\mybizz-os-docs\os-reference-docs\repo-organization.md` — this file never repeats it. This library is `sassycomapp/mb-3-cs-project-library`. The code repositories are `mb-3-cs-app1` (development workspace), `mb-3-cs-app2` (the release of App 1), `mb-3-cs-app3` and `mb-3-cs-deploy` (the release image definition, GitHub only). App 5 is the separate project `mb-5-mgmt`.
 
 ## Agent setup
 

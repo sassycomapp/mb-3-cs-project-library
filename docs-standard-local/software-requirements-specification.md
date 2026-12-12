@@ -1,7 +1,7 @@
 ---
 title: "software-requirements-specification"
 doc-id: "mb-f157e3fc"
-updated: "2026-12-11"
+updated: "2026-12-12"
 ---
 # Mybizz CS — Software Requirements Specification (SRS)
 
@@ -33,7 +33,7 @@ Domain terms are defined in `GLOSSARY.md` once Step 16 produces it; until then, 
 | Term | Meaning |
 |---|---|
 | Client instance | App 4: one client's container running the release image (App 3 on App 2, on the Anvil App Server), with its own database |
-| Release image | App 3, App 2 and `m3` on the pinned Anvil App Server, built once per release in `mb-3-cs-app4` |
+| Release image | App 3, App 2 and `m3` on the pinned Anvil App Server, built once per release in `mb-3-cs-deploy` |
 | Role decorator | The server-side check in `server_auth/rbac` that refuses a call from a role not allowed |
 | Payment hold | The 15-minute `pending` state of a booking whose online payment has not yet succeeded |
 | Heartbeat | The 15-minute report from a client instance to App 5 |

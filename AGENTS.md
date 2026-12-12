@@ -1,7 +1,7 @@
 ---
 title: "AGENTS"
 doc-id: "mb-2d2c3f8f"
-updated: "2026-11-18"
+updated: "2026-12-12"
 ---
 # AGENTS.md — mb-3-cs project library
 
@@ -11,13 +11,13 @@ This file adds the rules for this business's project library. It sits under the 
 
 The project library of Mybizz Consulting Services (`mb-3-cs`). It holds every document, decision and PDLF record for the business's apps. It holds no application code. It is a public repository.
 
-The business has five apps (`spec-five-app-architecture-model.md` in `project-library-global`):
+The project has App 1, App 2 and App 3, and shares App 5 (`spec-five-app-architecture-model.md` in `project-library-global`):
 
 - `mb-3-cs-app1`, App 1, the development workspace. All feature work happens here.
 - `mb-3-cs-app2`, App 2, `master_template`, a clone of App 1's approved code.
 - `mb-3-cs-app3`, App 3, `blank_client_template`, the client app every client instance runs.
-- `mb-3-cs-app4`, the release image definition. A GitHub repository only, never an Anvil app.
-- `mb-3-cs-app5`, App 5, the management app.
+- `mb-3-cs-deploy`, the release image definition. A GitHub repository only, never an Anvil app.
+- App 5, `mb-5-mgmt`, the Mybizz management app: one app shared by every project, in its own project folder `C:\dev\dev-mb-5-mgmt\`.
 - App 4, each client's own instance: a container running the release image, on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud service.
 
 ## Rules

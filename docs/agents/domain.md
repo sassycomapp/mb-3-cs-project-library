@@ -1,7 +1,7 @@
 ---
 title: "domain"
 doc-id: "mb-62fff0db"
-updated: "2026-10-30"
+updated: "2026-12-12"
 ---
 # Domain docs
 
@@ -13,7 +13,7 @@ Single context. The business has one vocabulary and one set of decisions, shared
 
 - **The glossary:** `docs-local/GLOSSARY.md`.
 - **The decisions:** `adr-local/`. Global decisions are in `project-library-global` and are referenced, never copied. Each decision is one file, `adr-{kebab-case-name}.md`, as `spec-nomenclature` names it, written in the format of the `domain-modeling` skill's `ADR-FORMAT.md`.
-- **The code:** in the app folders beside this library, `mb-3-cs-app1`, `mb-3-cs-app2`, `mb-3-cs-app3` and `mb-3-cs-app5`. Read code there directly.
+- **The code:** in the app folders beside this library, `mb-3-cs-app1`, `mb-3-cs-app2`, `mb-3-cs-app3` and `mb-3-cs-deploy`. Read code there directly.
 
 ## Before exploring, read these
 
