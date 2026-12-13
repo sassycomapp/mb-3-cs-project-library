@@ -2,7 +2,7 @@
 title: "BookingViewerForm-requirement"
 status: draft
 doc-id: "mb-3e8a74d3"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # BookingViewerForm — Screen Requirement
 
@@ -22,7 +22,7 @@ updated: "2026-12-11"
 |---|---|---|---|---|---|
 | Page title | `m3.Heading` (`hdg_booking_viewer`) | The booking number, `headline-large` | `page-title` | — | — |
 | Status badge | `m3.Chip` (`chip_status`, type `input`, removable=False) | The status per the lifecycle | — | — | — |
-| Details panel | `m3.Card` (`card_details`, outlined) | Customer, service, provider, resource, meeting type, address, times, places, payment status, notes | `surface-card` | mobile | — |
+| Details panel | `m3.Card` (`card_details`, outlined) | Customer, service, practitioner, resource, meeting type, address, times, places, payment status, notes | `surface-card` | mobile | — |
 | Action row | Anvil `FlowPanel` (`flow_actions`) | The status-appropriate buttons per DESIGN.md's status table | — | mobile | — |
 | Edit button | `m3.Button` (`btn_edit_booking`, outlined) | Pending only | `secondary-button` | — | `invoices.row.edit` |
 | Reschedule button | `m3.Button` (`btn_reschedule`, outlined) | Pending, Confirmed; reschedule without cancellation (G-31) | `secondary-button` | — | `bookings.reschedule` |

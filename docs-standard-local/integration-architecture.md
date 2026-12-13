@@ -1,7 +1,7 @@
 ---
 title: "integration-architecture"
 doc-id: "mb-af335781"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # Mybizz CS — Integration Architecture
 
@@ -163,7 +163,7 @@ Any operation expected to run longer than 22 seconds is an `@anvil.server.backgr
 | Automation rules | `server_automation/automation_tasks` | Every 15 minutes | Evaluate automations, act, record each run |
 | Integration retry queue | `server_shared/retry_queue` | Every 15 minutes | Retry queued SES and R2 calls; notify the Owner after repeated failure |
 | Campaign enrolment | `server_marketing/campaign_tasks` | Hourly | Process active enrolments, send the next email |
-| Dashboard summaries | `server_analytics/summary_tasks` | Hourly | Refresh `daily_summary`, `service_performance`, `provider_performance` |
+| Dashboard summaries | `server_analytics/summary_tasks` | Hourly | Refresh `daily_summary`, `service_performance`, `practitioner_performance` |
 | Marketing metrics and alerts | `server_analytics/summary_tasks` | Daily 02:00 | Campaign metrics, marketing alerts (UF-25) |
 | Lifecycle stages | `server_customers` via `summary_tasks` | Daily 02:00 | Recalculate contact status and segments |
 | Overdue invoices | `server_payments/invoice_tasks` | Daily 03:00 | Mark unpaid invoices past due as `overdue`; email the reminder |

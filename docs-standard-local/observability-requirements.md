@@ -1,7 +1,7 @@
 ---
 title: "observability-requirements"
 doc-id: "mb-4a65dade"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # Mybizz CS — Observability Requirements
 
@@ -75,7 +75,7 @@ Dashboards and reports read summary tables, never compute on page load ([[[defau
 |---|---|
 | `daily_summary` | Revenue, revenue by service, booking count, new contacts, per day |
 | `service_performance` | Revenue, booking count and completion rate per service, per day |
-| `provider_performance` | Revenue and booking count per provider, per day |
+| `practitioner_performance` | Revenue and booking count per practitioner, per day |
 | `campaign_metrics` | Emails sent, opens, clicks, conversions, unsubscribes, per campaign, per day |
 
 ---

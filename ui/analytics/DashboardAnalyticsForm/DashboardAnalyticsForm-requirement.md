@@ -2,7 +2,7 @@
 title: "DashboardAnalyticsForm-requirement"
 status: draft
 doc-id: "mb-7118c47e"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # DashboardAnalyticsForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-11"
 | Item | Value |
 |---|---|
 | Module path | `analytics.DashboardAnalyticsForm` |
-| Purpose | Revenue by service and by provider (ticket 25, G-05; UF-25's detailed reports) |
+| Purpose | Revenue by service and by practitioner (ticket 25, G-05; UF-25's detailed reports) |
 | Screen type and width | Dashboard — 1200 px, full width: metric cards |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Finance & Reports → Analytics) |
@@ -24,8 +24,8 @@ updated: "2026-12-11"
 | Period selector | `m3.ButtonGroup` (`bgrp_period`, connected, single) + custom `m3.DatePicker` pair | The period the figures cover | — | mobile | `dashboard.period.week`, `dashboard.period.month`, `dashboard.period.custom` |
 | Revenue by service card | `m3.Card` (`card_by_service`, outlined) | Revenue and booking count per service from `service_performance` | `surface-card` | mobile | — |
 | Service performance grid | Anvil `DataGrid` (`dg_service_performance`) | Service, revenue, bookings, completed | — | mobile | — |
-| Revenue by provider card | `m3.Card` (`card_by_provider`, outlined) | Revenue and booking count per provider from `provider_performance` | `surface-card` | mobile | — |
-| Provider performance grid | Anvil `DataGrid` (`dg_provider_performance`) | Provider, revenue, bookings | — | mobile | — |
+| Revenue by practitioner card | `m3.Card` (`card_by_practitioner`, outlined) | Revenue and booking count per practitioner from `practitioner_performance` | `surface-card` | mobile | — |
+| Practitioner performance grid | Anvil `DataGrid` (`dg_practitioner_performance`) | Practitioner, revenue, bookings | — | mobile | — |
 | Trend chart | Anvil `Plot` (`plot_revenue_trend`) | The period's revenue trend | — | mobile | — |
 | Help icon | `components.HelpTooltipComponent` (help entry `analytics.dashboard`) | The feature's tooltip and help video | — | — | `help.analytics.dashboard.tooltip` |
 
@@ -34,7 +34,7 @@ updated: "2026-12-11"
 | Element | Table | Column |
 |---|---|---|
 | Service figures | `service_performance` | `service_id`, `date`, `revenue`, `booking_count`, `completed_count` |
-| Provider figures | `provider_performance` | `provider_id`, `date`, `revenue`, `booking_count` |
+| Practitioner figures | `practitioner_performance` | `practitioner_id`, `date`, `revenue`, `booking_count` |
 
 ## 4. Actions
 
@@ -71,7 +71,7 @@ Per the access matrix rows added at this step.
 |---|---|
 | `analytics.title` | Analytics |
 | `analytics.by_service.title` | Revenue by service |
-| `analytics.by_provider.title` | Revenue by provider |
+| `analytics.by_practitioner.title` | Revenue by practitioner |
 | `analytics.empty.title` | No data yet |
 | `analytics.empty.body` | Your figures appear here as your business operates. |
 
@@ -79,7 +79,7 @@ Per the access matrix rows added at this step.
 
 | Process | Help video |
 |---|---|
-| Reading revenue by service and provider | `master_template` help entry `analytics.dashboard` — played in the app language |
+| Reading revenue by service and practitioner | `master_template` help entry `analytics.dashboard` — played in the app language |
 
 ## 9. User Flows
 

@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-concept"
 doc-id: "mb-f23e1822"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # Mybizz CS — Concept
 
@@ -96,7 +96,7 @@ Either kind may work on the ground, in person, or in the cloud, online — or bo
 - Beauty and lifestyle: salons, spas, nail technicians, aestheticians, hair stylists, barbers, tattoo artists, makeup artists
 - Creative and technical: photographers, videographers, web designers, graphic designers, copywriters, content creators, UX designers
 - Trades and skilled services: plumbers, electricians, carpenters, painters, gardeners, tutors, driving instructors, caterers, event planners
-- Freelance and independent providers: the kind of service offered on Fiverr or Upwork, run under the provider's own brand instead of inside a marketplace
+- Freelance and independent practitioners: the kind of service offered on Fiverr or Upwork, run under the practitioner's own brand instead of inside a marketplace
 - Cloud-based services: online tutoring, virtual assistance, remote design, website and IT support
 
 **The common thread:** they sell time, expertise or deliverables, they book clients, they need to get paid, and they need a professional online presence.
@@ -104,16 +104,16 @@ Either kind may work on the ground, in person, or in the cloud, online — or bo
 ### 4.2 Business size
 
 Mybizz CS is built for:
-- Teams of every size, with unlimited team members at no extra cost: owners, managers, administrators, providers and salespeople
+- Teams of every size, with unlimited team members at no extra cost: owners, managers, administrators, practitioners and salespeople
 - Solo practitioners, who receive the full platform at the same price
 
-Each team member gets their own sign-in, access level and email address; each provider gets their own calendar and services; each salesperson works their own deals. A team grows without the price changing.
+Each team member gets their own sign-in, access level and email address; each practitioner gets their own calendar and services; each salesperson works their own deals. A team grows without the price changing.
 
 ### 4.3 How services are delivered
 
 Mybizz CS supports every way a consulting or service business delivers its work. One business may offer any mix of these:
 
-1. **At the business's premises** — a salon, a practice, a clinic, an office, a studio. The customer books a time slot with a provider and comes in. Where the business needs a room or a piece of equipment as well as a provider, the room or equipment is booked with the appointment.
+1. **At the business's premises** — a salon, a practice, a clinic, an office, a studio. The customer books a time slot with a practitioner and comes in. Where the business needs a room or a piece of equipment as well as a practitioner, the room or equipment is booked with the appointment.
 2. **At the customer's location** — a plumber, a mobile therapist, a tutor or consultant who visits. The customer books a time slot and gives an address; Mybizz CS allows travel time between appointments.
 3. **Online, live** — consulting, coaching, therapy or training by video or phone call. The customer books a time slot, and Mybizz CS sends the call link with the confirmation.
 4. **Online, as delivered work** — a logo, a report, a website, a plan. There is no appointment. The customer orders and pays for a fixed-price deliverable, and Mybizz CS tracks the order from ordered, to in progress, to delivered.
@@ -189,7 +189,7 @@ Mybizz CS fills the gap between them: a complete, integrated operating system at
 
 Mybizz CS replaces a set of separate tools. The fair comparison is the full set of tools a business needs to match what Mybizz CS includes.
 
-**A team of six, separate tools (list prices, 2026):** an owner, a manager, an administrator, one provider and two salespeople.
+**A team of six, separate tools (list prices, 2026):** an owner, a manager, an administrator, one practitioner and two salespeople.
 
 | Need | Typical tool | Per month |
 |---|---|---|
@@ -273,7 +273,7 @@ Mybizz CS is built with every feature below. Each feature carries the same numbe
 
 **G-05 Dashboard and analytics**
 - Revenue, bookings and customer totals with period comparison, metric cards, trend charts and an activity feed
-- Advanced analytics: revenue by service and by provider, marketing return on investment, PDF and CSV export, scheduled reports by email
+- Advanced analytics: revenue by service and by practitioner, marketing return on investment, PDF and CSV export, scheduled reports by email
 - While sample data is present, a banner on every screen says so, with the Owner's **Clear sample data** button (section 8)
 
 **G-04 Settings Hub**
@@ -306,18 +306,18 @@ Mybizz CS is built with every feature below. Each feature carries the same numbe
 
 **CS-01 Service catalogue**
 - Time-based pricing (a 60-minute session at £60) and deliverable pricing (a logo design at £450)
-- Per service: name, description, category, pricing model, price, duration, provider assignment, images, video, meeting types, intake form, active status
+- Per service: name, description, category, pricing model, price, duration, practitioner assignment, images, video, meeting types, intake form, active status
 
 **G-31 Bookings and scheduling**
-- One continuous booking flow: service → provider → date and time → meeting type → intake form → payment → confirmation
+- One continuous booking flow: service → practitioner → date and time → meeting type → intake form → payment → confirmation
 - Calendar in month, week and day views, colour-coded by status
-- Availability: business hours, provider schedules, blocked dates and date exceptions
+- Availability: business hours, practitioner schedules, blocked dates and date exceptions
 - Meeting types: at the business, at the customer's location (address captured, travel time allowed), video call (link generated and sent), phone call
 - Group sessions with a set number of places; rooms and equipment booked with the appointment where needed
 - Payment options, set per service: pay in full at booking, pay a deposit at booking, pay on the day, or receive an invoice with payment terms (for example, 30 days); a customer with a session package uses a package session
 - Reminders 24 hours and 1 hour before, with the call link where relevant
 - Recurring appointments (weekly, every two weeks, monthly), rescheduling, special requests, booking statuses (pending, confirmed, completed, no-show, cancelled); bookings are cancelled, never deleted
-- Each provider has their own calendar, services and availability; revenue is tracked per provider
+- Each practitioner has their own calendar, services and availability; revenue is tracked per practitioner
 - Each team member may connect the team member's own Google Calendar: busy times there are never offered, and each booking is written to that calendar. This is the one Mybizz booking engine, used in the same design by every Mybizz application that books
 
 **CS-02 Orders for delivered work**
@@ -329,9 +329,9 @@ Mybizz CS is built with every feature below. Each feature carries the same numbe
 - Sessions are drawn down as they are booked; the customer and the client see the remaining balance
 
 **CS-04 Time tracking**
-- Providers log time worked for a customer: start and end, service, hourly rate, billable or not, description
+- Practitioners log time worked for a customer: start and end, service, hourly rate, billable or not, description
 - Billable, uninvoiced time is turned into invoice lines
-- Hours reported per provider, per customer and per service
+- Hours reported per practitioner, per customer and per service
 
 **G-38 to G-41 Products and counter sales** (the selling module shared with Mybizz-Subs and Mybizz-Shop)
 - A catalogue of physical and digital products, with options such as size and colour, images and categories: a studio's retail shelf, a consultant's learning materials, a content creator's ready-made downloads

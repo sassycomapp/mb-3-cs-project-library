@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-explainer"
 doc-id: "mb-dc62ff9a"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # Mybizz CS — Architecture Explainer
 
@@ -123,7 +123,7 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 **G-03 Registration, onboarding and setup.** Registration happens through Mybizz, which creates the client's reference number and their app (section 4). Inside the app, an onboarding wizard walks the owner through the essentials in a natural order — which language, who you are, how you look, which currency, the legal acknowledgement, how you get paid, connecting your domain, bringing in your existing contacts — with a progress bar and a short help video on every step. Each step is saved, so the owner can stop and come back. The contact import reads the files that HubSpot, Mailchimp, Acuity and other tools export, and matches their columns for the owner. A paid done-for-you setup is available.
 
-**G-05 Dashboard and analytics.** The dashboard shows revenue, bookings and customers against the previous period. The figures are worked out in the background and stored ready, so the dashboard opens instantly instead of calculating on every visit. Deeper analytics break revenue down by service and provider, show which marketing earns money, export to PDF and CSV, and can be emailed on a schedule.
+**G-05 Dashboard and analytics.** The dashboard shows revenue, bookings and customers against the previous period. The figures are worked out in the background and stored ready, so the dashboard opens instantly instead of calculating on every visit. Deeper analytics break revenue down by service and practitioner, show which marketing earns money, export to PDF and CSV, and can be emailed on a schedule.
 
 **G-04 Settings Hub.** One place for every setting, in tabs. Each role sees only the tabs it is allowed to change. Feature switches let a business hide what it does not use, such as marketing or the blog, so the menu stays clean.
 
@@ -141,13 +141,13 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 **CS-01 Service catalogue.** A service is priced either by time (a 60-minute session) or by deliverable (a logo). Time-priced services create calendar slots; deliverable-priced services do not. Each service also says how it is delivered: at the business, at the customer's place, online live, as delivered work, or to a group.
 
-**G-31 Bookings and scheduling.** The booking flow runs as one continuous sequence, from choosing a service to paying, without leaving the page. Behind it, the app works out real availability from business hours, each provider's schedule, blocked dates, travel time for visits to customers, places left in group sessions, and whether any needed room or equipment is free. The final check for a clash happens on the server at the moment of booking, so two customers can never take the same slot. Each service decides how the customer pays: in full or a deposit at booking, on the day, or by invoice with payment terms. If an online payment fails, the slot is held for 15 minutes while the customer is sent a payment link, so a slot is never lost to a card problem and never blocked for long. Reminders go out automatically, with the video link where needed.
+**G-31 Bookings and scheduling.** The booking flow runs as one continuous sequence, from choosing a service to paying, without leaving the page. Behind it, the app works out real availability from business hours, each practitioner's schedule, blocked dates, travel time for visits to customers, places left in group sessions, and whether any needed room or equipment is free. The final check for a clash happens on the server at the moment of booking, so two customers can never take the same slot. Each service decides how the customer pays: in full or a deposit at booking, on the day, or by invoice with payment terms. If an online payment fails, the slot is held for 15 minutes while the customer is sent a payment link, so a slot is never lost to a card problem and never blocked for long. Reminders go out automatically, with the video link where needed.
 
 **CS-02 Orders for delivered work.** Work with no appointment, such as a logo or a report, is ordered and paid online, then tracked from ordered to in progress to delivered, with the customer told at each step.
 
 **CS-03 Session packages.** A customer can buy a bundle of sessions up front. Each booking uses one session from the bundle, and both the customer and the business can see what is left.
 
-**CS-04 Time tracking.** Providers record time worked for a customer — by hand or with a start and stop timer — with the rate and whether it is billable. Billable hours turn into invoice lines, and the same step marks them as invoiced, so time can never be billed twice. Reports show hours and value by provider, customer and service.
+**CS-04 Time tracking.** Practitioners record time worked for a customer — by hand or with a start and stop timer — with the rate and whether it is billable. Billable hours turn into invoice lines, and the same step marks them as invoiced, so time can never be billed twice. Reports show hours and value by practitioner, customer and service.
 
 **G-32 Invoicing and payments.** Any payment made in advance produces a paid invoice at once; when the work is completed, a second invoice is raised only if money is still owed. Invoices also come from accepted quotes, time entries, orders, packages or by hand. Each carries payment terms; an unpaid invoice past its due date becomes overdue and the customer is reminded. An issued invoice is never changed: a correction or refund is a Credit Note. Stripe is the only online gateway and Stripe Tax works out the tax. The server sets every amount, so it can never be changed in the browser. Stripe's fee is recorded, so the accounts show what the business really received.
 

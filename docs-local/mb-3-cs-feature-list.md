@@ -80,26 +80,26 @@ Every feature a client of Mybizz CS receives, by category. This list is the sing
 ## 8. Services (CS-01)
 
 - Time-based pricing (a 60-minute session) and deliverable pricing (a logo design).
-- Each service carries: category, duration, provider, images, video, meeting types, intake form and active status.
+- Each service carries: category, duration, practitioner, images, video, meeting types, intake form and active status.
 
 ## 9. Bookings and scheduling (G-31)
 
-- One booking flow: service → provider → date and time → meeting type → intake form → payment → confirmation.
+- One booking flow: service → practitioner → date and time → meeting type → intake form → payment → confirmation.
 - Calendar in month, week and day views, colour-coded by status.
-- Business hours, provider schedules, blocked dates and exceptions.
+- Business hours, practitioner schedules, blocked dates and exceptions.
 - Meeting types: at the business, at the customer's location (with travel time), video call (link sent automatically), phone call.
 - Group sessions, and rooms or equipment booked with the appointment.
 - Payment per service: in full, deposit, on the day, or by invoice with payment terms.
 - Reminders 24 hours and 1 hour before.
 - Recurring appointments, rescheduling and special requests.
 - Bookings are cancelled, never deleted.
-- Each provider has their own calendar, services, availability and revenue figures.
+- Each practitioner has their own calendar, services, availability and revenue figures.
 
 ## 10. Packages, orders and time (CS-02, CS-03, CS-04)
 
 - Prepaid session packages, with the remaining balance visible to both the client and the customer.
 - Fixed-price orders, paid online, tracked as ordered, in progress or delivered.
-- Time tracking per provider, customer and service. Billable time turns into invoice lines.
+- Time tracking per practitioner, customer and service. Billable time turns into invoice lines.
 
 ## 11. Products and counter sales (G-38 to G-41)
 
@@ -187,7 +187,7 @@ The selling module shared with Mybizz-Subs and Mybizz-Shop (G-38 to G-41). Produ
 
 - Revenue, bookings and customer totals, compared period on period.
 - Trend charts and an activity feed.
-- Revenue by service and by provider, and marketing return on spend.
+- Revenue by service and by practitioner, and marketing return on spend.
 - PDF and CSV export.
 - Reports scheduled by email.
 

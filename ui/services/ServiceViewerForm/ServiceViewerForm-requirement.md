@@ -2,7 +2,7 @@
 title: "ServiceViewerForm-requirement"
 status: draft
 doc-id: "mb-b10c6bb5"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # ServiceViewerForm — Screen Requirement
 
@@ -25,7 +25,7 @@ updated: "2026-12-11"
 | Edit button | `m3.Button` (`btn_edit_service`, outlined) | Opens `services.ServiceEditorForm` | `secondary-button` | — | `users.row.edit` |
 | View public page link | `m3.Link` (`lnk_public_page`) | Opens the service's public page `/services/{slug}` | `tertiary-button` | — | `services.view_public` |
 | Basics panel | `m3.Card` (`card_basics`, outlined) | Name, category, description, pricing model, price, duration, hourly rate, display currency | `surface-card` | mobile | — |
-| Delivery panel | `m3.Card` (`card_delivery`, outlined) | Providers, meeting types, travel buffer, group, required resources | `surface-card` | mobile | — |
+| Delivery panel | `m3.Card` (`card_delivery`, outlined) | Practitioners, meeting types, travel buffer, group, required resources | `surface-card` | mobile | — |
 | Payment panel | `m3.Card` (`card_payment`, outlined) | Payment option, deposit, payment terms | `surface-card` | mobile | — |
 | Intake panel | `m3.Card` (`card_intake`, outlined) | The intake form's name | `surface-card` | mobile | — |
 | Media panel | `m3.Card` (`card_media`, outlined) | The images and the video (through `components.VideoDisplayComponent`) | `surface-card` | mobile | — |

@@ -1,7 +1,7 @@
 ---
 title: "user-flows"
 doc-id: "mb-b1292280"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # Mybizz CS — User Flows
 
@@ -26,7 +26,7 @@ updated: "2026-12-11"
 | Owner | The client's Owner-role user |
 | Manager | Manager-role user — operational management |
 | Admin | Admin-role user — bookings and customers |
-| Staff | Staff-role user — a provider; own calendar and bookings |
+| Staff | Staff-role user — a practitioner; own calendar and bookings |
 | Customer | The client's customer, signed in to the customer portal or booking on the public site |
 | Visitor | An unauthenticated person browsing the client's public website |
 | Campaign Visitor | A visitor arriving from a marketing campaign |
@@ -134,7 +134,7 @@ Onboarding is a resumable wizard, separate from Settings, with a progress indica
 ## UF-03 Staff invitation and sign-in (G-01, G-04)
 
 1. Owner or Manager opens Settings → Users and Permissions → Invite.
-2. Enters name, email and role (Manager, Admin or Staff); for Staff, assigns the services the provider delivers and sets the provider's schedule; chooses the invitee's personal email address on the client's domain and the desks the invitee belongs to (UF-39).
+2. Enters name, email and role (Manager, Admin or Staff); for Staff, assigns the services the practitioner delivers and sets the practitioner's schedule; chooses the invitee's personal email address on the client's domain and the desks the invitee belongs to (UF-39).
 3. The invitee receives an email with a link to set a password.
 4. The invitee enrols a second factor (authenticator app or security key), signs in and lands on the Dashboard, seeing only what the role allows.
 5. Owner or Manager can change a role, deactivate or reactivate a user at any time; deactivated users cannot sign in.
@@ -155,8 +155,8 @@ Onboarding is a resumable wizard, separate from Settings, with a progress indica
 **Entry:** `/services`
 
 1. Browse service categories.
-2. Select a service — description, duration, price (in the display currency of the client's storefront setting), providers, meeting types.
-3. Select a provider (a specific provider, or "any available") — photo, specialisations, availability.
+2. Select a service — description, duration, price (in the display currency of the client's storefront setting), practitioners, meeting types.
+3. Select a practitioner (a specific practitioner, or "any available") — photo, specialisations, availability.
 4. Select date and time — calendar showing only available slots.
 5. Select meeting type — at the business, video call or phone call (UF-06 covers the customer's location). A video call link is generated automatically.
 6. Enter customer details (name, email, phone). Signed-in customers are pre-filled.
@@ -174,7 +174,7 @@ Onboarding is a resumable wizard, separate from Settings, with a progress indica
 - **Status:** a booking paid now, or booked on pay on the day or invoice terms, is confirmed at once. A booking whose online payment has not yet succeeded is pending (UF-38).
 - **Clash prevention:** the server checks the slot again at the moment of confirmation; if the slot was taken, the customer is shown the nearest free slots.
 - **Performance:** the flow pre-loads data and batches related operations to keep server calls few ([[[default:adr-global/adr-form-architecture-and-state|Form Architecture and State Management]]](C:/dev/project-library-global/adr-global/adr-form-architecture-and-state.md) ADR). Date and money logic runs on the server only ([[[default:adr-global/adr-anvil-platform-constraints|Anvil Platform Constraints and Design Boundaries]]](C:/dev/project-library-global/adr-global/adr-anvil-platform-constraints.md) ADR).
-- **System:** the booking creates or updates the customer's contact (G-16) and appears on the provider's calendar.
+- **System:** the booking creates or updates the customer's contact (G-16) and appears on the practitioner's calendar.
 
 ---
 
@@ -183,14 +183,14 @@ Onboarding is a resumable wizard, separate from Settings, with a progress indica
 As UF-05, with these differences:
 
 - At step 5 the customer chooses **at my location** and enters the address.
-- Available slots at step 4 allow the service's travel time before and after, against the provider's other bookings.
-- The address appears on the booking, the confirmation and the provider's calendar entry.
+- Available slots at step 4 allow the service's travel time before and after, against the practitioner's other bookings.
+- The address appears on the booking, the confirmation and the practitioner's calendar entry.
 
 ---
 
 ## UF-07 Group session booking (G-31)
 
-**Set-up (Owner or Manager):** Services → a group service → add a session: date, time, provider, place limit, location or call link.
+**Set-up (Owner or Manager):** Services → a group service → add a session: date, time, practitioner, place limit, location or call link.
 
 **Customer:**
 1. Selects the group service and sees the upcoming sessions with places left.
@@ -204,7 +204,7 @@ As UF-05, with these differences:
 
 **Set-up (Owner or Manager):** Services → Resources → add a room or piece of equipment; on the service, mark the resource as required.
 
-**Customer:** books as in UF-05. Only slots where both the provider and the required resource are free are offered. The resource is reserved with the booking and freed when the booking is cancelled.
+**Customer:** books as in UF-05. Only slots where both the practitioner and the required resource are free are offered. The resource is reserved with the booking and freed when the booking is cancelled.
 
 ---
 
@@ -240,7 +240,7 @@ The client then manages the order (UF-12).
 
 **Morning routine:** Dashboard — today's metrics, alerts and activity feed → process pending items → check today's calendar. (The spoken morning briefing, UF-31, gives the same picture by voice.)
 
-**Using the calendar:** Sales & Operations → Bookings → Calendar. Month, week or day view; Today, previous and next to move through time; filter by provider (Owner, Manager, Admin) or by room or equipment. Staff see only their own bookings. Clicking a booking opens it; clicking an empty slot starts a new booking with the provider, date and time filled in. The calendar refreshes itself every minute. Build detail: `spec-calendar-feature.md`.
+**Using the calendar:** Sales & Operations → Bookings → Calendar. Month, week or day view; Today, previous and next to move through time; filter by practitioner (Owner, Manager, Admin) or by room or equipment. Staff see only their own bookings. Clicking a booking opens it; clicking an empty slot starts a new booking with the practitioner, date and time filled in. The calendar refreshes itself every minute. Build detail: `spec-calendar-feature.md`.
 
 **Processing a booking:** open the booking → check details and payment status → confirm, reschedule or cancel. Confirming or rescheduling sends the customer an updated confirmation with a calendar invite. Cancelling frees the slot and any resource and returns a package session where the window allows. Bookings are cancelled, never deleted.
 
@@ -274,7 +274,7 @@ The client then manages the order (UF-12).
 4. Filter billable, uninvoiced entries by customer.
 5. Select entries → Create Invoice → the entries become invoice lines and are marked invoiced in the same step, so they cannot be invoiced twice.
 
-**Reports:** hours and value per provider, per customer and per service.
+**Reports:** hours and value per practitioner, per customer and per service.
 
 ---
 

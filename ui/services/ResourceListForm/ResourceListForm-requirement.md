@@ -2,7 +2,7 @@
 title: "ResourceListForm-requirement"
 status: draft
 doc-id: "mb-5ecb7daf"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # ResourceListForm — Screen Requirement
 
@@ -81,7 +81,7 @@ Per the access matrix.
 | `services.resource.description` | Description |
 | `services.resource.delete` | Delete resource |
 | `services.resources.empty.title` | No resources yet |
-| `services.resources.empty.body` | Add rooms and equipment that bookings can reserve alongside a provider. |
+| `services.resources.empty.body` | Add rooms and equipment that bookings can reserve alongside a practitioner. |
 | `services.active` | Active |
 
 ## 8. Help Videos

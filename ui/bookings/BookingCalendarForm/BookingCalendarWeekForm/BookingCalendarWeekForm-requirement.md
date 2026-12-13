@@ -2,7 +2,7 @@
 title: "BookingCalendarWeekForm-requirement"
 status: draft
 doc-id: "mb-05f05e61"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # BookingCalendarWeekForm — Screen Requirement
 
@@ -41,7 +41,7 @@ The time rows run from the earliest business-hours start to the latest business-
 |---|---|---|---|
 | Render the week | the controller's render | None | The seven day columns render with bookings at their start times (spec-calendar acceptance) |
 | Open a booking | the event card's click | None | `bookings.BookingViewerForm` opens |
-| Open an empty slot | the empty cell's click | None | `bookings.BookingEditorForm` opens with provider, date and time filled in |
+| Open an empty slot | the empty cell's click | None | `bookings.BookingEditorForm` opens with practitioner, date and time filled in |
 
 ## 5. Empty State
 

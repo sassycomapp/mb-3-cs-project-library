@@ -2,7 +2,7 @@
 title: "ReviewViewerForm-requirement"
 status: draft
 doc-id: "mb-42b4bb5b"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # ReviewViewerForm — Screen Requirement
 
@@ -24,7 +24,7 @@ updated: "2026-12-11"
 | Rating display | `components.StarRatingComponent` (display mode) | The review's stars with the text (ticket 08) | — | — | — |
 | Status badge | `m3.Chip` (`chip_review_status`, type `input`, removable=False) | The review's status | — | — | — |
 | Comment card | `m3.Card` (`card_review_comment`, outlined) | The review's comment | `surface-card` | mobile | — |
-| Booking card | `m3.Card` (`card_review_booking`, outlined) | The booking, service and provider the review is about; the click opens them | `surface-card` | mobile | — |
+| Booking card | `m3.Card` (`card_review_booking`, outlined) | The booking, service and practitioner the review is about; the click opens them | `surface-card` | mobile | — |
 | Homepage switch | `m3.Switch` (`sw_show_on_homepage`) | Sets `reviews.show_on_homepage` (at most 10 reviews and testimonials together) | — | — | `homepage.testimonial.show` |
 | Approve / Decline buttons | `m3.Button` (`btn_approve_review`, filled), `m3.Button` (`btn_decline_review`, outlined) | The status actions while awaiting approval | `primary-button` | — | `comments.approve` |
 | Help icon | `components.HelpTooltipComponent` (help entry `reviews.viewer`) | The feature's tooltip and help video | — | — | `help.reviews.viewer.tooltip` |

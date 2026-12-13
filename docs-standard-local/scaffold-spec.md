@@ -1,7 +1,7 @@
 ---
 title: "scaffold-spec"
 doc-id: "mb-be462593"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # Mybizz CS — Scaffold Specification
 
@@ -58,7 +58,7 @@ client_code/
 │   │   └── ActivityFeed/          (local)
 │
 ├── analytics/                     G-05
-│   ├── DashboardAnalyticsForm/    revenue by service and provider
+│   ├── DashboardAnalyticsForm/    revenue by service and practitioner
 │   ├── MarketingDashboardForm/    marketing metrics, return on investment, alerts (UF-25)
 │   └── RevenueReportForm/         reports, PDF and CSV export, scheduled reports
 │
@@ -117,7 +117,7 @@ client_code/
 │   ├── BookingFlowForm/           the customer booking flow, steps 1–7 (DESIGN.md Booking Design)
 │   ├── BookingEditorForm/         admin create and edit
 │   ├── BookingViewerForm/
-│   └── AvailabilitySettingsForm/  business hours, provider schedules, blocked dates, exceptions
+│   └── AvailabilitySettingsForm/  business hours, practitioner schedules, blocked dates, exceptions
 │
 ├── orders/                        CS-02
 │   ├── OrderFlowForm/             customer order: brief, attachments, payment (UF-09)
@@ -447,7 +447,7 @@ At startup App 1 calls `m3x_theming.apply_saved()`, then `m3x_theming.set_palett
 | Dependency | Dependency ID | Version | Package name |
 |---|---|---|---|
 | m3-custom-theme | `UGGJBAZUZ74XZ7VU` | `master` | `m3` |
-| Routing | `3PIDO5P3H4VPEMPL` | `v0.6.1` | `routing` |
+| Routing | `3PIDO5P3H4VPEMPL` | `v0.7.0` | `routing` |
 
 - Routing is pinned to its version. `m3-custom-theme` is followed on its `master` branch, which holds only the released theme. A routing version change is a release with its own tests.
 - App 3 and every client instance depend on `master_template` (App 2), as `mb-3-cs-architecture-reference.md` section 1 sets out.

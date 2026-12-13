@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-666d1ef2"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 
 ## Description
@@ -15,7 +15,7 @@ updated: "2026-12-11"
 ### Forms
 
 - `dashboard.DashboardForm` (+ local `MetricCard`, `ActivityFeed`) — today's metrics, alerts and activity feed; each role sees only what its role allows (spec-ui-standards §12)
-- `analytics.DashboardAnalyticsForm` — revenue by service and provider
+- `analytics.DashboardAnalyticsForm` — revenue by service and practitioner
 - `analytics.MarketingDashboardForm` — marketing metrics, return on investment, alerts (UF-25)
 - `analytics.RevenueReportForm` — reports, PDF and CSV export, scheduled reports
 
@@ -28,7 +28,7 @@ updated: "2026-12-11"
 
 ### Tables
 
-- `daily_summary`, `service_performance`, `provider_performance`, `campaign_metrics` (written by the tasks only; dashboards never aggregate source tables on load — SR-10), `sample_rows` (banner), reads of `bookings`, `invoice`, `contacts` through the dashboard's own functions
+- `daily_summary`, `service_performance`, `practitioner_performance`, `campaign_metrics` (written by the tasks only; dashboards never aggregate source tables on load — SR-10), `sample_rows` (banner), reads of `bookings`, `invoice`, `contacts` through the dashboard's own functions
 
 ### Acceptance tests
 

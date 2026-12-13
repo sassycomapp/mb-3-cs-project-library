@@ -1,7 +1,7 @@
 ---
 title: "spec-calendar-feature"
 doc-id: "mb-2e6a1c57"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # Mybizz CS — Calendar Feature Specification
 
@@ -24,14 +24,14 @@ updated: "2026-12-11"
 
 ## 2. Who Uses the Calendar
 
-| Role | What the calendar shows | Provider selector |
+| Role | What the calendar shows | Practitioner selector |
 |---|---|---|
-| Owner, Manager | All providers' bookings, one provider at a time or all together | Shown |
-| Admin | All providers' bookings | Shown |
+| Owner, Manager | All practitioners' bookings, one practitioner at a time or all together | Shown |
+| Admin | All practitioners' bookings | Shown |
 | Staff | The Staff user's own bookings only | Hidden |
 | Customer | No calendar; the customer portal lists the customer's bookings (UF-29) | — |
 
-The restriction is enforced on the server (section 7): a Staff user's browser never receives another provider's bookings.
+The restriction is enforced on the server (section 7): a Staff user's browser never receives another practitioner's bookings.
 
 ---
 
@@ -70,7 +70,7 @@ BookingCalendarForm
     │   ├── btn_view_week (Button)                   "Week"
     │   └── btn_view_day (Button)                    "Day"
     ├── flow_filters (FlowPanel)
-    │   ├── dd_provider (DropdownMenu)               "All providers" + each provider; hidden for Staff
+    │   ├── dd_practitioner (DropdownMenu)               "All practitioners" + each practitioner; hidden for Staff
     │   └── dd_resource (DropdownMenu)               "All resources" + each room/equipment; hidden when the client has no resources
     ├── flow_legend (FlowPanel)                      status legend: pending, confirmed, completed, no-show, cancelled, blocked
     └── col_content (ColumnPanel)                    the active view form is added here
@@ -146,7 +146,7 @@ BookingCalendarDayForm
 - `card_event` (InteractiveCard, outlined) — the status colour as its accent.
 - `hdg_event_title` (Heading) — customer name, or session name with places taken.
 - `text_event_time` (Text) — start–end time; for a visit, the travel time before and after is shown as well.
-- `text_event_detail` (Text) — service, provider, meeting type, address or resource, payment status (paid, deposit paid, pay on the day, invoiced).
+- `text_event_detail` (Text) — service, practitioner, meeting type, address or resource, payment status (paid, deposit paid, pay on the day, invoiced).
 - `text_event_notes` (Text) — the customer's notes or special requests, shortened to two lines.
 
 A blocked period appears in the list as a `card_event` with the blocked token and the reason.
@@ -159,7 +159,7 @@ A blocked period appears in the list as a `card_event` with the blocked token an
 |---|---|
 | Booking status | Accent colour and status word: pending, confirmed, completed, no-show, cancelled (cancelled shown faded and only when "show cancelled" is on) |
 | Payment status | Day view detail line |
-| Visit at the customer's location | Address in the detail line; travel time before and after shown as blocked time for the provider |
+| Visit at the customer's location | Address in the detail line; travel time before and after shown as blocked time for the practitioner |
 | Group session | Session name and places taken against the place limit |
 | Room or equipment | Resource name in the detail line; filter by resource |
 | Recurring booking | Repeat icon |
@@ -175,10 +175,10 @@ All times are stored in UTC and shown in the signed-in user's time zone.
 | Action | Who | Result |
 |---|---|---|
 | Click a booking | Owner, Manager, Admin; Staff for their own | Opens `BookingViewerForm` for that booking (UF-11) |
-| Click an empty slot (week or day view) | Owner, Manager, Admin | Opens `BookingEditorForm` with the provider, date and time filled in |
+| Click an empty slot (week or day view) | Owner, Manager, Admin | Opens `BookingEditorForm` with the practitioner, date and time filled in |
 | Click a day (month view) | All calendar users | Opens the day view for that date |
 | Today, previous, next, go to date | All calendar users | Moves the period and reloads |
-| Change provider or resource filter | Owner, Manager, Admin | Reloads with the filter |
+| Change practitioner or resource filter | Owner, Manager, Admin | Reloads with the filter |
 
 Changes made in `BookingViewerForm` or `BookingEditorForm` refresh the calendar on return.
 
@@ -193,13 +193,13 @@ Changes made in `BookingViewerForm` or `BookingEditorForm` refresh the calendar 
 ```python
 @anvil.server.callable
 # role check with the project's custom role decorator: owner, manager, admin, staff
-def get_calendar_items(start_utc, end_utc, provider_id=None, resource_id=None, show_cancelled=False):
+def get_calendar_items(start_utc, end_utc, practitioner_id=None, resource_id=None, show_cancelled=False):
     """Return the bookings and blocked periods that overlap [start_utc, end_utc)."""
 ```
 
 Rules:
 - Returns only items overlapping the requested period — the visible month, week or day — never the whole table.
-- For a Staff user, `provider_id` is ignored and the signed-in user's own provider record is used.
+- For a Staff user, `practitioner_id` is ignored and the signed-in user's own practitioner record is used.
 - Uses `.search()` with date-range queries; never iterates a whole table.
 - Returns plain dictionaries, one call per period change, so the browser makes one server call per navigation.
 
@@ -214,8 +214,8 @@ Rules:
     "end": datetime,              # UTC
     "travel_before_min": 0,       # visit at the customer's location only
     "travel_after_min": 0,
-    "provider_id": "u_…",
-    "provider_name": "Thandi",
+    "practitioner_id": "u_…",
+    "practitioner_name": "Thandi",
     "title": "Sarah Johnson",     # customer name, session name, or block reason
     "service_name": "Deep tissue massage",
     "meeting_type": "at_business", # "at_business" | "at_customer" | "video" | "phone"
@@ -269,7 +269,7 @@ class BookingCalendarForm(BookingCalendarFormTemplate):
         start, end = self.period_for(view_name, self.anchor_date)
         self.items = anvil.server.call(
             "get_calendar_items", start, end,
-            provider_id=self.dd_provider.selected_value,
+            practitioner_id=self.dd_practitioner.selected_value,
             resource_id=self.dd_resource.selected_value,
             show_cancelled=self.show_cancelled,
         )
@@ -315,10 +315,10 @@ Do not use:
 
 ## 11. Acceptance Checks
 
-- A Staff user's browser never receives another provider's bookings (checked on the server response).
+- A Staff user's browser never receives another practitioner's bookings (checked on the server response).
 - Each navigation makes exactly one server call.
 - No colour value appears in any calendar form or item; every colour is a theme token.
 - The week view shows seven day columns with bookings at their start times.
-- Clicking a booking opens it; clicking an empty slot opens a new booking with provider, date and time filled in.
+- Clicking a booking opens it; clicking an empty slot opens a new booking with practitioner, date and time filled in.
 - Times display in the user's time zone.
 - The calendar refreshes within 60 seconds of a booking change made elsewhere.

@@ -2,7 +2,7 @@
 title: "DashboardForm-requirement"
 status: draft
 doc-id: "mb-5197a713"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # DashboardForm — Screen Requirement
 
@@ -41,7 +41,7 @@ The dashboard figures are read from pre-computed summary tables, refreshed by ba
 
 | Element | Table | Column |
 |---|---|---|
-| Metric cards and trend | `daily_summary`, `service_performance`, `provider_performance` | `total_revenue`, `revenue_by_service`, `booking_count`, `new_contacts` (written by the tasks only) |
+| Metric cards and trend | `daily_summary`, `service_performance`, `practitioner_performance` | `total_revenue`, `revenue_by_service`, `booking_count`, `new_contacts` (written by the tasks only) |
 | Alerts | `bookings`, `invoice`, `tasks` | the pending/overdue items the dashboard's own functions read |
 | Activity feed | `activity_log` | `action_type`, `description`, `created_at`, `user_id` |
 

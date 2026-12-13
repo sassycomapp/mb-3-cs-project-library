@@ -2,7 +2,7 @@
 title: "ReviewListForm-requirement"
 status: draft
 doc-id: "mb-d2954304"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # ReviewListForm — Screen Requirement
 
@@ -22,7 +22,7 @@ updated: "2026-12-11"
 |---|---|---|---|---|---|
 | Page title | `m3.Heading` (`hdg_reviews`) | "Reviews", `headline-large` | `page-title` | — | `reviews.title` |
 | Status filter | `m3.ButtonGroup` (`bgrp_review_status`, connected, single: Awaiting/Approved/All) | The queue first | — | mobile | `reviews.filter.awaiting`, `reviews.filter.approved`, `reviews.filter.all` |
-| Reviews grid | Anvil `DataGrid` (`dg_reviews`) | Customer, service, provider, rating, comment, status, date | — | mobile | — |
+| Reviews grid | Anvil `DataGrid` (`dg_reviews`) | Customer, service, practitioner, rating, comment, status, date | — | mobile | — |
 | Review row | Anvil `DataRowPanel` (`drp_review_*`) | One review per row | — | — | — |
 | Rating display | `components.StarRatingComponent` (display mode) | The review's stars with the text (ticket 08) | — | — | — |
 | Status badge | `m3.Chip` (`chip_review_status_*`, type `input`, removable=False) | Requested, Awaiting approval, Approved, Declined | — | — | — |
@@ -34,7 +34,7 @@ updated: "2026-12-11"
 
 | Element | Table | Column |
 |---|---|---|
-| Grid | `reviews` | `contact_id`, `booking_id`, `provider_id`, `service_id`, `rating`, `comment`, `status`, `show_on_homepage`, `submitted_at` |
+| Grid | `reviews` | `contact_id`, `booking_id`, `practitioner_id`, `service_id`, `rating`, `comment`, `status`, `show_on_homepage`, `submitted_at` |
 
 ## 4. Actions
 

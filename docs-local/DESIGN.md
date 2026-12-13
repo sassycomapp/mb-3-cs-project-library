@@ -1,7 +1,7 @@
 ---
 title: "DESIGN"
 doc-id: "mb-190df6bf"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # Mybizz CS — DESIGN
 
@@ -365,7 +365,7 @@ This section defines the primary implementation-facing forms and pages in the My
 5. Tax country — dropdown plus confirm button. Required. The system currency, rate source and rate timing follow from it; all are fixed once confirmed.
 6. Legal Acknowledgement — two checkboxes plus confirm button. Required. Recorded with a timestamp in the instance and in the Mybizz management app. See [[[default:adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture|Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture]]](C:/dev/project-library-global/adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md) ADR.
 7. Payment Gateway — links to Settings → Payment Gateways. See [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md).
-8. Connect the Domain — the list of website and email DNS records with a live status per record; App 5 writes them in the client's Cloudflare DNS, or the Owner copies them into another provider. A confirmation dialog appears before the MX record moves the domain's email into the Team Inbox.
+8. Connect the Domain — the list of website and email DNS records with a live status per record; App 5 writes them in the client's Cloudflare DNS, or the Owner copies them into another practitioner. A confirmation dialog appears before the MX record moves the domain's email into the Team Inbox.
 9. Import Contacts — CSV upload, source tool selector (HubSpot, Mailchimp, Acuity, Other), column mapping table, preview of the first rows, Import. Skippable.
 10. Completion — onboarding complete.
 
@@ -1058,9 +1058,9 @@ The booking flow uses three server round-trips maximum ([[[default:adr-global/ad
 | Step | UI Elements | Server Call |
 |------|-------------|-------------|
 | 1. Select Service | Service cards (image, name, price, duration), search/filter. Selected card highlights with the primary-container treatment. | Part of RT1 (pre-loaded) |
-| 2. Select Provider | Provider cards (avatar, name, specialty). Available providers from RT1 response. Selected card highlights. | Client-side from RT1 cache |
+| 2. Select Practitioner | Practitioner cards (avatar, name, specialty). Available practitioners from RT1 response. Selected card highlights. | Client-side from RT1 cache |
 
-**Round-trip 2: `get_available_slots(provider_id, date_range)`**
+**Round-trip 2: `get_available_slots(practitioner_id, date_range)`**
 
 | Step | UI Elements | Server Call |
 |------|-------------|-------------|
@@ -1077,7 +1077,7 @@ The booking flow uses three server round-trips maximum ([[[default:adr-global/ad
 
 | Step | UI Elements | Server Call |
 |------|-------------|-------------|
-| 6. Payment | Order summary card (service, provider, date, time, meeting type, address, amount). The service's payment option: pay in full, pay a deposit, pay on the day, invoice with payment terms, or use a package session. Button text follows the option ("Confirm & Pay", "Confirm Booking"). The theme's loading indicator during RT3. | RT3 |
+| 6. Payment | Order summary card (service, practitioner, date, time, meeting type, address, amount). The service's payment option: pay in full, pay a deposit, pay on the day, invoice with payment terms, or use a package session. Button text follows the option ("Confirm & Pay", "Confirm Booking"). The theme's loading indicator during RT3. | RT3 |
 | 7. Confirmation | Success card with check icon, booking ID, details summary. "View Booking" and "Book Another" buttons. | None — client-side |
 
 **Global booking flow rules:**

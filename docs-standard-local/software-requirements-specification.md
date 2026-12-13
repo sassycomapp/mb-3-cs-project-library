@@ -1,7 +1,7 @@
 ---
 title: "software-requirements-specification"
 doc-id: "mb-f157e3fc"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # Mybizz CS — Software Requirements Specification (SRS)
 
@@ -101,13 +101,13 @@ Anvil's platform constraints apply by default: the App Server builds and extends
 | SR-08a | The contact import maps the columns of the HubSpot, Mailchimp and Acuity exports without manual mapping, matches existing contacts by email, and creates no duplicate | FR-03, FR-17 | Test with an export of each tool | [CLEAR] |
 | SR-08b | The domain step reports each DNS record live or not; the MX record is written only after the Owner confirms | FR-03, FR-18 | Test against App 5 with a test domain | [CLEAR] |
 | SR-09 | The legal acknowledgement is recorded once with its timestamp, in the instance and in App 5, and cannot be reversed | FR-03 | Test: second acknowledgement attempt changes nothing; App 5 record present | [CLEAR] |
-| SR-10 | Dashboard and analytics read `daily_summary`, `service_performance`, `provider_performance` and `campaign_metrics` only, never aggregate source tables on load | FR-04 | Code review and query count on dashboard load | [CLEAR] |
+| SR-10 | Dashboard and analytics read `daily_summary`, `service_performance`, `practitioner_performance` and `campaign_metrics` only, never aggregate source tables on load | FR-04 | Code review and query count on dashboard load | [CLEAR] |
 | SR-11 | Settings tabs are filtered on the server by role: Owner all 14; Manager Business Profile, Brand Palette, Storefront Currency, Email, Theme | FR-05 | Access-matrix test | [CLEAR] |
 | SR-12 | Public pages are served by Anvil Routing at the addresses of `scaffold-spec.md` (Public routes); each route's `Route.meta` sets title, description and Open Graph tags in the first response | FR-06, FR-21 | Route test of every address, read without running scripts | [CLEAR] |
 | SR-12a | Edit-mode saves are accepted from Owner and Manager only, write the page's content in one call, and record an `activity_log` row | FR-06, FR-08, FR-21 | Access test; test of a save | [CLEAR] |
 | SR-13 | The homepage renders its sections in the order and visibility of the selected template; a section with no content does not render | FR-07, FR-09 | Test each template with and without optional content | [CLEAR] |
 | SR-14 | A landing page view and a landing page submission each increment its counters once | FR-08 | Test | [CLEAR] |
-| SR-15 | `get_available_slots` returns only slots where the provider is available, any required resource is free, travel buffers for customer-location bookings are respected, and a group session has places left | FR-11 | Unit tests over availability rules, exceptions, resources, buffers and places | [CLEAR] |
+| SR-15 | `get_available_slots` returns only slots where the practitioner is available, any required resource is free, travel buffers for customer-location bookings are respected, and a group session has places left | FR-11 | Unit tests over availability rules, exceptions, resources, buffers and places | [CLEAR] |
 | SR-16 | `confirm_booking` re-checks the slot, resource, places and price inside one transaction; a clash returns the nearest free slots and creates nothing | FR-11 | Concurrent-confirmation test | [CLEAR] |
 | SR-17 | A booking with an online payment option is `pending` until the payment succeeds; a `pending` booking older than 15 minutes is set to `cancelled` and its slot and resource freed | FR-11, FR-15 | Test with the hold task | [CLEAR] |
 | SR-17a | Withdrawn: Stripe is the only online payment gateway | FR-15 | None | [CLEAR] |

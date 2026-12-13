@@ -2,7 +2,7 @@
 title: "ServicesForm-requirement"
 status: draft
 doc-id: "mb-d89db74e"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # ServicesForm — Screen Requirement
 
@@ -26,7 +26,7 @@ updated: "2026-12-11"
 | Add Service button | `m3.Button` (`btn_add_service`, filled) | The primary action; opens ServiceEditorForm in create mode | `primary-button` | — | `services.add` |
 | Resources button | `m3.Button` (`btn_resources`, outlined) | Opens `services.ResourceListForm` (Services → Resources) | `secondary-button` | — | `services.resources` |
 | Categories button | `m3.Button` (`btn_categories`, text) | Opens `services.ServiceCategoriesForm` | `tertiary-button` | — | `services.categories` |
-| Service grid | Anvil `DataGrid` (`dg_services`) | Name, category, pricing model, price, duration, providers, active | — | mobile | — |
+| Service grid | Anvil `DataGrid` (`dg_services`) | Name, category, pricing model, price, duration, practitioners, active | — | mobile | — |
 | Service row | Anvil `DataRowPanel` (`drp_service_*`) | One service per row | — | — | — | — | — |
 | Help icon | `components.HelpTooltipComponent` (help entry `services.catalogue`) | The feature's tooltip and help video | — | — | `help.services.catalogue.tooltip` |
 
@@ -34,7 +34,7 @@ updated: "2026-12-11"
 
 | Element | Table | Column |
 |---|---|---|
-| Grid | `services` | `name`, `category`, `pricing_model`, `price`, `duration_minutes`, `providers`, `is_active` |
+| Grid | `services` | `name`, `category`, `pricing_model`, `price`, `duration_minutes`, `practitioners`, `is_active` |
 
 ## 4. Actions
 

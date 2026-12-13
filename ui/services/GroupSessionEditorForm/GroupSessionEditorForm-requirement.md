@@ -2,7 +2,7 @@
 title: "GroupSessionEditorForm-requirement"
 status: draft
 doc-id: "mb-035a25d1"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # GroupSessionEditorForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-11"
 | Item | Value |
 |---|---|
 | Module path | `services.GroupSessionEditorForm` |
-| Purpose | Sessions of a group service: date, time, provider, place limit, location or call link (ticket 21, G-31; UF-07 set-up) |
+| Purpose | Sessions of a group service: date, time, practitioner, place limit, location or call link (ticket 21, G-31; UF-07 set-up) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the group service's record |
@@ -22,13 +22,13 @@ updated: "2026-12-11"
 |---|---|---|---|---|---|
 | Page title | `m3.Heading` (`hdg_group_session`) | The group service's name and "sessions", `headline-large` | `page-title` | — | `services.group_sessions.title` |
 | Sessions list | Anvil `ColumnPanel` (`col_sessions`) | The service's upcoming sessions in time order | — | mobile | — |
-| Session row | `m3.ListItem` (`li_session_*`, clickable) | One session per row: date and time, provider, places taken against the limit, status | — | — | — |
+| Session row | `m3.ListItem` (`li_session_*`, clickable) | One session per row: date and time, practitioner, places taken against the limit, status | — | — | — |
 | Add session button | `m3.Button` (`btn_add_session`, filled) | Opens the session fields | `primary-button` | — | `services.group_sessions.add` |
 | Session fields panel | `m3.Card` (`card_session_fields`, outlined) | The session's fields | `surface-card` | mobile | — |
 | Date field | `m3.DatePicker` (`dp_session_date`, outlined) | The session's date | `outlined-date` | — | `services.session.date` |
 | Start time field | `m3.TimePicker` (`tp_start`, outlined) | The session's start | `outlined-input` | — | `services.session.start` |
 | End time field | `m3.TimePicker` (`tp_end`, outlined) | The session's end | `outlined-input` | — | `services.session.end` |
-| Provider selector | `m3.DropdownMenu` (`dd_session_provider`) | The provider delivering the session | `outlined-select` | — | `services.session.provider` |
+| Practitioner selector | `m3.DropdownMenu` (`dd_session_practitioner`) | The practitioner delivering the session | `outlined-select` | — | `services.session.practitioner` |
 | Resource selector | `m3.DropdownMenu` (`dd_session_resource`, `allow_none=True`) | An optional room or equipment | `outlined-select` | — | `services.session.resource` |
 | Place limit field | `m3.TextBox` (`txt_place_limit`, type `number`, outlined) | The session's place limit | `outlined-input` | — | `services.session.limit` |
 | Location field | `m3.TextBox` (`txt_session_location`, outlined) | For an in-person session | `outlined-input` | — | `services.session.location` |
@@ -42,7 +42,7 @@ updated: "2026-12-11"
 
 | Element | Table | Column |
 |---|---|---|
-| Sessions | `group_sessions` | `service_id`, `provider_id`, `resource_id`, `start_datetime`, `end_datetime`, `place_limit`, `places_taken`, `location`, `call_link`, `status` |
+| Sessions | `group_sessions` | `service_id`, `practitioner_id`, `resource_id`, `start_datetime`, `end_datetime`, `place_limit`, `places_taken`, `location`, `call_link`, `status` |
 
 ## 4. Actions
 
@@ -84,7 +84,7 @@ Per the access matrix (`services.GroupSessionEditorForm`: Owner, Manager, Admin)
 | `services.session.date` | Date |
 | `services.session.start` | Start |
 | `services.session.end` | End |
-| `services.session.provider` | Provider |
+| `services.session.practitioner` | Practitioner |
 | `services.session.resource` | Room or equipment |
 | `services.session.limit` | Places |
 | `services.session.location` | Location |

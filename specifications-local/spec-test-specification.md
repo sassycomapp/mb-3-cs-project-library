@@ -1,7 +1,7 @@
 ---
 title: "spec-test-specification"
 doc-id: "mb-d8dcf41a"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # Mybizz CS — Test Specification (Canonical)
 
@@ -26,8 +26,8 @@ service selection to payment confirmation"
 **Preconditions:**
 - Client instance provisioned with all tables
 - At least one service configured in `services` table
-- At least one provider (Staff user) assigned to the service
-- Availability rules configured for the provider
+- At least one practitioner (Staff user) assigned to the service
+- Availability rules configured for the practitioner
 - Payment gateway configured (Stripe in test mode)
 - Vault contains payment gateway secret keys
 
@@ -36,14 +36,14 @@ service selection to payment confirmation"
 | Step | Action | Expected Result |
 |------|--------|-----------------|
 | 1 | Navigate to booking form | Booking form loads with service list from Call 1 (`get_booking_context`) |
-| 2 | Select a service | Providers assigned to this service are displayed |
-| 3 | Select a provider | Available date range is displayed |
+| 2 | Select a service | Practitioners assigned to this service are displayed |
+| 3 | Select a practitioner | Available date range is displayed |
 | 4 | Select a date | Available time slots are displayed (from Call 2 `get_available_slots`) |
 | 5 | Select a time slot | Meeting type options are displayed (from pre-loaded data) |
 | 6 | Select meeting type | Intake form is displayed (from pre-loaded data) |
 | 7 | Fill intake form | Review/confirmation step is displayed |
 | 8 | Confirm booking | Call 3 (`confirm_booking`) processes payment and creates booking |
-| 9 | Confirmation screen | Booking confirmation displayed with booking ID, date, time, service, provider |
+| 9 | Confirmation screen | Booking confirmation displayed with booking ID, date, time, service, practitioner |
 | 10 | Check `bookings` table | New row exists with status `confirmed`; a `payments` row holds the gateway reference |
 | 11 | Check `contacts` table | Contact auto-created (if new) or linked (if existing) |
 | 12 | Check `invoice` table | Invoice auto-generated with correct amount |
@@ -62,19 +62,19 @@ Same as happy path, but the contact email matches an existing `contacts` row.
 
 **Expected:** No duplicate contact created. Booking links to existing contact.
 
-### Edge Case: Provider Unavailable
+### Edge Case: Practitioner Unavailable
 
 **Steps:**
 1. Start booking flow for a service
-2. Select a provider
-3. Select a date where the provider has no availability
+2. Select a practitioner
+3. Select a date where the practitioner has no availability
 
-**Expected:** "No available time slots" message. The customer can select a different date or provider.
+**Expected:** "No available time slots" message. The customer can select a different date or practitioner.
 
 ### Edge Case: Double-Booking Prevention
 
 **Steps:**
-1. Two users simultaneously book the same provider at the same time slot
+1. Two users simultaneously book the same practitioner at the same time slot
 2. First booking succeeds
 3. Second booking attempts the same slot
 
@@ -178,7 +178,7 @@ tests"
 
 **Steps:**
 1. Start booking flow
-2. Select provider and date
+2. Select practitioner and date
 3. Server call times out
 
 **Expected:**

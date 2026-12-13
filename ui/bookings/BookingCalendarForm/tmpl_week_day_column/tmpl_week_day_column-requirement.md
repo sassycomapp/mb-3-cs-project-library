@@ -2,7 +2,7 @@
 title: "tmpl_week_day_column-requirement"
 status: draft
 doc-id: "mb-ef657b0d"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # tmpl_week_day_column — Screen Requirement
 
@@ -38,7 +38,7 @@ Per `spec-calendar-feature.md` section 4.2:
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
 | Open a booking | the event card's click | None | `bookings.BookingViewerForm` opens |
-| Open an empty slot | the empty cell's click | None | `bookings.BookingEditorForm` opens with provider, date and time filled in |
+| Open an empty slot | the empty cell's click | None | `bookings.BookingEditorForm` opens with practitioner, date and time filled in |
 
 ## 5. Empty State
 

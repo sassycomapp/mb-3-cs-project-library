@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-3e14d048"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 
 ## Financial realignment (2026-12-08)
@@ -21,8 +21,8 @@ Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where 
 
 ### Forms
 
-- `bookings.BookingCalendarForm` — the controller and its view forms and templates per `spec-calendar-feature.md` §3 (month, week, day; Today/previous/next; filter by provider or resource; refresh every minute)
-- `bookings.BookingListForm`, `bookings.BookingFlowForm` (the customer flow, steps 1–7, three round trips ending in one `confirm_booking`), `bookings.BookingEditorForm`, `bookings.BookingViewerForm`, `bookings.AvailabilitySettingsForm` (business hours, provider schedules, blocked dates, exceptions)
+- `bookings.BookingCalendarForm` — the controller and its view forms and templates per `spec-calendar-feature.md` §3 (month, week, day; Today/previous/next; filter by practitioner or resource; refresh every minute)
+- `bookings.BookingListForm`, `bookings.BookingFlowForm` (the customer flow, steps 1–7, three round trips ending in one `confirm_booking`), `bookings.BookingEditorForm`, `bookings.BookingViewerForm`, `bookings.AvailabilitySettingsForm` (business hours, practitioner schedules, blocked dates, exceptions)
 
 ### Server functions
 

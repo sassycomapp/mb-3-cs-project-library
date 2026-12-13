@@ -1,7 +1,7 @@
 ---
 title: "threat-model"
 doc-id: "mb-15e2c8aa"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 
 # Mybizz CS — Threat Model (App 1, run app1)
@@ -20,7 +20,7 @@ A client instance receives the schema, one startup module and `master_template` 
 | Credentials — gateway keys, AWS keys, R2 token, Bearer token | Direct financial and data loss across the client's services | The Vault, encrypted by `encryption_key` | The client; the application enforces |
 | Money-moving actions — payments, refunds, gateway config, prices | Fraud, double-payment, wrong amount | Server functions only; card data never touches the instance | The application |
 | The audit trail | Undetectable abuse | `activity_log` + R2 archive | The application |
-| The AI/speech channel | Personal-data leak to the model provider | Instance → App 5 → Groq, pass-through | The application |
+| The AI/speech channel | Personal-data leak to the model practitioner | Instance → App 5 → Groq, pass-through | The application |
 | Availability | Client's business stops | Anvil hosting, per-client account | Anvil; Mybizz operates |
 
 ## Actors and Authority
@@ -29,7 +29,7 @@ A client instance receives the schema, one startup module and `master_template` 
 |---|---|---|---|---|
 | Visitor (signed out) | none | public pages, booking/order/quote forms, consent writes | as listed | any server function; any other person's data |
 | Customer | password + 2nd factor | own records only, derived from the signed-in user | own bookings, packages, quotes, invoices, reviews | other customers' rows; any back-office function |
-| Staff | password + 2nd factor | own calendar, bookings, deals, addresses | own rows only | other providers' rows; settings; Vault; financial config |
+| Staff | password + 2nd factor | own calendar, bookings, deals, addresses | own rows only | other practitioners' rows; settings; Vault; financial config |
 | Admin | password + 2nd factor | bookings and customers | operational forms | financial reporting, settings, Vault |
 | Manager | password + 2nd factor | operational management | operational tabs + reports | Vault; gateway secret keys; user management |
 | Owner | password + FIDO2 only | everything, incl. the Vault with TOTP step-up | full access | (n/a) |

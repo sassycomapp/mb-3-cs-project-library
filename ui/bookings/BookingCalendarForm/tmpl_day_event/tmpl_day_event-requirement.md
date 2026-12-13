@@ -2,7 +2,7 @@
 title: "tmpl_day_event-requirement"
 status: draft
 doc-id: "mb-c95ee6e2"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # tmpl_day_event — Screen Requirement
 
@@ -25,7 +25,7 @@ Per `spec-calendar-feature.md` section 4.3:
 | Event card | `m3.InteractiveCard` (`card_event`, outlined) | The spec's booking card; the status colour as its accent bar, the status word in the card | `surface-card` | mobile | — |
 | Event title | `m3.Heading` (`hdg_event_title`) | Customer name, or session name with places taken | `headline-small` | — | — |
 | Event time | `m3.Text` (`text_event_time`) | Start–end time; for a visit, the travel time before and after is shown as well | `body-small` | — | — |
-| Event detail | `m3.Text` (`text_event_detail`) | Service, provider, meeting type, address or resource, payment status (paid, deposit paid, pay on the day, invoiced) | `body-small` | — | — |
+| Event detail | `m3.Text` (`text_event_detail`) | Service, practitioner, meeting type, address or resource, payment status (paid, deposit paid, pay on the day, invoiced) | `body-small` | — | — |
 | Event notes | `m3.Text` (`text_event_notes`) | The customer's notes or special requests, shortened to two lines | `body-small` | — | — |
 | Blocked card variant | the same card with the blocked token | A blocked period appears in the list as a card with the blocked token and the reason (spec-calendar section 4.3) | — | mobile | — |
 
@@ -33,7 +33,7 @@ Per `spec-calendar-feature.md` section 4.3:
 
 | Element | Table | Column |
 |---|---|---|
-| The event's item | the period's items | the calendar item's structure: status, start, end, travel_before/after, title, service_name, provider_name, meeting_type, address, resource_name, payment_status, notes |
+| The event's item | the period's items | the calendar item's structure: status, start, end, travel_before/after, title, service_name, practitioner_name, meeting_type, address, resource_name, payment_status, notes |
 
 ## 4. Actions
 

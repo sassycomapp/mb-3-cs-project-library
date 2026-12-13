@@ -2,7 +2,7 @@
 title: "AvailabilitySettingsForm-requirement"
 status: draft
 doc-id: "mb-b1ffc43b"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # AvailabilitySettingsForm — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-11"
 | Item | Value |
 |---|---|
 | Module path | `bookings.AvailabilitySettingsForm` |
-| Purpose | Business hours, provider schedules, blocked dates and exceptions (ticket 24, G-31) |
+| Purpose | Business hours, practitioner schedules, blocked dates and exceptions (ticket 24, G-31) |
 | Screen type and width | Editor, viewer, form — 900 px, sectioned panels |
 | Layout | `layouts.AdminLayout` |
 | Route | None — opened from the admin navigation (Services → Availability) |
@@ -21,18 +21,18 @@ updated: "2026-12-11"
 | Element | Theme component | Why this component | Role | `wrap_on` | Tooltip phrase key |
 |---|---|---|---|---|---|
 | Page title | `m3.Heading` (`hdg_availability`) | "Availability", `headline-large` | `page-title` | — | `availability.title` |
-| Business hours panel | `m3.Card` (`card_business_hours`, outlined) | The business's weekly hours (`availability_rules` rows with no provider) | `surface-card` | mobile | — |
+| Business hours panel | `m3.Card` (`card_business_hours`, outlined) | The business's weekly hours (`availability_rules` rows with no practitioner) | `surface-card` | mobile | — |
 | Day rule row | Anvil `FlowPanel` (`flow_hours_day_*`) | One row per weekday: day, start, end, active | — | mobile | — |
 | Day label | `m3.Text` (`text_day_*`) | Monday to Sunday | `body-medium` | — | `availability.day.monday` … `availability.day.sunday` |
 | Start time field | `m3.TimePicker` (`tp_start_*`, outlined) | The day's start | `outlined-input` | — | `services.session.start` |
 | End time field | `m3.TimePicker` (`tp_end_*`, outlined) | The day's end | `outlined-input` | — | `services.session.end` |
 | Day active switch | `m3.Switch` (`sw_day_*`) | The day's availability (`availability_rules.is_active`) | — | — | `availability.day.active` |
-| Provider panel | `m3.Card` (`card_provider_hours`, outlined) | Each provider's schedule (`availability_rules` rows with a provider) | `surface-card` | mobile | — |
-| Provider selector | `m3.DropdownMenu` (`dd_provider`) | The provider whose schedule is edited | `outlined-select` | — | `services.session.provider` |
-| Provider day rule rows | as the business hours rows | The provider's weekly hours | — | mobile | — |
+| Practitioner panel | `m3.Card` (`card_practitioner_hours`, outlined) | Each practitioner's schedule (`availability_rules` rows with a practitioner) | `surface-card` | mobile | — |
+| Practitioner selector | `m3.DropdownMenu` (`dd_practitioner`) | The practitioner whose schedule is edited | `outlined-select` | — | `services.session.practitioner` |
+| Practitioner day rule rows | as the business hours rows | The practitioner's weekly hours | — | mobile | — |
 | Exceptions panel | `m3.Card` (`card_exceptions`, outlined) | Blocked dates and one-off changes (`availability_exceptions`) | `surface-card` | mobile | — |
 | Exception date field | `m3.DatePicker` (`dp_exception_date`, outlined) | The blocked or changed date | `outlined-date` | — | `availability.exception.date` |
-| Exception scope selector | `m3.DropdownMenu` (`dd_exception_provider`, `allow_none=True`) | Empty = the whole business; a provider = that provider | `outlined-select` | — | `availability.exception.scope` |
+| Exception scope selector | `m3.DropdownMenu` (`dd_exception_practitioner`, `allow_none=True`) | Empty = the whole business; a practitioner = that practitioner | `outlined-select` | — | `availability.exception.scope` |
 | Whole-day switch | `m3.Switch` (`sw_exception_all_day`) | Empty times = the whole day (`availability_exceptions` start/end empty) | — | — | `availability.exception.all_day` |
 | Exception times fields | `m3.TimePicker` (`tp_exception_start`, `tp_exception_end`, outlined) | A partial block or one-off change | `outlined-input` | — | `services.session.start` |
 | Available switch | `m3.Switch` (`sw_exception_available`) | False = blocked; True = one-off availability | — | — | `availability.exception.available` |
@@ -47,8 +47,8 @@ updated: "2026-12-11"
 
 | Element | Table | Column |
 |---|---|---|
-| Weekly hours | `availability_rules` | `provider_id` (empty = the business), `day_of_week` (0 Monday – 6 Sunday), `start_time`, `end_time`, `is_active` |
-| Exceptions | `availability_exceptions` | `provider_id`, `exception_date`, `start_time`, `end_time`, `is_available`, `reason` |
+| Weekly hours | `availability_rules` | `practitioner_id` (empty = the business), `day_of_week` (0 Monday – 6 Sunday), `start_time`, `end_time`, `is_active` |
+| Exceptions | `availability_exceptions` | `practitioner_id`, `exception_date`, `start_time`, `end_time`, `is_available`, `reason` |
 
 ## 4. Actions
 
@@ -103,13 +103,13 @@ Per the access matrix.
 | `availability.exception.delete` | Remove |
 | `availability.save` | Save hours |
 | `availability.empty.title` | No hours set yet |
-| `availability.empty.body` | Set your opening hours; your providers get their own schedules too. |
+| `availability.empty.body` | Set your opening hours; your practitioners get their own schedules too. |
 
 ## 8. Help Videos
 
 | Process | Help video |
 |---|---|
-| Setting opening hours and provider schedules | `master_template` help entry `bookings.availability` — played in the app language |
+| Setting opening hours and practitioner schedules | `master_template` help entry `bookings.availability` — played in the app language |
 | Blocking dates | `master_template` help entry `bookings.exceptions` |
 
 ## 9. User Flows
@@ -117,5 +117,5 @@ Per the access matrix.
 | Flow | Part this form plays |
 |---|---|
 | UF-05–UF-08 Bookings | The rules the slot calculation runs from |
-| UF-03 Staff invitation | The provider's schedule is set here (UF-03 step 2) |
+| UF-03 Staff invitation | The practitioner's schedule is set here (UF-03 step 2) |
 | UF-11 Admin daily operations | The calendar's blocked periods come from here |

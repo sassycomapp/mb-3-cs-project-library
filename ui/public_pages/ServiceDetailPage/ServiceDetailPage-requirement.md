@@ -2,7 +2,7 @@
 title: "ServiceDetailPage-requirement"
 status: draft
 doc-id: "mb-8a47cd59"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # ServiceDetailPage — Screen Requirement
 
@@ -26,7 +26,7 @@ updated: "2026-12-11"
 | Price display | `m3.Text` (`text_service_price`) | The price, in the storefront display currency | `title-medium` | — | — |
 | Description | `m3.Text` (`text_service_description`) | The service's description | `body-large` | mobile | — |
 | Video section | `components.VideoDisplayComponent` | The service's video from `services.video_url`; hidden when empty | — | mobile | — |
-| Details section | `m3.Card` (`card_service_details`, outlined) | Duration, meeting types, provider information, what's included | `surface-card` | mobile | — |
+| Details section | `m3.Card` (`card_service_details`, outlined) | Duration, meeting types, practitioner information, what's included | `surface-card` | mobile | — |
 | Book button | `m3.Button` (`btn_book_service`, filled) | Opens `bookings.BookingFlowForm` with the service preselected (a `duration` service) | `primary-button` | — | `public.service.book` |
 | Order button | `m3.Button` (`btn_order_service`, filled) | Opens `orders.OrderFlowForm` (a `unit` service) | `primary-button` | — | `public.service.order` |
 | Package purchase button | `m3.Button` (`btn_buy_package`, outlined) | A package's purchase (UF-10 step 1) | `secondary-button` | — | `public.service.buy_package` |

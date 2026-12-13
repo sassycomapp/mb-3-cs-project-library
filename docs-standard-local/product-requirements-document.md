@@ -1,7 +1,7 @@
 ---
 title: "product-requirements-document"
 doc-id: "mb-ad69f2ae"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # Mybizz CS — Product Requirements Document (PRD)
 
@@ -51,7 +51,7 @@ Mybizz CS is an online business platform for consulting businesses and service b
 | Owner | Set up and run the whole business; see its performance; protect its credentials | Daily |
 | Manager | Run operations and marketing; manage team members | Daily |
 | Admin | Handle bookings, orders and customers | Daily |
-| Staff (provider or salesperson) | See and work the provider's own calendar; log time; work own deals; answer own email | Daily |
+| Staff (practitioner or salesperson) | See and work the practitioner's own calendar; log time; work own deals; answer own email | Daily |
 | Customer | Book, order, pay, accept quotes, review; see own bookings, packages, quotes and invoices | Occasional |
 | Visitor / Campaign Visitor | Learn about the business; enquire; respond to an offer | Occasional |
 | Mybizz (founder, App 5) | Register, provision, monitor, bill, support and update every client | Daily |
@@ -71,12 +71,12 @@ The project has several user types and needs role-based access control (section 
 | US-4 | As an Owner, I want my payment, email service and storage keys in an encrypted Vault that needs a code every time, so that no one else can use them | UF-04 | Must | [CLEAR] |
 | US-5 | As a customer, I want to book an appointment at the business, at my location, by video or by phone, and pay by the option the business offers, so that I never have to phone | UF-05, UF-06 | Must | [CLEAR] |
 | US-6 | As a customer, I want to book places in a group session, so that I can join a class or workshop | UF-07 | Must | [CLEAR] |
-| US-7 | As a customer, I want to be offered only times when the provider and the needed room or equipment are both free, so that my booking is certain | UF-08 | Must | [CLEAR] |
+| US-7 | As a customer, I want to be offered only times when the practitioner and the needed room or equipment are both free, so that my booking is certain | UF-08 | Must | [CLEAR] |
 | US-8 | As a customer, I want to order and pay for a fixed-price deliverable with my brief, so that I get the work without an appointment | UF-09 | Must | [CLEAR] |
 | US-9 | As a team member, I want to move an order from ordered to in progress to delivered, with files and a message, so that the customer is kept informed | UF-12 | Must | [CLEAR] |
 | US-10 | As a customer, I want to buy a package of sessions and book against its balance, so that I pay once for several sessions | UF-10 | Must | [CLEAR] |
 | US-11 | As a team member, I want the day's metrics, alerts and calendar in one place, so that I can run the day | UF-11 | Must | [CLEAR] |
-| US-12 | As a provider, I want to log the time I work for a customer, and as an Owner turn billable hours into an invoice, so that hourly work is billed | UF-13 | Must | [CLEAR] |
+| US-12 | As a practitioner, I want to log the time I work for a customer, and as an Owner turn billable hours into an invoice, so that hourly work is billed | UF-13 | Must | [CLEAR] |
 | US-13 | As an Owner, I want invoices with payment terms and my tax setting, payment recording and refunds, so that I am paid professionally | UF-14, UF-15 | Must | [CLEAR] |
 | US-14 | As an Owner or Manager, I want to edit my website, landing pages and published posts on the page itself, with AI help, and publish blog posts, so that my site stays current | UF-16 | Must | [CLEAR] |
 | US-15 | As an Owner, I want to choose and configure my homepage layout, video and testimonials, so that the site presents my business well | UF-17 | Must | [CLEAR] |
@@ -84,7 +84,7 @@ The project has several user types and needs role-based access control (section 
 | US-17 | As a visitor, I want to send the business a message, so that I can ask a question | UF-19 | Must | [CLEAR] |
 | US-18 | As an Owner, I want one record per customer, with companies, every email on the timeline, segments and CSV import and export, so that my customer data is complete | UF-21, UF-22 | Must | [CLEAR] |
 | US-19 | As an Owner, I want email sequences and broadcasts to segments, so that I stay in touch with customers | UF-23, UF-24 | Must | [CLEAR] |
-| US-20 | As an Owner, I want revenue, bookings, customers and marketing return by period, service and provider, so that I know how the business performs | UF-11, UF-25 | Must | [CLEAR] |
+| US-20 | As an Owner, I want revenue, bookings, customers and marketing return by period, service and practitioner, so that I know how the business performs | UF-11, UF-25 | Must | [CLEAR] |
 | US-21 | As an Owner, I want tasks and automation rules, so that follow-ups happen without my remembering them | UF-26 | Must | [CLEAR] |
 | US-22 | As a customer, I want to leave a review, and as an Owner approve reviews and add testimonials, so that the website shows real trust | UF-27 | Must | [CLEAR] |
 | US-23 | As an Owner, I want to build my Privacy Policy, Terms and Conditions and Cookie Policy from pre-written clauses, so that I have legal pages without a lawyer drafting from nothing | UF-28 | Must | [CLEAR] |
@@ -120,13 +120,13 @@ The project has several user types and needs role-based access control (section 
 | FR-01 | G-01 Accounts, roles and access: email and password sign-in with a second factor for every account holder (the Owner's FIDO2), set-password links, five roles enforced on the server, lockout, 30-minute session timeout, audit trail | US-3, US-33 | A Staff user's call to an Owner-only function is refused by the server; no password is ever emailed; after 30 minutes idle the user signs in again and returns to the same place; every role change is in the audit table | [CLEAR] |
 | FR-02 | G-02 The Vault: every credential encrypted; Owner only; TOTP on every view; email on every access; 15-minute lock after 5 wrong codes | US-4 | Opening the Vault twice in a row asks for a code twice; each opening emails the Owner; the sixth attempt after 5 wrong codes is refused for 15 minutes | [CLEAR] |
 | FR-03 | G-03 Registration and onboarding: registration in App 5 issues the client reference; a 10-step resumable wizard with a help video per step: language, profile, palette, currency, legal acknowledgement, gateway, domain, contact import | US-1, US-2, US-39 | A registered client has a reference number and an instance on its domain; an Owner who leaves at step 6 returns to step 6; Continue at steps 5 and 6 stays disabled until confirmed; a HubSpot export imports with no manual mapping and creates no duplicate contact | [CLEAR] |
-| FR-04 | G-05 Dashboard and analytics: metric cards, trends, activity feed, period comparison, revenue by service and provider, marketing return, PDF and CSV export, scheduled reports, the sample data banner | US-20, US-40 | Dashboard figures match the summary tables; an export opens as PDF and as CSV; a scheduled report arrives by email | [CLEAR] |
+| FR-04 | G-05 Dashboard and analytics: metric cards, trends, activity feed, period comparison, revenue by service and practitioner, marketing return, PDF and CSV export, scheduled reports, the sample data banner | US-20, US-40 | Dashboard figures match the summary tables; an export opens as PDF and as CSV; a scheduled report arrives by email | [CLEAR] |
 | FR-05 | G-04 Settings Hub: one form, 15 tabs, shown per role | US-2, US-3 | A Manager sees no financial or security tab; the Owner sees all 15 | [CLEAR] |
 | FR-06 | G-27 Public website on the client's domain: Home, About, Contact, Services, Blog, Privacy Policy, Terms and Conditions, Cookie Policy, footer, optional map; edit mode for Owner and Manager | US-14, US-17 | Every public page loads on the client's domain at its clean address, works at compact and expanded widths, and carries its title, description and Open Graph tags in the first response; a Manager's edit is published on Save; an Admin sees no Edit button | [CLEAR] |
 | FR-07 | CS-05 Homepage templates: Classic, Services, Booking, Minimalist and further layouts from one section set | US-15 | Switching the layout changes section order and visibility only; an optional section with no content does not render | [CLEAR] |
 | FR-08 | G-28 Landing pages: Lead Capture, Event Registration, Video Sales Letter, on a blank layout, with views and conversions counted | US-16 | A published landing page has no site header or footer; each visit and each submission increments its counters | [CLEAR] |
 | FR-09 | G-29 Visual and media presentation: parallax hero, carousels, one video component for YouTube, Vimeo, Dailymotion and direct addresses | US-15 | A section with no video address is hidden; parallax stops when the device asks for reduced motion | [CLEAR] |
-| FR-10 | CS-01 Service catalogue: duration or unit pricing, providers, meeting types, intake form, payment option, cancellation policy | US-5 | A `duration` service offers slots; a `unit` service offers Order and no slot | [CLEAR] |
+| FR-10 | CS-01 Service catalogue: duration or unit pricing, practitioners, meeting types, intake form, payment option, cancellation policy | US-5 | A `duration` service offers slots; a `unit` service offers Order and no slot | [CLEAR] |
 | FR-11 | G-31 Bookings and scheduling: the booking flow, every meeting type, group sessions, resources, payment options, the 15-minute payment hold, reminders, recurring bookings, statuses, calendar, double-booking prevention | US-5, US-6, US-7, US-11, US-33 | Two customers confirming the same slot at once produce one booking and one offer of the nearest free slots; a booking with failed payment is released after 15 minutes; completing a booking issues its invoice and review request; a full group session cannot be booked | [CLEAR] |
 | FR-12 | CS-02 Orders for delivered work: ordered → in progress → delivered, files and message, email at each change | US-8, US-9 | Each status change emails the customer; a delivered order carries its files | [CLEAR] |
 | FR-13 | CS-03 Session packages: definition, purchase, balance, draw-down, return within the cancellation window, expiry | US-10 | Booking with a package reduces its balance by one; cancelling within the window restores it; an expired package offers no sessions | [CLEAR] |

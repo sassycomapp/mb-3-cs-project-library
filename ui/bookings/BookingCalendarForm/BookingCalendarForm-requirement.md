@@ -2,7 +2,7 @@
 title: "BookingCalendarForm-requirement"
 status: draft
 doc-id: "mb-5924c3d7"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # BookingCalendarForm — Screen Requirement
 
@@ -31,7 +31,7 @@ Per `spec-calendar-feature.md` section 3.1 (the component tree is the specificat
 | Period title | `m3.Heading` (`hdg_period_title`) | e.g. "March 2026", "3–9 March 2026", "Tuesday 4 March 2026" | `headline-small` | — | — |
 | Go-to-date field | `m3.DatePicker` (`dp_go_to_date`, outlined) | The spec's go-to-date control | `outlined-date` | — | `calendar.go_to_date` |
 | View selector | `m3.ButtonGroup` (`bgrp_views`, connected, single, items Month/Week/Day) | One segmented button: the selected view's button is filled, the others outlined, roles set in code on view change (spec-calendar section 3.1) | — | mobile | `calendar.view.month`, `calendar.view.week`, `calendar.view.day` |
-| Provider filter | `m3.DropdownMenu` (`dd_provider`) | "All providers" + each provider; hidden for Staff (spec-calendar section 2) | `outlined-select` | — | `calendar.filter.provider` |
+| Practitioner filter | `m3.DropdownMenu` (`dd_practitioner`) | "All practitioners" + each practitioner; hidden for Staff (spec-calendar section 2) | `outlined-select` | — | `calendar.filter.practitioner` |
 | Resource filter | `m3.DropdownMenu` (`dd_resource`) | "All resources" + each room/equipment; hidden when the client has no resources | `outlined-select` | — | `calendar.filter.resource` |
 | Status legend | Anvil `FlowPanel` (`flow_legend`) | Status legend: pending, confirmed, completed, no-show, cancelled, blocked — small outlined cards, not chips (spec-calendar section 9: chips are interactive, the legend is not) | — | mobile | `calendar.legend.pending`, `calendar.legend.confirmed`, `calendar.legend.completed`, `calendar.legend.no_show`, `calendar.legend.cancelled`, `calendar.legend.blocked` |
 | Content panel | Anvil `ColumnPanel` (`col_content`) | The active view form is added here; switching view clears it and adds the new one — views are never kept loaded and hidden (spec-calendar section 3) | — | mobile | — |
@@ -46,18 +46,18 @@ The default view is week on screens 600 px wide or more and day below; the last 
 | Element | Table | Column |
 |---|---|---|
 | The period's items | `bookings`, `group_sessions`, `availability_exceptions` | via `get_calendar_items` (spec-calendar section 7.1): the bookings, sessions and blocked periods overlapping the visible period, never the whole table |
-| Filters | `users` (`is_provider`), `resources` | the filter lists |
+| Filters | `users` (`is_practitioner`), `resources` | the filter lists |
 
 ## 4. Actions
 
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
-| Load the period | `load_view(view_name)` | `get_calendar_items(start_utc, end_utc, provider_id, resource_id, show_cancelled)` (`server_bookings/calendar_service`) | One server call per navigation, returning only the visible period; for a Staff user the provider filter is ignored and their own provider record is used (spec-calendar section 7.1) |
+| Load the period | `load_view(view_name)` | `get_calendar_items(start_utc, end_utc, practitioner_id, resource_id, show_cancelled)` (`server_bookings/calendar_service`) | One server call per navigation, returning only the visible period; for a Staff user the practitioner filter is ignored and their own practitioner record is used (spec-calendar section 7.1) |
 | Switch view | `bgrp_views_change` | the same call | The new view form is added to the content panel |
 | Today / prev / next / go to date | `btn_today_click`, `btn_prev_click`, `btn_next_click`, `dp_go_to_date_change` | the same call | The period moves and reloads |
-| Change a filter | `dd_provider_change`, `dd_resource_change` | the same call | The calendar reloads with the filter (Owner, Manager, Admin) |
+| Change a filter | `dd_practitioner_change`, `dd_resource_change` | the same call | The calendar reloads with the filter (Owner, Manager, Admin) |
 | Open a booking | the view's item click | None | `bookings.BookingViewerForm` opens (UF-11) |
-| Open an empty slot | the view's empty-cell click | None | `bookings.BookingEditorForm` opens with the provider, date and time filled in (spec-calendar section 6) |
+| Open an empty slot | the view's empty-cell click | None | `bookings.BookingEditorForm` opens with the practitioner, date and time filled in (spec-calendar section 6) |
 | Open a day (month view) | the cell click | None | The day view for that date opens |
 | Refresh | `tmr_refresh_tick` | `get_calendar_items` | The current period reloads every 60 seconds |
 
@@ -83,7 +83,7 @@ Changes made in BookingViewerForm or BookingEditorForm refresh the calendar on r
 | Customer | none |
 | SignedOut | none |
 
-Staff see only their own bookings, enforced on the server (spec-calendar section 2); a Staff user's browser never receives another provider's bookings.
+Staff see only their own bookings, enforced on the server (spec-calendar section 2); a Staff user's browser never receives another practitioner's bookings.
 
 ## 7. Text
 
@@ -97,8 +97,8 @@ Staff see only their own bookings, enforced on the server (spec-calendar section
 | `calendar.view.month` | Month |
 | `calendar.view.week` | Week |
 | `calendar.view.day` | Day |
-| `calendar.filter.provider` | Provider |
-| `calendar.filter.provider_all` | All providers |
+| `calendar.filter.practitioner` | Practitioner |
+| `calendar.filter.practitioner_all` | All practitioners |
 | `calendar.filter.resource` | Room or equipment |
 | `calendar.filter.resource_all` | All resources |
 | `calendar.legend.pending` | Pending |

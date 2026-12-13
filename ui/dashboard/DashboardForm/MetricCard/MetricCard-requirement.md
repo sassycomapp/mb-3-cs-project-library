@@ -2,7 +2,7 @@
 title: "MetricCard-requirement"
 status: draft
 doc-id: "mb-10ce61ba"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # MetricCard — Screen Requirement
 
@@ -30,7 +30,7 @@ updated: "2026-12-11"
 
 | Element | Table | Column |
 |---|---|---|
-| Value, change and trend | `daily_summary`, `service_performance`, `provider_performance` | the summary tables' figures for the period |
+| Value, change and trend | `daily_summary`, `service_performance`, `practitioner_performance` | the summary tables' figures for the period |
 
 ## 4. Actions
 

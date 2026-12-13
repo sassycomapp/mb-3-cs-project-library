@@ -1,7 +1,7 @@
 ---
 title: "globals-contract"
 doc-id: "mb-0542088e"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # Mybizz CS — globals.py Contract
 
@@ -161,7 +161,7 @@ Display only: it decides what the interface shows. Every server function checks 
 | Key | Type | Set at step | Read at step |
 |-----|------|-------------|--------------|
 | `service` | `app_tables.services` row | 1 — service | 2–7 |
-| `provider` | `app_tables.users` row, or `None` for "any available" | 2 — provider | 3–7 |
+| `practitioner` | `app_tables.users` row, or `None` for "any available" | 2 — practitioner | 3–7 |
 | `group_session` | `app_tables.group_sessions` row or `None` | 3 — session, for a group service | 4–7 |
 | `places` | `int` (default `1`) | 3 — places, for a group service | 6–7 |
 | `date` | `str` (ISO date, business time zone) | 3 — date | 4–7 |
@@ -175,7 +175,7 @@ Display only: it decides what the interface shows. Every server function checks 
 | `cached_context` | `dict` or `None` — the response of `get_booking_context` | 1 | 2–5 (no re-fetch on back navigation) |
 
 - The resource a service needs is not a key: the server finds a free resource when it offers slots and reserves it at `confirm_booking`.
-- `confirm_booking` re-checks the slot, the provider, the resource, the places and the price on the server; nothing in this dict is trusted.
+- `confirm_booking` re-checks the slot, the practitioner, the resource, the places and the price on the server; nothing in this dict is trusted.
 - **Reset:** cleared to `{}` on confirmation, on cancellation, and when the 15-minute payment hold expires (UF-38).
 
 ### order_flow_state

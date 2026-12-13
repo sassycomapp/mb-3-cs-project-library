@@ -1,7 +1,7 @@
 ---
 title: "test-plan"
 doc-id: "mb-2a09f0d3"
-updated: "2026-12-10"
+updated: "2026-12-13"
 ---
 
 # Mybizz CS — Test Plan (App 1, run app1)
@@ -10,30 +10,30 @@ Written at Step 15 in the shape of `spec-testing-methodology-standards` §6, fro
 
 ## 1. E2E booking flow (§22 row 1; UF-05–UF-08)
 
-**Preconditions:** instance provisioned with all 71 tables; a `duration` service with a provider and availability rules; a gateway in test mode with its keys in the Vault; `business_profile` complete.
+**Preconditions:** instance provisioned with all 71 tables; a `duration` service with a practitioner and availability rules; a gateway in test mode with its keys in the Vault; `business_profile` complete.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open `/book/:slug` | service loaded in call 1 (`get_booking_context`) |
-| 2 | Select service | providers for the service displayed |
-| 3 | Select provider | date range displayed |
+| 2 | Select service | practitioners for the service displayed |
+| 3 | Select practitioner | date range displayed |
 | 4 | Select date | slots from call 2 (`get_available_slots`); a required resource free in the slot |
 | 5 | Select slot | meeting types from the cached context — no server call |
 | 6 | Select meeting type | intake form from `booking_metadata_schemas` |
 | 7 | Fill intake; untick-checked acceptance box stays disabled until ticked | review step displayed |
 | 8 | Confirm (call 3, `confirm_booking`) | booking confirmed; one `payments` row with the gateway reference; invoice generated |
-| 9 | Confirmation screen | booking id, date, time, service, provider; calendar invite attached to the email |
+| 9 | Confirmation screen | booking id, date, time, service, practitioner; calendar invite attached to the email |
 
 **Performance gate:** steps 1–9 under 3 seconds on a standard connection.
 **Data checks:** amount = the service's price in the customer's currency, in whole cents; currency = the customer's currency (the storefront currency for the customer's country, otherwise `business_profile.system_currency`); `system_amount` = the gateway's pay-in amount; times stored UTC, displayed in the client's IANA zone; the contact created or matched, never duplicated.
 
-**Edge cases:** existing contact books (no duplicate); provider unavailable (clear message, alternatives); double-booking and the payment hold have their own sections (§2 and §3); a full group session; a resource clash.
+**Edge cases:** existing contact books (no duplicate); practitioner unavailable (clear message, alternatives); double-booking and the payment hold have their own sections (§2 and §3); a full group session; a resource clash.
 
 **Tests:** test specification §1; `BR-01`, `BR-06`, `DM-01`; `IN-05`; SR-15–SR-18.
 
 ## 2. Booking contention — one slot, two customers (§22 row 2)
 
-**Preconditions:** a `duration` service with one provider whose availability rules open a specific slot (date and time); no other booking on that slot; a required resource free where the service needs one.
+**Preconditions:** a `duration` service with one practitioner whose availability rules open a specific slot (date and time); no other booking on that slot; a required resource free where the service needs one.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -156,7 +156,7 @@ No AI or speech content stored or logged in the instance or App 5; Groq ZDR on; 
 
 ## 18. The summary tasks (§22 row 18 — D8)
 
-A summary task run twice for the same period leaves **exactly one row per period** with the recalculated figures — for `daily_summary`, `service_performance`, `provider_performance` and `campaign_metrics` (the period-keyed upsert inside the transaction, R5). Dashboards read these tables only (SR-10). **Tests:** new case in this test plan; `IN-11`.
+A summary task run twice for the same period leaves **exactly one row per period** with the recalculated figures — for `daily_summary`, `service_performance`, `practitioner_performance` and `campaign_metrics` (the period-keyed upsert inside the transaction, R5). Dashboards read these tables only (SR-10). **Tests:** new case in this test plan; `IN-11`.
 
 ## 19. Lifecycles as state machines
 

@@ -2,7 +2,7 @@
 title: "BookingCalendarDayForm-requirement"
 status: draft
 doc-id: "mb-b09d9136"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # BookingCalendarDayForm — Screen Requirement
 
@@ -38,7 +38,7 @@ Per `spec-calendar-feature.md` section 4.3:
 |---|---|---|---|
 | Render the day | the controller's render | None | The day's items render in time order |
 | Open a booking | the event card's click | None | `bookings.BookingViewerForm` opens |
-| Open an empty slot | the day's click on a free stretch | None | `bookings.BookingEditorForm` opens with provider, date and time filled in |
+| Open an empty slot | the day's click on a free stretch | None | `bookings.BookingEditorForm` opens with practitioner, date and time filled in |
 
 ## 5. Empty State
 

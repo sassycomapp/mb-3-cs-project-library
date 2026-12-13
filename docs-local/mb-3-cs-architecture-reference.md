@@ -310,7 +310,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 ### G-05 Dashboard and analytics
 - Metric cards (revenue, bookings, customers) with current value, percentage change and trend; trend charts; activity feed; period comparison (week, month, custom range).
 - Dashboard figures are read from pre-computed summary tables, refreshed by background task, not computed on page load.
-- Advanced analytics: revenue by service and by provider, marketing return on investment per campaign and landing page, PDF and CSV export, scheduled reports emailed by background task.
+- Advanced analytics: revenue by service and by practitioner, marketing return on investment per campaign and landing page, PDF and CSV export, scheduled reports emailed by background task.
 - The sample data banner and the Owner's Clear sample data button (section 16).
 - Packages: `dashboard/`, `analytics/`, `server_dashboard/`, `server_analytics/`.
 
@@ -346,17 +346,17 @@ Each feature below states its packages, data, rules and links. Tables and fields
 
 ### CS-01 Service catalogue
 - Pricing model `duration` (price per time block; drives slot calculation) or `unit` (price per deliverable; no slot).
-- Per service: name, description, category, pricing model, price, duration, providers, images, video, meeting types, intake form, tax code, cancellation policy, active status.
+- Per service: name, description, category, pricing model, price, duration, practitioners, images, video, meeting types, intake form, tax code, cancellation policy, active status.
 - A service is booked by meeting type (at the business, at the customer's location, by video or by phone), booked as places in a group session, or ordered as delivered work (pricing model `unit`).
 - Packages: `services/`, `server_services/`.
 
 ### G-31 Bookings and scheduling
 - Booking flow as in `user-flows.md`; one continuous flow with no external redirects.
 - Calendar: month, week (seven days across, times down) and day views for Owner, Manager, Admin and Staff; Staff see only their own bookings, enforced on the server; one server call per period, returning only the visible period; colours from status tokens, never hardcoded; refreshed every 60 seconds while open. Build detail: `spec-calendar-feature.md`.
-- Availability: business hours per weekday, provider schedules, blocked dates, date exceptions.
+- Availability: business hours per weekday, practitioner schedules, blocked dates, date exceptions.
 - Meeting types: at the business; at the customer's location (address captured; travel buffer before and after, set per service); video call (link generated and sent with confirmation and reminders); phone call.
 - Group sessions: one session with a place limit; each place is a booking against the session.
-- Resources: rooms and equipment are bookable resources; a service may require a resource, and a slot is available only when provider and resource are both free.
+- Resources: rooms and equipment are bookable resources; a service may require a resource, and a slot is available only when practitioner and resource are both free.
 - Payment option per service: pay in full now, pay a deposit now, pay on the day, or invoice with payment terms; a customer with a package can use a package session (CS-03, G-32).
 - Bookings paid now, or booked on pay on the day or invoice terms, are confirmed at once; a booking whose online payment has not succeeded is held as payment pending for 15 minutes with an emailed payment link, then released.
 - Every confirmation and reschedule email carries a calendar invite.
@@ -378,10 +378,10 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `packages/`, `server_packages/`.
 
 ### CS-04 Time tracking
-- Data: the `time_entries` table — contact, provider, service, optional booking, start, end, calculated duration, hourly rate, calculated total, description, billable flag, invoiced flag.
-- Providers log entries manually or with a start/stop timer.
+- Data: the `time_entries` table — contact, practitioner, service, optional booking, start, end, calculated duration, hourly rate, calculated total, description, billable flag, invoiced flag.
+- Practitioners log entries manually or with a start/stop timer.
 - Billable, uninvoiced entries for a contact are converted into invoice lines (G-32) and marked invoiced in the same server call.
-- Reports: hours and value per provider, per customer, per service.
+- Reports: hours and value per practitioner, per customer, per service.
 - Packages: `time_tracking/`, `server_time/`.
 
 ### G-32 Invoicing and payments
@@ -454,7 +454,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 
 ### G-24 Reviews and testimonials
 - After a completed appointment, an automatic task and a review-request email go to the customer.
-- A review is a star rating (1–5) and a comment, linked to the contact, booking and provider.
+- A review is a star rating (1–5) and a comment, linked to the contact, booking and practitioner.
 - Reviews are hidden until the client approves them; approved reviews feed the homepage testimonials section.
 - The client can also type in testimonials, marked as entered by the business; up to 10 testimonials are shown in total.
 - Packages: `reviews/`, `server_reviews/`; the star rating is `StarRatingComponent` in `components/`.
@@ -585,7 +585,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 | Storage, backups, history | Cloudflare R2 | One bucket per client |
 | Payments | Stripe | One payment service |
 | Email | Amazon SES (sending, receiving, tracking) | Mybizz's AWS account, one tenant per client; each container's SMTP settings hold the SES SMTP endpoint |
-| AI text | Groq (provider configurable in App 5) | Called through App 5 |
+| AI text | Groq (practitioner configurable in App 5) | Called through App 5 |
 | Speech | Groq Whisper (speech-to-text); browser SpeechSynthesis and Groq TTS (text-to-speech) | Groq called through App 5 |
 | Translation | `shared/translations/` | Phrase files per language, `formats.py`, `glossary.py` ([[[default:specifications-global/spec-translation\|Translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md)) |
 | Video | YouTube, Vimeo, Dailymotion, direct video addresses | Embedded; outside-service videos load only after cookie consent |

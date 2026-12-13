@@ -2,7 +2,7 @@
 title: "RevenueReportForm-requirement"
 status: draft
 doc-id: "mb-06b5dc16"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # RevenueReportForm — Screen Requirement
 
@@ -22,7 +22,7 @@ updated: "2026-12-11"
 |---|---|---|---|---|---|
 | Page title | `m3.Heading` (`hdg_revenue_report`) | "Reports", `headline-large` | `page-title` | — | `reports.title` |
 | Period fields | `m3.DatePicker` (`dp_report_from`), `m3.DatePicker` (`dp_report_to`) | The report's period (last month by default, as the accounts export does) | `outlined-date` | mobile | `data.history.from`, `data.history.to` |
-| Report grid | Anvil `DataGrid` (`dg_report`) | The period's revenue by service, provider and month | — | mobile | — |
+| Report grid | Anvil `DataGrid` (`dg_report`) | The period's revenue by service, practitioner and month | — | mobile | — |
 | Export PDF button | `m3.Button` (`btn_export_pdf`, outlined) | The PDF export (UF-25) | `secondary-button` | — | `analytics.export.pdf` |
 | Export CSV button | `m3.Button` (`btn_export_csv`, outlined) | The CSV export (UF-25) | `secondary-button` | — | `analytics.export.csv` |
 | Schedule fields | `m3.DropdownMenu` (`dd_schedule_freq`), `m3.DropdownMenu` (`dd_schedule_recipient`) | The scheduled report's frequency and email recipient | `outlined-select` | mobile | `reports.schedule.freq`, `reports.schedule.recipient` |
@@ -34,7 +34,7 @@ updated: "2026-12-11"
 
 | Element | Table | Column |
 |---|---|---|
-| Report figures | `daily_summary`, `service_performance`, `provider_performance` | the period's summary rows |
+| Report figures | `daily_summary`, `service_performance`, `practitioner_performance` | the period's summary rows |
 | Schedules | `config` | the scheduled-report settings |
 
 ## 4. Actions

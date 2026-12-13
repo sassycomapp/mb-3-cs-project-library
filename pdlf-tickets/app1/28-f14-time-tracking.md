@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-e9a1f8d9"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 
 ## Description
@@ -28,7 +28,7 @@ updated: "2026-12-11"
 
 ### Acceptance tests
 
-- `SR-25`; UF-13; `IN-02` (Staff own rows); reports: hours and value per provider, per customer and per service
+- `SR-25`; UF-13; `IN-02` (Staff own rows); reports: hours and value per practitioner, per customer and per service
 
 ### Security criteria
 

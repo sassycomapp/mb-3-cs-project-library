@@ -2,7 +2,7 @@
 title: "TimeEntryListForm-requirement"
 status: draft
 doc-id: "mb-6af2a3c0"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # TimeEntryListForm — Screen Requirement
 
@@ -24,25 +24,25 @@ updated: "2026-12-11"
 | Add Entry button | `m3.Button` (`btn_add_entry`, filled) | Opens TimeEntryEditorForm in create mode | `primary-button` | — | `time.add` |
 | Customer filter | `m3.DropdownMenu` (`dd_time_customer`, `allow_none=True`) | Filter by customer (UF-13 step 4) | `outlined-select` | — | `time.filter.customer` |
 | Billable filter | `m3.ButtonGroup` (`bgrp_time_filter`, connected, single: All/Billable/Uninvoiced) | Filter billable, uninvoiced entries (UF-13 step 4) | — | mobile | `time.filter.all`, `time.filter.billable`, `time.filter.uninvoiced` |
-| Provider filter | `m3.DropdownMenu` (`dd_time_provider`, `allow_none=True`) | Filter by provider | `outlined-select` | — | `calendar.filter.provider` |
-| Entries grid | Anvil `DataGrid` (`dg_time_entries`) | Date, customer, service, provider, hours, rate, total, billable, invoiced | — | mobile | — |
+| Practitioner filter | `m3.DropdownMenu` (`dd_time_practitioner`, `allow_none=True`) | Filter by practitioner | `outlined-select` | — | `calendar.filter.practitioner` |
+| Entries grid | Anvil `DataGrid` (`dg_time_entries`) | Date, customer, service, practitioner, hours, rate, total, billable, invoiced | — | mobile | — |
 | Entry row | Anvil `DataRowPanel` (`drp_entry_*`) | One entry per row, selectable (UF-13 step 5) | — | — | — |
 | Create Invoice button | `m3.Button` (`btn_invoice_entries`, filled) | Select entries → Create Invoice (UF-13 step 5); visible when uninvoiced billable rows are selected | `primary-button` | — | `time.create_invoice` |
-| Reports link | `m3.Link` (`lnk_time_reports`) | Hours and value per provider, per customer and per service (UF-13 reports) | `tertiary-button` | — | `time.reports` |
+| Reports link | `m3.Link` (`lnk_time_reports`) | Hours and value per practitioner, per customer and per service (UF-13 reports) | `tertiary-button` | — | `time.reports` |
 | Help icon | `components.HelpTooltipComponent` (help entry `time.list`) | The feature's tooltip and help video | — | — | `help.time.list.tooltip` |
 
 ## 3. Data
 
 | Element | Table | Column |
 |---|---|---|
-| Grid | `time_entries` | `start_time`, `end_time`, `duration_hours`, `hourly_rate`, `total_amount`, `description`, `is_billable`, `is_invoiced`, `contact_id`, `provider_id`, `service_id` |
+| Grid | `time_entries` | `start_time`, `end_time`, `duration_hours`, `hourly_rate`, `total_amount`, `description`, `is_billable`, `is_invoiced`, `contact_id`, `practitioner_id`, `service_id` |
 
 ## 4. Actions
 
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
 | Load the list | `form_show` → `load_entries` | `time_entry_service` list read (`server_time/time_entry_service`) | The grid arrives (Staff own rows only) |
-| Filter | `dd_time_customer_change`, `bgrp_time_filter_change`, `dd_time_provider_change` | the same read | The grid reloads |
+| Filter | `dd_time_customer_change`, `bgrp_time_filter_change`, `dd_time_practitioner_change` | the same read | The grid reloads |
 | Create an invoice | `btn_invoice_entries_click` | `time_entry_service` invoicing | The selected entries become invoice lines and are marked invoiced in the same call that creates the lines, so they cannot be invoiced twice (ticket 28) |
 | Add an entry | `btn_add_entry_click` | None | `time_tracking.TimeEntryEditorForm` opens |
 | Reports | `lnk_time_reports_click` | None | The reports open |

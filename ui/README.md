@@ -1,7 +1,7 @@
 ---
 title: "README"
 doc-id: "mb-7d2ea785"
-updated: "2026-11-06"
+updated: "2026-12-13"
 ---
 # ui
 
@@ -37,6 +37,6 @@ Every package folder is kept. An empty package folder is a package the applicati
 | `orders` | Orders, fulfilment, returns and exchanges | E-commerce businesses |
 | `customers` | Customer accounts, addresses, groups and company accounts | E-commerce businesses |
 | `promotions` | Discounts, promotions and price lists | E-commerce businesses |
-| `shipping` | Shipping options and fulfilment providers | E-commerce businesses |
+| `shipping` | Shipping options and fulfilment practitioners | E-commerce businesses |
 | `regions` | Regions, currencies and tax | E-commerce businesses |
 | `channels` | Sales channels and marketplace synchronisation | E-commerce businesses |

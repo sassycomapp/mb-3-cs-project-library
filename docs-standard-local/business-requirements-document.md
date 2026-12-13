@@ -1,7 +1,7 @@
 ---
 title: "business-requirements-document"
 doc-id: "mb-c29418ec"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # Mybizz CS — Business Requirements Document (BRD)
 
@@ -55,12 +55,12 @@ Mybizz CS gives a consulting or service business one complete, private online pl
 |---|---|---|
 | Sponsor and operator | The Mybizz founder | Product, revenue, margin, support load; operates App 5 |
 | Primary users | Client Owners | Run the business on Mybizz CS; configure it; own its data |
-| Primary users | Team members: Managers, Admins, Staff (providers and salespeople) | Daily operation: bookings, customers, deals, email, invoices, time |
+| Primary users | Team members: Managers, Admins, Staff (practitioners and salespeople) | Daily operation: bookings, customers, deals, email, invoices, time |
 | Secondary users | The clients' customers | Book, order, pay, review, use the customer portal |
 | Visitors | Visitors to a client's public website and landing pages | Find the business, enquire, become leads |
 | Prospects | Businesses trying the demo apps | See the whole product before paying |
 | Platform suppliers | Anvil; Hetzner; Ubicloud | Anvil's Business plan terms for Apps 1, 2, 3 and 5; Hetzner's and Ubicloud's terms for client instances |
-| Service providers | Stripe, Paddle, Amazon Web Services (SES), Cloudflare, Groq | Each provider's own terms and fees |
+| Service providers | Stripe, Paddle, Amazon Web Services (SES), Cloudflare, Groq | Each practitioner's own terms and fees |
 | Regulators | The Information Commissioner's Office (UK GDPR); each client's own data protection authority | Lawful processing of personal data |
 
 ---
@@ -103,7 +103,7 @@ Mybizz CS gives a consulting or service business one complete, private online pl
 | BR-5 | A client has a professional website on its own domain, with homepage templates, a blog, landing pages and legal pages, edited on the page itself without a web designer, and shares every blog post to social media in one tap | BO-1 | Must | [CLEAR] |
 | BR-6 | A client keeps one record per customer, created automatically from bookings, orders, enquiries, captures and emails, with companies, segments and CSV import and export | BO-1, BO-4 | Must | [CLEAR] |
 | BR-7 | A client has unlimited email addresses on its own domain, a Team Inbox for every team member, and transactional and marketing email from its own domain, with no email account or bill of its own | BO-1 | Must | [CLEAR] |
-| BR-8 | A client sees how the business performs: revenue, bookings, customers, marketing return, per service and per provider | BO-1 | Must | [CLEAR] |
+| BR-8 | A client sees how the business performs: revenue, bookings, customers, marketing return, per service and per practitioner | BO-1 | Must | [CLEAR] |
 | BR-9 | A client gets AI help with its writing and its data, and can run the business by voice from a phone, at no extra charge | BO-1 | Must | [CLEAR] |
 | BR-10 | Every team member of a client is included in the one price, with no limit, each with an access level that the server enforces | BO-1, BO-2 | Must | [CLEAR] |
 | BR-11 | Each client runs in its own application and database; no client can reach another's data; Mybizz never takes a client's customer data for its own use | BO-4 | Must | [CLEAR] |
