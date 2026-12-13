@@ -1,7 +1,7 @@
 ---
 title: "design-doc"
 doc-id: "mb-7868ef5e"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 
 # Mybizz CS — Design Doc (run app1)
@@ -372,7 +372,7 @@ Written at Step 14 by `secure-software-engineering` at its requirements phase, f
 
 | Kind of data | Where it lives | Owner | Readers | Writers | Protection level | Retention |
 |---|---|---|---|---|---|---|
-| Credentials and keys | `vault` (11 secret names, among them `vault_totp_secret` and the instance's App 5 Bearer token `app5_bearer_token`), and the `encryption_key` Anvil Secret | The client's business, held by its Owner | The server alone; the Owner sees masked values only (`'***'`) | `vault_service` on the server; App 5 writes the provisioning keys into the Vault at registration | Restricted | For the life of the client in the Vault; the exit export writes the decrypted Vault into the client's bucket; Mybizz retains nothing after exit |
+| Credentials and keys | `vault` (11 secret names, among them `vault_totp_secret` and the instance's App 5 Bearer token `mgmt_bearer_token`), and the `encryption_key` Anvil Secret | The client's business, held by its Owner | The server alone; the Owner sees masked values only (`'***'`) | `vault_service` on the server; App 5 writes the provisioning keys into the Vault at registration | Restricted | For the life of the client in the Vault; the exit export writes the decrypted Vault into the client's bucket; Mybizz retains nothing after exit |
 | Card payment data | Not held. Taken only by the gateways' hosted pages, fields and buttons; the instance holds gateway references (`payments.gateway_reference`), gateway fees and publishable keys in `payment_config` | — (never held) | The payment service and webhook handlers, server-side | The payment service and webhook handlers | Restricted | Payment rows are never deleted (schema Rules); the 7-year tax retention is the client's own obligation, met by the client's records; exit export |
 | The client's customers' and team members' personal information | `contacts`, `companies`, `users` (names, emails, phones, photos), `bookings` (customer details and intake answers), `contact_events`, `contact_submissions`, `leads`, `reviews` (author), `email_messages` (senders, recipients, bodies), `tasks`, `time_entries` | The client's business; the person the data is about holds the data-subject rights, implemented in the app | The roles the access matrix names, limited to their own rows where the role is row-scoped (Staff: own bookings, calendar, deals, addresses; Customer: own records only, derived from the signed-in user, never from a client-supplied id) | Server functions only | Personal | Contacts: indefinite unless deletion requested (baseline). Email bodies: 90 days in the instance, then the client's R2, the row kept as an index, for the life of the client. Bookings, orders, invoices, payments, quotes, expenses: never deleted, their status changes; for the life of the client; exit export |
 | AI and speech request content | In transit only: instance → App 5 → Groq and back | The client's business | Nobody — App 5 passes each request through unstored and unlogged; Groq's Zero Data Retention is on | `server_ai/ai_request_layer`; App 5's gateway | Restricted | None — never stored or logged anywhere (`SR-53a`, `SR-45a`; `integration-architecture.md`, AI and Speech) |
@@ -567,7 +567,7 @@ Every review reports a common item using a trade item, and any module not in thi
 
 ### 23.3 Settings as data
 
-Every difference between clients is a row, never code (common aspect 3): `business_profile`, the `config` keys (features, `home_config`, the four sequence keys, `r2_bucket`, `app5_endpoint`, `ses`, `demo_mode`, `legal_versions`), `payment_config`, `email_config`, `theme_config`, the three legal tables and `email_addresses`, `booking_metadata_schemas`, `availability_rules`/`availability_exceptions`, and the palette in `business_profile.palette`. Credentials are in the Vault only; publishable keys in `payment_config`. Nothing client-specific is ever added to a client instance as code.
+Every difference between clients is a row, never code (common aspect 3): `business_profile`, the `config` keys (features, `home_config`, the four sequence keys, `r2_bucket`, `mgmt_endpoint`, `ses`, `demo_mode`, `legal_versions`), `payment_config`, `email_config`, `theme_config`, the three legal tables and `email_addresses`, `booking_metadata_schemas`, `availability_rules`/`availability_exceptions`, and the palette in `business_profile.palette`. Credentials are in the Vault only; publishable keys in `payment_config`. Nothing client-specific is ever added to a client instance as code.
 
 ### 23.4 Outside services
 
@@ -578,7 +578,7 @@ Every service, its credential home, its server home, its outbound host and its i
 | Stripe | Card payments (global) | `stripe_secret_key`, `stripe_webhook_secret`; publishable key in `payment_config` | `server_payments/stripe_gateway` behind `payment_service` | Stripe API | `/_/api/webhooks/stripe` |
 | Amazon SES, SNS, S3 | Every email received and sent | `aws_access_key_id`, `aws_secret_access_key`, `ses_smtp_password` | `server_shared/email_service` (send); `server_inbox` (receive, events, archive) | SES API and SMTP `email-smtp.eu-west-1.amazonaws.com:587` | `/_/api/email/inbound`, `/_/api/email/events`, `/_/api/email/unsubscribe` |
 | Cloudflare R2 | Cold data, backups, exports | `r2_access_key_id`, `r2_secret_access_key` | `server_storage/r2_service` | The client's bucket S3 endpoint | none |
-| App 5 | Management, heartbeat, AI gateway, Help | `app5_bearer_token` | `server_management/management_endpoints`; `heartbeat_tasks`; `server_ai/ai_request_layer`; `server_support/help_service` | App 5's base address (`config.app5_endpoint`) | the six management endpoints |
+| App 5 | Management, heartbeat, AI gateway, Help | `mgmt_bearer_token` | `server_management/management_endpoints`; `heartbeat_tasks`; `server_ai/ai_request_layer`; `server_support/help_service` | App 5's base address (`config.mgmt_endpoint`) | the six management endpoints |
 | Groq | AI text and speech — reached only through App 5 | none in the instance (App 5 holds Mybizz's keys) | `server_ai/ai_request_layer` | App 5 only | none |
 | Google Maps embed | Optional map | none (embed address in `business_profile`) | browser embed, consent-gated | the embed address | none |
 | Video hosts | F-09 videos | none | browser embed, consent-gated; help videos at `media.mybizz.live` (no cookies) | the video address | none |

@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-reference"
 doc-id: "mb-7d6be180"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # Mybizz CS — Architecture Reference
 
@@ -99,6 +99,11 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Email archive: bodies older than 90 days moved to R2, the row kept as an index | Daily at 03:30 | G-18 |
 | Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | G-32 |
 | Exchange rates: other currencies recalculated at the official rate | Daily at 05:00 | G-34 |
+| Booking reminders: email at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | G-31 |
+| Payment-pending bookings: releases each booking whose online payment has not succeeded within 15 minutes | Every 5 minutes | G-31 |
+| Package expiry: marks each purchased package past its expiry date as expired | Daily at 04:30 | CS-03 |
+| Email sequences and broadcasts: sends each due sequence step and scheduled broadcast | Every 15 minutes | G-19 |
+| Automation: runs each due automation rule and task reminder | Every 15 minutes | G-21 |
 
 ---
 
@@ -356,7 +361,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Bookings paid now, or booked on pay on the day or invoice terms, are confirmed at once; a booking whose online payment has not succeeded is held as payment pending for 15 minutes with an emailed payment link, then released.
 - Every confirmation and reschedule email carries a calendar invite.
 - Resources (rooms and equipment) are managed under Services → Resources.
-- Reminders at 24 hours and 1 hour, sent by scheduled background task (G-18).
+- Reminders at 24 hours and 1 hour, sent by a scheduled task (G-31), through Amazon SES (G-18).
 - Recurring bookings (weekly, every two weeks, monthly); reschedule without cancellation; special requests; statuses pending, confirmed, completed, no_show, cancelled. Marking a booking completed triggers its invoice (or balance invoice) and the review request. Bookings are cancelled, never deleted.
 - Double-booking is prevented on the server at the moment of confirmation.
 - Optional Google Calendar busy-time sync per team member (`calendar_connections`): Google OAuth with the `calendar.events` and `calendar.freebusy` scopes, refresh token in the Vault; busy times are removed from the free times, each booking is written to the calendar (`bookings.google_event_id`), and a calendar watch picks up a deleted or moved event. This is the one Mybizz booking engine; Mybizz Front Desk Assistant uses the same engine in its meetings-only form.

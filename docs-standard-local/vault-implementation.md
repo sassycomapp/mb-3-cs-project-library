@@ -1,7 +1,7 @@
 ---
 title: "vault-implementation"
 doc-id: "mb-fc24acf4"
-updated: "2026-12-08"
+updated: "2026-12-13"
 ---
 # Mybizz CS — Vault Implementation
 
@@ -15,7 +15,7 @@ updated: "2026-12-08"
 | `aws_access_key_id`, `aws_secret_access_key` | Amazon SES sending and the client's received-email folder in S3 (`spec-team-inbox.md`); written by App 5 |
 | `ses_smtp_password` | Anvil's Email service, Custom Mail Server on the SES SMTP endpoint; written by App 5 |
 | `r2_access_key_id`, `r2_secret_access_key` | The client's R2 bucket; written by App 5 |
-| `app5_bearer_token` | Calls between the instance and App 5 |
+| `mgmt_bearer_token` | Calls between the instance and App 5 |
 | `vault_totp_secret` | The Vault's authenticator-app code |
 
 Publishable keys (e.g. Stripe publishable key) are safe for client-side use and are stored in the `payment_config` table, not the Vault.

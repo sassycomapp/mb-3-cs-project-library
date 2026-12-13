@@ -1,7 +1,7 @@
 ---
 title: "schema-migration-log"
 doc-id: "mb-dde289cd"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # Schema Migration Log
 
@@ -32,6 +32,16 @@ Every schema change, recorded at Step 17 and read at Steps 41 and 42. The schema
 | pre-release | 2026-12-11 | Suite redesign — **NOT YET APPLIED**: every change listed in `project-library-global/project-suite-scope/mybizz-schema-impact.md` section 1 that touches a table in `mb-3-cs-schema-scope.md`: new `calendar_connections` and `ai_usage`; `payment_config.stripe_terminal_location_ids`, `shop_orders.stripe_tax_calculation_id` and `shop_orders.customer_account_id` removed; `payments.method` values; `services.buffer_minutes`, `bookings.lead_id`, `bookings.google_event_id`, `contacts.pay_on_invoice_allowed`, `contacts.payment_terms_days`, `users.language`, `users.tooltips_on`, `leads` stage columns added; `activity_log` merged to one design (`actor`, `object_type`, `object_id` added) | Breaking and additive, column by column in `authoritative-schema.md` and `mb-3-cs-schema-scope.md` | App 1 only: written into `anvil.yaml` through the `anvil-yaml` skill and applied by David through Resolve, together with the financial realignment, when the Mybizz-CS build resumes; App 1 holds development data only |
 
 ---
+
+## Applying the 2026-12-08 and 2026-12-11 changes
+
+These two changes are applied to App 1 together, in one method:
+
+1. Claude writes the whole change into App 1's `anvil.yaml` with the `anvil-yaml` skill, from `authoritative-schema.md` and `mybizz-schema-impact.md` section 1.
+2. David applies the change in the Anvil editor through one **Resolve** pass in the Data Tables view, as for the 2026-11-17 row, checking each difference against this log.
+3. The two rows above are then marked applied, with the date.
+
+No Anvil agent prompt is used for these changes. The section below records the prompt method used for the changes up to 2026-11-12, which the 2026-11-17 row superseded.
 
 ## Applying this migration
 
