@@ -4,7 +4,7 @@ doc-id: "mb-2a09f0d3"
 updated: "2026-12-13"
 ---
 
-# Mybizz CS — Test Plan (App 1, run app1)
+# Mybizz-CS — Test Plan (App 1, run app1)
 
 Written at Step 15 in the shape of `spec-testing-methodology-standards` §6, from GStack's test plan, the review's test decisions (D5–D8) and §22 What Must Be Tested. Each critical flow carries its preconditions, numbered steps with expected results, performance budget and data checks; edge cases and error paths follow; each lifecycle is a state machine; every flow names the catalogue test IDs it uses. The conformance checks that apply are listed at the end. The access matrix is `access-matrix.yaml`; the RBAC verification procedure is `spec-testing-methodology-standards` §7. Roles run against the matrix's six actors: Owner, Manager, Admin, Staff, Customer, SignedOut.
 

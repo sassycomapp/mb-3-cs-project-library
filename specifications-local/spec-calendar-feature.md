@@ -3,7 +3,7 @@ title: "spec-calendar-feature"
 doc-id: "mb-2e6a1c57"
 updated: "2026-12-13"
 ---
-# Mybizz CS — Calendar Feature Specification
+# Mybizz-CS — Calendar Feature Specification
 
 **Feature:** G-31 Bookings and scheduling — the booking calendar
 **Package:** `bookings/` (client), `server_bookings/` (server)

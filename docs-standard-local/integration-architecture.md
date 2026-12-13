@@ -3,7 +3,7 @@ title: "integration-architecture"
 doc-id: "mb-af335781"
 updated: "2026-12-13"
 ---
-# Mybizz CS — Integration Architecture
+# Mybizz-CS — Integration Architecture
 
 Every outside service the application uses, and how it is connected.
 
@@ -85,13 +85,13 @@ Every email of a client instance, received and sent, goes through **Amazon SES**
 - **Mybizz's own email:** the welcome email at registration (UF-01) and client billing are sent by App 5 from Mybizz's own domain through SES, never from a client's domain.
 - **Limits:** each client's SES tenant carries SES's standard reputation policy, which pauses that client's sending alone. Marketing email is capped at 25,000 a month and all email at 50,000 a month per client, with warnings at 20,000 and 40,000. Two CloudWatch alarms watch Mybizz's whole SES account ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md); [[[default:specifications-global/spec-integration|Integration Specification]]](C:/dev/project-library-global/specifications-global/spec-integration.md) section 2.6).
 - **Received email files** are deleted from S3 once processed; an S3 lifecycle rule deletes any left after 7 days.
-- **Cost:** $0.10 per 1,000 emails sent or received, absorbed by Mybizz (concept section 9.5).
+- **Cost:** about £0.07 per 1,000 emails sent or received, absorbed by Mybizz (concept section 9.5).
 
 ---
 
 ## CRM
 
-- The CRM is Mybizz CS's own: the `contacts` and `companies` tables and the contact timeline (`contact_events`). It is the single record of each person (G-16, G-17).
+- The CRM is Mybizz-CS's own: the `contacts` and `companies` tables and the contact timeline (`contact_events`). It is the single record of each person (G-16, G-17).
 - A booking, order, enquiry, landing page capture or received email creates or updates the contact in the same server call (`server_customers/contact_service`).
 - Every email to and from a contact is linked to the contact and shown on the timeline.
 - Unsubscribes, opens and clicks reported by SES update the contact's email preference and the campaign metrics.
@@ -104,7 +104,7 @@ Every email of a client instance, received and sent, goes through **Amazon SES**
 - **The account is the client's.** Each client has a free Cloudflare account in the client's own name, on the client's own email address, with one R2 bucket in it. Mybizz owns no Cloudflare account for any client, and no bucket or account is shared between clients.
 - **The client's part, at registration (UF-01):** the client opens the Cloudflare account, adds a payment method (Cloudflare switches R2 on only for an account with one, even within the free allowance), switches R2 on, adds the client's domain to Cloudflare DNS, and invites Mybizz's Cloudflare user as a member with the roles **Cloudflare R2 Admin** and **DNS**. The registration page guides each step, with a short video.
 - **Mybizz's part, automated by App 5:** App 5 accepts the invitation through Cloudflare's API, creates the bucket, and creates an API token for Mybizz's Cloudflare user with Object Read & Write on that one bucket only. The bucket's S3 credentials come from that token (Access Key ID = the token's id; Secret Access Key = the SHA-256 hash of the token's value). App 5 writes them into the instance's Vault through the management endpoints at provisioning, and keeps no copy.
-- **Cost:** Cloudflare's free allowance is 10 GB of storage, 1 million write operations and 10 million read operations a month; downloads are free. Usage above the allowance is billed by Cloudflare to the client's payment method; storage above 10 GB costs $0.015 per GB per month (concept section 9.5).
+- **Cost:** Cloudflare's free allowance is 10 GB of storage, 1 million write operations and 10 million read operations a month; downloads are free. Usage above the allowance is billed by Cloudflare to the client's payment method; storage above 10 GB costs about £0.011 per GB per month (concept section 9.5).
 - The bucket's access keys are in the client's Vault; they never appear in code, in Anvil Secrets or in any document.
 - `server_storage/r2_service` is the only module that reads or writes the bucket.
 - Every app runs on Python 3.14. R2 and Amazon SES are reached with `boto3`, installed from PyPI in the Python environment of App 1, App 2 and App 3 (Settings → Python versions, `requirements.txt`) and in the release image, so every client instance carries it. The test client instance proves both before the first release.

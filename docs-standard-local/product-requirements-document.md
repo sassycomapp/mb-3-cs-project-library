@@ -3,7 +3,7 @@ title: "product-requirements-document"
 doc-id: "mb-ad69f2ae"
 updated: "2026-12-13"
 ---
-# Mybizz CS — Product Requirements Document (PRD)
+# Mybizz-CS — Product Requirements Document (PRD)
 
 What the product does, for whom, and how its success is measured.
 
@@ -20,7 +20,7 @@ What the product does, for whom, and how its success is measured.
 
 ## 1. Overview
 
-Mybizz CS is an online business platform for consulting businesses and service businesses. Each client receives its own application instance on its own domain: a public website with booking, ordering and lead capture; an admin area for the client's team members to run bookings, orders, packages, time, sales, invoices, accounts, customers, the Team Inbox, marketing, content and settings; a customer portal for the client's customers; an AI helper on every relevant form; and WhatsUp, a voice view on the phone. The app runs in the client's chosen language. Mybizz runs every client from its own management app (App 5), which provisions, monitors, bills, supports and updates them, and offers prospects two demo apps.
+Mybizz-CS is an online business platform for consulting businesses and service businesses. Each client receives its own application instance on its own domain: a public website with booking, ordering and lead capture; an admin area for the client's team members to run bookings, orders, packages, time, sales, invoices, accounts, customers, the Team Inbox, marketing, content and settings; a customer portal for the client's customers; an AI helper on every relevant form; and WhatsUp, a voice view on the phone. The app runs in the client's chosen language. Mybizz runs every client from its own management app (App 5), which provisions, monitors, bills, supports and updates them, and offers prospects two demo apps.
 
 ---
 
@@ -183,7 +183,7 @@ Every user story US-1 to US-45 is satisfied by at least one functional requireme
 
 ## 7. Out of Scope
 
-No feature of Mybizz CS is deferred to a later release. Voice tier 4 (voice form filling) and voice tier 5 (business intelligence by voice) are built in this release, on the sample data, as `spec-ai-implementation.md` specifies. `[CLEAR]`
+No feature of Mybizz-CS is deferred to a later release. Voice tier 4 (voice form filling) and voice tier 5 (business intelligence by voice) are built in this release, on the sample data, as `spec-ai-implementation.md` specifies. `[CLEAR]`
 
 ---
 

@@ -3,7 +3,7 @@ title: "business-requirements-document"
 doc-id: "mb-c29418ec"
 updated: "2026-12-13"
 ---
-# Mybizz CS — Business Requirements Document (BRD)
+# Mybizz-CS — Business Requirements Document (BRD)
 
 Why the business needs the application and what it must achieve for the business.
 
@@ -20,17 +20,17 @@ Why the business needs the application and what it must achieve for the business
 
 ## 1. Executive Summary
 
-Mybizz CS gives a consulting or service business one complete, private online platform — website, booking, payments, CRM with a sales pipeline, a team email inbox, email marketing, invoicing, accounts, time tracking, blog, analytics, reviews, AI assistance and voice — in its own isolated application, on its own domain, for £119 a month or £1,190 a year (or the fixed price in the client's currency) with unlimited team members included, on the monthly or the annual plan, with no add-ons. It replaces the five to seven separate tools such a business otherwise pays for and connects by hand. The business outcome is 100 paying clients, $118,800 a year in revenue and $97,248 a year gross margin after hosting, run by the founder with Mybizz's own management app.
+Mybizz-CS gives a consulting or service business one complete, private online platform — website, booking, payments, CRM with a sales pipeline, a team email inbox, email marketing, invoicing, accounts, time tracking, blog, analytics, reviews, AI assistance and voice — in its own isolated application, on its own domain, for £119 a month or £1,190 a year (or the fixed price in the client's currency) with unlimited team members included, on the monthly or the annual plan, with no add-ons. It replaces the five to seven separate tools such a business otherwise pays for and connects by hand. The business outcome is 100 paying clients, £142,800 a year in revenue and £131,411 a year gross margin after hosting, run by the founder with Mybizz's own management app.
 
 ---
 
 ## 2. Business Problem / Opportunity
 
-**Problem.** A consulting or service business that wants to operate professionally online needs a website and hosting, a booking system, a payment gateway, a CRM, email marketing and invoicing. Bought separately these cost a team of six $324 a month at list prices, before any setup cost (concept section 6.2). The tools do not talk to each other, so the owner re-types data between them, holds client records in three or four places, and still has no reliable view of the business. On marketplace platforms the business's customers are effectively the platform's customers, and commissions reach 20–23.5% on new customers. `[CLEAR]`
+**Problem.** A consulting or service business that wants to operate professionally online needs a website and hosting, a booking system, a payment gateway, a CRM, email marketing and invoicing. Bought separately these cost a team of six about £240 a month at list prices, before any setup cost (concept section 6.2). The tools do not talk to each other, so the owner re-types data between them, holds client records in three or four places, and still has no reliable view of the business. On marketplace platforms the business's customers are effectively the platform's customers, and commissions reach 20–23.5% on new customers. `[CLEAR]`
 
 **Opportunity.** Service businesses now operate online as a matter of course; owners expect AI; a growing group wants to own its customer relationships instead of paying a marketplace. `[CLEAR]`
 
-**Cost of doing nothing.** Without Mybizz CS, the founder's target clients continue to pay more for a fragmented, partial setup, and the founder has no product in the market. `[CLEAR]`
+**Cost of doing nothing.** Without Mybizz-CS, the founder's target clients continue to pay more for a fragmented, partial setup, and the founder has no product in the market. `[CLEAR]`
 
 ---
 
@@ -39,7 +39,7 @@ Mybizz CS gives a consulting or service business one complete, private online pl
 | # | Objective | How success is measured | Certainty |
 |---|---|---|---|
 | BO-1 | Replace the separate-tool stack of a consulting or service business with one platform at one price | Every need in concept section 4.5 is met by a built feature; the price is £119 a month or £1,190 a year, or the fixed price in the client's currency, with no per-team-member fee, no commission and no add-on | [CLEAR] |
-| BO-2 | Reach 100 clients | 100 paying clients; $178,800 annual recurring revenue on the monthly plan | [CLEAR] |
+| BO-2 | Reach 100 clients | 100 paying clients; £142,800 annual recurring revenue on the monthly plan | [CLEAR] |
 | BO-3 | Hold the margin | Break-even at 9 clients; net profit of £7,563.84 a month at 100 clients after every client-related and fixed cost; the highest cost of any one client held below its £119 by fair-use limits; a referring client's renewal never below its yearly cost; cost per client reviewed monthly in App 5 | [CLEAR] |
 | BO-4 | The client owns the client's data and customers | Each client in a separate app and database; data exportable as CSV at any time; backups in the client's own R2 bucket; no marketplace or shared directory | [CLEAR] |
 | BO-5 | A client goes live without help | Average onboarding-to-live time under 7 days through the onboarding wizard | [CLEAR] |
@@ -54,7 +54,7 @@ Mybizz CS gives a consulting or service business one complete, private online pl
 | Role | Name/Group | Interest |
 |---|---|---|
 | Sponsor and operator | The Mybizz founder | Product, revenue, margin, support load; operates App 5 |
-| Primary users | Client Owners | Run the business on Mybizz CS; configure it; own its data |
+| Primary users | Client Owners | Run the business on Mybizz-CS; configure it; own its data |
 | Primary users | Team members: Managers, Admins, Staff (practitioners and salespeople) | Daily operation: bookings, customers, deals, email, invoices, time |
 | Secondary users | The clients' customers | Book, order, pay, review, use the customer portal |
 | Visitors | Visitors to a client's public website and landing pages | Find the business, enquire, become leads |
@@ -116,7 +116,7 @@ Mybizz CS gives a consulting or service business one complete, private online pl
 | BR-18 | Each client runs in its own container with its own database, with its own memory and its own database connections | BO-3 | Must | [CLEAR] |
 | BR-19 | Mybizz records each client's hosting, email and AI usage so that the cost per client is known every month | BO-3 | Must | [CLEAR] |
 | BR-20 | The platform meets the UK GDPR, the client's own privacy law and PCI DSS: card data never touches the platform, credentials are encrypted, every significant action is audited | BO-4 | Must | [CLEAR] |
-| BR-21 | A client keeps its accounts in Mybizz CS — invoices, payments, refunds and expenses with receipts — with profit and loss, tax and statement reports, and exports them to Wave, Xero or QuickBooks in one click | BO-1 | Must | [CLEAR] |
+| BR-21 | A client keeps its accounts in Mybizz-CS — invoices, payments, refunds and expenses with receipts — with profit and loss, tax and statement reports, and exports them to Wave, Xero or QuickBooks in one click | BO-1 | Must | [CLEAR] |
 | BR-22 | Each client's website and app carry the client's own brand: one of eight palettes, light and dark following the device | BO-1 | Must | [CLEAR] |
 | BR-23 | A client's salespeople follow every sale in a deals pipeline and send quotes that customers accept online and that become invoices | BO-1 | Must | [CLEAR] |
 | BR-24 | A client uses the app in its chosen language: English, French, German, Spanish or Italian | BO-1, BO-8 | Must | [CLEAR] |
@@ -143,7 +143,7 @@ Every objective BO-1 to BO-8 is satisfied by at least one requirement; every req
 | AC-6 | The four conditions before the first paying client of `spec-client-instance-hosting` section 10 are met: the full suite on the release image, the load measurement, the tested rebuild and the end-to-end release path | [PARTIAL] |
 | AC-7 | Each client instance has 1 GiB of container memory and 3 database connections, and stores about 100 MB of data a year | [CLEAR] |
 | AC-8 | Hosting costs £69.96 a month per application server of 12 places, and £116.22 to £466.37 a month for the shared database service by stage, with a standby throughout; about £862 a month at 100 clients (`spec-client-instance-hosting` section 11) | [CLEAR] |
-| AC-9 | Groq AI text and speech cost about $1 to $3 per client per month at heavy use, and Amazon SES $0.10 per 1,000 emails; both are absorbed within the margin; App 5 measures them | [CLEAR] |
+| AC-9 | Groq AI text and speech cost about £0.75 to £2.25 per client per month at heavy use, and Amazon SES about £0.07 per 1,000 emails; both are absorbed within the margin; App 5 measures them | [CLEAR] |
 | AC-10 | Every client has its own domain, which carries its website and every email address | [CLEAR] |
 | AC-11 | The client pays its payment providers' fees, its domain, and Cloudflare R2 storage above the free allowance in its own Cloudflare account; Mybizz absorbs Anvil, Hetzner, Ubicloud, Amazon SES and Groq costs | [CLEAR] |
 | AC-14 | Amazon grants Mybizz's AWS account SES production access before the first paying client | [PARTIAL] |

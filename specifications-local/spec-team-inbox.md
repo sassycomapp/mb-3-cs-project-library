@@ -1,19 +1,19 @@
 ---
 title: "spec-team-inbox"
 doc-id: "mb-17a38acb"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
-# Mybizz CS — Team Inbox and Email Specification
+# Mybizz-CS — Team Inbox and Email Specification
 
 ## 1. What the Team Inbox is
 
-The Team Inbox gives every client of Mybizz CS email on the client's own domain, inside the client's Mybizz app. The Owner creates as many addresses as the business needs: personal addresses (`john@abc.com`) and desk addresses (`help@abc.com`, `marketing@abc.com`, `accounts@abc.com`). Every email to any of those addresses arrives in the Team Inbox; every email the business sends, from a one-to-one reply to a broadcast, leaves through the same email service under the client's own domain.
+The Team Inbox gives every client of Mybizz-CS email on the client's own domain, inside the client's Mybizz app. The Owner creates as many addresses as the business needs: personal addresses (`john@abc.com`) and desk addresses (`help@abc.com`, `marketing@abc.com`, `accounts@abc.com`). Every email to any of those addresses arrives in the Team Inbox; every email the business sends, from a one-to-one reply to a broadcast, leaves through the same email service under the client's own domain.
 
 There is no limit on the number of addresses, no mailbox to buy and no email bill for the client. The client's email stays inside the client's own app, linked to the client's CRM, and leaves with the client's data at exit.
 
 ## 2. One email service: Amazon SES
 
-Every email of Mybizz CS, received or sent, goes through Amazon SES (Simple Email Service), in Mybizz's AWS account, in the region `eu-west-1` (Ireland).
+Every email of Mybizz-CS, received or sent, goes through Amazon SES (Simple Email Service), in Mybizz's AWS account, in the region `eu-west-1` (Ireland).
 
 | Email | How it travels |
 |---|---|
@@ -27,7 +27,7 @@ One service for every email means one sending reputation to look after, one set 
 
 Each client is one SES tenant. SES keeps each tenant's sending reputation separate, so one client's mistakes never harm another client's delivery.
 
-**Cost:** $0.10 per 1,000 emails sent and per 1,000 emails received, absorbed by Mybizz.
+**Cost:** about £0.07 per 1,000 emails sent and per 1,000 emails received, absorbed by Mybizz.
 
 ## 3. The client's domain
 

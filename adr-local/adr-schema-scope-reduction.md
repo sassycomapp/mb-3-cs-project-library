@@ -1,9 +1,9 @@
 ---
 title: "adr-schema-scope-reduction"
 doc-id: "mb-d146fc2b"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
-# Schema Scope — Tables In and Out of a Mybizz CS Client Instance
+# Schema Scope — Tables In and Out of a Mybizz-CS Client Instance
 
 **Status:** Accepted
 **Date:** 2026-10-31
@@ -12,7 +12,7 @@ updated: "2026-12-11"
 
 ## Context
 
-A Mybizz CS client instance holds only the tables its features need (the features of `mb-3-cs-concept.md` section 7). Every table is a maintenance cost: Anvil cannot change a schema by code, so each table and column has to be kept by hand in App 1, App 3 and every client instance (`deployment-procedures.md`, Schema Migration). Some data a business might hold is either out of the product's scope or kept elsewhere: in App 5, in the client's R2 bucket, or in an existing table.
+A Mybizz-CS client instance holds only the tables its features need (the features of `mb-3-cs-concept.md` section 7). Every table is a maintenance cost: Anvil cannot change a schema by code, so each table and column has to be kept by hand in App 1, App 3 and every client instance (`deployment-procedures.md`, Schema Migration). Some data a business might hold is either out of the product's scope or kept elsewhere: in App 5, in the client's R2 bucket, or in an existing table.
 
 ---
 

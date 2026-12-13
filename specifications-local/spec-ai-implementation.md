@@ -5,7 +5,7 @@ updated: "2026-12-13"
 ---
 # Mybizz AI Implementation Specification
 
-This document specifies the AI and voice layer of Mybizz CS and its sample data, all built as part of Mybizz CS. Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
+This document specifies the AI and voice layer of Mybizz-CS and its sample data, all built as part of Mybizz-CS. Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
 
 ---
 
@@ -79,7 +79,7 @@ WhatsUp can be bookmarked as a home screen shortcut on the user's phone for one-
 
 | Component | Technology | Cost |
 |---|---|---|
-| Speech to text | Groq Whisper API | Mybizz absorbs — negligible at scale (about $0.02 per client per month at typical usage) |
+| Speech to text | Groq Whisper API | Mybizz absorbs — negligible at scale (about £0.015 per client per month at typical usage) |
 | Text to speech | Browser SpeechSynthesis API | Zero — browser-native |
 | Intent processing | The shared AI request pipeline | No additional cost |
 | Data retrieval | Existing Anvil server functions | No additional cost |
@@ -103,7 +103,7 @@ Groq Whisper handles transcription server-side, so speech-to-text has no browser
 
 ## Voice Tiers
 
-Mybizz CS is built with voice tiers 1 to 5.
+Mybizz-CS is built with voice tiers 1 to 5.
 
 ### Tier 1 — Voice input to existing AI assists
 
@@ -255,7 +255,7 @@ Tiers 1 to 3 are single-shot — one question, one answer. Conversational follow
 
 ### Natural-sounding voice
 
-Browser SpeechSynthesis is the default voice — functional but robotic. The natural-sounding voice uses Groq TTS and is built as part of Mybizz CS. Mybizz switches a client to the natural-sounding voice where the browser's own voice is a barrier to using voice.
+Browser SpeechSynthesis is the default voice — functional but robotic. The natural-sounding voice uses Groq TTS and is built as part of Mybizz-CS. Mybizz switches a client to the natural-sounding voice where the browser's own voice is a barrier to using voice.
 
 **Cost:** Groq TTS pricing is in the same negligible range as Groq Whisper and is absorbed by Mybizz.
 
@@ -324,7 +324,7 @@ Assists 9 and 10 and voice tier 5 sit in the same shared AI helper architecture.
 
 Analyses stored communication history and client interaction patterns to produce a sentiment summary for a given client. Helps the business owner understand the health of a client relationship before a meeting or before sending a proposal.
 
-**Credible on real data when:** the client has at least 3 months of activity in Mybizz CS and stored communication with the customer concerned.
+**Credible on real data when:** the client has at least 3 months of activity in Mybizz-CS and stored communication with the customer concerned.
 
 ### Booking and availability insights (AI assist 10)
 
@@ -345,7 +345,7 @@ Three months of activity for a business in the client's own trade, in the client
 ### How the sample data is kept apart
 
 - Every sample row is recorded in one table, `sample_rows` (table name and row id), so the instance always knows which rows are sample data.
-- Sample contacts use addresses at `example.com`, a domain reserved for examples that delivers no email. Mybizz CS sends no email, reminder or campaign to a sample contact, takes no payment for a sample invoice, and leaves every sample record out of the accounts export.
+- Sample contacts use addresses at `example.com`, a domain reserved for examples that delivers no email. Mybizz-CS sends no email, reminder or campaign to a sample contact, takes no payment for a sample invoice, and leaves every sample record out of the accounts export.
 - While sample data exists, every screen shows a banner: "You are viewing sample data. Clear sample data."
 
 ### Clearing the sample data
@@ -446,7 +446,7 @@ Generated content does not remain isolated in the helper. It transfers easily in
 | Service | Practitioner | Paid by | Estimated cost at 100 clients |
 |---|---|---|---|
 | AI text generation | LLM provider (configurable) | Mybizz | Depends on usage |
-| Speech to text | Groq Whisper API | Mybizz | About $2 per month in total |
+| Speech to text | Groq Whisper API | Mybizz | About £1.50 per month in total |
 | Text to speech (default) | Browser SpeechSynthesis | No one | Zero |
 | Text to speech (natural voice) | Groq TTS | Mybizz | Same negligible range as Groq Whisper |
 | Morning briefings | LLM + Groq | Mybizz | One briefing per user per day |

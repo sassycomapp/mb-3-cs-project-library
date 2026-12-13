@@ -1,9 +1,9 @@
 ---
 title: "deployment-procedures"
 doc-id: "mb-f46b55a9"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
-# Mybizz CS — Deployment Procedures
+# Mybizz-CS — Deployment Procedures
 
 How a release moves from App 1 through App 2 and the release image to the client instances, and how it is rolled back.
 
@@ -164,7 +164,7 @@ A release only adds tables and nullable columns, so the previous release runs on
 The structure has two levels of risk:
 
 - **Mybizz's Anvil account** holds App 1, App 2, App 3, App 5 and the demo apps. Client instances keep running without it; releases and provisioning wait until it is back.
-- **Mybizz CS's Hetzner project** holds its application servers, the test client instance and every client instance. **Mybizz's Ubicloud service** holds every client database. A failed server stops the up to 12 clients on it until **Rebuild server** replaces it; a lost database service stops every client until **Rebuild** restores it.
+- **Mybizz-CS's Hetzner project** holds its application servers, the test client instance and every client instance. **Mybizz's Ubicloud service** holds every client database. A failed server stops the up to 12 clients on it until **Rebuild server** replaces it; a lost database service stops every client until **Rebuild** restores it.
 
 | Scenario | Detection | Recovery | Prevention |
 |---|---|---|---|

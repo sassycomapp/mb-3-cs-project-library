@@ -3,9 +3,9 @@ title: "mb-3-cs-feature-list"
 doc-id: "mb-46a56ee7"
 updated: "2026-12-13"
 ---
-# Mybizz CS — Feature List
+# Mybizz-CS — Feature List
 
-Every feature a client of Mybizz CS receives, by category. This list is the single source for what Mybizz CS offers, for the build and for marketing.
+Every feature a client of Mybizz-CS receives, by category. This list is the single source for what Mybizz-CS offers, for the build and for marketing.
 
 ## 1. Price and terms
 
@@ -103,14 +103,14 @@ Every feature a client of Mybizz CS receives, by category. This list is the sing
 
 ## 11. Products and counter sales (G-38 to G-41)
 
-The selling module shared with Mybizz-Subs and Mybizz-Shop (G-38 to G-41). Products are collected or downloaded; Mybizz-CS does not ship (G-42).
+The selling module shared with Mybizz-Subs and Mybizz-Ecom (G-38 to G-41). Products are collected or downloaded; Mybizz-CS does not ship (G-42).
 
 - A catalogue of physical and digital products, with options such as size and colour, images and categories.
 - Stock counted per location, with a low-stock alert and a history of every change.
 - Products sold online for collection or as downloads, and at the counter by team members, on one order or invoice together with services and packages.
 - Digital products delivered as download links with a download limit and an expiry date.
 - Each product carries its Stripe tax code, so services, physical goods and digital items are taxed correctly on the same sale.
-- Shipping and courier delivery of goods are Mybizz Shop features.
+- Shipping and courier delivery of goods are Mybizz-Ecom features.
 
 ## 12. Sales (G-17)
 

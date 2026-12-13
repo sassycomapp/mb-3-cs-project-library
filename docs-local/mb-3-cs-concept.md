@@ -3,7 +3,7 @@ title: "mb-3-cs-concept"
 doc-id: "mb-f23e1822"
 updated: "2026-12-13"
 ---
-# Mybizz CS — Concept
+# Mybizz-CS — Concept
 
 **mybizz.live**
 
@@ -11,21 +11,21 @@ updated: "2026-12-13"
 
 ## Purpose of this document
 
-This document is the concept of Mybizz CS: what the business is, who it serves, what the product does, how it is positioned and how it is priced. Every statement in it is a decision.
+This document is the concept of Mybizz-CS: what the business is, who it serves, what the product does, how it is positioned and how it is priced. Every statement in it is a decision.
 
-Every feature of Mybizz CS is named and numbered in section 7. The client-facing list of every feature, by category, is `mb-3-cs-feature-list.md`. The same feature number and name are used in `mb-3-cs-architecture-explainer.md`, which explains how each feature is built, and in `mb-3-cs-architecture-reference.md`, which specifies each feature for the build. Where a technical fact is stated, `mb-3-cs-architecture-reference.md` is the standard.
+Every feature of Mybizz-CS is named and numbered in section 7. The client-facing list of every feature, by category, is `mb-3-cs-feature-list.md`. The same feature number and name are used in `mb-3-cs-architecture-explainer.md`, which explains how each feature is built, and in `mb-3-cs-architecture-reference.md`, which specifies each feature for the build. Where a technical fact is stated, `mb-3-cs-architecture-reference.md` is the standard.
 
-This document is the strategic guidance for AI-assisted planning and development of Mybizz CS.
+This document is the strategic guidance for AI-assisted planning and development of Mybizz-CS.
 
 ---
 
-## 1. What Mybizz CS Is
+## 1. What Mybizz-CS Is
 
-Mybizz CS is a complete, standalone online business platform for consulting businesses and for service businesses, delivered as a subscription SaaS product. Mybizz CS is one of the Mybizz businesses.
+Mybizz-CS is a complete, standalone online business platform for consulting businesses and for service businesses, delivered as a subscription SaaS product. Mybizz-CS is one of the Mybizz businesses.
 
 Every client receives their own fully operational, isolated application instance. The instance includes, among many other features, a website, booking system, payment processing, CRM with a sales pipeline, a team email inbox, email marketing, invoicing, built-in accounts, time tracking, a blog, analytics, reviews, AI assistance and voice access — in a single platform, at a single monthly price, with nothing to integrate. The costs a client pays outside the monthly price are listed in section 9.5.
 
-Mybizz CS is not a booking app, not a CRM and not a website builder. It is all of them at once: a complete, private, owned operating system for a consulting or service business, at one monthly price, with no add-ons, no commissions and no data sharing. Mybizz CS is therefore compared with competitors as a different category of product — an integrated operating system against single-purpose tools — and never feature by feature against a booking app.
+Mybizz-CS is not a booking app, not a CRM and not a website builder. It is all of them at once: a complete, private, owned operating system for a consulting or service business, at one monthly price, with no add-ons, no commissions and no data sharing. Mybizz-CS is therefore compared with competitors as a different category of product — an integrated operating system against single-purpose tools — and never feature by feature against a booking app.
 
 **Web addresses:** the Mybizz company website is at mybizz.live. Each client's application instance runs on the client's own domain.
 **Platform:** Anvil.works (full-stack Python, hosted)
@@ -34,7 +34,7 @@ Mybizz CS is not a booking app, not a CRM and not a website builder. It is all o
 
 ---
 
-## 2. The Problem Mybizz CS Solves
+## 2. The Problem Mybizz-CS Solves
 
 Setting up an online business presence is unnecessarily complex, expensive and fragmented. A consulting or service business trying to operate professionally online faces:
 
@@ -47,7 +47,7 @@ Setting up an online business presence is unnecessarily complex, expensive and f
 
 Beyond the subscriptions sits the technical burden most business owners underestimate: hosting, domain and DNS records, security certificates, protection from attacks, a site that works on every screen size, a database for bookings and contacts, backups, and software updates.
 
-Each of these is a web of decisions, technical requirements and monthly fees. Any one of them can take weeks to set up correctly. Together, they cost one person well over $100 a month, and a team several hundred, before anyone pays to set them up — and they still do not talk to each other. Most small businesses never get all of it working. They end up with a partial setup — perhaps a website and a booking link — and manage everything else by hand. The business owner becomes a part-time IT administrator instead of doing the work they are good at.
+Each of these is a web of decisions, technical requirements and monthly fees. Any one of them can take weeks to set up correctly. Together, they cost one person well over £75 a month, and a team several hundred, before anyone pays to set them up — and they still do not talk to each other. Most small businesses never get all of it working. They end up with a partial setup — perhaps a website and a booking link — and manage everything else by hand. The business owner becomes a part-time IT administrator instead of doing the work they are good at.
 
 The problem has five parts that compound each other:
 
@@ -57,13 +57,13 @@ The problem has five parts that compound each other:
 - **Data:** client information lives in three or four systems at once, none of them complete or authoritative.
 - **Ownership:** on marketplace platforms, the business's most valuable asset — its customer relationships — is effectively leased from the platform.
 
-Mybizz CS solves all five at once.
+Mybizz-CS solves all five at once.
 
-The result is what Mybizz CS was built to eliminate: bookings that take far too long, several browser tabs open at once, client data typed into more than one system, and no reliable view of how the business is actually performing.
+The result is what Mybizz-CS was built to eliminate: bookings that take far too long, several browser tabs open at once, client data typed into more than one system, and no reliable view of how the business is actually performing.
 
-Mybizz CS connects the client's payment accounts into one system, and provides the client's email, email marketing and accounts itself. The client signs up once with a payment provider and never has to integrate anything.
+Mybizz-CS connects the client's payment accounts into one system, and provides the client's email, email marketing and accounts itself. The client signs up once with a payment provider and never has to integrate anything.
 
-**Mybizz CS is one setup. One platform. One price.**
+**Mybizz-CS is one setup. One platform. One price.**
 
 ---
 
@@ -75,9 +75,9 @@ The founder story is in [[[data-mybizz-mgt:marketing/mybizz-brand-profile]]](C:/
 
 ## 4. Target Market
 
-### 4.1 Who Mybizz CS serves
+### 4.1 Who Mybizz-CS serves
 
-Mybizz CS serves two kinds of business:
+Mybizz-CS serves two kinds of business:
 
 - **Consulting businesses** — businesses that sell expertise and advice.
 - **Service businesses** — businesses that sell a service performed for the customer.
@@ -103,7 +103,7 @@ Either kind may work on the ground, in person, or in the cloud, online — or bo
 
 ### 4.2 Business size
 
-Mybizz CS is built for:
+Mybizz-CS is built for:
 - Teams of every size, with unlimited team members at no extra cost: owners, managers, administrators, practitioners and salespeople
 - Solo practitioners, who receive the full platform at the same price
 
@@ -111,19 +111,19 @@ Each team member gets their own sign-in, access level and email address; each pr
 
 ### 4.3 How services are delivered
 
-Mybizz CS supports every way a consulting or service business delivers its work. One business may offer any mix of these:
+Mybizz-CS supports every way a consulting or service business delivers its work. One business may offer any mix of these:
 
 1. **At the business's premises** — a salon, a practice, a clinic, an office, a studio. The customer books a time slot with a practitioner and comes in. Where the business needs a room or a piece of equipment as well as a practitioner, the room or equipment is booked with the appointment.
-2. **At the customer's location** — a plumber, a mobile therapist, a tutor or consultant who visits. The customer books a time slot and gives an address; Mybizz CS allows travel time between appointments.
-3. **Online, live** — consulting, coaching, therapy or training by video or phone call. The customer books a time slot, and Mybizz CS sends the call link with the confirmation.
-4. **Online, as delivered work** — a logo, a report, a website, a plan. There is no appointment. The customer orders and pays for a fixed-price deliverable, and Mybizz CS tracks the order from ordered, to in progress, to delivered.
+2. **At the customer's location** — a plumber, a mobile therapist, a tutor or consultant who visits. The customer books a time slot and gives an address; Mybizz-CS allows travel time between appointments.
+3. **Online, live** — consulting, coaching, therapy or training by video or phone call. The customer books a time slot, and Mybizz-CS sends the call link with the confirmation.
+4. **Online, as delivered work** — a logo, a report, a website, a plan. There is no appointment. The customer orders and pays for a fixed-price deliverable, and Mybizz-CS tracks the order from ordered, to in progress, to delivered.
 5. **To groups** — a class, a workshop, a training session. Several customers book the same session, up to a set number of places.
 
 Work billed by the hour is recorded with time tracking (CS-04) and invoiced from the hours worked.
 
 ### 4.4 Geography
 
-Mybizz CS serves businesses in the United States, Canada, the United Kingdom and the European Union:
+Mybizz-CS serves businesses in the United States, Canada, the United Kingdom and the European Union:
 - Stripe for card payments, with Stripe Tax
 - One system currency for the books, and a choice of currency shown to customers
 - UTC storage with display in each user's time zone
@@ -131,11 +131,11 @@ Mybizz CS serves businesses in the United States, Canada, the United Kingdom and
 
 The United Kingdom is Mybizz's home market and the primary focus for direct, personal client relationships. Clients in the other markets are acquired through content and digital marketing.
 
-### 4.5 The needs Mybizz CS meets
+### 4.5 The needs Mybizz-CS meets
 
 Ranked by how acutely the target market feels each need:
 
-| # | Need | How acute | Mybizz CS answer |
+| # | Need | How acute | Mybizz-CS answer |
 |---|---|---|---|
 | 1 | Online booking without technical setup | Very high | G-31 Bookings and scheduling |
 | 2 | Get paid professionally | Very high | G-32 Invoicing and payments |
@@ -153,29 +153,29 @@ Ranked by how acutely the target market feels each need:
 | 14 | AI help with content and proposals | Emerging | G-22 AI assistance |
 | 15 | Running the business by voice from a phone | Emerging | G-23 WhatsUp voice |
 
-The first five are felt by every service business owner. The rest make Mybizz CS more complete than anything else at its price.
+The first five are felt by every service business owner. The rest make Mybizz-CS more complete than anything else at its price.
 
 ### 4.6 Why now
 
 - **Digital service businesses are normal.** The share of service businesses operating online rose sharply after 2020 and has not fallen back.
-- **AI is expected.** Small business owners are looking for AI-powered tools, and Mybizz CS includes AI and voice in the price.
+- **AI is expected.** Small business owners are looking for AI-powered tools, and Mybizz-CS includes AI and voice in the price.
 - **Marketplace fatigue.** A growing group of service businesses want to own their customer relationships instead of paying commissions to a marketplace.
 
 ---
 
-## 5. What Mybizz CS Is Not
+## 5. What Mybizz-CS Is Not
 
-Mybizz CS is not a marketplace.
+Mybizz-CS is not a marketplace.
 
 Booksy, Vagaro and Mindbody are platforms where businesses compete for customers inside a shared discovery environment. Competitors appear on the business's listing. The customers are effectively platform customers — if the business leaves the platform, the customer relationship stays behind. New customer acquisition through a marketplace attracts commissions of up to 20–23.5% per transaction.
 
-Mybizz CS does not list a business alongside competitors. It does not take a commission on bookings. It does not own the business's customer relationships. Every customer record, booking history, contact detail and transaction belongs exclusively to the client — isolated in the client's own application instance, inaccessible to anyone else. Mybizz never collects the client's customers' details for its own use.
+Mybizz-CS does not list a business alongside competitors. It does not take a commission on bookings. It does not own the business's customer relationships. Every customer record, booking history, contact detail and transaction belongs exclusively to the client — isolated in the client's own application instance, inaccessible to anyone else. Mybizz never collects the client's customers' details for its own use.
 
 ---
 
 ## 6. Competitive Positioning
 
-### 6.1 Where Mybizz CS sits
+### 6.1 Where Mybizz-CS sits
 
 The market has three segments:
 
@@ -183,32 +183,32 @@ The market has three segments:
 - **Single-purpose tools** (Calendly, Acuity, Square Appointments, Wave, Mailchimp): each does one thing well; together they create the fragmentation problem.
 - **Enterprise software** (Salesforce, HubSpot's higher tiers): built for companies with operations teams and large budgets; unsuited to a solo practitioner or small team.
 
-Mybizz CS fills the gap between them: a complete, integrated operating system at a price a solo practitioner or small team can afford, with full data ownership and no marketplace.
+Mybizz-CS fills the gap between them: a complete, integrated operating system at a price a solo practitioner or small team can afford, with full data ownership and no marketplace.
 
 ### 6.2 The real cost comparison
 
-Mybizz CS replaces a set of separate tools. The fair comparison is the full set of tools a business needs to match what Mybizz CS includes.
+Mybizz-CS replaces a set of separate tools. The fair comparison is the full set of tools a business needs to match what Mybizz-CS includes.
 
-**A team of six, separate tools (list prices, 2026):** an owner, a manager, an administrator, one practitioner and two salespeople.
+**A team of six, separate tools (list prices, 2026):** an owner, a manager, an administrator, one practitioner and two salespeople. Prices listed in US dollars are shown in GBP at Mybizz's planning rate of $1 = £0.745.
 
 | Need | Typical tool | Per month |
 |---|---|---|
-| Website, hosting, security certificate, blog | Squarespace Core (annual billing) | $23 |
-| Online booking with reminders, intake forms and payment at booking | Acuity Scheduling Standard (up to 6 calendars) | $34 |
-| CRM, sales pipeline and email marketing | HubSpot Starter Customer Platform, 6 seats at $20 | $120 |
-| Invoicing and time tracking | FreshBooks Lite, plus 5 team members at $11 | $78 |
-| AI writing assistant | Jasper Pro, 1 seat | $69 |
-| **Total** | | **$324** |
+| Website, hosting, security certificate, blog | Squarespace Core (annual billing) | £17 |
+| Online booking with reminders, intake forms and payment at booking | Acuity Scheduling Standard (up to 6 calendars) | £25 |
+| CRM, sales pipeline and email marketing | HubSpot Starter Customer Platform, 6 seats at about £15 | £89 |
+| Invoicing and time tracking | FreshBooks Lite, plus 5 team members at about £8 | £58 |
+| AI writing assistant | Jasper Pro, 1 seat | £51 |
+| **Total** | | **£240** |
 
 That total does not include a team email inbox, voice access, backups, legal pages, reviews, a customer portal, accounts, or the cost of having it all set up, and every further team member adds more per-seat fees.
 
 **All-in-one platforms, for the same team of six:**
 
-| | HoneyBook Premium | GoHighLevel Starter | **Mybizz CS** |
+| | HoneyBook Premium | GoHighLevel Starter | **Mybizz-CS** |
 |---|---|---|---|
-| Price per month | $129, plus a website at $23 | $97, plus $97 for unlimited AI | **£119** |
+| Price per month | £96, plus a website at £17 | £72, plus £72 for unlimited AI | **£119** |
 | Same price at any team size | no — 10 people maximum | yes | **yes** |
-| No Mybizz fee on payments; Stripe's own fees only | no — 2.9% + $0.25 through HoneyBook | — | **yes** |
+| No Mybizz fee on payments; Stripe's own fees only | no — 2.9% + about £0.19 through HoneyBook | — | **yes** |
 | No usage billing (SMS, calls, AI) | — | no — billed per use | **yes** |
 | Voice assistant and spoken morning briefing | no | no | **yes** |
 | Backups in the client's own storage | no | no | **yes** |
@@ -218,12 +218,12 @@ That total does not include a team email inbox, voice access, backups, legal pag
 
 **Booking platforms with a marketplace:**
 
-| | Booksy | Vagaro | Mindbody | **Mybizz CS** |
+| | Booksy | Vagaro | Mindbody | **Mybizz-CS** |
 |---|---|---|---|---|
-| Base price | $29.99/mo | about $30/mo | $99–$699/mo | **£119/mo** |
-| Per-team-member fee | +$20/person | +$10/calendar | included | **included** |
+| Base price | about £22/mo | about £22/mo | £74–£521/mo | **£119/mo** |
+| Per-team-member fee | +£15/person | +£7/calendar | included | **included** |
 | Processing fee | 2.49–2.69% | 2.2–3.5% | 3.5% | **gateway rate only** |
-| Marketplace commission | up to $49.99/mo (Boost) | none | 20% new customer | **none** |
+| Marketplace commission | up to £37/mo (Boost) | none | 20% new customer | **none** |
 | Add-ons required | none listed | forms, SMS, storage | many | **none** |
 | Website included | no | add-on | no | **yes** |
 | CRM, team inbox, email marketing, invoicing, accounts, blog included | no | partly, with add-ons | partly | **yes** |
@@ -232,25 +232,25 @@ That total does not include a team email inbox, voice access, backups, legal pag
 | Client owns data | no | no | no | **yes** |
 | Competitors on the business's page | yes | yes | yes | **no** |
 
-Mybizz CS costs less than half of the separate tools it replaces for a team of six, and the gap grows with every team member, because Mybizz CS charges no per-team-member fee.
+Mybizz-CS costs less than half of the separate tools it replaces for a team of six, and the gap grows with every team member, because Mybizz-CS charges no per-team-member fee.
 
 ### 6.3 The ownership argument
 
 On any marketplace platform, the business's customers are the platform's customers. The platform's algorithm decides the business's visibility. Competitors appear next to the business's listing. If a business builds its customer base through Booksy and then leaves, the customers remain in Booksy's ecosystem.
 
-On Mybizz CS, the client's customer database is structurally isolated. It exists only in the client's application instance. No other business can access it. No algorithm affects the client's visibility. The client's customers are the client's customers on day one and remain the client's permanently.
+On Mybizz-CS, the client's customer database is structurally isolated. It exists only in the client's application instance. No other business can access it. No algorithm affects the client's visibility. The client's customers are the client's customers on day one and remain the client's permanently.
 
 Every client's data is also backed up to the client's own Cloudflare R2 bucket, and can be exported as CSV at any time. There is no lock-in: the monthly plan runs month to month, and the client can take the client's data, emails and backups and leave at any time.
 
 ### 6.4 The simplicity advantage
 
-Marketplace platforms do one thing: booking and discovery. Businesses using them still set up and pay for a website, a blog, landing pages, a CRM, email addresses and an inbox, email marketing, invoicing and accounts separately. Mybizz CS replaces all of those tools — all in one platform, all working together, all included in the price.
+Marketplace platforms do one thing: booking and discovery. Businesses using them still set up and pay for a website, a blog, landing pages, a CRM, email addresses and an inbox, email marketing, invoicing and accounts separately. Mybizz-CS replaces all of those tools — all in one platform, all working together, all included in the price.
 
 ---
 
 ## 7. The Platform — Feature Set
 
-Mybizz CS is built with every feature below. Each feature carries the same number in the architecture explainer and the architecture reference.
+Mybizz-CS is built with every feature below. Each feature carries the same number in the architecture explainer and the architecture reference.
 
 ### The client's day-to-day business
 
@@ -333,13 +333,13 @@ Mybizz CS is built with every feature below. Each feature carries the same numbe
 - Billable, uninvoiced time is turned into invoice lines
 - Hours reported per practitioner, per customer and per service
 
-**G-38 to G-41 Products and counter sales** (the selling module shared with Mybizz-Subs and Mybizz-Shop)
+**G-38 to G-41 Products and counter sales** (the selling module shared with Mybizz-Subs and Mybizz-Ecom)
 - A catalogue of physical and digital products, with options such as size and colour, images and categories: a studio's retail shelf, a consultant's learning materials, a content creator's ready-made downloads
 - Stock counted per location, with a low-stock alert and a history of every change
 - Products sold online for collection from the client's premises or as downloads, and at the counter by team members, on one order or invoice together with services and packages
 - Digital products delivered as download links with a download limit and an expiry date
 - Each product carries its Stripe tax code; services, physical goods and digital items are taxed correctly on the same sale
-- Shipping of goods (G-42) is a Mybizz-Shop and Mybizz-Subs feature
+- Shipping of goods (G-42) is a Mybizz-Ecom and Mybizz-Subs feature
 
 **G-32 Invoicing and payments**
 - A Paid Invoice on every advance payment; a Balance Invoice on completion when a balance is due; manual invoices for any other work; invoices from time entries, orders, packages and accepted quotes
@@ -375,7 +375,7 @@ Mybizz CS is built with every feature below. Each feature carries the same numbe
 **G-18 Email**
 - The domain-mailbox mode of the one Mybizz email feature on Amazon SES; Mybizz Front Desk Assistant uses its forwarding mode
 - Unlimited email addresses on the client's own domain: personal (`john@abc.com`) and desk (`help@`, `marketing@`, `accounts@`)
-- A Team Inbox inside Mybizz CS: each team member sees their own address and the desks the team member belongs to; Inbox, Drafts, Sent, Archive, Spam and Trash; reply, reply all and forward; sort, filter and search; star and mark as unread; act on many emails at once; conversations grouped; an AI-drafted reply on request; works in the phone browser
+- A Team Inbox inside Mybizz-CS: each team member sees their own address and the desks the team member belongs to; Inbox, Drafts, Sent, Archive, Spam and Trash; reply, reply all and forward; sort, filter and search; star and mark as unread; act on many emails at once; conversations grouped; an AI-drafted reply on request; works in the phone browser
 - Every email from a known contact appears on the contact's timeline; an unknown sender becomes a lead in one click
 - Spam and virus filtering on every incoming email
 - Confirmations, reminders, invoices, receipts, sign-in and password emails sent from the client's own domain
@@ -393,7 +393,7 @@ Mybizz CS is built with every feature below. Each feature carries the same numbe
 **G-21 Tasks and automation**
 - Manual tasks linked to contacts, with due dates and notes
 - Automatic tasks from business activity (follow up an enquiry that did not book, request a review after an appointment)
-- Automation rules: when an event happens and conditions are met, Mybizz CS creates tasks, sends emails or enrols contacts in sequences
+- Automation rules: when an event happens and conditions are met, Mybizz-CS creates tasks, sends emails or enrols contacts in sequences
 - Tasks created by voice (G-23)
 
 **G-30 Blog and content**
@@ -441,19 +441,19 @@ Mybizz CS is built with every feature below. Each feature carries the same numbe
 - Every result can be copied, edited and inserted into the form it belongs to
 - Client sentiment summary and booking insights work from the client's first day on sample data, and on the client's real data once the sample data is cleared
 - The core application never depends on the AI
-- The one Mybizz AI layer: platform applications such as Mybizz CS run it on Mybizz's keys, reached through the Mybizz management app (App 5), within fair-use limits; usage is recorded per instance
+- The one Mybizz AI layer: platform applications such as Mybizz-CS run it on Mybizz's keys, reached through the Mybizz management app (App 5), within fair-use limits; usage is recorded per instance
 
 **G-23 WhatsUp voice**
-- Voice access to Mybizz CS from any phone browser, saved as a home screen shortcut — no app to install, no WhatsApp
+- Voice access to Mybizz-CS from any phone browser, saved as a home screen shortcut — no app to install, no WhatsApp
 - Speak to any AI assist instead of typing
 - Create tasks by voice from anywhere
 - Ask questions and hear the answers: schedule and bookings, payments and revenue, tasks, customers, and navigation ("Show me unpaid invoices")
 - Spoken morning briefing (20–30 seconds): today's bookings, outstanding invoices, overdue tasks, new leads, flagged items — switchable on or off
 - Follow-up questions in one voice session, each answered in the context of the last
-- Voice form filling: the user speaks a complete record ("New booking — Sarah Johnson, Swedish massage, Friday 2pm") and Mybizz CS fills in the form for the user to confirm
+- Voice form filling: the user speaks a complete record ("New booking — Sarah Johnson, Swedish massage, Friday 2pm") and Mybizz-CS fills in the form for the user to confirm
 - Business intelligence by voice: revenue, client and marketing questions and advice ("Which days of the week are my busiest?"), answered from the client's own figures
 - A natural-sounding voice, used where the browser's own voice is not good enough
-- Voice questions fail gracefully: if the data cannot be retrieved, Mybizz CS says so clearly
+- Voice questions fail gracefully: if the data cannot be retrieved, Mybizz-CS says so clearly
 
 ### Data, security and design
 
@@ -499,14 +499,14 @@ Mybizz CS is built with every feature below. Each feature carries the same numbe
 - Support tickets and feedback (G-07)
 
 **G-14 Demo apps**
-- `demo.mybizz.live`: a full working business loaded with sample data; `try.mybizz.live`: an empty Mybizz CS for exploring setup
+- `demo.mybizz.live`: a full working business loaded with sample data; `try.mybizz.live`: an empty Mybizz-CS for exploring setup
 - Both apps reset every night, so visitors can change or break anything
 - Every email the demo apps send goes to the visitor's own email address; payments run in Stripe's test mode with test cards, so no real money moves
 
 **G-13 Plan, billing and referrals**
 - A Plan and billing tab in Settings, for the Owner only: the client's plan, its next renewal date and a mock-up of its next annual invoice, with each confirmed referral taken off as one month and each pending referral listed below the total
 - A referral kit for clients on the annual plan, supplied by Mybizz: the client's referral link, ready-made posts for LinkedIn, Facebook, X and WhatsApp, an email banner for the client's campaign emails, and a badge and a pop-up for the client's public website. The client chooses which to use; the badge and pop-up are off until the client switches them on
-- The referral rule is one suite rule for every Mybizz platform application, set in `project-library-global` (`adr-tiers-model.md`): one free month off the next annual renewal for each referred new client on the annual plan, at most 5 a renewal. The kit's message: buy Mybizz CS for a year and get 2 months free at once; refer 5 businesses that do the same and the next year costs 5 months, up to 7 months off the full year. Every kit item says that the client gains a discount when someone joins
+- The referral rule is one suite rule for every Mybizz platform application, set in `project-library-global` (`adr-tiers-model.md`): one free month off the next annual renewal for each referred new client on the annual plan, at most 5 a renewal. The kit's message: buy Mybizz-CS for a year and get 2 months free at once; refer 5 businesses that do the same and the next year costs 5 months, up to 7 months off the full year. Every kit item says that the client gains a discount when someone joins
 
 ---
 
@@ -526,7 +526,7 @@ Every new client starts with three months of sample data for a business in the c
 
 Billing is in advance, on the monthly or the annual plan. The monthly plan runs month to month, with no contract. The annual plan gives 12 months for the price of 10. Paddle, Mybizz's Merchant of Record, bills each client at the start of each month or year and issues its tax invoice ([[[default:specifications-global/spec-client-billing|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md)). A client can leave at any time, effective at the end of the paid month or year, taking the client's R2 bucket with every backup, email and export in it.
 
-There is no free trial and no money-back period. A prospective client sees the whole product before paying in the two demo apps (G-14): `demo.mybizz.live`, a working business with sample data, and `try.mybizz.live`, an empty Mybizz CS for trying setup.
+There is no free trial and no money-back period. A prospective client sees the whole product before paying in the two demo apps (G-14): `demo.mybizz.live`, a working business with sample data, and `try.mybizz.live`, an empty Mybizz-CS for trying setup.
 
 ### 9.3 Hosting
 
@@ -544,11 +544,11 @@ New costs are added to this list as they are identified.
 **Paid by the client:**
 - **Stripe:** the connection is free; the client pays Stripe's own fees, including Stripe Tax Basic. Mybizz adds no markup. Mybizz works only with Stripe Tax Basic; tax registration, returns and payment are the client's own responsibility.
 - **Domain name:** the client registers and owns the client's own domain name.
-- **Cloudflare R2:** the client's backups and history are kept in a free Cloudflare account in the client's own name, set up at registration. Cloudflare asks for a payment method; storage above the free 10 GB a month is billed by Cloudflare to the client, at $0.015 per GB a month.
+- **Cloudflare R2:** the client's backups and history are kept in a free Cloudflare account in the client's own name, set up at registration. Cloudflare asks for a payment method; storage above the free 10 GB a month is billed by Cloudflare to the client, at about £0.011 per GB a month.
 
 **Absorbed by Mybizz:**
 - **Hosting:** the container and database that run the client's application instance.
-- **Email:** every email received and sent, through Amazon SES, at $0.10 per 1,000 emails.
+- **Email:** every email received and sent, through Amazon SES, at about £0.07 per 1,000 emails.
 - **AI voice:** speech-to-text and natural-sounding speech (Groq).
 - **AI text:** the AI writing service behind the assists (Groq).
 
@@ -584,7 +584,7 @@ The key messages are in [[[data-mybizz-mgt:marketing/mybizz-brand-profile]]](C:/
 
 ### 13.1 Self-service first
 
-Mybizz CS is designed to be operated without technical knowledge. Every feature carries a plain-language tooltip that opens a short help video, in the client's app language (G-06). The platform is the support system.
+Mybizz-CS is designed to be operated without technical knowledge. Every feature carries a plain-language tooltip that opens a short help video, in the client's app language (G-06). The platform is the support system.
 
 ### 13.2 Direct support
 
@@ -603,9 +603,9 @@ Onboarding is streamlined and self-serving: the wizard takes a client from regis
 
 ## 14. What Is Explicitly Out of Scope
 
-The following are not part of Mybizz CS:
+The following are not part of Mybizz-CS:
 
-- Shipping and courier delivery of goods (Mybizz Shop)
+- Shipping and courier delivery of goods (Mybizz-Ecom)
 - Hotel and guest room reservations, and hospitality table bookings
 - Membership tiers, subscription access control, recurring billing for client businesses (Mybizz-Subs)
 - A multi-vertical feature toggle system
@@ -628,17 +628,17 @@ The following are not part of Mybizz CS:
 
 ---
 
-## 16. Risks and How Mybizz CS Answers Them
+## 16. Risks and How Mybizz-CS Answers Them
 
-**Founder capacity.** Every support ticket lands with the founder; at 100 clients, three tickets per client per month is 300 tickets. Mybizz CS answers with self-service help on every screen (G-06), built before launch, a support target of under two tickets per client per month, and at-risk alerts (G-12) that show where attention is needed first.
+**Founder capacity.** Every support ticket lands with the founder; at 100 clients, three tickets per client per month is 300 tickets. Mybizz-CS answers with self-service help on every screen (G-06), built before launch, a support target of under two tickets per client per month, and at-risk alerts (G-12) that show where attention is needed first.
 
-**Early churn.** A client who does not see value in the first weeks leaves quietly. Mybizz CS answers with the at-risk alerts (G-12), a streamlined self-serving setup with a help video on every step (G-03), sample data that shows every report working from the first day (section 8), and the demo apps that show the product before the client pays (G-14).
+**Early churn.** A client who does not see value in the first weeks leaves quietly. Mybizz-CS answers with the at-risk alerts (G-12), a streamlined self-serving setup with a help video on every step (G-03), sample data that shows every report working from the first day (section 8), and the demo apps that show the product before the client pays (G-14).
 
-**Competitors copying.** Features can be copied. Mybizz CS's defence is what cannot be copied easily: founder-direct support, one price for the whole team in each market's own currency, and an ownership architecture that marketplace platforms cannot offer.
+**Competitors copying.** Features can be copied. Mybizz-CS's defence is what cannot be copied easily: founder-direct support, one price for the whole team in each market's own currency, and an ownership architecture that marketplace platforms cannot offer.
 
 **Cost per client.** Hosting, AI and voice have a real cost per client. The Mybizz management app records each client's hosting, email and AI usage (G-11, G-12), each client has its own container and database, and the cost per client is reviewed every month.
 
-**A problem with no name.** Business owners feel overwhelmed by tools and costs, but do not name the problem. Mybizz CS marketing names the problem — the five-tool problem — before it sells the features.
+**A problem with no name.** Business owners feel overwhelmed by tools and costs, but do not name the problem. Mybizz-CS marketing names the problem — the five-tool problem — before it sells the features.
 
 ---
 

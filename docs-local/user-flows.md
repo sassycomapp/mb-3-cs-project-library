@@ -3,16 +3,16 @@ title: "user-flows"
 doc-id: "mb-b1292280"
 updated: "2026-12-13"
 ---
-# Mybizz CS — User Flows
+# Mybizz-CS — User Flows
 
-**Authority:** Reference — defines the intended behaviour of every user flow in Mybizz CS. Each flow carries the feature number it belongs to (the numbers of the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`, as in `mb-3-cs-concept.md`). Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
+**Authority:** Reference — defines the intended behaviour of every user flow in Mybizz-CS. Each flow carries the feature number it belongs to (the numbers of the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`, as in `mb-3-cs-concept.md`). Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
 **Related ADRs:** [[[default:adr-global/adr-form-architecture-and-state|Form Architecture and State Management]]](C:/dev/project-library-global/adr-global/adr-form-architecture-and-state.md) ADR, [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md)
 
 ---
 
 ## Terms
 
-- **Client** — a business that uses Mybizz CS. Every "client" in this document is a Mybizz client.
+- **Client** — a business that uses Mybizz-CS. Every "client" in this document is a Mybizz client.
 - **Customer** — a client's own customer: the person who books, orders, pays and reviews.
 - **Entry points** — public pages have web addresses (`/services`, `/contact`, `/landing/:slug`). The admin area and the customer portal have no web addresses; their entry points are menu paths, written as `Menu → Item`. The admin menu is defined in `mb-3-cs-architecture-reference.md` section 9.
 
@@ -22,7 +22,7 @@ updated: "2026-12-13"
 
 | Actor | Description |
 |---|---|
-| New Client | A business registering for Mybizz CS |
+| New Client | A business registering for Mybizz-CS |
 | Owner | The client's Owner-role user |
 | Manager | Manager-role user — operational management |
 | Admin | Admin-role user — bookings and customers |
@@ -31,7 +31,7 @@ updated: "2026-12-13"
 | Visitor | An unauthenticated person browsing the client's public website |
 | Campaign Visitor | A visitor arriving from a marketing campaign |
 | Mybizz | The founder, working in the Mybizz management app (App 5) |
-| Prospect | A business trying Mybizz CS in the demo apps before registering |
+| Prospect | A business trying Mybizz-CS in the demo apps before registering |
 
 ---
 
@@ -111,7 +111,7 @@ updated: "2026-12-13"
 
 ## UF-02 Owner onboarding (G-03)
 
-Onboarding is a resumable wizard, separate from Settings, with a progress indicator and a short help video on every step. Each step saves when completed. See [[[default:specifications-global/spec-onboarding-implementation-plan|Mybizz CS Onboarding System - Engineering Plan]]](C:/dev/project-library-global/specifications-global/spec-onboarding-implementation-plan.md).
+Onboarding is a resumable wizard, separate from Settings, with a progress indicator and a short help video on every step. Each step saves when completed. See [[[default:specifications-global/spec-onboarding-implementation-plan|Mybizz-CS Onboarding System - Engineering Plan]]](C:/dev/project-library-global/specifications-global/spec-onboarding-implementation-plan.md).
 
 1. **Owner sets a password** from the welcome link, enrols a FIDO2 second factor (a security key or the device's passkey) and signs in → the onboarding wizard opens with a welcome and the progress indicator.
 2. **App language** — choose English, French, German, Spanish or Italian (the languages whose translation is complete); every later step and video follows the choice.
@@ -527,7 +527,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 **Asking or creating:**
 1. Tap the microphone and speak.
 2. The speech is transcribed and understood.
-3. Mybizz CS acts:
+3. Mybizz-CS acts:
    - **Voice to an assist** — the spoken request fills the assist and the result is shown (UF-30).
    - **Task** — "Create a task — call Priya on Thursday" → the task is created and confirmed aloud.
    - **Question** — "What is my schedule for tomorrow?" → the answer is shown and spoken.
@@ -535,7 +535,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
    - **Form filling** — "New booking — Sarah Johnson, Swedish massage, Friday 2pm" → the booking form opens filled in, with any missing field highlighted; nothing is saved until the user confirms. Works for bookings, contacts, invoices, tasks, quotes and deals.
    - **Business question** — "Which days of the week are my busiest?" → the answer is worked out from the client's own figures, shown and spoken.
 4. **Follow-up** — the user asks a further question in the same session; the answer takes the last answer into account. The session ends on close, after a pause, or on navigating away.
-5. If the data cannot be retrieved, Mybizz CS says so clearly.
+5. If the data cannot be retrieved, Mybizz-CS says so clearly.
 
 **Morning briefing:**
 - With the briefing switched on, opening WhatsUp (or the app) in the morning plays a 20–30 second spoken summary: today's bookings, outstanding invoices, overdue tasks, new leads, flagged items.
@@ -707,7 +707,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ## UF-44 Trying the demo apps (G-14)
 
-1. A prospect opens `demo.mybizz.live` (a business full of sample data) or `try.mybizz.live` (an empty Mybizz CS) from the Mybizz website and signs in with the prospect's own email address.
+1. A prospect opens `demo.mybizz.live` (a business full of sample data) or `try.mybizz.live` (an empty Mybizz-CS) from the Mybizz website and signs in with the prospect's own email address.
 2. The prospect uses every feature. Every email the app sends goes to the prospect's own address; payments run in test mode with the test card shown on screen.
 3. Every night both apps are reset and every demo sign-in is removed.
 4. The prospect registers from the demo's Register button (UF-01).

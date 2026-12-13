@@ -1,9 +1,9 @@
 ---
 title: "sop-vault-recovery"
 doc-id: "mb-fc887091"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
-# Mybizz CS — Vault Recovery Procedure
+# Mybizz-CS — Vault Recovery Procedure
 
 How a user gets back in after losing a second factor: the sign-in second factor of any user, or the Owner's Vault authenticator. Both are self-service; Mybizz takes no part.
 

@@ -3,7 +3,7 @@ title: "software-requirements-specification"
 doc-id: "mb-f157e3fc"
 updated: "2026-12-13"
 ---
-# Mybizz CS — Software Requirements Specification (SRS)
+# Mybizz-CS — Software Requirements Specification (SRS)
 
 The testable requirements the software must meet.
 
@@ -21,7 +21,7 @@ The testable requirements the software must meet.
 ## 1. Introduction
 
 ### 1.1 Purpose
-This document states the testable requirements of Mybizz CS for developers, for the agents that build it, and for testing. It is the technical companion of the PRD.
+This document states the testable requirements of Mybizz-CS for developers, for the agents that build it, and for testing. It is the technical companion of the PRD.
 
 ### 1.2 Scope
 App 1 (`mb-3-cs-app1`) and what it releases into App 2 (`master_template`) and App 3 (`blank_client_template`) for the client instances, and the interfaces of the client instances with App 5. App 5's own internals are specified in App 5's own run. Product scope: PRD sections 2 and 7.
@@ -56,7 +56,7 @@ Domain terms are defined in `GLOSSARY.md` once Step 16 produces it; until then, 
 ## 2. Overall Description
 
 ### 2.1 Product Perspective
-Mybizz CS is a dependent-instance application of the five-app model ([[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model (Specification)]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)). App 1 is developed; each release is pushed into App 2; every client instance depends on App 2 and holds only the schema, the startup module and its data. App 5, the Mybizz management app, is a separate application that the instances call through HTTP endpoints. `[CLEAR]`
+Mybizz-CS is a dependent-instance application of the five-app model ([[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model (Specification)]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)). App 1 is developed; each release is pushed into App 2; every client instance depends on App 2 and holds only the schema, the startup module and its data. App 5, the Mybizz management app, is a separate application that the instances call through HTTP endpoints. `[CLEAR]`
 
 ### 2.2 Product Functions
 The 37 features of `mb-3-cs-concept.md` section 7, summarised in PRD section 5. `[CLEAR]`

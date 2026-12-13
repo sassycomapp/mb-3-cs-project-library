@@ -3,17 +3,17 @@ title: "mb-3-cs-architecture-reference"
 doc-id: "mb-7d6be180"
 updated: "2026-12-13"
 ---
-# Mybizz CS — Architecture Reference
+# Mybizz-CS — Architecture Reference
 
 ## 0. Authority
 
-This document is the build standard for the architecture of Mybizz CS. Agents build from this document. Where `mb-3-cs-concept.md` or `mb-3-cs-architecture-explainer.md` differs from this document on a technical fact, this document is correct.
+This document is the build standard for the architecture of Mybizz-CS. Agents build from this document. Where `mb-3-cs-concept.md` or `mb-3-cs-architecture-explainer.md` differs from this document on a technical fact, this document is correct.
 
 Every feature carries the number and name it has in `mb-3-cs-concept.md` section 7, the numbers of the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`; the client-facing list of every feature is `mb-3-cs-feature-list.md`. Detail that has its own home is linked, not repeated:
 
 | Subject | Home |
 |---|---|
-| Data tables and fields | `project-library-global/docs-platform/authoritative-schema.md` (the tables Mybizz CS applies: `docs-local/mb-3-cs-schema-scope.md`) |
+| Data tables and fields | `project-library-global/docs-platform/authoritative-schema.md` (the tables Mybizz-CS applies: `docs-local/mb-3-cs-schema-scope.md`) |
 | User flows | `docs-local/user-flows.md` |
 | Design system | `docs-local/DESIGN.md`; palette colour values in `m3-custom-theme` |
 | Custom components | `docs-standard-local/custom-component-requirements-matrix.md` |
@@ -28,7 +28,7 @@ Every feature carries the number and name it has in `mb-3-cs-concept.md` section
 
 ## 1. The Five-App System
 
-The five-app model is Mybizz-wide ([[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model (Specification)]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)). This section is the Mybizz CS instance of that model.
+The five-app model is Mybizz-wide ([[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model (Specification)]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)). This section is the Mybizz-CS instance of that model.
 
 | App | Role | Repository | Hosted on | Web address |
 |---|---|---|---|---|
@@ -305,7 +305,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - The contact import reads a CSV file, with ready-made column mappings for the exports of HubSpot, Mailchimp and Acuity and a manual mapping for any other file; it matches existing contacts by email.
 - The AI helper's bio/profile writer offers the first website text from the business profile.
 - Progress is saved after each step; onboarding and Settings link to each other.
-- Packages: `onboarding/`, `server_settings/`. Engineering plan: [[[default:specifications-global/spec-onboarding-implementation-plan|Mybizz CS Onboarding System - Engineering Plan]]](C:/dev/project-library-global/specifications-global/spec-onboarding-implementation-plan.md).
+- Packages: `onboarding/`, `server_settings/`. Engineering plan: [[[default:specifications-global/spec-onboarding-implementation-plan|Mybizz-CS Onboarding System - Engineering Plan]]](C:/dev/project-library-global/specifications-global/spec-onboarding-implementation-plan.md).
 
 ### G-05 Dashboard and analytics
 - Metric cards (revenue, bookings, customers) with current value, percentage change and trend; trend charts; activity feed; period comparison (week, month, custom range).
@@ -557,7 +557,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `sales/`, `server_sales/`.
 
 ### G-14 Demo apps
-- Two instances of Mybizz CS on Mybizz's development account: `demo.mybizz.live` (sample data, section 16) and `try.mybizz.live` (empty), each with `config.demo_mode` set.
+- Two instances of Mybizz-CS on Mybizz's development account: `demo.mybizz.live` (sample data, section 16) and `try.mybizz.live` (empty), each with `config.demo_mode` set.
 - A scheduled task resets both instances every night: every table is emptied, and the demo instance's sample data is loaded again.
 - In demo mode, `email_service` sends every email to the signed-in visitor's own address, whatever its recipient; payments use Stripe's test keys and test cards; the Vault, Users and Permissions and Domain tabs are read-only.
 - Visitors register for a demo sign-in with their email address; demo sign-ins are removed at the nightly reset.

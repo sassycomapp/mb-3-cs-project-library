@@ -1,9 +1,9 @@
 ---
 title: "pol-development"
 doc-id: "mb-10ef8ac3"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
-# Mybizz CS — Development Policy
+# Mybizz-CS — Development Policy
 
 **Category:** Policy
 **Authority:** Mandatory — all development work must conform to this policy

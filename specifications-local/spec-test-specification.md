@@ -3,7 +3,7 @@ title: "spec-test-specification"
 doc-id: "mb-d8dcf41a"
 updated: "2026-12-13"
 ---
-# Mybizz CS — Test Specification (Canonical)
+# Mybizz-CS — Test Specification (Canonical)
 
 **Date:** 2026-06-16
 **Source:** CEO review 2026-06-15 Section 6, Engineering review 2026-06-16

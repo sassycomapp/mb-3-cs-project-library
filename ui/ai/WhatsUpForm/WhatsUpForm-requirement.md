@@ -2,7 +2,7 @@
 title: "WhatsUpForm-requirement"
 status: draft
 doc-id: "mb-0b80ad1a"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # WhatsUpForm — Screen Requirement
 
@@ -30,7 +30,7 @@ updated: "2026-12-11"
 | Spoken-output button | `m3.IconButton` (`ibtn_speak_answer`, icon `mi:volume_up`) | Plays the answer aloud | `icon-button` | — | `ai.speak_result` |
 | Confirm bar (tier 4) | Anvil `FlowPanel` (`flow_whatsup_confirm`, hidden) with `m3.Button` (`btn_confirm_voice_form`, filled) and `m3.Button` (`btn_discard_voice_form`, text) | Voice form filling: the form opens filled in, with any missing field highlighted; nothing is saved until the user confirms (UF-31 step 3; tier 4) | — | mobile | `whatsup.confirm`, `editmode.bar.cancel` |
 | Follow-up hint | `m3.Text` (`text_whatsup_followup`) | The session's follow-up hint (UF-31 step 4) | `body-small` | — | `whatsup.followup` |
-| Unavailable message | `m3.Text` (`text_whatsup_unavailable`, hidden) | "If the data cannot be retrieved, Mybizz CS says so clearly" (UF-31 step 5); the voice channel fails gracefully with a spoken message | `body-medium` | — | `whatsup.unavailable` |
+| Unavailable message | `m3.Text` (`text_whatsup_unavailable`, hidden) | "If the data cannot be retrieved, Mybizz-CS says so clearly" (UF-31 step 5); the voice channel fails gracefully with a spoken message | `body-medium` | — | `whatsup.unavailable` |
 
 ## 3. Data
 
@@ -45,7 +45,7 @@ updated: "2026-12-11"
 
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
-| Speak | `fab_mic_click` | the voice path of `server_ai/ai_request_layer` (`server_ai/voice_service`) | Groq Whisper transcribes server-side; the AI layer interprets the intent; Mybizz CS acts (UF-31 step 3): assist, task, question, navigation, form filling, business question |
+| Speak | `fab_mic_click` | the voice path of `server_ai/ai_request_layer` (`server_ai/voice_service`) | Groq Whisper transcribes server-side; the AI layer interprets the intent; Mybizz-CS acts (UF-31 step 3): assist, task, question, navigation, form filling, business question |
 | Confirm a filled form | `btn_confirm_voice_form_click` | the host form's save | The record is saved only on confirmation (tier 4 never saves without confirmation) |
 | Discard a filled form | `btn_discard_voice_form_click` | None | Nothing is saved |
 | Play the briefing | on open (when switched on) | `briefing_service` (`server_ai/briefing_service`) | The 20–30 second spoken summary: today's bookings, outstanding invoices, overdue tasks, new leads, flagged items |

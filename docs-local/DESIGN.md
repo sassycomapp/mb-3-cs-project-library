@@ -3,16 +3,16 @@ title: "DESIGN"
 doc-id: "mb-190df6bf"
 updated: "2026-12-13"
 ---
-# Mybizz CS — DESIGN
+# Mybizz-CS — DESIGN
 
-This document is the design system of Mybizz CS. It is built on **`m3-custom-theme`** (dependency ID `UGGJBAZUZ74XZ7VU`, branch `master`, package name `m3`), the full Material 3 theme built on Anvil's Material 3 theme, and applies to every Mybizz CS screen: the public website, the admin area, the customer portal, and the Mybizz management app (App 5).
+This document is the design system of Mybizz-CS. It is built on **`m3-custom-theme`** (dependency ID `UGGJBAZUZ74XZ7VU`, branch `master`, package name `m3`), the full Material 3 theme built on Anvil's Material 3 theme, and applies to every Mybizz-CS screen: the public website, the admin area, the customer portal, and the Mybizz management app (App 5).
 
 ## The law of this document
 
 1. **Nothing departs from `m3-custom-theme`.** The theme rules appearance: colours, fonts, spacing, shapes, elevation, state layers, motion and its own components.
 2. **This document records choices, never values.** Every colour, font, size, spacing, shape, elevation and motion value lives in the theme, exposed as the `--m3x-*` design tokens and the theme's colour roles and type roles. Where this document names a look, it names the role or token; it never states a number or a colour value. A colour, font, size or style value of Mybizz's own that the theme does not define is the only kind of departure there is, and none are allowed.
 3. **Anvil canonical built-in components are not departures.** Wherever the theme provides a component, the theme's component is used. Wherever it does not, Anvil's canonical built-in component is used — for example `ColumnPanel`, `FlowPanel`, `GridPanel`, `LinearPanel`, `DataGrid`, `RepeatingPanel`, `RepeatingPanel` item templates, `Timer`, `Spacer` — and `m3-custom-theme` styles it. Using them is never recorded as a departure, deviation or exception, here or anywhere else.
-4. **Roboto stays.** Roboto is Material 3's standard typeface and the theme's type family; it is Mybizz CS's type family by that fact, and it is not a project choice.
+4. **Roboto stays.** Roboto is Material 3's standard typeface and the theme's type family; it is Mybizz-CS's type family by that fact, and it is not a project choice.
 5. Every form meets [[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md).
 6. Every element uses the theme component that serves it best, chosen from the whole inventory ([[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) section 3).
 7. Not used: `Label`, `HtmlTemplate`, `HtmlPanel`, Anvil Extras, and any component outside the theme and `approved_components` ([[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) section 3).
@@ -28,7 +28,7 @@ The theme's component facts come from its own documentation in `m3-custom-theme-
 
 ### Visual Direction: Clean Professional SaaS
 
-Mybizz CS uses a refined, business-focused Material Design 3 system that emphasizes clarity, efficiency, trust, and professional polish.
+Mybizz-CS uses a refined, business-focused Material Design 3 system that emphasizes clarity, efficiency, trust, and professional polish.
 The design must support consulting and services businesses such as salons, spas, therapists, consultants, and coaches.
 
 The intended character is:
@@ -349,7 +349,7 @@ Template variation is allowed through arrangement, visibility, and composition, 
 
 ## Forms and Pages
 
-This section defines the primary implementation-facing forms and pages in the Mybizz CS application. Each entry states its purpose, architectural boundary, and key design constraints. Widths and patterns for each screen type are set once in [[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) section 7, not here.
+This section defines the primary implementation-facing forms and pages in the Mybizz-CS application. Each entry states its purpose, architectural boundary, and key design constraints. Widths and patterns for each screen type are set once in [[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) section 7, not here.
 
 ### OnboardingForm
 
@@ -728,7 +728,7 @@ ErrorLayout (BlankLayout)
 **Structure:**
 ```text
 AdminLayout (NavigationRailLayout)
-├── app_bar (Container) — "Mybizz CS" title, notifications icon, user menu icon
+├── app_bar (Container) — "Mybizz-CS" title, notifications icon, user menu icon
 ├── sidebar (ColumnPanel) — navigation groups below
 └── content slot — the page form opened with open_form() fills it; the layout stays
 ```

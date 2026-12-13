@@ -4,9 +4,9 @@ doc-id: "mb-15e2c8aa"
 updated: "2026-12-13"
 ---
 
-# Mybizz CS — Threat Model (App 1, run app1)
+# Mybizz-CS — Threat Model (App 1, run app1)
 
-Written at Step 15 by `secure-software-engineering` at its threat-model phase, on the reviewed architecture (design doc §23). Method: the skill's lightweight threat model; STRIDE as vocabulary. **Scope note — multi-tenant guidance does not apply:** the `secure-software-engineering` skill's multi-tenant guidance (`references/multi-tenant-isolation.md`) has no target here — Mybizz CS is dependency-based, one Anvil app and one database per client instance; there is no shared database, no tenant discriminator and no tenant context anywhere (`adr-dependency-based-not-multi-tenant`). The leakage guard still runs as its own check: `sec-multi-tenant-assumption-leakage`'s verification — zero tenant-style filtering or columns — is test ST-06. Every boundary below names its owner: **Anvil** (the platform guarantees it structurally) or **the application** (code must enforce it). No credential, client host, deployment detail or open weakness is recorded here; an open weakness is a ledger finding, not a file entry.
+Written at Step 15 by `secure-software-engineering` at its threat-model phase, on the reviewed architecture (design doc §23). Method: the skill's lightweight threat model; STRIDE as vocabulary. **Scope note — multi-tenant guidance does not apply:** the `secure-software-engineering` skill's multi-tenant guidance (`references/multi-tenant-isolation.md`) has no target here — Mybizz-CS is dependency-based, one Anvil app and one database per client instance; there is no shared database, no tenant discriminator and no tenant context anywhere (`adr-dependency-based-not-multi-tenant`). The leakage guard still runs as its own check: `sec-multi-tenant-assumption-leakage`'s verification — zero tenant-style filtering or columns — is test ST-06. Every boundary below names its owner: **Anvil** (the platform guarantees it structurally) or **the application** (code must enforce it). No credential, client host, deployment detail or open weakness is recorded here; an open weakness is a ledger finding, not a file entry.
 
 ## System Overview
 

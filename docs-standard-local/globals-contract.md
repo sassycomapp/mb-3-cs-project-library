@@ -3,7 +3,7 @@ title: "globals-contract"
 doc-id: "mb-0542088e"
 updated: "2026-12-13"
 ---
-# Mybizz CS — globals.py Contract
+# Mybizz-CS — globals.py Contract
 
 The client-side state held in `globals.py`, and how it is loaded.
 

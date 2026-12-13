@@ -4,7 +4,7 @@ doc-id: "mb-7868ef5e"
 updated: "2026-12-13"
 ---
 
-# Mybizz CS — Design Doc (run app1)
+# Mybizz-CS — Design Doc (run app1)
 
 Route B, existing application. Entry 03 (`new-app-with-context`), run `app1`, App 1. The project's documents are `mb-3-cs-project-library`; the global corpus is `project-library-global`. Every statement of those folders is a requirement. This design doc names them and never restates them in place of carrying them.
 
@@ -19,7 +19,7 @@ In the users' terms (concept §2): a consulting or service business that wants t
 ## 2. Demand Evidence
 
 - The founder lived the problem (concept §3): years of attempting to establish an online business, every practitioner selling a piece and nobody the whole.
-- The measurable stack: a team of six pays $324 a month at list prices for the separate tools (concept §6.2), before setup cost, and every further team member adds per-seat fees.
+- The measurable stack: a team of six pays about £240 a month at list prices for the separate tools (concept §6.2), before setup cost, and every further team member adds per-seat fees.
 - The needs the market feels, ranked (concept §4.5): online booking without technical setup and getting paid professionally are felt very highly by every service business owner; a professional website, client records and professional invoices are high; email, performance view, sales follow-up, blog, landing pages, access control, credential protection, legal pages, AI help and voice follow.
 - Why now (concept §4.6): digital service businesses are normal; AI is expected; marketplace fatigue is growing.
 - Competitor pricing and the ownership gap (concept §6.2–6.4, §5): marketplace commissions, per-team-member fees, add-ons and no data ownership; HoneyBook and GoHighLevel lack voice, backups in the client's own storage and unrestricted team size at one price.
@@ -101,7 +101,7 @@ Each of the 14 aspects of `pol-common-aspects-for-mybizz-anvil-applications`, as
 
 ## 8. Reference Platform
 
-None. The entry record records `reference_platform: null`; no reference platform is used for Mybizz CS, so no domain or workflow is taken from one and no `reference-platform-research.md` exists.
+None. The entry record records `reference_platform: null`; no reference platform is used for Mybizz-CS, so no domain or workflow is taken from one and no `reference-platform-research.md` exists.
 
 ## 9. Approaches Considered
 
@@ -115,7 +115,7 @@ Five approaches, each on Anvil — three from this design (A, B, C) and two from
 
 **Approach D — bookings-core first** (from the `/office-hours` run; the minimal-viable alternative). Launch with F-01, F-10, F-11 and F-15 only; add the rest after revenue. Fastest to a first paying client; smallest surface to test demand. Not taken, by the documents: PRD §7 defers nothing; F-36 and BR-26 require the whole product in the demo apps; ADR `tiers-model` forbids feature tiers under the one price.
 
-**Approach E — marketplace entry** (from the `/office-hours` run; the lateral alternative). Harvest demand Booksy-style, then convert clients to isolated instances. Not taken, by the documents: concept §5 — "Mybizz CS is not a marketplace"; the ownership architecture is the differentiator; BRD AC-1 fixes the five-app model.
+**Approach E — marketplace entry** (from the `/office-hours` run; the lateral alternative). Harvest demand Booksy-style, then convert clients to isolated instances. Not taken, by the documents: concept §5 — "Mybizz-CS is not a marketplace"; the ownership architecture is the differentiator; BRD AC-1 fixes the five-app model.
 
 ## 10. Recommended Approach
 
@@ -155,8 +155,8 @@ None — OQ-1 (the common/trade judgement calls) and OQ-2 (the trade-boundary te
 | SC-1 | Every feature is built and works | Features passing their acceptance criteria | All of F-01 to F-37 | The test suite (SRS verification column; `spec-test-specification.md`), signed off at `build-verified` |
 | SC-2 | First clients onboarded | Clients live in App 5's registry | 10 | App 5 client registry count (concept §15) |
 | SC-3 | Reaching 100 clients does not strain the model | Paying clients | 100 | App 5 client registry count |
-| SC-4 | Revenue at 100 clients | Annual recurring revenue on the monthly plan | $178,800 | App 5 billing |
-| SC-5 | Margin holds at 100 clients | Gross margin after hosting | $156,768 a year | App 5 billing less hosting cost; cost per client reviewed monthly |
+| SC-4 | Revenue at 100 clients | Annual recurring revenue on the monthly plan | £142,800 | App 5 billing |
+| SC-5 | Margin holds at 100 clients | Gross margin after hosting | £131,411 a year | App 5 billing less hosting cost; cost per client reviewed monthly |
 | SC-6 | Clients stay | Client retention, year 1 to year 2 | Above 90% | App 5 client registry |
 | SC-7 | A client goes live without help | Average onboarding-to-live time | Under 7 days | Registration date to `business_profile.onboarding_completed_at`, read in App 5 |
 | SC-8 | Support stays founder-scale | Support tickets per client per month | Under 2 | App 5 tickets |
@@ -288,9 +288,9 @@ Step 12 decision D2 is carried out in those documents: the Notifications group i
 
 ### 14.4 The architecture and its decisions
 
-The architecture itself: architecture reference §0 states its authority — this document is the build standard for the architecture of Mybizz CS; agents build from it; where `mb-3-cs-concept.md` or `mb-3-cs-architecture-explainer.md` differs from it on a technical fact, it is correct. Architecture reference §§1–14 — the five-app system (§1), the rule that no form or server module is ever added to a client instance (§2), data isolation (§3), hosting and capacity (§4), provisioning and registration (§5), the development workflow (§6), the package structure (§7), the module architecture (§8), navigation — the admin menu, the customer menu and their visibility rules (§9), startup and authentication routing (§10), the Sidesheet (§11), the technical stack (§13) and the platform constraints (§14). Architecture reference §15 names the related specifications and what each is relevant to. Architecture reference §16 specifies the sample data: loaded at provisioning for the client's trade in the client's currency and language, every sample row recorded in `sample_rows`, sample contacts at `example.com`, the banner on every screen, and the Owner's Clear sample data background task — specified in full in `spec-ai-implementation.md` (Sample Data), carried out by `sample_data_service` in `server_settings/`.
+The architecture itself: architecture reference §0 states its authority — this document is the build standard for the architecture of Mybizz-CS; agents build from it; where `mb-3-cs-concept.md` or `mb-3-cs-architecture-explainer.md` differs from it on a technical fact, it is correct. Architecture reference §§1–14 — the five-app system (§1), the rule that no form or server module is ever added to a client instance (§2), data isolation (§3), hosting and capacity (§4), provisioning and registration (§5), the development workflow (§6), the package structure (§7), the module architecture (§8), navigation — the admin menu, the customer menu and their visibility rules (§9), startup and authentication routing (§10), the Sidesheet (§11), the technical stack (§13) and the platform constraints (§14). Architecture reference §15 names the related specifications and what each is relevant to. Architecture reference §16 specifies the sample data: loaded at provisioning for the client's trade in the client's currency and language, every sample row recorded in `sample_rows`, sample contacts at `example.com`, the banner on every screen, and the Owner's Clear sample data background task — specified in full in `spec-ai-implementation.md` (Sample Data), carried out by `sample_data_service` in `server_settings/`.
 
-`mb-3-cs-architecture-explainer.md` explains, in plain language for the developer, how Mybizz CS is built and why it is built that way: the big picture, the five apps and why the client apps must stay empty, where the apps live, how a new client is set up, how a change reaches every client, data and backups and history, security, how the code is organised, navigation and layout, every feature F-01 to F-36 in plain language, the sample data, and working within Anvil. The build agent works from the architecture reference, which is correct where the two differ.
+`mb-3-cs-architecture-explainer.md` explains, in plain language for the developer, how Mybizz-CS is built and why it is built that way: the big picture, the five apps and why the client apps must stay empty, where the apps live, how a new client is set up, how a change reaches every client, data and backups and history, security, how the code is organised, navigation and layout, every feature F-01 to F-36 in plain language, the sample data, and working within Anvil. The build agent works from the architecture reference, which is correct where the two differ.
 
 Local ADRs (`mb-3-cs-project-library/adr-local`): `adr-blank-client-template` (App 3 as the client app every client instance runs), `adr-crm-package-replaces-marketing` (client package `crm/`, server package `server_marketing/`), `adr-schema-scope-reduction` (tables in and out).
 
@@ -310,7 +310,7 @@ From the global corpus: `spec-five-app-architecture-model`; `spec-anvil-platform
 
 `business-requirements-document.md`: objectives BO-1 to BO-8; requirements BR-1 to BR-26; assumptions and constraints AC-1 to AC-14 (AC-6 — the four hosting conditions before the first paying client — and AC-14 — SES production access — are open); success criteria KPIs; risks. `product-requirements-document.md`: goals and non-goals; target users; user stories US-1 to US-41; functional requirements FR-01 to FR-36; non-functional requirements; out of scope (nothing deferred — voice tier 4 and tier 5 are built in this release); dependencies; open question OQ-2; success metrics. `software-requirements-specification.md`: specific requirements SR-01 to SR-58; external interface requirements; performance requirements; design constraints; non-functional requirements.
 
-`mb-3-cs-concept.md`: what Mybizz CS is (§1), the problem (§2), the founder story (§3), target market (§4), what it is not (§5), competitive positioning (§6), the feature set (§7), sample data (§8), pricing (§9 — £119 a month or £1,190 a year, or the fixed price in the client's currency, no trial, assisted setup at one month's subscription, costs outside the monthly price, revenue model, the client's own domain), go-to-market (§10), brand identity (§11), key messages (§12), support model (§13), what is explicitly out of scope (§14), success metrics (§15), risks (§16). `mb-3-cs-feature-list.md`: the client-facing list of every feature, §§1–28.
+`mb-3-cs-concept.md`: what Mybizz-CS is (§1), the problem (§2), the founder story (§3), target market (§4), what it is not (§5), competitive positioning (§6), the feature set (§7), sample data (§8), pricing (§9 — £119 a month or £1,190 a year, or the fixed price in the client's currency, no trial, assisted setup at one month's subscription, costs outside the monthly price, revenue model, the client's own domain), go-to-market (§10), brand identity (§11), key messages (§12), support model (§13), what is explicitly out of scope (§14), success metrics (§15), risks (§16). `mb-3-cs-feature-list.md`: the client-facing list of every feature, §§1–28.
 
 ### 14.7 Testing
 
@@ -459,7 +459,7 @@ Written at Step 14 after the review, per the Step 14 configuration.
 
 **Goals:**
 
-- Complete Mybizz CS on the scaffold as it stands: every feature F-01 to F-37 built and passing its acceptance criteria (SC-1), on the 71-table schema of `authoritative-schema.md`, reached through the recorded migration discipline.
+- Complete Mybizz-CS on the scaffold as it stands: every feature F-01 to F-37 built and passing its acceptance criteria (SC-1), on the 71-table schema of `authoritative-schema.md`, reached through the recorded migration discipline.
 - App 5 built and running before the first paying client (D6 of Step 12); every client provisioned through App 5's New client action into its own container and database.
 - The wedge proved: ten founding clients onboarded on the full product at the standard price (SC-2), toward 100 clients (SC-3) and the revenue and margin criteria (SC-4, SC-5).
 - One legal-documents system covering the Cookie Policy, the Privacy Policy and the Terms and Conditions, published before go-live, with consent recorded in `consents` (D8 as extended at Step 14).

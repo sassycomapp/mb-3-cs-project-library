@@ -2,7 +2,7 @@
 title: "CustomerLayout-requirement"
 status: draft
 doc-id: "mb-a0dad4d8"
-updated: "2026-11-25"
+updated: "2026-12-13"
 ---
 # CustomerLayout — Screen Requirement
 
@@ -85,7 +85,7 @@ The Owner, Manager and Admin scopes let the client's team open the portal for su
 
 | Phrase key | English text |
 |---|---|
-| `layout.title` | Mybizz CS |
+| `layout.title` | Mybizz-CS |
 | `portal.nav.dashboard` | My Dashboard |
 | `portal.nav.bookings` | My Bookings |
 | `portal.nav.packages` | My Packages |

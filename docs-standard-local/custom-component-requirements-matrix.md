@@ -1,11 +1,11 @@
 ---
 title: "custom-component-requirements-matrix"
 doc-id: "mb-680c4ac6"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
-# Mybizz CS — Custom Component Requirements Matrix
+# Mybizz-CS — Custom Component Requirements Matrix
 
-Every custom component Mybizz CS needs, where each one is used, and why no native Anvil Material 3 component serves. This document is the single home of the component list; `DESIGN.md` defines the tokens, typography and roles every component uses. Feature numbers are those of the suite feature register, as `mb-3-cs-concept.md` uses them.
+Every custom component Mybizz-CS needs, where each one is used, and why no native Anvil Material 3 component serves. This document is the single home of the component list; `DESIGN.md` defines the tokens, typography and roles every component uses. Feature numbers are those of the suite feature register, as `mb-3-cs-concept.md` uses them.
 
 ---
 

@@ -3,7 +3,7 @@ title: "vault-implementation"
 doc-id: "mb-fc24acf4"
 updated: "2026-12-13"
 ---
-# Mybizz CS — Vault Implementation
+# Mybizz-CS — Vault Implementation
 
 **Scope:** `mb-3-cs` only. The Vault pattern every Mybizz application follows is [[[default:specifications-global/spec-vault-system]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md); this document holds what `mb-3-cs` stores in its Vault, its VaultForm and its build sequence.
 

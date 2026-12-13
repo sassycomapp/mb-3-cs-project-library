@@ -2,7 +2,7 @@
 title: "AdminLayout-requirement"
 status: draft
 doc-id: "mb-5ce20563"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
 # AdminLayout — Screen Requirement
 
@@ -107,7 +107,7 @@ Menu visibility inside the layout is narrower than the shell's: Settings Owner/M
 
 | Phrase key | English text |
 |---|---|
-| `layout.title` | Mybizz CS |
+| `layout.title` | Mybizz-CS |
 | `admin.banner.sample.text` | You are viewing sample data. |
 | `admin.banner.sample.clear` | Clear sample data |
 | `admin.banner.sample.icon` | Sample data |

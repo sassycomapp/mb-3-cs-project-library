@@ -1,15 +1,15 @@
 ---
 title: "spec-sm-syndication"
 doc-id: "mb-620f6900"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
-# Mybizz CS — Social Media Syndication Specification
+# Mybizz-CS — Social Media Syndication Specification
 
 ## 1. What social media syndication is
 
 Social media syndication lets a client share each published blog post to Facebook, LinkedIn, WhatsApp and Instagram in one tap, with a caption written by AI in the client's app language and a full preview of the post.
 
-The client shares from the client's own social accounts, signed in on the client's own device. Mybizz CS holds no social media password, key or token, and needs no approval from Meta, LinkedIn or WhatsApp. Every share uses each platform's own public share link or the device's own share menu.
+The client shares from the client's own social accounts, signed in on the client's own device. Mybizz-CS holds no social media password, key or token, and needs no approval from Meta, LinkedIn or WhatsApp. Every share uses each platform's own public share link or the device's own share menu.
 
 The design rests on four requirements: simple, secure, robust and fit for purpose.
 
@@ -25,7 +25,7 @@ Owner and Manager, the two roles with access to BlogEditorForm. Staff, Admin and
 ## 3. How a client shares a post
 
 1. The client publishes a blog post in BlogEditorForm (Publish Now), or a scheduled post reaches its publish time.
-2. On publishing, Mybizz CS asks the AI helper for one caption per platform. The captions are stored on the post.
+2. On publishing, Mybizz-CS asks the AI helper for one caption per platform. The captions are stored on the post.
 3. A Share button appears in BlogEditorForm and in the blog post list for every published post.
 4. Share opens the Share panel. The panel shows the post's preview (featured image, title, excerpt) and one editable caption per platform, with a button for each platform.
 5. Tapping a platform button copies that platform's caption and opens the platform:

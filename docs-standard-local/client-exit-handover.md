@@ -1,9 +1,9 @@
 ---
 title: "client-exit-handover"
 doc-id: "mb-bbb82062"
-updated: "2026-12-11"
+updated: "2026-12-13"
 ---
-# Mybizz CS — Offboarding Procedure
+# Mybizz-CS — Offboarding Procedure
 
 How a client leaves Mybizz with all of its data, and how Mybizz removes everything it holds for that client.
 

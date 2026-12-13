@@ -3,7 +3,7 @@ title: "observability-requirements"
 doc-id: "mb-4a65dade"
 updated: "2026-12-13"
 ---
-# Mybizz CS — Observability Requirements
+# Mybizz-CS — Observability Requirements
 
 What the application logs, measures and alerts on, and how long logs are kept.
 
