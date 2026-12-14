@@ -1,4 +1,4 @@
-# Mybizz CS — access matrix of one application (DC-05).
+# Mybizz-CS — access matrix of one application (DC-05).
 # Written at Step 15 from the template templates/access-matrix.yaml.
 # Every server function the architecture names, every form and settings tab the plan
 # names, against every role, with the fields each role may read and change.
