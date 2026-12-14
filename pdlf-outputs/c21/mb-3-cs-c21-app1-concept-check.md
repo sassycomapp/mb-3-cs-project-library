@@ -3,7 +3,7 @@ title: "mb-3-cs-c21-app1-concept-check"
 document: Step 21 concept check report — mb-3-cs c21 app1
 state: 36 pairs checked; 12 contradictions found, corrected at source with David's decisions; verdict PASS
 doc-id: "mb-785f444c"
-updated: "2026-12-10"
+updated: "2026-12-14"
 ---
 
 # Step 21 — Concept Check Report (run app1, route Application)
@@ -34,7 +34,7 @@ gap. The two observations are O1 and O2; both were also fixed, at David's direct
 |---|---|---|
 | A×B | §22 rows 1–18 against test-plan §1–§18; lifecycles §19; plan-billing §20; test IDs | Consistent — §20 (F-37) is an addition, no conflict |
 | A×C | §23.2 seams, §24 security decisions, high-value actions and step-up against the matrix's functions, scopes and step-up flags | Consistent; matrix's provisional-functions note is the Step-22 listing (see Access check) |
-| A×D | §23.1 transaction list against B9's controls; push path, SAQ A, SES-not-Brevo, secrets, rate limits | Consistent |
+| A×D | §23.1 transaction list against B9's controls; push path, SAQ A, SES-only, secrets, rate limits | Consistent |
 | A×E | §12 open questions (settled at Step 16), trade-boundary terms, lifecycles | Consistent |
 | A×F | The five local ADRs against the sections that carry them (§14.9, §23, §24, §6, §17) | Consistent |
 | A×G | 71 tables in 11 groups; money in cents; lifecycles vs allowed values; vault names; trade links | Consistent (O1 wording fixed) |
@@ -54,7 +54,7 @@ gap. The two observations are O1 and O2; both were also fixed, at David's direct
 | C×H | Matrix functions/forms against every ticket's named functions and forms | Consistent; absent items covered by the matrix's provisional note (see Access check) |
 | C×I | Settings tabs and their RBAC against DESIGN.md's SettingsForm | Consistent (15 tabs) |
 | D×E | Glossary's security-relevant terms against the threat model | Consistent |
-| D×F | SES-not-Brevo decision; Sentinel gates; secrets lifecycle | Consistent |
+| D×F | SES-only decision; Sentinel gates; secrets lifecycle | Consistent |
 | D×G | No tenant column; 71 tables; retention; ST-06 | Consistent |
 | D×H | B1–B12 security criteria against each ticket's security criteria | Consistent |
 | D×I | 30-minute idle; consent surface; cookie rules | Consistent |
@@ -79,7 +79,7 @@ re-checked.
 | # | Pair | The two statements | Correction applied | Re-check |
 |---|---|---|---|---|
 | C1 | A×I | Design doc F-05: "SettingsForm **(14 tabs**…)"; DESIGN.md tab table, scaffold-spec, PRD FR-05 and ticket 18: **15 tabs** | Design doc F-05 row → "15 tabs" | Pass — 15 everywhere |
-| C2 | A×H | Ticket 04: Brevo module "deleted at **ticket 28**"; ticket 29 and the ticket list: "C1 → **29**". Ticket 28 is time tracking | Ticket 04 → "ticket 29" | Pass |
+| C2 | A×H | Closed: the outside-email module is deleted from App 1 (2026-12-14) | — | Pass |
 | C3 | G×I | DESIGN.md PaymentGatewayForm named a schema field that the schema's `payment_config` did not hold | DESIGN.md's field list aligned to the schema (9 named fields, all existing) | Pass — every named field exists in `payment_config` |
 | C4 | E×G | Glossary Payment option: a service or order offers paying "**or from a customer package**"; the schema's `services.payment_option` and `orders.payment_option` have no `package` value (only `bookings.payment_option` does) | Glossary reworded: services and orders offer full, deposit, pay on the day, invoiced; the package is paid from at booking | Pass |
 | C5 | H×I | Ticket 51: "the FIDO2 enrolment **at step 1**"; flow-51's step 1 panel: "Password / FIDO2 enrol"; DESIGN.md step 1 is "**Welcome and orientation**" (set-password and 2FA happen at first sign-in, before the wizard — as flow-map-onboarding-access shows) | Ticket 51's criterion reworded: the Owner's FIDO2 factor is enrolled at first sign-in (ticket 16); onboarding step 1 is Welcome. **Deferred item for Step 22:** the flow-51 card's step-1 label is corrected when the flows are next touched | Pass |

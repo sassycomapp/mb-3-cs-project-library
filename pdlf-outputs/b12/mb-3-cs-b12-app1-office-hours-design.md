@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-b12-app1-office-hours-design"
 doc-id: "mb-601323c5"
-updated: "2026-12-10"
+updated: "2026-12-14"
 ---
 # Design: Mybizz CS — complete business platform for consulting and service businesses
 
@@ -60,7 +60,7 @@ Agreed from the documents (Phase 3's confirmation gate pre-settled by David's ru
 Launch with F-01, F-10, F-11, F-15 only; add the rest after revenue. Effort S; Risk Low. Fastest to a first paying client. Rejected by the documents: PRD §7 defers nothing; F-36 and BR-26 require the whole product in the demos; ADR tiers-model forbids feature tiers under the one price.
 
 ### Approach B: the five-app full-platform build on the scaffold as it stands (ideal architecture)
-Complete the recorded migration (P1–P13), add the packages and forms the scaffold specifies, replace the Brevo integration module with SES, consolidate the duplicated Vault modules. Effort L; Risk Medium. Matches every document; the demos show the whole product; one release reaches every client.
+Complete the recorded migration (P1–P13), add the packages and forms the scaffold specifies, consolidate the duplicated Vault modules. Effort L; Risk Medium. Matches every document; the demos show the whole product; one release reaches every client.
 
 ### Approach C: marketplace entry (creative/lateral)
 Harvest demand Booksy-style, then convert clients to isolated instances. Effort M; Risk High. Rejected by the documents: concept §5 — "Mybizz CS is not a marketplace"; the ownership architecture is the differentiator; BRD AC-1 fixes the five-app model.

@@ -1,7 +1,7 @@
 ---
 title: "design-doc"
 doc-id: "mb-7868ef5e"
-updated: "2026-12-13"
+updated: "2026-12-14"
 ---
 
 # Mybizz-CS — Design Doc (run app1)
@@ -107,11 +107,11 @@ None. The entry record records `reference_platform: null`; no reference platform
 
 Five approaches, each on Anvil — three from this design (A, B, C) and two from the `/office-hours` run (D, E):
 
-**Approach A — complete the application on the scaffold as it stands.** Keep every existing package, form and module; add the packages, forms and server modules the scaffold specifies and the app lacks; apply the recorded schema migration (P1–P14) through David's Resolve; replace the Brevo integration module `brevo_campaigns_integration.py` with the SES email service at the marketing-email build step; consolidate the duplicated Vault modules at the Vault build step; record the common/trade marking in this design doc for Steps 15, 16 and the template work. No restructuring of what exists.
+**Approach A — complete the application on the scaffold as it stands.** Keep every existing package, form and module; add the packages, forms and server modules the scaffold specifies and the app lacks; apply the recorded schema migration (P1–P14) through David's Resolve; consolidate the duplicated Vault modules at the Vault build step; record the common/trade marking in this design doc for Steps 15, 16 and the template work. No restructuring of what exists.
 
 **Approach B — restructure first, then build.** Before any feature work, split `client_code/` and `server_code/` into common and trade package groups, move the trade packages (bookings, services, orders, packages, time tracking, sales, invoicing) into trade groups, and rename the divergent modules (`EmailSetupForm`, `stripe_service`, `task_service`) to the scaffold's names first. On Anvil this is folder and import surgery across 91 form folders and 49 modules before a single feature moves.
 
-**Approach C — build features only, defer all hygiene.** Add the missing features on top of what exists; leave the Brevo module, the duplicated Vault modules and the naming divergences for the template stage; mark common/trade later.
+**Approach C — build features only, defer all hygiene.** Add the missing features on top of what exists; leave the duplicated Vault modules and the naming divergences for the template stage; mark common/trade later.
 
 **Approach D — bookings-core first** (from the `/office-hours` run; the minimal-viable alternative). Launch with F-01, F-10, F-11 and F-15 only; add the rest after revenue. Fastest to a first paying client; smallest surface to test demand. Not taken, by the documents: PRD §7 defers nothing; F-36 and BR-26 require the whole product in the demo apps; ADR `tiers-model` forbids feature tiers under the one price.
 
@@ -122,9 +122,9 @@ Five approaches, each on Anvil — three from this design (A, B, C) and two from
 **Approach A.** Why:
 
 - The scaffold spec is the standard the build follows, and its rule is explicit: a package that exists is never renamed or merged during active development; a new feature gets a new package. Approach B violates that rule wholesale and buys nothing the schema does not already fix — the schema (70 tables, law) stays identical under every approach.
-- The recorded migration already plans the schema path; the Brevo and Vault-module corrections are one-step fixes at the build steps that touch them, with the decisions recorded (C1, C3).
+- The recorded migration already plans the schema path; the Vault-module corrections are one-step fixes at the build steps that touch them, with the decisions recorded (C1, C3).
 - The common/trade marking is a design-doc record now and a package organisation at the template stage (ADR `common-and-trade-modules` consequence: the scaffold creates separate common and trade packages when a business is finished and the template work happens). Restructuring now would churn 140 files to reach the same place later.
-- Approach C is rejected because it leaves an ADR-violating module (`brevo_campaigns_integration.py`) in the code for the whole build and defers a marking this step is required to make (ADR `common-and-trade-modules`: Steps 12, 15 and 16 mark every feature, table, term and decision).
+- Approach C is rejected because it defers a marking this step is required to make (ADR `common-and-trade-modules`: Steps 12, 15 and 16 mark every feature, table, term and decision).
 
 ## 11. Risks
 
@@ -134,7 +134,7 @@ Five approaches, each on Anvil — three from this design (A, B, C) and two from
 | The Anvil App Server behaves differently from Anvil's hosted service (BRD risks) | Medium | High | One pinned App Server version; the full test suite on the release image before every release (BRD AC-6) |
 | The Mybizz development account fails or is compromised; every client depends on App 2 there, and the two demo apps share the account, so a suspension stops sign-ups as well as service | Low | High | `deployment-procedures.md` account-level procedures; two-factor authentication; R2 backups of every instance |
 | The schema migration (44 → 70 tables, P13 creating `cookie_policy` and `consents`) is applied by hand, by David, in App 1 | High | Medium | `schema-migration-log.md` Part A and prompts P1–P14 in order — P13 creates the two tables, P14 removes columns, last — each checked against its prompt before Resolve; Part C compares the resulting `anvil.yaml` with the schema table by table |
-| The partially built app diverges from the scaffold as features are added (naming, duplicated modules, the Brevo module) | Medium | Medium | The Step 12 decisions C1–C4 assign each correction to the build step that touches it; reviews report a common item using a trade item as a finding |
+| The partially built app diverges from the scaffold as features are added (naming, duplicated modules) | Medium | Medium | The Step 12 decisions C1–C4 assign each correction to the build step that touches it; reviews report a common item using a trade item as a finding |
 | An app cannot schedule its dependency's background task or serve its dependency's HTTP endpoints (PRD OQ-2) | Unknown | High | Proved in App 1 before Step 31 relies on it; if it fails, the schedule and endpoints move into each instance's own code by ADR |
 | Amazon does not grant SES production access (BRD AC-14) | Medium | High | Requested before launch; until then the mail catcher covers tests and no client is onboarded |
 | Founder capacity: every ticket lands with the founder (concept §16) | Medium | High | Self-service help on every screen (F-25), under 2 tickets per client per month, at-risk alerts (F-34); part-time support from 20 clients |
@@ -327,7 +327,7 @@ From the global corpus: `spec-five-app-architecture-model`; `spec-anvil-platform
 | D5 | `adr-navigation-lambda-link-open-form` governs navigation: the layouts' `NavigationLink` components with lambda click handlers capturing their loop variables, and `open_form()`; `navigate_to` is never used. |
 | D6 | App 5 is built before the first paying client, in every application. |
 | D7 | No password is ever sent by email. |
-| C1 | `server_marketing/brevo_campaigns_integration.py` is an error under `adr-amazon-ses-email-and-crm`; it is replaced by the SES email service at the build step that touches marketing email. |
+| C1 | The empty outside-email module in `server_marketing` is deleted from App 1 (2026-12-14); every email goes through the SES email service (`adr-amazon-ses-email-and-crm`). |
 | C2 | `client_code/test1/` — a placeholder form not in the scaffold — is deleted at the next build step. |
 | C3 | The duplicated `vault_service.py` and `encryption_service.py` in `server_settings/` and `server_shared/` are consolidated to one of each at the Vault build step; only the one `vault_service` reads `encryption_key`. |
 | C4 | Naming and structure divergences from the scaffold (`SignupForm` though sign-up is off; `EmailSetupForm` vs `EmailSettingsForm`; `stripe_service` vs `stripe_gateway`; `task_service` in `server_marketing`; `shared/` lacking `globals.py`, `translations/`) are recorded; a module is renamed only at the build step that touches it, per the scaffold's no-rename rule. |
@@ -548,7 +548,6 @@ Business rules live in pure modules with no Anvil imports, beside their feature'
 | `settings/EmailSetupForm` | `EmailSettingsForm` | renamed at the email build step |
 | `server_payments/stripe_service.py` | `stripe_gateway` | renamed at the payments build step, behind `payment_service` |
 | `server_marketing/task_service.py` | `task_service` in `server_automation/` | moved or renamed at the automation build step |
-| `server_marketing/brevo_campaigns_integration.py` | (no outside email service — ADR `amazon-ses-email-and-crm`) | replaced by the SES email service at the marketing-email build step (C1) |
 | `server_settings/vault_service.py` + `encryption_service.py` duplicated in `server_shared/` | one `vault_service` (the only reader of `encryption_key`) | consolidated at the Vault build step (C3) |
 | `server_auth/service.py` | `auth_service` | renamed at the auth build step |
 | `server_blog/service.py` | `blog_service` | renamed at the blog build step |
@@ -1065,7 +1064,7 @@ Review mode: **HOLD SCOPE** (David, D1). Review depth: strategy-only (PDLF fixed
 
 ## What already exists
 
-App 1 holds 16 client packages (91 form folders), 11 server packages (49 server modules) and 44 of the 70 tables, taken directly from `anvil.yaml` and the form files at Step 12. The plan reuses all of it: Approach A completes on the scaffold as it stands — the missing packages, forms and modules are added, the recorded migration (P1–P13, plus D8's prompt) completes the schema, the Brevo module is replaced by the SES email service at the build step that touches it, and the duplicated Vault modules are consolidated at theirs. Nothing is rebuilt; existing packages are never renamed or merged.
+App 1 holds 16 client packages (91 form folders), 11 server packages (49 server modules) and 44 of the 70 tables, taken directly from `anvil.yaml` and the form files at Step 12. The plan reuses all of it: Approach A completes on the scaffold as it stands — the missing packages, forms and modules are added, the recorded migration (P1–P13, plus D8's prompt) completes the schema, and the duplicated Vault modules are consolidated at theirs. Nothing is rebuilt; existing packages are never renamed or merged.
 
 ## Dream state delta
 

@@ -1,6 +1,6 @@
 {
   "subject": "flow-29-email",
-  "intent": "How the team reads, replies and organises email on its own domain, and how SES carries every message in and out. Load-bearing claim: the trust boundary is Amazon SES with SNS-signed events \u2014 never Brevo \u2014 and each member sees only their own address and desks.",
+  "intent": "How the team reads, replies and organises email on its own domain, and how SES carries every message in and out. Load-bearing claim: the trust boundary is Amazon SES with SNS-signed events, with no other email service, and each member sees only their own address and desks.",
   "type": "workflow",
   "type_reason": "User and system paths through forms, gates and lanes; ordered story beats.",
   "quality_profile": "standard",

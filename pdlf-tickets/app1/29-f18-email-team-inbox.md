@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-13b0b9f6"
-updated: "2026-12-12"
+updated: "2026-12-14"
 ---
 
 ## Description
@@ -27,7 +27,6 @@ updated: "2026-12-12"
 - `server_inbox/inbound_endpoint`, `server_inbox/events_endpoint` — `/_/api/email/inbound`, `/_/api/email/events`: SNS signature checked with Amazon's signing certificate; the subscription confirmation accepted only for the client's own topic; virus-failed mail never stored; spam/DMARC-failed to Spam
 - `server_inbox/inbound_tasks` — the 90-day body archive to R2 with the row kept as an index
 - `email_service` completion — templates (`email_templates`, one per type and language), suppression honouring within scope
-- C1 completed here: `server_marketing/brevo_campaigns_integration.py` is deleted
 
 ### Tables
 

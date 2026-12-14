@@ -1,7 +1,7 @@
 ---
 title: "pol-development"
 doc-id: "mb-10ef8ac3"
-updated: "2026-12-13"
+updated: "2026-12-14"
 ---
 # Mybizz-CS — Development Policy
 
@@ -66,7 +66,7 @@ Every finding is fixed within the step that found it. The level sets the order o
 | Medium | Best practice deviation | Fix within the step |
 | Low | Style or formatting | Fix within the step |
 
-A finding that cannot be fixed within the step, because its fix depends on something outside the project, is recorded in `pdlf-todo.md` with what it depends on.
+A finding that cannot be fixed within the step, because its fix depends on something outside the project, is recorded in `C:\data-mybizz-mgt\desktop\master-task-list.md` with what it depends on.
 
 Security issues are always Critical. RBAC violations, secret handling errors, and any code that
 returns sensitive data to the client are treated as Critical.
