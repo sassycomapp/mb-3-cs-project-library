@@ -1,7 +1,7 @@
 ---
 title: "business-requirements-document"
 doc-id: "mb-c29418ec"
-updated: "2026-12-13"
+updated: "2026-12-15"
 ---
 # Mybizz-CS — Business Requirements Document (BRD)
 
@@ -53,7 +53,7 @@ Mybizz-CS gives a consulting or service business one complete, private online pl
 
 | Role | Name/Group | Interest |
 |---|---|---|
-| Sponsor and operator | The Mybizz founder | Product, revenue, margin, support load; operates App 5 |
+| Sponsor | The Mybizz founder | Product, revenue, margin, support load; operates App 5 |
 | Primary users | Client Owners | Run the business on Mybizz-CS; configure it; own its data |
 | Primary users | Team members: Managers, Admins, Staff (practitioners and salespeople) | Daily operation: bookings, customers, deals, email, invoices, time |
 | Secondary users | The clients' customers | Book, order, pay, review, use the customer portal |
