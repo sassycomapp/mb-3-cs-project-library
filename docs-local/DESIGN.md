@@ -1,7 +1,7 @@
 ---
 title: "DESIGN"
 doc-id: "mb-190df6bf"
-updated: "2026-12-13"
+updated: "2026-12-15"
 ---
 # Mybizz-CS — DESIGN
 
@@ -801,7 +801,7 @@ Supported post templates:
 #### Two-Column with Sidebar
 
 - Main article plus sidebar.
-- Sidebar may include author bio, related posts, categories, and newsletter content.
+- Sidebar may include author bio, related posts, categories, and a broadcast sign-up.
 - Best for engagement and internal linking.
 
 #### Full-Width Immersive
