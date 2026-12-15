@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-reference"
 doc-id: "mb-7d6be180"
-updated: "2026-12-13"
+updated: "2026-12-15"
 ---
 # Mybizz-CS — Architecture Reference
 
@@ -543,7 +543,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Section 4.
 
 ### G-12 Mybizz management app
-- App 5, `mb-5-mgmt`, built after the four projects and tested live with them before the first client.
+- App 5, `mb-5-mgmt`, is built and tested live before the first client.
 - Functions: client registry and registration (client reference numbers, credentials), provisioning (section 5) including the container and database, R2 bucket, Amazon SES identity and DNS records, usage monitoring (section 4), health monitoring, billing (monthly invoices to clients), release distribution, support tickets and feedback (G-07), the AI and voice gateway (G-22, G-23), the demo apps (G-14).
 - App 5 holds Mybizz's AWS account access (SES, S3, SNS) and Mybizz's Cloudflare user.
 - Operations: the container and database resizes, **Add server**, **Rebuild server**, fair-use enforcement, the **Suspend** action for abuse, the **Rebuild** action, the daily backup check, the domain and certificate check, and the daily summary and immediate messages to Mybizz (section 4; [[[default:adr-global/adr-mybizz-management-visibility|Mybizz Management Visibility]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md)).

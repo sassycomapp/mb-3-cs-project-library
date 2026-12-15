@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-feature-list"
 doc-id: "mb-46a56ee7"
-updated: "2026-12-13"
+updated: "2026-12-15"
 ---
 # Mybizz-CS — Feature List
 
@@ -103,7 +103,7 @@ Every feature a client of Mybizz-CS receives, by category. This list is the sing
 
 ## 11. Products and counter sales (G-38 to G-41)
 
-The selling module shared with Mybizz-Subs and Mybizz-Ecom (G-38 to G-41). Products are collected or downloaded; Mybizz-CS does not ship (G-42).
+The global selling module (G-38 to G-41). Products are collected or downloaded; Mybizz-CS does not ship (G-42).
 
 - A catalogue of physical and digital products, with options such as size and colour, images and categories.
 - Stock counted per location, with a low-stock alert and a history of every change.

@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-concept"
 doc-id: "mb-f23e1822"
-updated: "2026-12-13"
+updated: "2026-12-15"
 ---
 # Mybizz-CS — Concept
 
@@ -333,7 +333,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - Billable, uninvoiced time is turned into invoice lines
 - Hours reported per practitioner, per customer and per service
 
-**G-38 to G-41 Products and counter sales** (the selling module shared with Mybizz-Subs and Mybizz-Ecom)
+**G-38 to G-41 Products and counter sales** (the global selling module)
 - A catalogue of physical and digital products, with options such as size and colour, images and categories: a studio's retail shelf, a consultant's learning materials, a content creator's ready-made downloads
 - Stock counted per location, with a low-stock alert and a history of every change
 - Products sold online for collection from the client's premises or as downloads, and at the counter by team members, on one order or invoice together with services and packages

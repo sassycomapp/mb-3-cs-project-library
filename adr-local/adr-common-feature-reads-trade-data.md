@@ -3,7 +3,7 @@ title: "adr-common-feature-reads-trade-data"
 status: Accepted
 date: 2026-11-12
 doc-id: "mb-efe1a942"
-updated: "2026-12-11"
+updated: "2026-12-15"
 ---
 # Common features read trade data
 
@@ -18,7 +18,7 @@ Marked **common**.
 
 ## Consequences
 
-- At the template stage, the common feature generalises and the trade tables it read become the trade part's plug-in point.
+- In the feature's global design in `project-library-global`, the trade tables it reads are the trade part's plug-in point.
 - Every review reports a common item using a trade item as a finding, within this rule.
 
 *End of `adr-common-feature-reads-trade-data` ADR*

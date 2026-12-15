@@ -1,11 +1,11 @@
 ---
 title: "AGENTS"
 doc-id: "mb-2d2c3f8f"
-updated: "2026-12-12"
+updated: "2026-12-15"
 ---
 # AGENTS.md — mb-3-cs project library
 
-This file adds the rules for this business's project library. It sits under the global `AGENTS.md`, which applies in full.
+This file adds the rules for this project library. The global rules in `~/.claude/CLAUDE.md` and `C:\mybizz\mybizz-os-docs\os-reference-docs\projects-reference.md` apply in full.
 
 ## What this library is
 
@@ -17,18 +17,18 @@ The project has App 1, App 2 and App 3, and shares App 5 (`spec-five-app-archite
 - `mb-3-cs-app2`, App 2, `master_template`, a clone of App 1's approved code.
 - `mb-3-cs-app3`, App 3, `blank_client_template`, the client app every client instance runs.
 - `mb-3-cs-deploy`, the release image definition. A GitHub repository only, never an Anvil app.
-- App 5, `mb-5-mgmt`, the Mybizz management app: one app shared by every project, in its own project folder `C:\dev\dev-mb-5-mgmt\`.
+- App 5, `mb-5-mgmt`, the Mybizz management app: one app shared by every project, in its own project folder `C:\dev\dev-mb-5-mgmt\`, created when `mb-5-mgmt` is scoped.
 - App 4, each client's own instance: a container running the release image, on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud service.
 
 ## Rules
 
-1. **Never write `anvil.yaml`.** Anvil manages it. `opencode.json` enforces this.
+1. **`anvil.yaml` is changed only by the `anvil-yaml` skill.** David then checks the listed changes and resolves the schema in Anvil.
 2. **Code and documents are never mixed.** Documents go here. Code goes in the app folders, and only during building, with David's permission each time.
 3. **No application is ever multi-tenant.** One app and one database per client, always.
 4. **Never add forms or server modules to App 3.** Every client instance runs App 3; a change for one client is made in App 1 and released through App 2.
-5. **The agent never commits or pushes.** Only David commits, with `commit-all`. Every PDLF step ends by asking David to run `/mb-close-out`.
+5. **The agent never commits or pushes.** David commits the documentation repositories with `commit-all.sh`, and each app folder inside that folder (`projects-learnings.md`, L6). Every PDLF step ends by asking David to run `/mb-close-out`.
 6. **Search, read, apply.** Search GBrain first, then read the actual file each result points to before applying it.
-7. **Plan reads, Build writes.** Plan mode never writes. Build mode writes only with David's approval.
+7. **Read freely, write with approval.** The agent writes only with David's approval.
 8. **Nothing secret is committed.** This repository is public. No key, password, token or client data is ever written here.
 9. **Every document goes in its folder.** Each folder's `README.md` says what belongs in it. A document with no folder goes in `wip\` until it has one.
 10. **A skill's output goes to the skill's own place.** Inside a PDLF step, a copy also goes to `pdlf-outputs\{step}\`. Outside a PDLF step, a skill's report goes to `reports-local\{family}\`.
