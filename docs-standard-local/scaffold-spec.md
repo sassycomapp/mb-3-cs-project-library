@@ -13,7 +13,7 @@ The structure of App 1: its packages, forms, modules, navigation and startup.
 
 | Subject | Home |
 |---|---|
-| Tables and fields | `project-library-global/docs-platform/authoritative-schema.md` (the tables Mybizz-CS applies: `docs-local/mb-3-cs-schema-scope.md`) |
+| Tables and fields | `project-library-global/docs-platform/authoritative-schema.md` (the tables Mybizz-CS applies: every table of the features in the register's Mybizz-CS column, applied whole, as [[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) section 4.2 sets out) |
 | Custom components | `docs-standard-local/custom-component-requirements-matrix.md` |
 | Design system | `docs-local/DESIGN.md`; palette colours in `m3-custom-theme` |
 | Calendar forms | `specifications-local/spec-calendar-feature.md` |
@@ -35,34 +35,34 @@ The structure of App 1: its packages, forms, modules, navigation and startup.
 - Imports between modules are relative (`from ...shared import formatting_utils`), never by the app's package name: in a client instance the code runs from `master_template`'s package, so an import by App 1's package name fails there.
 - All money, date and time logic is in server modules (Skulpt, reference section 14).
 - Forms marked **(local)** are used inside one parent form only and live in that parent's folder.
-- No visible words are typed into the Designer: the Designer holds phrase keys, and each form calls `translate_form(self)` after `init_components` (G-06, [[[default:specifications-global/spec-translation|Translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md)).
+- No visible words are typed into the Designer: the Designer holds phrase keys, and each form calls `translate_form(self)` after `init_components` (f-006, [[[default:specifications-global/spec-translation|Translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md)).
 
 ### Client code
 
 ```
 client_code/
-├── auth/                          G-01
+├── auth/                          f-001
 │   ├── LoginForm/                 startup form; routes by role (section Startup Configuration)
 │   ├── PasswordResetForm/         request a reset link
 │   ├── TwoFactorForm/             enrol a second factor; enter the code or use the security key at sign-in
 │   └── SetPasswordForm/           set a password from an emailed link (new team member, customer, reset)
 │
-├── onboarding/                    G-03
+├── onboarding/                    f-003
 │   ├── OnboardingForm/            10 steps, resumable (DESIGN.md OnboardingForm)
 │   │   ├── DomainStep/            (local) DNS records and live status
 │   │   └── ImportStep/            (local) CSV upload and column mapping
 │
-├── dashboard/                     G-05
+├── dashboard/                     f-005
 │   ├── DashboardForm/
 │   │   ├── MetricCard/            (local)
 │   │   └── ActivityFeed/          (local)
 │
-├── analytics/                     G-05
+├── analytics/                     f-005
 │   ├── DashboardAnalyticsForm/    revenue by service and practitioner
 │   ├── MarketingDashboardForm/    marketing metrics, return on investment, alerts (UF-25)
 │   └── RevenueReportForm/         reports, PDF and CSV export, scheduled reports
 │
-├── settings/                      G-02, G-04, G-26, G-13
+├── settings/                      f-002, f-004, f-026, f-013
 │   ├── SettingsForm/              15 tabs (DESIGN.md SettingsForm)
 │   │   ├── PaletteSettingsForm/   (local) Brand Palette tab
 │   │   ├── BusinessProfileTab/    (local) including the app language
@@ -70,7 +70,7 @@ client_code/
 │   │   ├── InvoicingTab/          (local) payment terms, numbering, quote validity
 │   │   ├── FeatureSwitchesTab/    (local)
 │   │   ├── DataTab/               (local) history from R2, export as CSV, Clear sample data
-│   │   └── PlanBillingTab/        (local) plan, mock-up invoice, referral kit (G-13)
+│   │   └── PlanBillingTab/        (local) plan, mock-up invoice, referral kit (f-013)
 │   ├── VaultForm/                 Owner only, TOTP on every open
 │   ├── EmailSettingsForm/         Email tab: addresses, desks, signatures, auto-replies
 │   ├── DomainSettingsForm/        Domain tab: DNS record status
@@ -86,7 +86,7 @@ client_code/
 │   ├── BlankLayout/               no header, no navigation: sign-in, landing pages, errors
 │   └── ErrorLayout/               404, 403, 500 on BlankLayout (DESIGN.md ErrorLayout)
 │
-├── public_pages/                  G-27, CS-05, G-29
+├── public_pages/                  f-027, f-058, f-029
 │   ├── HomePage/
 │   │   ├── HomePageClassicTemplate/     (local)
 │   │   ├── HomePageServicesTemplate/    (local)
@@ -103,7 +103,7 @@ client_code/
 │   ├── HomepageEditorForm/        admin: homepage layout, sections, testimonials (UF-17)
 │   └── MediaLibraryForm/          admin: Content & Website → Media
 │
-├── services/                      CS-01, G-31
+├── services/                      f-054, f-031
 │   ├── ServicesForm/              admin service list
 │   ├── ServiceEditorForm/
 │   ├── ServiceViewerForm/
@@ -111,7 +111,7 @@ client_code/
 │   ├── ResourceListForm/          rooms and equipment (Services → Resources)
 │   └── GroupSessionEditorForm/    sessions of a group service (UF-07)
 │
-├── bookings/                      G-31
+├── bookings/                      f-031
 │   ├── BookingCalendarForm/       controller and its view forms and templates: spec-calendar-feature.md section 3
 │   ├── BookingListForm/
 │   ├── BookingFlowForm/           the customer booking flow, steps 1–7 (DESIGN.md Booking Design)
@@ -119,26 +119,26 @@ client_code/
 │   ├── BookingViewerForm/
 │   └── AvailabilitySettingsForm/  business hours, practitioner schedules, blocked dates, exceptions
 │
-├── orders/                        CS-02
+├── orders/                        f-055
 │   ├── OrderFlowForm/             customer order: brief, attachments, payment (UF-09)
 │   ├── OrderListForm/
 │   └── OrderViewerForm/           status changes, delivery files and message (UF-12)
 │
-├── packages/                      CS-03
+├── packages/                      f-056
 │   ├── PackageListForm/
 │   └── PackageEditorForm/
 │
-├── time_tracking/                 CS-04
+├── time_tracking/                 f-057
 │   ├── TimeEntryListForm/         filter, select billable entries, create invoice
 │   └── TimeEntryEditorForm/       manual entry and start/stop timer
 │
-├── invoices/                      G-32
+├── invoices/                      f-032
 │   ├── InvoiceListForm/
 │   ├── InvoiceEditorForm/
 │   ├── InvoiceViewerForm/         includes Record Payment and Refund
 │   └── PaymentListForm/           Finance & Reports → Payments
 │
-├── crm/                           G-16, G-18, G-20, G-21
+├── crm/                           f-016, f-018, f-020, f-021
 │   ├── ContactListForm/
 │   ├── ContactEditorForm/
 │   ├── ContactViewerForm/
@@ -155,7 +155,7 @@ client_code/
 │   ├── EmailEditorComponent/      (local to the campaign and broadcast forms) the email template editor
 │   └── LeadCaptureForm/
 │
-├── landing_pages/                 G-28, G-20
+├── landing_pages/                 f-028, f-020
 │   ├── LandingPageListForm/
 │   ├── LandingPageEditorForm/
 │   └── LandingPage/               public, on BlankLayout
@@ -163,7 +163,7 @@ client_code/
 │       ├── EventRegistrationTemplate/   (local)
 │       └── VslTemplate/                 (local)
 │
-├── blog/                          G-30
+├── blog/                          f-030
 │   ├── BlogListForm/              public listing
 │   │   ├── BlogListTiledTemplate/       (local)
 │   │   └── BlogListListTemplate/        (local)
@@ -176,12 +176,12 @@ client_code/
 │   ├── CategoryManagementForm/
 │   └── CommentModerationForm/
 │
-├── reviews/                       G-24
+├── reviews/                       f-024
 │   ├── ReviewListForm/            approve or decline
 │   ├── ReviewViewerForm/
 │   └── ReviewSubmitForm/          public: star rating and comment, opened from the review email
 │
-├── portal/                        G-25
+├── portal/                        f-025
 │   ├── MyDashboardForm/
 │   ├── MyBookingsForm/
 │   ├── MyPackagesForm/
@@ -190,26 +190,26 @@ client_code/
 │   ├── MyReviewsForm/
 │   └── AccountForm/               profile, password, email preferences, morning briefing switch
 │
-├── inbox/                         G-18
+├── inbox/                         f-018
 │   ├── TeamInboxForm/             addresses and folders, message list, conversation (DESIGN.md Team Inbox Design)
 │   └── ComposeForm/               new email, reply, forward; drafts saved automatically
 │
-├── sales/                         G-17
+├── sales/                         f-017
 │   ├── DealBoardForm/             board by stage and list view
 │   ├── DealEditorForm/
 │   ├── QuoteListForm/
 │   ├── QuoteEditorForm/
 │   └── QuoteAcceptPage/           public: accept or decline a quote
 │
-├── accounts/                      G-35
+├── accounts/                      f-035
 │   ├── ExpenseListForm/
 │   ├── ExpenseEditorForm/         with receipt photo
 │   └── AccountsForm/              profit and loss, outstanding, tax, statements, export
 │
-├── ai/                            G-23
+├── ai/                            f-023
 │   └── WhatsUpForm/               mobile voice view, opened from the home screen shortcut
 │
-├── support/                       G-07
+├── support/                       f-007
 │   └── HelpForm/                  problem or feedback, replies from Mgmt
 │
 ├── components/                    shared custom components: custom-component-requirements-matrix.md
@@ -267,19 +267,19 @@ server_code/
                           email_service, export_service, retry_queue, demo_service
 ```
 
-- `vault_service` is the only module that reads the `encryption_key` Anvil Secret (G-02). It holds the encryption and decryption; no other module encrypts or decrypts.
-- `payment_service` is the single gateway-agnostic payment service; client code and other server modules call it, never a gateway module directly (G-32).
-- `ai_request_layer` is the single route for every AI and speech request, through Mgmt (G-22, G-23).
-- `r2_service` is the only module that talks to Cloudflare R2 (G-08).
-- `email_service` is the only module that sends email; every email goes through Amazon SES; in demo mode it delivers to the signed-in visitor only (G-18, G-14).
+- `vault_service` is the only module that reads the `encryption_key` Anvil Secret (f-002). It holds the encryption and decryption; no other module encrypts or decrypts.
+- `payment_service` is the single gateway-agnostic payment service; client code and other server modules call it, never a gateway module directly (f-032).
+- `ai_request_layer` is the single route for every AI and speech request, through Mgmt (f-022, f-023).
+- `r2_service` is the only module that talks to Cloudflare R2 (f-008).
+- `email_service` is the only module that sends email; every email goes through Amazon SES; in demo mode it delivers to the signed-in visitor only (f-018, f-014).
 - `inbound_endpoint` and `events_endpoint` receive SES's notifications; `unsubscribe_endpoint` handles the unsubscribe link and one-click unsubscribe; `blog_image_endpoint` serves published posts' featured images (`spec-sm-syndication.md`).
 - `management_endpoints` holds the HTTP endpoints Mgmt calls; `webhook_handlers` holds the gateway webhook endpoints.
 - Every `*_tasks` module holds that package's background tasks; the schedule is in `integration-architecture.md` (Background Tasks).
 
 ### Server function pattern
 
-- Every callable function carries a role decorator from `server_auth/rbac` (Owner, Manager, Admin, Staff, Customer); the server is the enforcement, never the interface (G-01).
-- A function used by a customer filters every query to the signed-in customer's own records (G-25).
+- Every callable function carries a role decorator from `server_auth/rbac` (Owner, Manager, Admin, Staff, Customer); the server is the enforcement, never the interface (f-001).
+- A function used by a customer filters every query to the signed-in customer's own records (f-025).
 - Every function returns `{'success': True, 'data': result}` or `{'success': False, 'error': message}`.
 - Every public function has type hints and a docstring with Args, Returns and Raises, and logs as `observability-requirements.md` requires.
 - Any operation expected to run longer than 22 seconds is an `@anvil.server.background_task`.
@@ -305,9 +305,9 @@ The tables, their columns, types and allowed values are in `authoritative-schema
 
 - One client instance has one database. No table carries a client or instance column; isolation comes from the instance (reference section 3).
 - All datetimes are stored in UTC and shown in the business's IANA time zone (`business_profile.timezone`).
-- Amounts are stored in the currency named on the record; books and reports use `system_amount`, in the system currency (G-34).
+- Amounts are stored in the currency named on the record; books and reports use `system_amount`, in the system currency (f-034).
 - Bookings, invoices, orders, payments, quotes and expenses are never deleted; their status changes.
-- History, backups, webhook payloads, old email bodies, attachments and receipts are kept in the client's R2 bucket, not in the tables (G-08).
+- History, backups, webhook payloads, old email bodies, attachments and receipts are kept in the client's R2 bucket, not in the tables (f-008).
 - Credentials are kept only in `vault`, encrypted.
 - `activity_log` is the audit table.
 
@@ -372,7 +372,7 @@ The tables, their columns, types and allowed values are in `authoritative-schema
 | Help | `support.HelpForm` | every team member |
 | Sign out | — | all roles |
 
-Within each item, what a role may see or do is enforced by the server (G-01).
+Within each item, what a role may see or do is enforced by the server (f-001).
 
 ### CustomerLayout menu → forms
 
@@ -427,12 +427,12 @@ At startup App 1 calls `m3x_theming.apply_saved()`, then `m3x_theming.set_palett
 
 | Setting | Value | Reason |
 |---|---|---|
-| Sign-in method | Email and password | G-01 |
+| Sign-in method | Email and password | f-001 |
 | Sign-up | Off | Owners are created at provisioning, other team members by invitation, customers by their first booking |
-| Confirm email | On | G-01 |
-| Remember me | 30 minutes | Matches the 30-minute session rule (G-01, UF-38) |
-| Require 2-factor authentication | On (`require_mfa: true`); authenticator apps and security keys (FIDO2) allowed; "Allow 2-factor reset by email" on | Every account holder signs in with a second factor, the Owner with FIDO2 (G-01); the Vault's own TOTP is in addition (G-02) |
-| Secure passwords | Required | G-01 |
+| Confirm email | On | f-001 |
+| Remember me | 30 minutes | Matches the 30-minute session rule (f-001, UF-38) |
+| Require 2-factor authentication | On (`require_mfa: true`); authenticator apps and security keys (FIDO2) allowed; "Allow 2-factor reset by email" on | Every account holder signs in with a second factor, the Owner with FIDO2 (f-001); the Vault's own TOTP is in addition (f-002) |
+| Secure passwords | Required | f-001 |
 | User table | `users` | |
 
 ### Other services

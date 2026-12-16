@@ -284,28 +284,28 @@ Each test runs against App 1 with the test suite's mail catcher in place of Amaz
 
 | # | Feature | Test | Expected |
 |---|---|---|---|
-| 4.1 | G-18 receiving | Send an email to `help@` (a desk with two members) | One `email_messages` row in `help@`'s Inbox, visible to both members and to no other Staff user; attachments in R2; linked to the contact with the sender's email |
-| 4.2 | G-18 unknown address | Send an email to `nobody@` | The email lands in Unassigned, visible to Owner and Manager only |
-| 4.3 | G-18 spam and virus | Deliver an SES notification with a failed virus verdict, then one with a failed spam verdict | The first is never stored; the second lands in Spam |
-| 4.4 | G-18 suppression | Report a hard bounce for an address, then send it a confirmation and a campaign | Both are refused; `email_suppressions` holds the address with scope `all` |
-| 4.5 | G-18 unsubscribe | Post to the one-click unsubscribe endpoint for a contact | The contact receives no further marketing email and still receives confirmations |
-| 4.6 | G-17 quote acceptance | Accept a sent quote at `/quote/{token}` | In one server call the quote is `accepted`, an invoice exists with the quote's lines and total, and a linked deal is `won`; a second acceptance changes nothing |
-| 4.7 | G-17 deal ownership | A Staff user lists deals | Only deals the Staff user owns are returned by the server |
-| 4.8 | G-23 voice tier 4 | Speak "New booking — Sarah Johnson, Swedish massage, Friday 2pm" | The booking form is filled in; no booking row exists until the user confirms |
-| 4.9 | G-23 voice tier 5 | Ask "Who are my top 5 clients by spend?" | The answer matches the instance's own figures; the request sent to Mgmt contains no contact name |
+| 4.1 | f-018 receiving | Send an email to `help@` (a desk with two members) | One `email_messages` row in `help@`'s Inbox, visible to both members and to no other Staff user; attachments in R2; linked to the contact with the sender's email |
+| 4.2 | f-018 unknown address | Send an email to `nobody@` | The email lands in Unassigned, visible to Owner and Manager only |
+| 4.3 | f-018 spam and virus | Deliver an SES notification with a failed virus verdict, then one with a failed spam verdict | The first is never stored; the second lands in Spam |
+| 4.4 | f-018 suppression | Report a hard bounce for an address, then send it a confirmation and a campaign | Both are refused; `email_suppressions` holds the address with scope `all` |
+| 4.5 | f-018 unsubscribe | Post to the one-click unsubscribe endpoint for a contact | The contact receives no further marketing email and still receives confirmations |
+| 4.6 | f-017 quote acceptance | Accept a sent quote at `/quote/{token}` | In one server call the quote is `accepted`, an invoice exists with the quote's lines and total, and a linked deal is `won`; a second acceptance changes nothing |
+| 4.7 | f-017 deal ownership | A Staff user lists deals | Only deals the Staff user owns are returned by the server |
+| 4.8 | f-023 voice tier 4 | Speak "New booking — Sarah Johnson, Swedish massage, Friday 2pm" | The booking form is filled in; no booking row exists until the user confirms |
+| 4.9 | f-023 voice tier 5 | Ask "Who are my top 5 clients by spend?" | The answer matches the instance's own figures; the request sent to Mgmt contains no contact name |
 | 4.10 | Sample data | Create a real booking for a sample service, then Clear sample data | Every row in `sample_rows` is gone, the real booking stays with its service link empty, `sample_rows` is empty, the banner is gone, `activity_log` records the action |
 | 4.11 | Sample data | Run the reminder, campaign and accounts export tasks with sample data present | No email is sent to an `example.com` address and the export contains no sample record |
-| 4.12 | G-27 edit mode | As Manager, edit a page's heading and save; as Admin, open the same page | The heading is published; the Admin sees no Edit button and the save function refuses an Admin |
-| 4.13 | G-30 preview tags | Fetch a published post's address without running scripts | The first response carries the post's `og:title`, `og:description`, `og:image` and `og:url` |
-| 4.14 | G-35 export | Download for Xero for one month, for a UK client | One ZIP holding `contacts.csv`, `sales-invoices.csv`, `bank-statement.csv` and `README.txt`; headers as Xero's templates; dates `DD/MM/YYYY`; plain decimal amounts; no void expense, draft invoice or sample record |
-| 4.15 | G-14 demo mode | With `demo_mode` on, send a booking confirmation to a customer address | The email reaches the signed-in visitor's own address only |
-| 4.16 | G-06 language | Switch `app_language` to `fr` | Every screen of the admin menu shows no English phrase key or English text; emails use the French templates |
-| 4.17 | G-06 language | Run `ts_scan` (ST-14) | Every Designer text is a phrase key; every key exists in every offered language with the same placeholders |
-| 4.18 | G-01 two-factor | Sign in as each role without a second factor | Sign-in is refused; with the second factor it succeeds; the Owner with only an authenticator app enrolled is refused the Vault and refunds |
-| 4.19 | G-02 Vault reset | As Owner, Reset Vault code and follow the emailed link | The next Vault open asks for enrolment; no stored secret changed; the reset is in `activity_log` |
+| 4.12 | f-027 edit mode | As Manager, edit a page's heading and save; as Admin, open the same page | The heading is published; the Admin sees no Edit button and the save function refuses an Admin |
+| 4.13 | f-030 preview tags | Fetch a published post's address without running scripts | The first response carries the post's `og:title`, `og:description`, `og:image` and `og:url` |
+| 4.14 | f-035 export | Download for Xero for one month, for a UK client | One ZIP holding `contacts.csv`, `sales-invoices.csv`, `bank-statement.csv` and `README.txt`; headers as Xero's templates; dates `DD/MM/YYYY`; plain decimal amounts; no void expense, draft invoice or sample record |
+| 4.15 | f-014 demo mode | With `demo_mode` on, send a booking confirmation to a customer address | The email reaches the signed-in visitor's own address only |
+| 4.16 | f-006 language | Switch `app_language` to `fr` | Every screen of the admin menu shows no English phrase key or English text; emails use the French templates |
+| 4.17 | f-006 language | Run `ts_scan` (ST-14) | Every Designer text is a phrase key; every key exists in every offered language with the same placeholders |
+| 4.18 | f-001 two-factor | Sign in as each role without a second factor | Sign-in is refused; with the second factor it succeeds; the Owner with only an authenticator app enrolled is refused the Vault and refunds |
+| 4.19 | f-002 Vault reset | As Owner, Reset Vault code and follow the emailed link | The next Vault open asks for enrolment; no stored secret changed; the reset is in `activity_log` |
 | 4.20 | Retired | — | — |
 | 4.21 | Retired | — | — |
-| 4.22 | G-13 referral kit | As Owner on the annual plan, open Settings → Plan and billing; share the LinkedIn post; switch on the badge and the pop-up; open the public website twice in one visit | The tab shows the mock-up invoice from `plan_summary`; the post carries the referral link and the discount line; the badge shows in the footer; the pop-up shows once in the visit and sets no cookie; a Manager does not see the tab | BR-10 |
+| 4.22 | f-013 referral kit | As Owner on the annual plan, open Settings → Plan and billing; share the LinkedIn post; switch on the badge and the pop-up; open the public website twice in one visit | The tab shows the mock-up invoice from `plan_summary`; the post carries the referral link and the discount line; the badge shows in the footer; the pop-up shows once in the visit and sets no cookie; a Manager does not see the tab | BR-10 |
 
 The financial tests of every build are LG-08 to LG-14 and ST-15 in the [[[default:test-suite/ts-catalogue|Test Suite — Catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md).
 

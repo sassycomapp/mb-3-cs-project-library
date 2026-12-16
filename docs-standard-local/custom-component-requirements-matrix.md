@@ -34,22 +34,22 @@ All custom components:
 
 | Component | Feature | Used in | Uses | Why no native component serves |
 |---|---|---|---|---|
-| VideoDisplayComponent | G-29, G-06 | HomePage, services page, ServiceViewerForm, blog posts, HelpTooltipComponent | 5 | The M3 theme has no video embed; the native YouTube component handles one source only |
-| FooterComponent | G-27 | Every public page (HomePage, About, Contact, Services, Blog listing, Blog post, Privacy Policy, Terms and Conditions, Cookie Policy) | 9 | No footer component; the footer combines logo, credentials, social links, policy links, map and contact |
-| ParallaxComponent | G-29 | HomePage hero, About, Services, landing pages | 4 | No parallax effect |
-| ClauseBuilder | G-26 | PolicyEditorForm for the Privacy Policy, the Terms and Conditions and the Cookie Policy | 3 | No clause-level document editor |
-| AIHelperComponent | G-22, G-23 | Business Profile, ServiceEditorForm, FAQ editor, proposal editor, QuoteEditorForm, BlogEditorForm, Team Inbox compose, InvoiceEditorForm, Clause Builder explainer, ContactViewerForm, BookingCalendar insights, EditModeComponent, SharePanelComponent | 13 | No floating AI assistant with assist selection, voice input and spoken output |
-| StarRatingComponent | G-24 | Customer review form, ReviewViewerForm, homepage testimonials, customer portal My Reviews | 4 | No star rating input or display |
-| HelpTooltipComponent | G-06 | Every feature on every admin screen, every onboarding step | many | `m3.RichTooltip` shows the text and one action, but not the lookup of each feature's help entry in the app language or the user's tooltips switch |
-| EditModeComponent | G-27, G-28, G-30 | Every public page, every landing page template, every blog post template | 15 | No in-place editing of a published page |
-| SharePanelComponent | G-30 | BlogEditorForm, BlogListForm | 2 | No share panel with captions and platform share links |
-| ReaderShareComponent | G-30 | BlogPostClassicTemplate, BlogPostTwoColumnTemplate, BlogPostFullWidthTemplate | 3 | No social share buttons |
+| VideoDisplayComponent | f-029, f-006 | HomePage, services page, ServiceViewerForm, blog posts, HelpTooltipComponent | 5 | The M3 theme has no video embed; the native YouTube component handles one source only |
+| FooterComponent | f-027 | Every public page (HomePage, About, Contact, Services, Blog listing, Blog post, Privacy Policy, Terms and Conditions, Cookie Policy) | 9 | No footer component; the footer combines logo, credentials, social links, policy links, map and contact |
+| ParallaxComponent | f-029 | HomePage hero, About, Services, landing pages | 4 | No parallax effect |
+| ClauseBuilder | f-026 | PolicyEditorForm for the Privacy Policy, the Terms and Conditions and the Cookie Policy | 3 | No clause-level document editor |
+| AIHelperComponent | f-022, f-023 | Business Profile, ServiceEditorForm, FAQ editor, proposal editor, QuoteEditorForm, BlogEditorForm, Team Inbox compose, InvoiceEditorForm, Clause Builder explainer, ContactViewerForm, BookingCalendar insights, EditModeComponent, SharePanelComponent | 13 | No floating AI assistant with assist selection, voice input and spoken output |
+| StarRatingComponent | f-024 | Customer review form, ReviewViewerForm, homepage testimonials, customer portal My Reviews | 4 | No star rating input or display |
+| HelpTooltipComponent | f-006 | Every feature on every admin screen, every onboarding step | many | `m3.RichTooltip` shows the text and one action, but not the lookup of each feature's help entry in the app language or the user's tooltips switch |
+| EditModeComponent | f-027, f-028, f-030 | Every public page, every landing page template, every blog post template | 15 | No in-place editing of a published page |
+| SharePanelComponent | f-030 | BlogEditorForm, BlogListForm | 2 | No share panel with captions and platform share links |
+| ReaderShareComponent | f-030 | BlogPostClassicTemplate, BlogPostTwoColumnTemplate, BlogPostFullWidthTemplate | 3 | No social share buttons |
 
 ### Local components (1)
 
 | Component | Feature | Used in | Reason it is local |
 |---|---|---|---|
-| PaletteSettingsForm | G-10 | Settings → Brand Palette | Used in one place only; onboarding links to the Settings tab instead of embedding it |
+| PaletteSettingsForm | f-010 | Settings → Brand Palette | Used in one place only; onboarding links to the Settings tab instead of embedding it |
 
 ### Not built
 

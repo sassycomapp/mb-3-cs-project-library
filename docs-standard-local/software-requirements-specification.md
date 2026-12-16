@@ -62,7 +62,7 @@ Mybizz-CS is a dependent-instance application of the five-app model ([[[default:
 The 37 features of `mb-3-cs-concept.md` section 7, summarised in PRD section 5. `[CLEAR]`
 
 ### 2.3 User Characteristics
-- Team members are business people, not technical users; every screen must be usable without training, with tooltips that open help videos (G-06), in the app language.
+- Team members are business people, not technical users; every screen must be usable without training, with tooltips that open help videos (f-006), in the app language.
 - Staff use the admin area on desktop and phone; WhatsUp is used on a phone, often on the move.
 - Customers and visitors use the public website and portal on any device, mostly phones.
 - Users include people who rely on keyboard, screen reader or high contrast (WCAG 2.1 AA). `[CLEAR]`

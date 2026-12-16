@@ -74,7 +74,7 @@ Mybizz-CS gives a consulting or service business one complete, private online pl
 - All 37 features of concept section 7, including AI assistance with all ten assists, WhatsUp voice tiers 1 to 5, and the sample data of concept section 8.
 - One isolated application instance per client, on the client's own domain, in its own container with its own database.
 - Five app languages: English at launch; French, German, Spanish and Italian added one at a time.
-- Two demo apps for prospects (G-14).
+- Two demo apps for prospects (f-014).
 - The Mybizz management app (Mgmt), built and running before the first paying client.
 - Available from launch in the United States, Canada, the United Kingdom and the European Union, with the United Kingdom as Mybizz's home market.
 
@@ -176,7 +176,7 @@ Every objective BO-1 to BO-8 is satisfied by at least one requirement; every req
 | A Hetzner server or location failure, or a lost Ubicloud service, stops clients | Low | High | Standby database from the first client; **Rebuild server**; nightly R2 copies; the rebuild procedure in `deployment-procedures.md`, tested before the first paying client (AC-6) | [CLEAR] |
 | The Anvil App Server behaves differently from Anvil's hosted service | Medium | High | One pinned App Server version; the full test suite on the release image before every release (AC-6) | [CLEAR] |
 | Mybizz's Anvil account fails or is compromised; releases and provisioning stop | Low | Medium | Client instances keep running; account-level procedures in `deployment-procedures.md`; two-factor authentication | [CLEAR] |
-| Founder capacity: every ticket lands with the founder | Medium | High | Self-service help on every screen (G-06), a target under 2 tickets per client per month, at-risk alerts (G-12) | [CLEAR] |
+| Founder capacity: every ticket lands with the founder | Medium | High | Self-service help on every screen (f-006), a target under 2 tickets per client per month, at-risk alerts (f-012) | [CLEAR] |
 | Early churn: a client who sees no value in the first weeks leaves quietly | Medium | Medium | At-risk alerts, the onboarding wizard with help videos, sample data showing every report from the first day, the demo apps before purchase | [CLEAR] |
 | Competitors copy features | Medium | Medium | One price for the whole team in each market's own currency, founder-direct support, an ownership architecture marketplaces cannot offer | [CLEAR] |
 | Cost per client rises (hosting, email, AI, voice) | Medium | Medium | Usage recorded in Mgmt, monthly review | [CLEAR] |

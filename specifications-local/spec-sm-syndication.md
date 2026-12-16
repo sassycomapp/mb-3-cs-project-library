@@ -114,4 +114,4 @@ The Share panel's tooltip opens a short help video showing one share to each pla
 | `authoritative-schema.md` | `blog_posts.share_captions`; `contacts.source` |
 | `DESIGN.md` | The Share panel and the reader share buttons |
 | `user-flows.md` | UF-16, publishing and sharing a blog post |
-| `mb-3-cs-architecture-reference.md` | G-30 Blog and content |
+| `mb-3-cs-architecture-reference.md` | f-030 Blog and content |

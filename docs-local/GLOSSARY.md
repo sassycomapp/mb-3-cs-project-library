@@ -1,7 +1,7 @@
 ---
 title: "GLOSSARY"
 doc-id: "mb-614e0345"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Mybizz Consulting Services
 
@@ -22,7 +22,7 @@ An opportunity a client's business is pursuing, tracked through its pipeline sta
 _Avoid_: opportunity, sale.
 
 **Package**:
-A named bundle of sessions of one service that a client's business offers for sale. The concept and architecture documents keep the feature's name, Session packages (CS-03).
+A named bundle of sessions of one service that a client's business offers for sale. The concept and architecture documents keep the feature's name, Session packages (f-056).
 _Avoid_: session credit, membership.
 
 **Customer package**:

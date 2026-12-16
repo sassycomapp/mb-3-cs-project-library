@@ -5,7 +5,7 @@ updated: "2026-12-16"
 ---
 # Schema Scope — Tables In and Out of a Mybizz-CS Client Instance
 
-**Status:** Accepted
+**Status:** Superseded by [[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) section 4.2
 **Date:** 2026-10-31
 
 ---
@@ -24,24 +24,24 @@ A Mybizz-CS client instance holds only the tables its features need (the feature
 
 | Table | Reason |
 |---|---|
-| `tickets`, `ticket_messages` | Support tickets and their replies are held by Mgmt, the Mybizz management app (G-07); the instance sends a Help message and reads replies through the management endpoints. Clients' own customers have no ticket system; they use the contact form |
-| `kb_articles`, `kb_categories` | A knowledge base is out of scope (concept section 14); in-app help is tooltips that open help videos (G-06), held in `master_template` |
-| `events`, `event_registrations` | Events management is out of scope (concept section 14); a class or workshop is a group session (`group_sessions`, G-31) and an event sign-up is an Event Registration landing page (G-28) |
-| `backups` | Backups are written to the client's own R2 bucket (G-08); no table records them |
-| `translations` | Screen text in five languages is code in `master_template` (`shared/translations/`), so every client receives new and corrected translations with each release (G-06) |
+| `tickets`, `ticket_messages` | Support tickets and their replies are held by Mgmt, the Mybizz management app (f-007); the instance sends a Help message and reads replies through the management endpoints. Clients' own customers have no ticket system; they use the contact form |
+| `kb_articles`, `kb_categories` | A knowledge base is out of scope (concept section 14); in-app help is tooltips that open help videos (f-006), held in `master_template` |
+| `events`, `event_registrations` | Events management is out of scope (concept section 14); a class or workshop is a group session (`group_sessions`, f-031) and an event sign-up is an Event Registration landing page (f-028) |
+| `backups` | Backups are written to the client's own R2 bucket (f-008); no table records them |
+| `translations` | Screen text in five languages is code in `master_template` (`shared/translations/`), so every client receives new and corrected translations with each release (f-006) |
 | `customers` | Every person is one row of `contacts` ([[[default:adr-global/adr-single-contacts-table\|Single Contacts Table]]](C:/dev/project-library-global/adr-global/adr-single-contacts-table.md) ADR) |
 
 ### Tables that are part of a client instance for these reasons
 
 | Table | Reason |
 |---|---|
-| `reviews`, `testimonials` | Reviews and testimonials are a feature (G-24) |
-| `resources` | Rooms and equipment are booked with an appointment where a service needs them (G-31). Providers are not resources: a provider is a user with `is_provider` set, linked as `provider_id` |
-| `expenses`, `expense_categories` | Built-in accounts are a feature (G-35) |
-| `companies`, `deals`, `quotes`, `quote_items` | Sales is a feature (G-17) |
-| `email_addresses`, `email_messages`, `email_suppressions` | The Team Inbox and email are a feature (G-18) |
+| `reviews`, `testimonials` | Reviews and testimonials are a feature (f-024) |
+| `resources` | Rooms and equipment are booked with an appointment where a service needs them (f-031). Providers are not resources: a provider is a user with `is_provider` set, linked as `provider_id` |
+| `expenses`, `expense_categories` | Built-in accounts are a feature (f-035) |
+| `companies`, `deals`, `quotes`, `quote_items` | Sales is a feature (f-017) |
+| `email_addresses`, `email_messages`, `email_suppressions` | The Team Inbox and email are a feature (f-018) |
 | `sample_rows` | The record of the sample data, so that clearing it removes only sample rows |
-| `cookie_policy`, `consents` | The Cookie Policy is the Clause Builder's third legal document, and every cookie choice and acceptance of the legal documents is recorded (G-26, G-09) |
+| `cookie_policy`, `consents` | The Cookie Policy is the Clause Builder's third legal document, and every cookie choice and acceptance of the legal documents is recorded (f-026, f-009) |
 | `notifications`, `user_preferences`, `delivery_logs` | The notification engine every client instance inherits (`spec-mastertemplate-notification-system`) |
 
 ### Rule for any new table

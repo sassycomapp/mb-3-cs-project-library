@@ -57,7 +57,7 @@ The project has App 1, App 2 and App 3, and shares `mb-5-mgmt` (`spec-five-app-a
 | Everything a PDLF step produces | `pdlf-outputs\{step}\`, named `mb-3-cs-{step}-{run}-{name}` |
 | Reports from skills outside PDLF | `reports-local\{family}\{skill}-{topic}-{yyyy-mm-dd}.md` |
 | The design system | `docs-local\DESIGN.md` |
-| Screen requirements | `ui\{package}\{FormName}\{FormName}-requirement.md` |
+| Screen requirements | the feature folder's `screens.md`, written by PDLF Step 22 (`docstd-feature-organisation`) |
 
 ## Agent skills
 

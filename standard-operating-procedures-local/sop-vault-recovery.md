@@ -7,7 +7,7 @@ updated: "2026-12-16"
 
 How a user gets back in after losing a second factor: the sign-in second factor of any user, or the Owner's Vault authenticator. Both are self-service; Mybizz takes no part.
 
-**Authority:** `vault-implementation.md`, `mb-3-cs-architecture-reference.md` (G-01, G-02), [[[default:specifications-global/spec-security|Security Specification]]](C:/dev/project-library-global/specifications-global/spec-security.md), [[[default:shared-features/shared-f-002/specification|The Vault System]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md). Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
+**Authority:** `vault-implementation.md`, `mb-3-cs-architecture-reference.md` (f-001, f-002), [[[default:specifications-global/spec-security|Security Specification]]](C:/dev/project-library-global/specifications-global/spec-security.md), [[[default:shared-features/shared-f-002/specification|The Vault System]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md). Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
 
 ---
 
