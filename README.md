@@ -1,7 +1,7 @@
 ---
 title: "README"
 doc-id: "mb-4aef6c9c"
-updated: "2026-11-18"
+updated: "2026-12-16"
 ---
 # Mybizz Consulting Services — Project Library
 
@@ -17,6 +17,7 @@ The repository is public. No secret, key or client data is ever committed to it.
 | `docs-local\` | The business's own working documents: the glossary, the design folder of every run, strategy, releases and the schema migration log. |
 | `docs-standard-local\` | The standard documents every Mybizz project keeps, modelled on `project-library-global\docs-standard-global\`. |
 | `adr-local\` | Decisions that belong to this business only. |
+| `planned-work\` | The project's planned work, one file per task, each stating why it waits and what releases it. A finished task's file is deleted. |
 | `policy-local\` | Policies that belong to this business only. |
 | `specifications-local\` | Specifications that belong to this business only, such as a feature's specification. |
 | `standard-operating-procedures-local\` | Procedures that belong to this business only. |
