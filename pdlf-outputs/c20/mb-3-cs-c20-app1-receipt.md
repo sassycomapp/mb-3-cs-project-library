@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-c20-app1-receipt"
 doc-id: "mb-39375a03"
-updated: "2026-11-18"
+updated: "2026-12-16"
 ---
 # Step Receipt — mb-3-cs — Step 20 — app1
 
@@ -32,7 +32,7 @@ Step-folder copy: [[[mb-3-cs-project-library:pdlf-outputs/c20/mb-3-cs-c20-app1-d
 | File | Applied |
 |---|---|
 | `project-library-global/specifications-global/spec-ui-standards.md` | Fixed statements (theme-only, full-inventory choice, banned components); screen widths left to its §7; states, buttons, empty states, accessibility |
-| `project-library-global/adr-global/adr-dark-mode.md` | Starting mode `system`; light is the design baseline |
+| `project-library-global/shared-features/shared-f-010/decisions/adr-dark-mode.md` | Starting mode `system`; light is the design baseline |
 | `mb-3-cs-project-library/docs-local/design/app1/design-doc.md` | The reviewed plan; the run's constraints |
 | `mb-3-cs-project-library/docs-local/DESIGN.md` (previous) | Every decision carried; values and departures removed |
 | `mb-3-cs-project-library/docs-local/GLOSSARY.md` | Term discipline (client, customer, user, roles) |

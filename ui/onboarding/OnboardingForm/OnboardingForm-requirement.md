@@ -2,7 +2,7 @@
 title: "OnboardingForm-requirement"
 status: draft
 doc-id: "mb-7aee072a"
-updated: "2026-12-11"
+updated: "2026-12-16"
 ---
 # OnboardingForm — Screen Requirement
 
@@ -53,7 +53,7 @@ updated: "2026-12-11"
 | Resume | `form_show` → `resume_onboarding` | `onboarding_service` state (`server_settings/onboarding_service`) | The wizard opens at the next unfinished step |
 | Save a step | `btn_ob_continue_click` | `onboarding_service` save | The step is saved when completed; the wizard moves forward |
 | Confirm the tax country | `btn_confirm_tax_country_click` | `settings_service` currency functions | The four values are stored and fixed; step 5's Continue enables |
-| Confirm the acknowledgement | `btn_confirm_legal_click` | the acknowledgement recording (SR-09) | Both flags and their timestamps are recorded; cannot be reversed; recorded in the instance and in App 5 |
+| Confirm the acknowledgement | `btn_confirm_legal_click` | the acknowledgement recording (SR-09) | Both flags and their timestamps are recorded; cannot be reversed; recorded in the instance and in Mgmt |
 | Open Settings | `btn_ob_business_profile_click` / `btn_ob_palette_click` / `btn_ob_gateway_click` | None | The Settings tab opens; the Owner returns with Return to Onboarding |
 | Complete | `btn_go_to_dashboard_click` | `onboarding_service` complete | `onboarding_status = "completed"`; the Dashboard opens, where the sample data banner shows |
 

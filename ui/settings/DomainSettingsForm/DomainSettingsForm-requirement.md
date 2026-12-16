@@ -2,7 +2,7 @@
 title: "DomainSettingsForm-requirement"
 status: draft
 doc-id: "mb-ce514344"
-updated: "2026-12-11"
+updated: "2026-12-16"
 ---
 # DomainSettingsForm — Screen Requirement
 
@@ -35,7 +35,7 @@ updated: "2026-12-11"
 | Element | Table | Column |
 |---|---|---|
 | Record status | `email_config` | `dns_verified`, `dkim_verified`, `mail_from_verified`, `mx_verified`, `verified_at` |
-| The live checks | the live DNS check from App 5 (DESIGN.md DomainSettingsForm Architecture) | the records' statuses |
+| The live checks | the live DNS check from Mgmt (DESIGN.md DomainSettingsForm Architecture) | the records' statuses |
 
 ## 4. Actions
 

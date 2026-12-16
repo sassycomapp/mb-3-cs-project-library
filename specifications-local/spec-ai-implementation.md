@@ -1,7 +1,7 @@
 ---
 title: "spec-ai-implementation"
 doc-id: "mb-c145dbbc"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Mybizz AI Implementation Specification
 
@@ -421,7 +421,7 @@ Each host form uses the same helper button and the same floating component, with
 
 ### Shared service layer
 
-One shared AI request layer (`server_ai/`) handles prompt submission, model invocation, result return, and error handling consistently across the app. Every AI and Groq request is routed through the Mybizz management app (App 5), which holds Mybizz's AI provider keys and records each client's AI usage; client instances hold no Mybizz AI keys. App 5 passes each AI and speech request to Groq and returns the result without storing or logging its content; it records only each client's usage counts. Mybizz's Groq organisation has Zero Data Retention switched on, so Groq keeps no copy either. The Groq Whisper transcription call is handled server-side within this same layer: audio bytes are sent to the Anvil server module, passed through App 5 to Groq, and the resulting text is returned to the client before being passed into the AI helper prompt pipeline.
+One shared AI request layer (`server_ai/`) handles prompt submission, model invocation, result return, and error handling consistently across the app. Every AI and Groq request is routed through the Mybizz management app (Mgmt), which holds Mybizz's AI provider keys and records each client's AI usage; client instances hold no Mybizz AI keys. Mgmt passes each AI and speech request to Groq and returns the result without storing or logging its content; it records only each client's usage counts. Mybizz's Groq organisation has Zero Data Retention switched on, so Groq keeps no copy either. The Groq Whisper transcription call is handled server-side within this same layer: audio bytes are sent to the Anvil server module, passed through Mgmt to Groq, and the resulting text is returned to the client before being passed into the AI helper prompt pipeline.
 
 This keeps model choice and request logic centralised, making it easy to improve prompts, swap practitioners, or add common safeguards without touching every host form.
 
@@ -463,7 +463,7 @@ No additional cost passes to the client for any AI or voice feature.
 Each client's AI and natural voice use is metered and limited ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)):
 
 - **Budget:** £5.60 a month per client, covering AI writing and insight, speech to text and natural voice.
-- **Metering:** the shared service layer records the cost of every AI and voice request in the instance, and the heartbeat reports the month's total to App 5.
+- **Metering:** the shared service layer records the cost of every AI and voice request in the instance, and the heartbeat reports the month's total to Mgmt.
 - **Warning at £5.60** a month: the Owner and Mybizz are emailed.
 - **Stop at £16.80** a month: AI and natural voice pause until the next month. Voice input falls back to typing and spoken answers to the browser's built-in voice, so every screen keeps working.
 - **Rate:** at most 20 AI requests a minute per instance; further requests wait.

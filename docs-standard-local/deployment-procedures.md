@@ -1,7 +1,7 @@
 ---
 title: "deployment-procedures"
 doc-id: "mb-f46b55a9"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Mybizz-CS — Deployment Procedures
 
@@ -34,7 +34,7 @@ App 1 (tagged release, e.g. v1.4.0)
 App 2 — master_template + App 3 — blank_client_template
     ↓ built into the release image
 Test client instance
-    ↓ App 5's Release action
+    ↓ Mgmt's Release action
 Every client instance
 ```
 
@@ -51,13 +51,13 @@ Every client instance
 5. **Push** the tag into App 2's repository, and the release's table changes into App 3's table definitions (Step 42). Only the developer performs this.
 6. **Build** the release image; the table-change check and the App 3 check pass; the whole test suite passes on the image.
 7. **Release to the test client instance** and pass its smoke test (Step 43).
-8. **Release to every client instance** with App 5's Release action, after the developer approves (Step 44).
+8. **Release to every client instance** with Mgmt's Release action, after the developer approves (Step 44).
 9. **Verify** (Post-Deploy Verification).
-10. **Notify:** App 5 records the release and sends each client the release note by email. The note is informational: the update is already live.
+10. **Notify:** Mgmt records the release and sends each client the release note by email. The note is informational: the update is already live.
 
 ### Staged rollout (every release)
 
-1. App 5's Release action verifies the release image's signature, then moves the test client instance to the image, by its digest.
+1. Mgmt's Release action verifies the release image's signature, then moves the test client instance to the image, by its digest.
 2. Then 10% of client instances.
 3. Then every client instance.
 
@@ -97,7 +97,7 @@ After every release:
 2. Every instance's next heartbeat reports the new release version and the expected schema fingerprint (`observability-requirements.md`).
 3. `error_log` across instances shows no new error type in the first hour.
 4. Background task status in the heartbeats shows every task running.
-5. App 5's dashboard shows no instance missing a heartbeat.
+5. Mgmt's dashboard shows no instance missing a heartbeat.
 
 ---
 
@@ -106,9 +106,9 @@ After every release:
 Rollback moves client instances back to the previous release image, not a code revert.
 
 1. Identify the last good release tag.
-2. App 5 moves the affected client instances to that release image, with the App Server's `auto-migrate` off and `ignore-invalid-schema` on.
+2. Mgmt moves the affected client instances to that release image, with the App Server's `auto-migrate` off and `ignore-invalid-schema` on.
 3. Verify on the test client instance and in the heartbeats.
-4. App 5 sends each client a short note.
+4. Mgmt sends each client a short note.
 5. The next release switches `auto-migrate` back on.
 
 A release only adds tables and nullable columns, so the previous release runs on the newer schema and no data is lost.
@@ -147,15 +147,15 @@ A release only adds tables and nullable columns, so the previous release runs on
 1. [ ] Tag pushed into App 2, and table changes into App 3 (Step 42)
 2. [ ] Release image built, checked and tested
 3. [ ] Test client instance on the release, smoke test passed (Step 43)
-4. [ ] App 5's Release action run (Step 44)
+4. [ ] Mgmt's Release action run (Step 44)
 5. [ ] Post-deploy verification passed
 6. [ ] Error rates watched for 1 hour
-7. [ ] Release note sent from App 5
+7. [ ] Release note sent from Mgmt
 
 ### After the release
-- [ ] Background task health checked in App 5
+- [ ] Background task health checked in Mgmt
 - [ ] Support tickets about the release reviewed after 24 hours
-- [ ] Problems found recorded against the release in App 5
+- [ ] Problems found recorded against the release in Mgmt
 
 ---
 
@@ -169,12 +169,12 @@ The structure has two levels of risk:
 | Scenario | Detection | Recovery | Prevention |
 |---|---|---|---|
 | Anvil account suspended | Email from Anvil; App 1, App 2 and App 5 unavailable | Client instances keep running; contact Anvil support at once; releases and provisioning wait | Billing kept current with a backup payment method; Anvil terms followed |
-| One client container fails | Heartbeats from its instance stop; App 5 raises a critical alert | Docker restarts it; if it does not recover, App 5 recreates the container from the current release image | Container memory watched in App 5 (G-11) |
+| One client container fails | Heartbeats from its instance stop; Mgmt raises a critical alert | Docker restarts it; if it does not recover, Mgmt recreates the container from the current release image | Container memory watched in Mgmt (G-11) |
 | Database primary fails | Database errors in heartbeats | Ubicloud promotes the standby automatically; clients are back within minutes | Standby from the first client |
-| One application server fails | The heartbeats of every client on that server stop | App 5's **Rebuild server** action: a new server, and each client's container recreated from the release image; no data lost | Two free places kept on the servers; Hetzner server backups |
-| Hetzner location outage | Every client's heartbeats stop; UptimeRobot reports App 5's status endpoint fault | **Rebuild server** for each server in Falkenstein | Release images in GitHub's registry; settings and keys in App 5's Vault |
-| Ubicloud service lost or account suspended | Database errors in every heartbeat | App 5's **Rebuild** action: a new database service, each client restored from its locked nightly copy ([[[default:specifications-global/spec-deployment\|Deployment Specification]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) section 10) | Nightly R2 copies locked for 30 days; the rebuild tested before the first paying client; a second payment card and billing alerts on the account |
-| Mybizz's AWS account or SES sending suspended | SES errors on every send; App 5 raises a critical alert | Contact AWS support; outgoing email is queued in each instance's retry queue and sent when sending returns; senders' mail servers retry the delivery of received email for several days | Each client's SES tenant reputation policy pauses that client alone; monthly email caps per client; two CloudWatch alarms below Amazon's review levels; a hardware security key on the AWS account |
+| One application server fails | The heartbeats of every client on that server stop | Mgmt's **Rebuild server** action: a new server, and each client's container recreated from the release image; no data lost | Two free places kept on the servers; Hetzner server backups |
+| Hetzner location outage | Every client's heartbeats stop; UptimeRobot reports Mgmt's status endpoint fault | **Rebuild server** for each server in Falkenstein | Release images in GitHub's registry; settings and keys in Mgmt's Vault |
+| Ubicloud service lost or account suspended | Database errors in every heartbeat | Mgmt's **Rebuild** action: a new database service, each client restored from its locked nightly copy ([[[default:specifications-global/spec-deployment\|Deployment Specification]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) section 10) | Nightly R2 copies locked for 30 days; the rebuild tested before the first paying client; a second payment card and billing alerts on the account |
+| Mybizz's AWS account or SES sending suspended | SES errors on every send; Mgmt raises a critical alert | Contact AWS support; outgoing email is queued in each instance's retry queue and sent when sending returns; senders' mail servers retry the delivery of received email for several days | Each client's SES tenant reputation policy pauses that client alone; monthly email caps per client; two CloudWatch alarms below Amazon's review levels; a hardware security key on the AWS account |
 | Any account compromised | Unexpected commits in GitHub, unknown collaborators, unknown sessions | Follow `incident-response-plan.md`: contain, call the insurer's incident line, rotate every Bearer token, container key and Vault credential that may be exposed, audit Git history and revert unauthorised commits, and tell affected clients without undue delay | A hardware security key on every supplier account; scoped Hetzner and Ubicloud keys; the database firewall; locked nightly copies; no collaborators beyond Mybizz |
 
 Recovery expectations are stated in the client terms.

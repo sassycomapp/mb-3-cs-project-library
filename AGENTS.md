@@ -1,7 +1,7 @@
 ---
 title: "AGENTS"
 doc-id: "mb-2d2c3f8f"
-updated: "2026-12-15"
+updated: "2026-12-16"
 ---
 # AGENTS.md — mb-3-cs project library
 
@@ -11,7 +11,7 @@ This file adds the rules for this project library. The global rules in `~/.claud
 
 The project library of Mybizz Consulting Services (`mb-3-cs`). It holds every document, decision and PDLF record for the business's apps. It holds no application code. It is a public repository.
 
-The project has App 1, App 2 and App 3, and shares App 5 (`spec-five-app-architecture-model.md` in `project-library-global`):
+The project has App 1, App 2 and App 3, and shares `mb-5-mgmt` (`spec-five-app-architecture-model.md` in `project-library-global`):
 
 - `mb-3-cs-app1`, App 1, the development workspace. All feature work happens here.
 - `mb-3-cs-app2`, App 2, `master_template`, a clone of App 1's approved code.

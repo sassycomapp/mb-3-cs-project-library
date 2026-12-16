@@ -2,7 +2,7 @@
 title: "AIHelperComponent-requirement"
 status: draft
 doc-id: "mb-ba2646e2"
-updated: "2026-12-11"
+updated: "2026-12-16"
 ---
 # AIHelperComponent — Screen Requirement
 
@@ -13,7 +13,7 @@ updated: "2026-12-11"
 | Module path | `components.AIHelperComponent` |
 | Purpose | The one reusable AI helper: a trigger button on the host form, a floating window with the assist selector, the working area and the result area, result actions, voice input and spoken output (ticket 09, G-22, G-23) |
 | Screen type and width | Custom component; the floating window opens over the current page without navigation, in the host's viewport |
-| Layout | A component form built from theme components; every request goes through the shared AI request layer in `server_ai/`, routed through App 5 |
+| Layout | A component form built from theme components; every request goes through the shared AI request layer in `server_ai/`, routed through Mgmt |
 | Route | None — a component |
 
 ## 2. Elements
@@ -25,7 +25,7 @@ updated: "2026-12-11"
 | Window title | `m3.Text` (`text_ai_title`) | The assist's name | `title-medium` | — | set per assist, e.g. `ai.assist.bio.title` |
 | Assist selector | `m3.DropdownMenu` (`dd_assist`) | The theme's dropdown menu lists the ten assists; the host's context preselects the matching one, and the user can switch | `outlined-select` | — | `ai.assist.label` |
 | Working area | Anvil `ColumnPanel` (`col_ai_inputs`) | The selected assist's input fields, loaded by the component (dynamic content region) | — | mobile | — |
-| Voice input button | `m3.IconButton` (`ibtn_mic`, icon `mi:mic`) | The microphone starts speech-to-text through the server (Groq Whisper via App 5); the transcription fills the assist's fields as if typed (voice tier 1) | `icon-button` | — | `ai.speak` |
+| Voice input button | `m3.IconButton` (`ibtn_mic`, icon `mi:mic`) | The microphone starts speech-to-text through the server (Groq Whisper via Mgmt); the transcription fills the assist's fields as if typed (voice tier 1) | `icon-button` | — | `ai.speak` |
 | Generate button | `m3.Button` (`btn_generate`, filled) | The request's one primary action | `primary-button` | — | `ai.generate` |
 | Result area | Anvil `ColumnPanel` (`col_ai_result`) | The generated result, readable and editable before use | — | mobile | — |
 | Result text | `m3.Text` (`text_ai_result`) | The generated text | `body-medium` | — | — |
@@ -45,7 +45,7 @@ updated: "2026-12-11"
 | Assist list | — | The ten assists held in `server_ai/assists` (ticket 43) |
 | Host context | — | The host passes its context; the component preselects the matching assist |
 | Voice transcript | — | Speech-to-text through `server_ai/ai_request_layer`; never stored or logged anywhere (ticket 09) |
-| Result | — | Held in the component state only; nothing of the AI channel is stored or logged in the instance or App 5 (AC-S13) |
+| Result | — | Held in the component state only; nothing of the AI channel is stored or logged in the instance or Mgmt (AC-S13) |
 
 ## 4. Actions
 
@@ -53,8 +53,8 @@ updated: "2026-12-11"
 |---|---|---|---|
 | Open the window | `btn_ai_trigger_click` | — | The floating window opens over the current page with the matching assist preselected |
 | Switch assist | `dd_assist_change` | — | The working area loads the assist's fields |
-| Generate | `btn_generate_click` | `request(assist, inputs, context)` (`server_ai/ai_request_layer`; routed through App 5) | The result appears in the result area; failures show `ai.unavailable` and the host form keeps working |
-| Speak the input | `ibtn_mic_click` | `request` with the audio transcript (`server_ai/voice_service` path via App 5) | The transcription fills the assist's fields as if typed |
+| Generate | `btn_generate_click` | `request(assist, inputs, context)` (`server_ai/ai_request_layer`; routed through Mgmt) | The result appears in the result area; failures show `ai.unavailable` and the host form keeps working |
+| Speak the input | `ibtn_mic_click` | `request` with the audio transcript (`server_ai/voice_service` path via Mgmt) | The transcription fills the assist's fields as if typed |
 | Speak the result | `ibtn_speak_click` | None | The browser speaks the result (SpeechSynthesis or Groq TTS) |
 | Copy | `btn_copy_click` | None | `navigator.clipboard.writeText` copies the result |
 | Insert / Replace / Append | `btn_insert_click` / `btn_replace_click` / `btn_append_click` | None | The result goes into the host field; the window closes |

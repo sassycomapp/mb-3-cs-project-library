@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-reference"
 doc-id: "mb-7d6be180"
-updated: "2026-12-15"
+updated: "2026-12-16"
 ---
 # Mybizz-CS — Architecture Reference
 
@@ -9,7 +9,7 @@ updated: "2026-12-15"
 
 This document is the build standard for the architecture of Mybizz-CS. Agents build from this document. Where `mb-3-cs-concept.md` or `mb-3-cs-architecture-explainer.md` differs from this document on a technical fact, this document is correct.
 
-Every feature carries the number and name it has in `mb-3-cs-concept.md` section 7, the numbers of the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`; the client-facing list of every feature is `mb-3-cs-feature-list.md`. Detail that has its own home is linked, not repeated:
+Every feature carries the number and name it has in `mb-3-cs-concept.md` section 7, the numbers of the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`. Detail that has its own home is linked, not repeated:
 
 | Subject | Home |
 |---|---|
@@ -21,7 +21,7 @@ Every feature carries the number and name it has in `mb-3-cs-concept.md` section
 | Calendar | `specifications-local/spec-calendar-feature.md` |
 | Email and the Team Inbox | `specifications-local/spec-team-inbox.md` |
 | Social media sharing | `specifications-local/spec-sm-syndication.md` |
-| The Vault | `docs-standard-local/vault-implementation.md`, [[[default:specifications-global/spec-vault-system\|The Vault System]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) |
+| The Vault | `docs-standard-local/vault-implementation.md`, [[[default:shared-features/shared-f-002/specification\|The Vault System]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) |
 | Testing | `specifications-local/spec-test-specification.md` |
 
 ---
@@ -36,7 +36,7 @@ The five-app model is Mybizz-wide ([[[default:specifications-global/spec-five-ap
 | App 2 | `master_template` — the published dependency | `mb-3-cs-app2` | Mybizz's Anvil Business account | none |
 | App 3 | `blank_client_template` — the client app | `mb-3-cs-app3` | Mybizz's Anvil Business account | none |
 | App 4 | Client instances, one per client | release image defined in `mb-3-cs-deploy` | Hetzner and Ubicloud: one container and one database per client | the client's own domain |
-| App 5 | Mybizz management app, shared by every project | `mb-5-mgmt` | Mybizz's Anvil Business account | the Mybizz management app's address |
+| Mgmt | Mybizz management app, shared by every project | `mb-5-mgmt` | Mybizz's Anvil Business account | the Mybizz management app's address |
 
 ### App 1 — development workspace
 - All feature development happens here. Holds every data table (development and test data), every form, every server module and all application code.
@@ -58,13 +58,13 @@ The five-app model is Mybizz-wide ([[[default:specifications-global/spec-five-ap
 ### App 4 — client instances
 - Each client instance runs on the Anvil App Server, as one container named `[client-name]-cs` on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud managed PostgreSQL service ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)).
 - Runs the release image: App 3 and `master_template` on the App Server version Mybizz pins. Nothing else.
-- Updated through the release image: App 5's Release action moves every client instance to each new release; new tables and columns arrive with it.
+- Updated through the release image: Mgmt's Release action moves every client instance to each new release; new tables and columns arrive with it.
 - The test client instance is a client instance of its own, holding test data only.
 - Clients never have access to the container, the database or any source code. Clients use their app only.
 
 ### App 5 — Mybizz management app
 - Built and running before the first paying client (G-12).
-- Does not depend on client instances. Communicates with client instances through HTTP endpoints secured with a per-client Bearer token ([[[default:specifications-global/spec-api-specification|API Specification (HTTP Endpoints)]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md), [[[default:adr-global/adr-mybizz-management-visibility|mb-5-mgmt Visibility and Control]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md) ADR).
+- Does not depend on client instances. Communicates with client instances through HTTP endpoints secured with a per-client Bearer token ([[[default:specifications-global/spec-api-specification|API Specification (HTTP Endpoints)]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md), [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility|mb-5-mgmt Visibility and Control]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md) ADR).
 - Creates, releases to and removes client instances through each application server's provisioning runner.
 - Client instances expose the management endpoints from their first day.
 
@@ -111,29 +111,29 @@ Scheduled tasks, in addition to those every App 3 holds:
 
 - Each client instance is a separate App Server with a separate database. `app_tables` always resolves to the current client's data. Cross-client access is architecturally impossible.
 - `master_template` holds no client data. All state lives in the client's own database and the client's own R2 bucket.
-- Mybizz does not copy a client's customer data into App 5. App 5 holds client-level records only: registry, usage figures, health, billing, tickets and feedback.
+- Mybizz does not copy a client's customer data into Mgmt. Mgmt holds client-level records only: registry, usage figures, health, billing, tickets and feedback.
 
 ---
 
 ## 4. Hosting and Capacity (G-11)
 
 - **Platform:** each client instance runs in its own container (1 GiB memory) on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud service, as [[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) sets out. Email goes through Amazon SES (G-18).
-- **Usage reporting:** each client instance reports its memory use, storage, email volume, heavy-job activity, last team-member sign-in and last booking date to App 5 through the management endpoints, on a schedule.
+- **Usage reporting:** each client instance reports its memory use, storage, email volume, heavy-job activity, last team-member sign-in and last booking date to Mgmt through the management endpoints, on a schedule.
 - **Heavy jobs:** imports, exports, backups, AI generation, briefings, campaign sending and inbound email processing run as background tasks.
-- **Capacity:** no fixed client limit. Each application server holds 12 places, and App 5 adds a server when the last has 2 places left. The database service has a standby from the first client and grows in stages, counting every Mybizz business: `standard-2` to client 59, `standard-4` from client 60 and `standard-8` from client 130 (Client Instance Hosting section 4).
-- **Automatic resizing:** above 80% memory use, App 5 raises a client's container from 1 GiB to 2 GiB; App 5 raises the database service to each stage in the Sunday maintenance window, with no client moved. App 5 messages Mybizz at each resize and never reduces a size ([[[default:adr-global/adr-automatic-resizing]]](C:/dev/project-library-global/adr-global/adr-automatic-resizing.md)).
-- **Fair use:** every shared resource carries a per-client limit (database connections, query time, database size, email volumes, email reputation, AI and voice spend, AI request rate, data transfer). The database limits are held by PostgreSQL on each client's database user; App 5 measures the rest, warns the client at each warning level, acts at each hard limit, and messages Mybizz ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)).
-- **Notifications:** App 5 sends Mybizz one daily summary of routine actions and an immediate message for anything that needs a decision; every action is in App 5's audit record.
+- **Capacity:** no fixed client limit. Each application server holds 12 places, and Mgmt adds a server when the last has 2 places left. The database service has a standby from the first client and grows in stages, counting every Mybizz business: `standard-2` to client 59, `standard-4` from client 60 and `standard-8` from client 130 (Client Instance Hosting section 4).
+- **Automatic resizing:** above 80% memory use, Mgmt raises a client's container from 1 GiB to 2 GiB; Mgmt raises the database service to each stage in the Sunday maintenance window, with no client moved. Mgmt messages Mybizz at each resize and never reduces a size ([[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md)).
+- **Fair use:** every shared resource carries a per-client limit (database connections, query time, database size, email volumes, email reputation, AI and voice spend, AI request rate, data transfer). The database limits are held by PostgreSQL on each client's database user; Mgmt measures the rest, warns the client at each warning level, acts at each hard limit, and messages Mybizz ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)).
+- **Notifications:** Mgmt sends Mybizz one daily summary of routine actions and an immediate message for anything that needs a decision; every action is in Mgmt's audit record.
 
 ---
 
 ## 5. Provisioning and Registration (G-03, G-12)
 
-1. The client registers. App 5 creates the client record and the client reference number. As part of registration, the client opens a free Cloudflare account in the client's own name, adds a payment method, switches R2 on, adds the client's domain to Cloudflare DNS, and invites Mybizz's Cloudflare user as a member with the roles Cloudflare R2 Admin and DNS.
-2. App 5's New client action creates the client's database and database user, the instance's `encryption_key`, Bearer token and container keys, and the client's container `[client-name]-cs` from the current release image; the App Server builds the client's tables.
-3. App 5 accepts the client's Cloudflare invitation, creates the client's R2 bucket and a token for that bucket only, creates the client's Amazon SES tenant, domain identity, receipt rule, SNS topics and scoped AWS keys (`spec-team-inbox.md`), and writes every key into the instance's Vault. The container's SMTP settings hold the SES SMTP endpoint and the client's SES credentials. The Bearer token and the client's Mybizz-side credentials are stored in App 5.
-4. App 5 loads the sample data for the client's trade (section 16).
-5. The client completes the onboarding wizard in the instance (G-03); its domain step has App 5 add the client's domain to the container and write the client's DNS records (website, MX, DKIM, MAIL FROM, SPF, DMARC) through the Cloudflare API.
+1. The client registers. Mgmt creates the client record and the client reference number. As part of registration, the client opens a free Cloudflare account in the client's own name, adds a payment method, switches R2 on, adds the client's domain to Cloudflare DNS, and invites Mybizz's Cloudflare user as a member with the roles Cloudflare R2 Admin and DNS.
+2. Mgmt's New client action creates the client's database and database user, the instance's `encryption_key`, Bearer token and container keys, and the client's container `[client-name]-cs` from the current release image; the App Server builds the client's tables.
+3. Mgmt accepts the client's Cloudflare invitation, creates the client's R2 bucket and a token for that bucket only, creates the client's Amazon SES tenant, domain identity, receipt rule, SNS topics and scoped AWS keys (`spec-team-inbox.md`), and writes every key into the instance's Vault. The container's SMTP settings hold the SES SMTP endpoint and the client's SES credentials. The Bearer token and the client's Mybizz-side credentials are stored in Mgmt.
+4. Mgmt loads the sample data for the client's trade (section 16).
+5. The client completes the onboarding wizard in the instance (G-03); its domain step has Mgmt add the client's domain to the container and write the client's DNS records (website, MX, DKIM, MAIL FROM, SPF, DMARC) through the Cloudflare API.
 
 Procedure detail: [[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md).
 
@@ -179,8 +179,8 @@ server_code/
 - `server_sales/` holds deals, companies and quotes (G-17).
 - `server_accounts/` holds expenses, the accounts reports and the accounting export (G-35).
 - `shared/translations/` holds the translation module, one phrase file per app language and the date, number and money formats; every screen text, email and document text is read from it (G-06).
-- `server_management/` holds the management HTTP endpoints called by App 5.
-- `server_support/` sends Help messages to App 5 (G-07).
+- `server_management/` holds the management HTTP endpoints called by Mgmt.
+- `server_support/` sends Help messages to Mgmt (G-07).
 - `components/` holds every shared custom component listed in `custom-component-requirements-matrix.md`.
 - `ai/` holds the WhatsUp voice view and the client-side AI modules; the AI helper itself is a shared component in `components/`.
 
@@ -297,15 +297,15 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Every other credential (gateway keys, AWS keys for Amazon SES and S3, the SES SMTP password, R2 keys) is encrypted in the Vault's data table with that key.
 - Owner-only; every view requires a sign-in with the Owner's second factor in the last five minutes and a code from the Owner's authenticator app (TOTP), with no remembered session; every access emails the owner; after 5 failed codes the Vault locks for 15 minutes and the owner is emailed.
 - A lost Vault authenticator is reset by the Owner alone, after a fresh sign-in, through an emailed link: `sop-vault-recovery.md`.
-- Detail: `vault-implementation.md`, [[[default:specifications-global/spec-vault-system|The Vault System]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md).
+- Detail: `vault-implementation.md`, [[[default:shared-features/shared-f-002/specification|The Vault System]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md).
 
 ### G-03 Registration, onboarding and setup
-- Registration happens in App 5 (section 5); App 5 issues the client reference number.
-- Onboarding in the instance is a resumable wizard on `NavigationRailLayout` with a Sidesheet, a progress indicator and a help video on every step: app language → business profile → brand palette → system currency → legal acknowledgement (timestamped) → payment gateway → connect the client's domain (website and email DNS records, written by App 5 and checked until live) → import existing contacts.
+- Registration happens in Mgmt (section 5); Mgmt issues the client reference number.
+- Onboarding in the instance is a resumable wizard on `NavigationRailLayout` with a Sidesheet, a progress indicator and a help video on every step: app language → business profile → brand palette → system currency → legal acknowledgement (timestamped) → payment gateway → connect the client's domain (website and email DNS records, written by Mgmt and checked until live) → import existing contacts.
 - The contact import reads a CSV file, with ready-made column mappings for the exports of HubSpot, Mailchimp and Acuity and a manual mapping for any other file; it matches existing contacts by email.
 - The AI helper's bio/profile writer offers the first website text from the business profile.
 - Progress is saved after each step; onboarding and Settings link to each other.
-- Packages: `onboarding/`, `server_settings/`. Engineering plan: [[[default:specifications-global/spec-onboarding-implementation-plan|Mybizz-CS Onboarding System - Engineering Plan]]](C:/dev/project-library-global/specifications-global/spec-onboarding-implementation-plan.md).
+- Packages: `onboarding/`, `server_settings/`. Engineering plan: [[[default:shared-features/shared-f-003/specification|Mybizz-CS Onboarding System - Engineering Plan]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md).
 
 ### G-05 Dashboard and analytics
 - Metric cards (revenue, bookings, customers) with current value, percentage change and trend; trend charts; activity feed; period comparison (week, month, custom range).
@@ -325,7 +325,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Google Maps embed on Contact and in the footer, optional.
 - Meta tags, semantic structure and clean addresses on every public page; fully responsive. Every public route sets its title, description and Open Graph tags on the server through the Routing dependency's `Route.meta` (`spec-sm-syndication.md`).
 - Front-end editing: for an Owner or Manager signed in, every public page shows an Edit button. Edit mode makes each text, image and video element of the page editable in place; the AI helper writes or rewrites the selected text; Save writes the page's content (`pages.components`, `config.home_config`, `landing_pages.config`, `blog_posts.content`) in one server call and publishes it; Cancel discards. Images are uploaded to `files`. Every save is recorded in `activity_log`.
-- The instance runs on the client's own domain: an Anvil custom domain on the instance's environment, with a DNS `A` record written by App 5 in the client's Cloudflare DNS (section 5).
+- The instance runs on the client's own domain: an Anvil custom domain on the instance's environment, with a DNS `A` record written by Mgmt in the client's Cloudflare DNS (section 5).
 - Packages: `public_pages/`, `layouts/`, `components/` (the edit mode).
 
 ### CS-05 Homepage templates
@@ -449,7 +449,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Acceptance: a booking, an order, a package purchase, an online payment, customer portal sign-up and quote acceptance each require the unticked box "I accept the Terms and Conditions and have read the Privacy Policy"; a new version is accepted at the next agreement or portal sign-in. The contact form and lead-capture forms link to the Privacy Policy beside the submit button.
 - Cookie banner on every public page (Accept all, Refuse all, More info), the `mb_consent` cookie, and a Cookie settings link in the footer; embedded maps and videos load only after consent.
 - Every choice, acceptance and privacy notice shown is a `consents` row, written by `policy_service`.
-- Standard: [[[default:specifications-global/spec-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/specifications-global/spec-legal-documents-and-consent.md).
+- Standard: [[[default:shared-features/shared-f-026/specification|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md).
 - Packages: `settings/`, `server_settings/`.
 
 ### G-24 Reviews and testimonials
@@ -487,11 +487,11 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - One shared AI request layer (`server_ai/`): prompt composition, model call, result return, error handling. Each assist is defined by identity, input fields, context mapping, prompt template and result handling.
 - Two further AI functions use the same helper: the website-text assist in edit mode (G-27, G-28, G-30) and the social caption assist (G-30, `spec-sm-syndication.md`).
 - All ten assists are built. Assists 9 (client sentiment summary) and 10 (booking and availability insights) run on the sample data (section 16) until the client clears it, then on the client's real data; on thin real data each says so and names what is needed.
-- AI requests are routed through App 5, which holds Mybizz's AI provider keys and records usage per client within fair-use limits; each instance also writes its own `ai_usage` rows. Client instances hold no Mybizz AI keys. This is the one Mybizz AI layer: Mybizz Front Desk Assistant, an AI solution, runs the same layer on the client's own OpenRouter key.
+- AI requests are routed through Mgmt, which holds Mybizz's AI provider keys and records usage per client within fair-use limits; each instance also writes its own `ai_usage` rows. Client instances hold no Mybizz AI keys. This is the one Mybizz AI layer: Mybizz Front Desk Assistant, an AI solution, runs the same layer on the client's own OpenRouter key.
 - The core application never depends on the AI: every AI failure returns a clear message and leaves the form usable.
 
 ### G-23 WhatsUp voice
-- Speech-to-text: audio is sent to the server, transcribed by Groq Whisper (through App 5, as G-22), and passed into the shared AI request layer.
+- Speech-to-text: audio is sent to the server, transcribed by Groq Whisper (through Mgmt, as G-22), and passed into the shared AI request layer.
 - Text-to-speech: browser SpeechSynthesis by default; Groq TTS for the natural-sounding voice.
 - Voice tier 1: voice input to every assist. Tier 2: voice task creation. Tier 3: read-only single-answer queries (schedule and bookings, payments and revenue, tasks, customers, navigation) with spoken answers.
 - Morning briefing: a brief-generation server function reads bookings, invoices, tasks and leads; a briefing prompt produces a 20–30 second spoken summary; per-user on/off setting.
@@ -511,7 +511,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 ### G-08 Data, backups and history
 - Each client has one Cloudflare R2 bucket, in a free Cloudflare account in the client's own name; Mybizz reaches it as an invited member. The bucket's access keys are held in the client's Vault. Detail: `integration-architecture.md` (Client Storage).
 - Folders of the bucket: `backups/daily/`, `backups/weekly/`, `history/{table}/`, `audit/{year}/{month}/`, `webhooks/{service}/{year}/{month}/`, `email/messages/{address}/{year}/{month}/`, `email/attachments/`, `expenses/receipts/`, `exports/`.
-- Backups: scheduled background task exports every data table to the bucket daily; the last 7 daily and 4 weekly backups are kept. Each copy is locked for its retention period (daily 7 days, weekly 28 days): no key, Mybizz's included, can delete or overwrite it. App 5 checks each night's copy daily, and a monthly restore drill on the test client instance proves a copy restores.
+- Backups: scheduled background task exports every data table to the bucket daily; the last 7 daily and 4 weekly backups are kept. Each copy is locked for its retention period (daily 7 days, weekly 28 days): no key, Mybizz's included, can delete or overwrite it. Mgmt checks each night's copy daily, and a monthly restore drill on the test client instance proves a copy restores.
 - Webhook payloads (Stripe, Amazon SES) are written to the bucket on receipt; the data tables keep only the current state they produce.
 - Emails: bodies older than 90 days move to the bucket nightly and the row stays as an index; attachments are always in the bucket.
 - Exit: Mybizz writes the full export, `encryption_key` and the decrypted Vault into the bucket, then leaves the client's Cloudflare account.
@@ -528,14 +528,14 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - `m3-custom-theme` (dependency ID `UGGJBAZUZ74XZ7VU`), the full Material 3 theme built on Anvil's Material 3 theme, with the project deviations in `DESIGN.md`.
 - No hardcoded colours: every colour comes from the Colour Scheme, referenced as `%color:Name%` or `var(--anvil-m3-…)`; translucent colours are derived with `color-mix()`.
 - Eight palettes (`default`, `professional_blue`, `warm_coral`, `calm_teal`, `sophisticated_purple`, `sky_blue`, `forest_green`, `desert_rose`), each a complete Material 3 colour scheme in light and dark, held in `m3-custom-theme`; at startup App 1 calls `m3x_theming.set_palette(business_profile.palette)`, which sets the colour properties at runtime, so native and custom components change together.
-- Dark mode follows the device setting on every screen ([[[default:adr-global/adr-dark-mode|Dark Mode]]](C:/dev/project-library-global/adr-global/adr-dark-mode.md) ADR); App 1 calls `m3x_theming.set_mode("system")` at startup, which applies the palette's dark scheme and switches when the device setting changes.
+- Dark mode follows the device setting on every screen ([[[default:shared-features/shared-f-010/decisions/adr-dark-mode|Dark Mode]]](C:/dev/project-library-global/shared-features/shared-f-010/decisions/adr-dark-mode.md) ADR); App 1 calls `m3x_theming.set_mode("system")` at startup, which applies the palette's dark scheme and switches when the device setting changes.
 - Status colours `status-success`, `status-pending`, `status-error` are fixed platform colours; status is always shown with its word as well as its colour.
 - Two contexts (management interface, public website) from one design system.
 
 ### G-07 Help, support tickets and feedback
 - A Help item in the admin navigation opens a form: type (problem or feedback), subject, message, optional screenshot.
-- `server_support/` sends the message to App 5 through the management endpoint with the instance's Bearer token.
-- App 5 stores the ticket or feedback against the client, notifies the founder, and holds the reply thread; replies are shown in the client's Help view.
+- `server_support/` sends the message to Mgmt through the management endpoint with the instance's Bearer token.
+- Mgmt stores the ticket or feedback against the client, notifies the founder, and holds the reply thread; replies are shown in the client's Help view.
 - Response targets: within 24 hours on business days; a problem that stops a client's business is acknowledged within 4 business hours.
 - No customer data is sent with a ticket unless the client includes it.
 
@@ -543,11 +543,11 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Section 4.
 
 ### G-12 Mybizz management app
-- App 5, `mb-5-mgmt`, is built and tested live before the first client.
+- Mgmt, `mb-5-mgmt`, is built and tested live before the first client.
 - Functions: client registry and registration (client reference numbers, credentials), provisioning (section 5) including the container and database, R2 bucket, Amazon SES identity and DNS records, usage monitoring (section 4), health monitoring, billing (monthly invoices to clients), release distribution, support tickets and feedback (G-07), the AI and voice gateway (G-22, G-23), the demo apps (G-14).
-- App 5 holds Mybizz's AWS account access (SES, S3, SNS) and Mybizz's Cloudflare user.
-- Operations: the container and database resizes, **Add server**, **Rebuild server**, fair-use enforcement, the **Suspend** action for abuse, the **Rebuild** action, the daily backup check, the domain and certificate check, and the daily summary and immediate messages to Mybizz (section 4; [[[default:adr-global/adr-mybizz-management-visibility|Mybizz Management Visibility]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md)).
-- At-risk alerts: each client instance reports its last team-member sign-in and last booking date with its usage report. App 5 alerts the founder when a client has no team-member sign-in for 14 days, no bookings for 30 days, or a support ticket unanswered for 3 days.
+- Mgmt holds Mybizz's AWS account access (SES, S3, SNS) and Mybizz's Cloudflare user.
+- Operations: the container and database resizes, **Add server**, **Rebuild server**, fair-use enforcement, the **Suspend** action for abuse, the **Rebuild** action, the daily backup check, the domain and certificate check, and the daily summary and immediate messages to Mybizz (section 4; [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility|Mybizz Management Visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)).
+- At-risk alerts: each client instance reports its last team-member sign-in and last booking date with its usage report. Mgmt alerts the founder when a client has no team-member sign-in for 14 days, no bookings for 30 days, or a support ticket unanswered for 3 days.
 
 ### G-17 Sales pipeline, companies and quotes
 - Companies (`companies`): a business customer; contacts link to it through `contacts.company_id`.
@@ -563,8 +563,8 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Visitors register for a demo sign-in with their email address; demo sign-ins are removed at the nightly reset.
 
 ### G-13 Plan, billing and referrals
-- App 5 holds the plan, the referral codes and every referral, and applies the referral credits through Paddle ([[[default:specifications-global/spec-client-billing|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md) section 4.1). The instance never calls Paddle.
-- App 5 writes the one `plan_summary` row through `/management/plan-summary`, daily and after every change: the plan, the renewal date, the mock-up invoice's lines and total as Paddle previews them, the pending referrals by business name, the reserve and the referral link. The amounts are display text in the subscription's currency.
+- Mgmt holds the plan, the referral codes and every referral, and applies the referral credits through Paddle ([[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 4.1). The instance never calls Paddle.
+- Mgmt writes the one `plan_summary` row through `/management/plan-summary`, daily and after every change: the plan, the renewal date, the mock-up invoice's lines and total as Paddle previews them, the pending referrals by business name, the reserve and the referral link. The amounts are display text in the subscription's currency.
 - The Plan and billing tab of SettingsForm (Owner only) shows the mock-up invoice from `plan_summary`; below the total it lists the pending referrals and the reserve. On the monthly plan it shows the annual plan's offer instead of the referral kit.
 - The referral kit, on the same tab, for the annual plan only: the referral link with a copy button; a social post per platform (LinkedIn, Facebook, X, WhatsApp), shared through the platform's own share window as the blog's Share panel does (G-30, `spec-sm-syndication.md`); and three switches in `business_profile`: `referral_banner_in_emails` adds the email banner to campaign emails, sequences and broadcasts (G-18), `referral_badge_on` shows the badge in the public website's footer (G-27), and `referral_popup_on` shows the pop-up once per visit on the public website, remembered for the visit only in the browser's session storage, so no cookie is set. All three are False by default.
 - Every kit item carries the referral link and the line that the client gains a discount when someone joins. The posts, banner, badge and pop-up are supplied by Mybizz in the release and are placeholders until Mybizz's marketing design sets them.
@@ -585,8 +585,8 @@ Each feature below states its packages, data, rules and links. Tables and fields
 | Storage, backups, history | Cloudflare R2 | One bucket per client |
 | Payments | Stripe | One payment service |
 | Email | Amazon SES (sending, receiving, tracking) | Mybizz's AWS account, one tenant per client; each container's SMTP settings hold the SES SMTP endpoint |
-| AI text | Groq (practitioner configurable in App 5) | Called through App 5 |
-| Speech | Groq Whisper (speech-to-text); browser SpeechSynthesis and Groq TTS (text-to-speech) | Groq called through App 5 |
+| AI text | Groq (practitioner configurable in Mgmt) | Called through Mgmt |
+| Speech | Groq Whisper (speech-to-text); browser SpeechSynthesis and Groq TTS (text-to-speech) | Groq called through Mgmt |
 | Translation | `shared/translations/` | Phrase files per language, `formats.py`, `glossary.py` ([[[default:specifications-global/spec-translation\|Translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md)) |
 | Video | YouTube, Vimeo, Dailymotion, direct video addresses | Embedded; outside-service videos load only after cookie consent |
 | Help videos | Mybizz-owned Cloudflare R2 at `media.mybizz.live` | Direct video addresses; no cookies |
@@ -616,7 +616,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 | [[[default:specifications-global/spec-integration\|Integration Specification]]](C:/dev/project-library-global/specifications-global/spec-integration.md) | Stripe patterns |
 | [[[default:specifications-global/spec-security-architecture\|Security & Secrets Architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) | Role limits, token security |
 | [[[default:specifications-global/spec-security\|Security Specification]]](C:/dev/project-library-global/specifications-global/spec-security.md) | Security patterns, rate limiting |
-| [[[default:specifications-global/spec-vault-system\|The Vault System]]](C:/dev/project-library-global/specifications-global/spec-vault-system.md) | Vault architecture |
+| [[[default:shared-features/shared-f-002/specification\|The Vault System]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) | Vault architecture |
 | [[[default:specifications-global/spec-regulatory-compliance-baseline\|Regulatory Compliance Baseline (Specification)]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md) | UK GDPR, the client's own privacy law, PCI DSS |
 | `spec-nomenclature.md` | Naming conventions |
 

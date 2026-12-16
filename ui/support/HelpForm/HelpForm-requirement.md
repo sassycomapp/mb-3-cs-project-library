@@ -2,7 +2,7 @@
 title: "HelpForm-requirement"
 status: draft
 doc-id: "mb-fdfa8737"
-updated: "2026-12-11"
+updated: "2026-12-16"
 ---
 # HelpForm — Screen Requirement
 
@@ -25,7 +25,7 @@ updated: "2026-12-11"
 | Subject field | `m3.TextBox` (`txt_help_subject`, outlined) | The subject | `outlined-input` | — | `inbox.compose.subject` |
 | Message field | `m3.TextArea` (`txt_help_message`) | The message | `outlined-input` | mobile | `inbox.compose.body` |
 | Screenshot field | `m3.FileLoader` (`fu_help_screenshot`, `file_types="image/*"`) | An optional screenshot (UF-34 step 2) | — | — | `help.screenshot` |
-| Send button | `m3.Button` (`btn_send_help`, filled) | The message goes to App 5 and a reference number is shown (UF-34 step 3) | `primary-button` | — | `help.send` |
+| Send button | `m3.Button` (`btn_send_help`, filled) | The message goes to Mgmt and a reference number is shown (UF-34 step 3) | `primary-button` | — | `help.send` |
 | Reference display | `m3.Text` (`text_help_reference`, hidden) | The reference number | `body-medium` | — | `help.reference` |
 | Replies panel | `m3.Card` (`card_help_replies`, outlined) | The replies shown in the Help view (UF-34 step 4) | `surface-card` | mobile | — |
 | Reply row | `m3.ListItem` (`li_help_reply_*`) | One reply per row: from Mybizz, when, what | — | — | — |
@@ -35,14 +35,14 @@ updated: "2026-12-11"
 
 | Element | Table | Column |
 |---|---|---|
-| The message | — | Held by App 5 (adr-schema-scope-reduction: no `tickets` tables in the instance) |
+| The message | — | Held by Mgmt (adr-schema-scope-reduction: no `tickets` tables in the instance) |
 | Replies | — | Read through the management endpoints (ticket 49) |
 
 ## 4. Actions
 
 | Action | Event handler | Server function | Result |
 |---|---|---|---|
-| Send | `btn_send_help_click` | `help_service` send (`server_support/help_service`) | The message goes to App 5 with the instance's Bearer token; the reference number is shown; a problem that stops the business is acknowledged within 4 business hours, every other ticket within 24 hours on business days |
+| Send | `btn_send_help_click` | `help_service` send (`server_support/help_service`) | The message goes to Mgmt with the instance's Bearer token; the reference number is shown; a problem that stops the business is acknowledged within 4 business hours, every other ticket within 24 hours on business days |
 | Read the replies | `form_show` → `load_replies` | `help_service` replies read | The replies arrive; the user is emailed when Mybizz replies |
 
 ## 5. Empty State

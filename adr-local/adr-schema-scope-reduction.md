@@ -1,7 +1,7 @@
 ---
 title: "adr-schema-scope-reduction"
 doc-id: "mb-d146fc2b"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Schema Scope — Tables In and Out of a Mybizz-CS Client Instance
 
@@ -12,7 +12,7 @@ updated: "2026-12-13"
 
 ## Context
 
-A Mybizz-CS client instance holds only the tables its features need (the features of `mb-3-cs-concept.md` section 7). Every table is a maintenance cost: Anvil cannot change a schema by code, so each table and column has to be kept by hand in App 1, App 3 and every client instance (`deployment-procedures.md`, Schema Migration). Some data a business might hold is either out of the product's scope or kept elsewhere: in App 5, in the client's R2 bucket, or in an existing table.
+A Mybizz-CS client instance holds only the tables its features need (the features of `mb-3-cs-concept.md` section 7). Every table is a maintenance cost: Anvil cannot change a schema by code, so each table and column has to be kept by hand in App 1, App 3 and every client instance (`deployment-procedures.md`, Schema Migration). Some data a business might hold is either out of the product's scope or kept elsewhere: in Mgmt, in the client's R2 bucket, or in an existing table.
 
 ---
 
@@ -24,7 +24,7 @@ A Mybizz-CS client instance holds only the tables its features need (the feature
 
 | Table | Reason |
 |---|---|
-| `tickets`, `ticket_messages` | Support tickets and their replies are held by App 5, the Mybizz management app (G-07); the instance sends a Help message and reads replies through the management endpoints. Clients' own customers have no ticket system; they use the contact form |
+| `tickets`, `ticket_messages` | Support tickets and their replies are held by Mgmt, the Mybizz management app (G-07); the instance sends a Help message and reads replies through the management endpoints. Clients' own customers have no ticket system; they use the contact form |
 | `kb_articles`, `kb_categories` | A knowledge base is out of scope (concept section 14); in-app help is tooltips that open help videos (G-06), held in `master_template` |
 | `events`, `event_registrations` | Events management is out of scope (concept section 14); a class or workshop is a group session (`group_sessions`, G-31) and an event sign-up is an Event Registration landing page (G-28) |
 | `backups` | Backups are written to the client's own R2 bucket (G-08); no table records them |
@@ -53,7 +53,7 @@ A table is added to a client instance only when a feature in `mb-3-cs-concept.md
 ## Consequences
 
 - The schema holds 71 tables, each traceable to a feature.
-- Support data never enters a client's database, and a client's customer data never enters App 5 (reference section 3).
+- Support data never enters a client's database, and a client's customer data never enters Mgmt (reference section 3).
 - Adding a table is a deliberate schema change with a migration plan, applied by hand to App 1, App 3 and every client instance.
 
 ---

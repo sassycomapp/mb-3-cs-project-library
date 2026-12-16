@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-concept"
 doc-id: "mb-f23e1822"
-updated: "2026-12-15"
+updated: "2026-12-16"
 ---
 # Mybizz-CS — Concept
 
@@ -13,7 +13,7 @@ updated: "2026-12-15"
 
 This document is the concept of Mybizz-CS: what the business is, who it serves, what the product does, how it is positioned and how it is priced. Every statement in it is a decision.
 
-Every feature of Mybizz-CS is named and numbered in section 7. The client-facing list of every feature, by category, is `mb-3-cs-feature-list.md`. The same feature number and name are used in `mb-3-cs-architecture-explainer.md`, which explains how each feature is built, and in `mb-3-cs-architecture-reference.md`, which specifies each feature for the build. Where a technical fact is stated, `mb-3-cs-architecture-reference.md` is the standard.
+Every feature of Mybizz-CS is named and numbered in section 7. The same feature number and name are used in `mb-3-cs-architecture-explainer.md`, which explains how each feature is built, and in `mb-3-cs-architecture-reference.md`, which specifies each feature for the build. Where a technical fact is stated, `mb-3-cs-architecture-reference.md` is the standard.
 
 This document is the strategic guidance for AI-assisted planning and development of Mybizz-CS.
 
@@ -441,7 +441,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - Every result can be copied, edited and inserted into the form it belongs to
 - Client sentiment summary and booking insights work from the client's first day on sample data, and on the client's real data once the sample data is cleared
 - The core application never depends on the AI
-- The one Mybizz AI layer: platform applications such as Mybizz-CS run it on Mybizz's keys, reached through the Mybizz management app (App 5), within fair-use limits; usage is recorded per instance
+- The one Mybizz AI layer: platform applications such as Mybizz-CS run it on Mybizz's keys, reached through the Mybizz management app (Mgmt), within fair-use limits; usage is recorded per instance
 
 **G-23 WhatsUp voice**
 - Voice access to Mybizz-CS from any phone browser, saved as a home screen shortcut — no app to install, no WhatsApp
@@ -524,7 +524,7 @@ Every new client starts with three months of sample data for a business in the c
 
 ### 9.2 Billing model
 
-Billing is in advance, on the monthly or the annual plan. The monthly plan runs month to month, with no contract. The annual plan gives 12 months for the price of 10. Paddle, Mybizz's Merchant of Record, bills each client at the start of each month or year and issues its tax invoice ([[[default:specifications-global/spec-client-billing|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md)). A client can leave at any time, effective at the end of the paid month or year, taking the client's R2 bucket with every backup, email and export in it.
+Billing is in advance, on the monthly or the annual plan. The monthly plan runs month to month, with no contract. The annual plan gives 12 months for the price of 10. Paddle, Mybizz's Merchant of Record, bills each client at the start of each month or year and issues its tax invoice ([[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md)). A client can leave at any time, effective at the end of the paid month or year, taking the client's R2 bucket with every backup, email and export in it.
 
 There is no free trial and no money-back period. A prospective client sees the whole product before paying in the two demo apps (G-14): `demo.mybizz.live`, a working business with sample data, and `try.mybizz.live`, an empty Mybizz-CS for trying setup.
 

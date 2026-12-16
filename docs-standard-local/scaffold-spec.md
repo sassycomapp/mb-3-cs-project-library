@@ -1,7 +1,7 @@
 ---
 title: "scaffold-spec"
 doc-id: "mb-be462593"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Mybizz-CS — Scaffold Specification
 
@@ -210,7 +210,7 @@ client_code/
 │   └── WhatsUpForm/               mobile voice view, opened from the home screen shortcut
 │
 ├── support/                       G-07
-│   └── HelpForm/                  problem or feedback, replies from App 5
+│   └── HelpForm/                  problem or feedback, replies from Mgmt
 │
 ├── components/                    shared custom components: custom-component-requirements-matrix.md
 │   ├── VideoDisplayComponent/
@@ -269,11 +269,11 @@ server_code/
 
 - `vault_service` is the only module that reads the `encryption_key` Anvil Secret (G-02). It holds the encryption and decryption; no other module encrypts or decrypts.
 - `payment_service` is the single gateway-agnostic payment service; client code and other server modules call it, never a gateway module directly (G-32).
-- `ai_request_layer` is the single route for every AI and speech request, through App 5 (G-22, G-23).
+- `ai_request_layer` is the single route for every AI and speech request, through Mgmt (G-22, G-23).
 - `r2_service` is the only module that talks to Cloudflare R2 (G-08).
 - `email_service` is the only module that sends email; every email goes through Amazon SES; in demo mode it delivers to the signed-in visitor only (G-18, G-14).
 - `inbound_endpoint` and `events_endpoint` receive SES's notifications; `unsubscribe_endpoint` handles the unsubscribe link and one-click unsubscribe; `blog_image_endpoint` serves published posts' featured images (`spec-sm-syndication.md`).
-- `management_endpoints` holds the HTTP endpoints App 5 calls; `webhook_handlers` holds the gateway webhook endpoints.
+- `management_endpoints` holds the HTTP endpoints Mgmt calls; `webhook_handlers` holds the gateway webhook endpoints.
 - Every `*_tasks` module holds that package's background tasks; the schedule is in `integration-architecture.md` (Background Tasks).
 
 ### Server function pattern

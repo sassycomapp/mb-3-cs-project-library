@@ -3,7 +3,7 @@ title: "mb-3-cs-b12-app1-receipt"
 document: Step 12 Receipt — mb-3-cs b12 app1
 state: Generated from ledger steps row id 6; snapshot 2026-11-03
 doc-id: "mb-3594e2e1"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 
 # Step Receipt — Step 12, Office Hours (run app1, route application)
@@ -37,7 +37,7 @@ updated: "2026-12-14"
 | D3 | The currency rule of F-16: one system currency for the books; a storefront currency in three modes; `system_amount` from the gateway; refunds in the customer's currency |
 | D4 | `spec-security` governs passwords: no composition rules; breached passwords and context words refused |
 | D5 | The navigation ADR governs; the spec-table's navigation rows follow it |
-| D6 | App 5 is built before the first paying client, in every application |
+| D6 | Mgmt is built before the first paying client, in every application |
 | D7 | No password is ever sent by email |
 | C1–C4 | Code contradictions recorded for their build steps: the outside-email module is deleted (C1, done 2026-12-14); `client_code/test1/` is deleted (C2); the duplicated `vault_service`/`encryption_service` are consolidated (C3); naming divergences are renamed only at the build step that touches each module (C4) |
 | Corrections | The Specification re-issued with the schema and migration updates David made (68 tables, P1–P13) and the architecture-reference §0/§15/§16 + explainer additions; the design doc approved with four corrections (Approaches D/E moved into §9, the 14.9 Tables paragraph in two-sentence form, two §15 wordings); the notification-surface question settled by `spec-mastertemplate-notification-system` §8 and stated under Constraints; The Assignment labelled founder's business action, outside the build, not carried as a requirement |

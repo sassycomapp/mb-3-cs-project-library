@@ -1,13 +1,13 @@
 ---
 title: "client-exit-handover"
 doc-id: "mb-bbb82062"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Mybizz-CS — Offboarding Procedure
 
 How a client leaves Mybizz with all of its data, and how Mybizz removes everything it holds for that client.
 
-**Authority:** [[[default:adr-global/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit]]](C:/dev/project-library-global/adr-global/adr-client-r2-storage-and-exit-handover.md) ADR, `integration-architecture.md` (Offboarding), [[[default:specifications-global/spec-regulatory-compliance-baseline|Regulatory Compliance Baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md). Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
+**Authority:** [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md) ADR, `integration-architecture.md` (Offboarding), [[[default:specifications-global/spec-regulatory-compliance-baseline|Regulatory Compliance Baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md). Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
 
 ---
 
@@ -37,14 +37,14 @@ The client's domain is also the client's own, registered by the client.
 
 | # | Step | Done by |
 |---|---|---|
-| 1 | Confirm the request with the Owner by email; record it in App 5 against the client | Mybizz |
-| 2 | Run the exit export from App 5. The instance writes into `exports/`: every data table as CSV, every email still in the instance with its attachments, the accounting export in Wave, Xero and QuickBooks formats (G-35), the instance's `encryption_key`, and the Vault's contents in decrypted form | App 5 and the instance |
+| 1 | Confirm the request with the Owner by email; record it in Mgmt against the client | Mybizz |
+| 2 | Run the exit export from Mgmt. The instance writes into `exports/`: every data table as CSV, every email still in the instance with its attachments, the accounting export in Wave, Xero and QuickBooks formats (G-35), the instance's `encryption_key`, and the Vault's contents in decrypted form | Mgmt and the instance |
 | 3 | The Owner opens the bucket in the Cloudflare dashboard and confirms by email that the export is there and opens | Owner |
 | 4 | Mybizz's Cloudflare user leaves the client's Cloudflare account. This ends Mybizz's bucket token and its DNS access. The account and everything in it stay the client's | Mybizz |
-| 5 | App 5 removes the SES DNS records from the client's domain if the Owner asks (DKIM, MAIL FROM, SPF, DMARC, MX), before step 4; otherwise the Owner removes them | App 5 or Owner |
-| 6 | App 5 deletes the client's SES tenant, domain identity, receipt rule, SNS topics and AWS keys, and empties the client's S3 prefix | App 5 |
-| 7 | The client's domain is disconnected from the instance; App 5's Remove action deletes the instance's container, database and database user | App 5 |
-| 8 | App 5 marks the client as left and keeps only the records Mybizz must keep by law (invoices and payments from Mybizz to the client) | App 5 |
+| 5 | Mgmt removes the SES DNS records from the client's domain if the Owner asks (DKIM, MAIL FROM, SPF, DMARC, MX), before step 4; otherwise the Owner removes them | Mgmt or Owner |
+| 6 | Mgmt deletes the client's SES tenant, domain identity, receipt rule, SNS topics and AWS keys, and empties the client's S3 prefix | Mgmt |
+| 7 | The client's domain is disconnected from the instance; Mgmt's Remove action deletes the instance's container, database and database user | Mgmt |
+| 8 | Mgmt marks the client as left and keeps only the records Mybizz must keep by law (invoices and payments from Mybizz to the client) | Mgmt |
 | 9 | Mybizz emails the Owner that offboarding is complete | Mybizz |
 
 ## 4. Rules

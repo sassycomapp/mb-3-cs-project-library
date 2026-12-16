@@ -1,7 +1,7 @@
 ---
 title: "test-plan"
 doc-id: "mb-2a09f0d3"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 
 # Mybizz-CS — Test Plan (App 1, run app1)
@@ -132,11 +132,11 @@ Export, correction and erasure of one person's data; transactions kept for the 7
 
 ## 15. The legal-documents and consent system (§22 row 15)
 
-A publish raises the version and writes `legal/{document}/v{version}.html`; an agreement does not proceed without the unticked box and writes one `consents` row per document; a new version is asked at the next agreement or portal sign-in; a form collecting personal details writes one `shown` row; the banner sets no embedded-content cookie before Accept all or Load; every choice and Load writes one row; a new Cookie Policy version shows the banner again; the nightly archive moves rows older than 30 days to `consents/{document}/{year}/{month}/` and deletes cookie files at 2 years, acceptance files at 7 years; a `feature_key` clause is active exactly while its feature is on. **Tests:** `spec-legal-documents-and-consent` §12; `ST-02` on the endpoints; SR-38a, SR-38b.
+A publish raises the version and writes `legal/{document}/v{version}.html`; an agreement does not proceed without the unticked box and writes one `consents` row per document; a new version is asked at the next agreement or portal sign-in; a form collecting personal details writes one `shown` row; the banner sets no embedded-content cookie before Accept all or Load; every choice and Load writes one row; a new Cookie Policy version shows the banner again; the nightly archive moves rows older than 30 days to `consents/{document}/{year}/{month}/` and deletes cookie files at 2 years, acceptance files at 7 years; a `feature_key` clause is active exactly while its feature is on. **Tests:** `shared-features/shared-f-026/specification.md` §12; `ST-02` on the endpoints; SR-38a, SR-38b.
 
 ## 16. The AI/speech channel (§22 row 16)
 
-No AI or speech content stored or logged in the instance or App 5; Groq ZDR on; voice tier 5 sends placeholder labels only; tier 4 saves nothing before confirmation. **Tests:** `SR-53a`, `SR-45a`, `SR-45`; tests 4.8–4.9.
+No AI or speech content stored or logged in the instance or Mgmt; Groq ZDR on; voice tier 5 sends placeholder labels only; tier 4 saves nothing before confirmation. **Tests:** `SR-53a`, `SR-45a`, `SR-45`; tests 4.8–4.9.
 
 ## 17. The notification engine (§22 row 17 — D8)
 
@@ -148,7 +148,7 @@ No AI or speech content stored or logged in the instance or App 5; Groq ZDR on; 
 | 2 | Send with the user's channel disabled | no delivery attempt; `delivery_logs` records the preference check |
 | 3 | Send inside the quiet-hours window | held until the window ends |
 | 4 | Every dispatch | one `delivery_logs` row per channel attempted |
-| 5 | App 5 pushes via `POST /management/push-notification` with the Bearer token | one `notifications` row, `source: platform`, shown in the feed |
+| 5 | Mgmt pushes via `POST /management/push-notification` with the Bearer token | one `notifications` row, `source: platform`, shown in the feed |
 | 6 | Push with a bad token | HTTP 403, nothing written |
 | 7 | The bell badge | matches `get_unread_count`; mark-read updates both |
 
@@ -164,7 +164,7 @@ Each lifecycle's allowed and forbidden transitions, tested by state-transition t
 
 ## 20. Plan and billing and the referral kit (F-37; UF-45, UF-46)
 
-**Preconditions:** `plan_summary` present, written by App 5 through `POST /management/plan-summary` daily and after every change; a client on the annual plan with at least one confirmed and one pending referral; a second client on the monthly plan.
+**Preconditions:** `plan_summary` present, written by Mgmt through `POST /management/plan-summary` daily and after every change; a client on the annual plan with at least one confirmed and one pending referral; a second client on the monthly plan.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -179,7 +179,7 @@ Each lifecycle's allowed and forbidden transitions, tested by state-transition t
 
 **Data checks:** `plan_summary` matches Paddle's next-transaction preview; its amounts are display text in the subscription's currency as Paddle states them — not money records of the client's business; no business money rule (whole cents, system currency) applies to them.
 
-**Tests:** `IN-02` (Owner only), `ST-02`; `BR-10` (the referral kit works); FR-40, SR-65, SR-66; `RL-23` at App 5 and ledger level (the referral credit states `pending` / `confirmed` / `used` / `void`, the reserve of at most 5, and the plan-summary match are proven against Paddle's test environment).
+**Tests:** `IN-02` (Owner only), `ST-02`; `BR-10` (the referral kit works); FR-40, SR-65, SR-66; `RL-23` at Mgmt and ledger level (the referral credit states `pending` / `confirmed` / `used` / `void`, the reserve of at most 5, and the plan-summary match are proven against Paddle's test environment).
 
 ## 21. Conformance checks that apply (DC-08)
 

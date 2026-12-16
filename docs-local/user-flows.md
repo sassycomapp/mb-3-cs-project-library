@@ -1,7 +1,7 @@
 ---
 title: "user-flows"
 doc-id: "mb-b1292280"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Mybizz-CS — User Flows
 
@@ -30,7 +30,7 @@ updated: "2026-12-13"
 | Customer | The client's customer, signed in to the customer portal or booking on the public site |
 | Visitor | An unauthenticated person browsing the client's public website |
 | Campaign Visitor | A visitor arriving from a marketing campaign |
-| Mybizz | The founder, working in the Mybizz management app (App 5) |
+| Mybizz | The founder, working in the Mybizz management app (Mgmt) |
 | Prospect | A business trying Mybizz-CS in the demo apps before registering |
 
 ---
@@ -74,7 +74,7 @@ updated: "2026-12-13"
 | UF-33 | Restoring or viewing data from R2 | G-08 | Owner, Mybizz | Settings → Data |
 | UF-34 | Help: support tickets and feedback | G-07 | Owner, Manager, Admin, Staff, Mybizz | Help |
 | UF-35 | Team Inbox: reading, replying and managing email | G-18 | Every team member | Inbox |
-| UF-36 | Mybizz acts on an at-risk alert | G-12 | Mybizz | App 5 → Alerts |
+| UF-36 | Mybizz acts on an at-risk alert | G-12 | Mybizz | Mgmt → Alerts |
 | UF-37 | Release reaches every client | G-12 | Mybizz | App 1 release |
 | UF-38 | Error recovery | G-31, G-32, G-01 | All users | Inline |
 | UF-39 | Email addresses and desks | G-18 | Owner, Manager | Settings → Email |
@@ -94,14 +94,14 @@ updated: "2026-12-13"
 3. Sets up the client's storage and domain settings, guided step by step on the registration page with a short video: opens a free Cloudflare account on the client's own email address, adds a payment method, switches R2 on, adds the client's domain to Cloudflare, and invites Mybizz's Cloudflare user as a member with the roles Cloudflare R2 Admin and DNS. The account is the client's and stays the client's.
 4. Chooses the monthly plan or the annual plan, adds assisted setup if wanted, and pays the first month or the first year in Paddle's checkout. A client that arrived through a referral link finds the referral code filled in, and may type one otherwise; the form tells it that the referring client will see its business name and whether it has subscribed.
 
-**System (App 5):**
+**System (Mgmt):**
 5. Creates the client record and issues the client reference number.
 6. Creates the client's database and the client's app `[client-name]-cs` from the current release image, with its `encryption_key` and Bearer token; the app builds its tables.
 7. Accepts the client's Cloudflare invitation, creates the client's R2 bucket and a token that reaches that bucket only, and creates the client's Amazon SES tenant, domain identity and scoped AWS keys.
 
 8. Stores the Bearer token and the client's Mybizz-side credentials.
 9. Writes the bucket's keys and the AWS keys into the instance's Vault, and the SES SMTP credentials into the app's SMTP settings.
-10. App 5 loads the sample data for the client's trade.
+10. Mgmt loads the sample data for the client's trade.
 11. Creates the Owner account in the instance with `business_profile.onboarding_status = "in_progress"`.
 
 **System:**
@@ -111,16 +111,16 @@ updated: "2026-12-13"
 
 ## UF-02 Owner onboarding (G-03)
 
-Onboarding is a resumable wizard, separate from Settings, with a progress indicator and a short help video on every step. Each step saves when completed. See [[[default:specifications-global/spec-onboarding-implementation-plan|Mybizz-CS Onboarding System - Engineering Plan]]](C:/dev/project-library-global/specifications-global/spec-onboarding-implementation-plan.md).
+Onboarding is a resumable wizard, separate from Settings, with a progress indicator and a short help video on every step. Each step saves when completed. See [[[default:shared-features/shared-f-003/specification|Mybizz-CS Onboarding System - Engineering Plan]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md).
 
 1. **Owner sets a password** from the welcome link, enrols a FIDO2 second factor (a security key or the device's passkey) and signs in → the onboarding wizard opens with a welcome and the progress indicator.
 2. **App language** — choose English, French, German, Spanish or Italian (the languages whose translation is complete); every later step and video follows the choice.
 3. **Business profile** — link to Settings → Business Profile tab; the AI helper offers the first website text from the profile.
 4. **Brand palette** — link to Settings → Brand Palette tab, with live preview.
 5. **System currency** — select from the list and confirm; fixed once confirmed.
-6. **Legal acknowledgement** — read the critical excerpts, tick, confirm; recorded with a timestamp in the instance and in App 5.
+6. **Legal acknowledgement** — read the critical excerpts, tick, confirm; recorded with a timestamp in the instance and in Mgmt.
 7. **Payment gateway** — link to Settings → Payment Gateways: connect Stripe, with Stripe Tax; secret keys go into the Vault; test mode on.
-8. **Connect the domain** — the wizard shows the website and email records; App 5 writes them in the client's Cloudflare DNS (or the Owner copies them into another domain provider) and the wizard checks them until every one is live. Where the domain already receives email elsewhere, the wizard says that switching moves all the domain's email into the Team Inbox and asks the Owner to confirm. The Owner's personal address and the default sender address are created.
+8. **Connect the domain** — the wizard shows the website and email records; Mgmt writes them in the client's Cloudflare DNS (or the Owner copies them into another domain provider) and the wizard checks them until every one is live. Where the domain already receives email elsewhere, the wizard says that switching moves all the domain's email into the Team Inbox and asks the Owner to confirm. The Owner's personal address and the default sender address are created.
 9. **Import contacts** — upload a CSV file exported from HubSpot, Mailchimp, Acuity or any other tool; the matching columns are filled in for the known tools; the Owner checks the mapping and imports; existing contacts with the same email are updated, not duplicated. The step can be skipped.
 10. **Onboarding complete** → the Owner is taken to the Dashboard, where the sample data banner shows.
 
@@ -579,10 +579,10 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 **Client user — Entry:** Help
 1. Choose the type — **problem** or **feedback**.
 2. Enter a subject and a message; optionally attach a screenshot.
-3. Send → the message goes to App 5 and a reference number is shown.
+3. Send → the message goes to Mgmt and a reference number is shown.
 4. Replies appear in the Help view, and the user is emailed when Mybizz replies.
 
-**Mybizz — Entry:** App 5 → Tickets
+**Mybizz — Entry:** Mgmt → Tickets
 1. Open the ticket or feedback and reply.
 2. A problem that stops a client's business is acknowledged within 4 business hours; every other ticket is answered within 24 hours on business days.
 3. Close the ticket when resolved; feedback is tagged for product planning.
@@ -612,9 +612,9 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ## UF-36 Mybizz acts on an at-risk alert (G-12)
 
-**Entry:** App 5 → Alerts
+**Entry:** Mgmt → Alerts
 
-1. App 5 raises an alert when a client has no team-member sign-in for 14 days, no bookings for 30 days, or a support ticket unanswered for 3 days.
+1. Mgmt raises an alert when a client has no team-member sign-in for 14 days, no bookings for 30 days, or a support ticket unanswered for 3 days.
 2. Mybizz opens the alert and sees the client's usage history.
 3. Mybizz contacts the Owner (email or call) and records the action and outcome on the client record.
 4. The alert closes when the condition clears.

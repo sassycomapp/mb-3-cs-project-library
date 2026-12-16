@@ -1,6 +1,6 @@
 ---
 title: "mb-3-cs-schema-scope"
-updated: "2026-12-13"
+updated: "2026-12-16"
 doc-id: "mb-39a3af53"
 ---
 # Mybizz-CS — Schema Scope
@@ -90,8 +90,8 @@ A table with listed columns applies only those columns; every other table is app
 | Notifications | `notifications` | All columns |
 | Notifications | `user_preferences` | All columns |
 | Notifications | `delivery_logs` | All columns |
-| Shop Settings | `shop_settings` | `shop_open`, `sells_to`, `governing_law_country`, `default_stock_location_id`, `low_stock_threshold`, `digital_download_limit`, `digital_link_days`, `order_confirmation_note`, `created_at`, `updated_at` |
-| Shop Settings | `shop_counters` | All columns |
+| Selling Settings | `selling_settings` | `selling_open`, `sells_to`, `governing_law_country`, `default_stock_location_id`, `low_stock_threshold`, `digital_download_limit`, `digital_link_days`, `order_confirmation_note`, `created_at`, `updated_at` |
+| Selling Settings | `selling_counters` | All columns |
 | Catalogue | `products` | `title`, `handle`, `subtitle`, `description`, `kind`, `status`, `brand`, `category_ids`, `collection_id`, `tags`, `thumbnail_id`, `tax_code`, `seo_title`, `seo_description`, `featured`, `sort_order`, `published_at`, `created_at`, `updated_at`, `metadata` |
 | Catalogue | `product_options` | All columns |
 | Catalogue | `product_option_values` | All columns |
@@ -106,7 +106,7 @@ A table with listed columns applies only those columns; every other table is app
 | Zones, Tax and Delivery | `sales_zones` | All columns |
 | Zones, Tax and Delivery | `consumer_rule_sets` | All columns |
 | Zones, Tax and Delivery | `shipping_options` | `zone_id`, `name`, `kind` (`collection` only), `price`, `pickup_location_id`, `is_active`, `sort_order`, `created_at`, `updated_at` |
-| Orders | `shop_orders` | `order_number`, `contact_id`, `email`, `channel`, `buyer_type`, `status`, `payment_status`, `fulfilment_status`, `billing_address`, `zone_id`, `currency`, `shipping_option_id`, `shipping_name`, `prices_include_tax`, `items_subtotal`, `tax_total`, `total`, `refunded_total`, `system_amount`, `tax_reference`, `consumer_rule_set_id`, `digital_waiver_accepted_at`, `payment_ids`, `invoice_ids`, `credit_note_ids`, `customer_note`, `internal_note`, `created_by`, `placed_at`, `completed_at`, `cancelled_at`, `cancel_reason`, `created_at`, `updated_at`, `metadata` |
+| Orders | `sales_orders` | `order_number`, `contact_id`, `email`, `channel`, `buyer_type`, `status`, `payment_status`, `fulfilment_status`, `billing_address`, `zone_id`, `currency`, `shipping_option_id`, `shipping_name`, `prices_include_tax`, `items_subtotal`, `tax_total`, `total`, `refunded_total`, `system_amount`, `tax_reference`, `consumer_rule_set_id`, `digital_waiver_accepted_at`, `payment_ids`, `invoice_ids`, `credit_note_ids`, `customer_note`, `internal_note`, `created_by`, `placed_at`, `completed_at`, `cancelled_at`, `cancel_reason`, `created_at`, `updated_at`, `metadata` |
 | Orders | `order_items` | `order_id`, `variant_id`, `product_title`, `variant_title`, `sku`, `kind`, `quantity`, `unit_price`, `tax_code`, `tax_rate`, `tax_amount`, `line_total`, `download_count`, `download_expires_at`, `created_at`, `updated_at` |
 | Orders | `order_disputes` | All columns |
 

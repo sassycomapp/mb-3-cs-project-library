@@ -1,13 +1,13 @@
 ---
 title: "backup-and-recovery"
 doc-id: "mb-24b2e108"
-updated: "2026-11-17"
+updated: "2026-12-16"
 ---
 # Mybizz Consulting Services — Backup and Recovery
 
 What is backed up, how often, to which of the client's buckets, and how a client instance is restored.
 
-**Standard:** [[[default:adr-global/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/adr-global/adr-client-r2-storage-and-exit-handover.md)
+**Standard:** [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md)
 
 ## What Is Backed Up
 
@@ -26,18 +26,18 @@ The client's files, archived rows and email bodies already live in its R2 bucket
 
 - Ubicloud backs up the database service continuously.
 - Each client instance copies its data to its R2 bucket every night, and again before each release.
-- App 5 checks every day that each client's nightly copy arrived, with the right date and a plausible size, and messages David when one is missing.
+- Mgmt checks every day that each client's nightly copy arrived, with the right date and a plausible size, and messages David when one is missing.
 
 ## Restoring
 
 - **One client, recent loss:** restore the client's database from Ubicloud's backup to the minute before the loss.
 - **One client, older loss or a damaged Ubicloud backup:** restore the client's database from its latest good nightly copy.
-- **A failed application server:** App 5's **Rebuild server** action replaces the server and recreates its clients' containers; no data is lost.
-- **The whole database service:** App 5's **Rebuild** action restores every client into a new database service from each client's nightly copy ([[[default:specifications-global/spec-deployment|Deployment Specification]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) section 10). At most 24 hours of data is lost when the nightly copy is used.
+- **A failed application server:** Mgmt's **Rebuild server** action replaces the server and recreates its clients' containers; no data is lost.
+- **The whole database service:** Mgmt's **Rebuild** action restores every client into a new database service from each client's nightly copy ([[[default:specifications-global/spec-deployment|Deployment Specification]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) section 10). At most 24 hours of data is lost when the nightly copy is used.
 
 ## Testing the Restore
 
-- **Monthly restore drill:** the test client instance restores one client's nightly copy into a scratch database, compares its row counts with the source, deletes the scratch database and reports the result to App 5.
+- **Monthly restore drill:** the test client instance restores one client's nightly copy into a scratch database, compares its row counts with the source, deletes the scratch database and reports the result to Mgmt.
 - **Lock test:** an attempt to delete a locked copy under `backups/` must fail (test RL-18).
 - **Rebuild test:** before the first paying client, the rebuild restores the test client instance in another region.
 

@@ -1,7 +1,7 @@
 ---
 title: "threat-model"
 doc-id: "mb-04fdb70a"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 
 # Mybizz CS — Threat Model (App 1, run app1)
@@ -10,7 +10,7 @@ Written at Step 15 by `secure-software-engineering` at its threat-model phase, o
 
 ## System Overview
 
-A client instance receives the schema, one startup module and `master_template` as its dependency; all logic runs in server code the client's browser reaches only through server functions and HTTP endpoints. Outside services: the card gateways, Amazon SES/SNS/S3, Cloudflare R2, App 5 (management, AI gateway, Help). The full surface: §23.4's service table and §23.7's endpoints.
+A client instance receives the schema, one startup module and `master_template` as its dependency; all logic runs in server code the client's browser reaches only through server functions and HTTP endpoints. Outside services: the card gateways, Amazon SES/SNS/S3, Cloudflare R2, Mgmt (management, AI gateway, Help). The full surface: §23.4's service table and §23.7's endpoints.
 
 ## Assets
 
@@ -20,7 +20,7 @@ A client instance receives the schema, one startup module and `master_template` 
 | Credentials — gateway keys, AWS keys, R2 token, Bearer token | Direct financial and data loss across the client's services | The Vault, encrypted by `encryption_key` | The client; the application enforces |
 | Money-moving actions — payments, refunds, gateway config, prices | Fraud, double-payment, wrong amount | Server functions only; card data never touches the instance | The application |
 | The audit trail | Undetectable abuse | `activity_log` + R2 archive | The application |
-| The AI/speech channel | Personal-data leak to the model provider | Instance → App 5 → Groq, pass-through | The application |
+| The AI/speech channel | Personal-data leak to the model provider | Instance → Mgmt → Groq, pass-through | The application |
 | Availability | Client's business stops | Anvil hosting, per-client account | Anvil; Mybizz operates |
 
 ## Actors and Authority
@@ -33,7 +33,7 @@ A client instance receives the schema, one startup module and `master_template` 
 | Admin | password + 2nd factor | bookings and customers | operational forms | financial reporting, settings, Vault |
 | Manager | password + 2nd factor | operational management | operational tabs + reports | Vault; gateway secret keys; user management |
 | Owner | password + FIDO2 only | everything, incl. the Vault with TOTP step-up | full access | (n/a) |
-| App 5 | per-client Bearer token | the six management endpoints; the AI pass-through | health, status, suspend, push, update alerts | any client table directly; any other instance |
+| Mgmt | per-client Bearer token | the six management endpoints; the AI pass-through | health, status, suspend, push, update alerts | any client table directly; any other instance |
 | Background jobs | server-side | the task inventory of §23.6 | as listed | client authority; secrets in logs |
 | Outside services | TLS + signatures | the webhook endpoints' data only | as listed | any other path in |
 
@@ -51,11 +51,11 @@ Money boundary both directions. Governing: `sec-payment-gateway-trust-boundary`,
 ### B4 — Server ⇄ Amazon SES, SNS, S3
 Email boundary both directions. Governing: `sec-email-service-trust-boundary` — **the boundary is Amazon SES with SNS-signed events, no other email service** (David's Step 15 decision; its rules apply unchanged here) — and `adr-amazon-ses-email-and-crm`. Owner: **the application**. Threats: a forged SNS notification creating a false email or suppression, spam/virus delivery, sending-reputation abuse, address harvesting from bounces. Controls: SNS signature checked with Amazon's signing certificate; the subscription confirmation accepted only for the client's own topic; virus-failed mail never stored, spam/DMARC-failed to Spam; suppression honoured within scope; scoped AWS keys (send from and read the client's prefix only); DKIM/SPF/DMARC written at provisioning. Verification: IN-07, IN-09, ST-09, tests 4.1–4.5. Residual: none recorded.
 
-### B5 — App 5 ⇄ instance
-The platform's control, push and AI-gateway boundary. Governing: `sec-management-service-authentication`, `adr-mybizz-management-visibility`, `spec-mybizz-management-app-notification-system`. Owner: **the application** (endpoint validation); Anvil provides transit. Threats: a leaked or guessed Bearer token suspending or notifying a client; a forged platform push; the AI channel leaking personal data. Controls: the per-client Bearer token validated before any processing — HTTP 403 and no state change; one token per client, encrypted in the App 5 registry and the instance's Vault; rotation manual in V1 by re-provisioning, tracked (max age: manual, per `sec-secret-rotation-policy`); the push path is the one canonical endpoint `POST /management/push-notification` (D4); AI and speech requests pass through App 5 unstored and unlogged, Groq Zero Data Retention on, tier 5 sends placeholder labels only. Verification: IN-12, SC-14, RL-05, SR-53, SR-53a, SR-45, SR-45a. Residual: manual token rotation is a real, current limitation — tracked, not silently assumed.
+### B5 — Mgmt ⇄ instance
+The platform's control, push and AI-gateway boundary. Governing: `sec-management-service-authentication`, `shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md`, `specifications-local/spec-mybizz-management-app-notification-system.md`. Owner: **the application** (endpoint validation); Anvil provides transit. Threats: a leaked or guessed Bearer token suspending or notifying a client; a forged platform push; the AI channel leaking personal data. Controls: the per-client Bearer token validated before any processing — HTTP 403 and no state change; one token per client, encrypted in the Mgmt registry and the instance's Vault; rotation manual in V1 by re-provisioning, tracked (max age: manual, per `sec-secret-rotation-policy`); the push path is the one canonical endpoint `POST /management/push-notification` (D4); AI and speech requests pass through Mgmt unstored and unlogged, Groq Zero Data Retention on, tier 5 sends placeholder labels only. Verification: IN-12, SC-14, RL-05, SR-53, SR-53a, SR-45, SR-45a. Residual: manual token rotation is a real, current limitation — tracked, not silently assumed.
 
 ### B6 — Instance ⇄ its R2 bucket
-Cold-data boundary. Governing: `sec-backup-recovery-integrity`, `sec-data-exfiltration-bulk-export`, `adr-client-r2-storage-and-exit-handover`. Owner: **the application** (`r2_service` only); the bucket account is the client's. Threats: a stolen bucket token reading another client's data, bulk export abuse, tampered backups, an unrecoverable restore. Controls: one bucket per client in the client's own Cloudflare account; the token scoped to that one bucket, in the Vault; `r2_service` the only module that touches the bucket; bulk exports write an audit row (who, when, scope); backups proven by restore drills; the exit export confirmed before anything is deleted. Verification: IN-10, IN-14, RL-02, RL-08, SC-14. Residual: none recorded.
+Cold-data boundary. Governing: `sec-backup-recovery-integrity`, `sec-data-exfiltration-bulk-export`, `shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md`. Owner: **the application** (`r2_service` only); the bucket account is the client's. Threats: a stolen bucket token reading another client's data, bulk export abuse, tampered backups, an unrecoverable restore. Controls: one bucket per client in the client's own Cloudflare account; the token scoped to that one bucket, in the Vault; `r2_service` the only module that touches the bucket; bulk exports write an audit row (who, when, scope); backups proven by restore drills; the exit export confirmed before anything is deleted. Verification: IN-10, IN-14, RL-02, RL-08, SC-14. Residual: none recorded.
 
 ### B7 — Sessions and second factors
 Authentication boundary for every human actor. Governing: `sec-authentication-session`, `spec-security` §3. Owner: **Anvil** (session mechanics, password hashing, breached-password checks) and **the application** (step-up checks, custom screens). Threats: a session kept alive past its window, a high-value action on a stale factor, account discovery through reset wording. Controls: 30-minute inactivity enforced by Anvil's session mechanism (confirmed not overridden); a second factor for every account holder; the Owner FIDO2 only, high-value functions refused while any other factor is enrolled; a factor given in the last five minutes for Vault, refunds above the limit, role changes, exports, gateway and price changes; identical wording for unknown email and wrong password; the Owner can end any user's sessions. Verification: SC-02, SC-03, SC-04, ST-12, SR-04. Residual: none recorded.

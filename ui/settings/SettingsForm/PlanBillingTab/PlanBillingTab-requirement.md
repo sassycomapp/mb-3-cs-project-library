@@ -2,7 +2,7 @@
 title: "PlanBillingTab-requirement"
 status: draft
 doc-id: "mb-736c419c"
-updated: "2026-12-11"
+updated: "2026-12-16"
 ---
 # PlanBillingTab — Screen Requirement
 
@@ -45,7 +45,7 @@ updated: "2026-12-11"
 
 | Element | Table | Column |
 |---|---|---|
-| The whole display | `plan_summary` | `plan`, `renews_on`, `currency`, `lines`, `total`, `pending`, `reserve`, `referral_link` — written only by App 5 through `/management/plan-summary` |
+| The whole display | `plan_summary` | `plan`, `renews_on`, `currency`, `lines`, `total`, `pending`, `reserve`, `referral_link` — written only by Mgmt through `/management/plan-summary` |
 | Kit switches | `business_profile` | `referral_banner_in_emails`, `referral_badge_on`, `referral_popup_on` |
 
 The plan summary's amounts are display text in the subscription's currency, exactly as Paddle states them — they are not money records of the client's business, and the whole-cents rule does not apply to them (adr-plan-summary-display-text).
@@ -67,8 +67,8 @@ The plan summary's amounts are display text in the subscription's currency, exac
 |---|---|
 | Icon | `mi:receipt_long` |
 | Heading | `plan.empty.title` |
-| Body text | `plan.empty.body` — shown before App 5 has written the first `plan_summary` row |
-| Primary action | None — the tab has no primary action of its own; the state says App 5's row is on its way |
+| Body text | `plan.empty.body` — shown before Mgmt has written the first `plan_summary` row |
+| Primary action | None — the tab has no primary action of its own; the state says Mgmt's row is on its way |
 
 ## 6. Access
 

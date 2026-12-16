@@ -1,7 +1,7 @@
 ---
 title: "spec-test-specification"
 doc-id: "mb-d8dcf41a"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Mybizz-CS — Test Specification (Canonical)
 
@@ -292,7 +292,7 @@ Each test runs against App 1 with the test suite's mail catcher in place of Amaz
 | 4.6 | G-17 quote acceptance | Accept a sent quote at `/quote/{token}` | In one server call the quote is `accepted`, an invoice exists with the quote's lines and total, and a linked deal is `won`; a second acceptance changes nothing |
 | 4.7 | G-17 deal ownership | A Staff user lists deals | Only deals the Staff user owns are returned by the server |
 | 4.8 | G-23 voice tier 4 | Speak "New booking — Sarah Johnson, Swedish massage, Friday 2pm" | The booking form is filled in; no booking row exists until the user confirms |
-| 4.9 | G-23 voice tier 5 | Ask "Who are my top 5 clients by spend?" | The answer matches the instance's own figures; the request sent to App 5 contains no contact name |
+| 4.9 | G-23 voice tier 5 | Ask "Who are my top 5 clients by spend?" | The answer matches the instance's own figures; the request sent to Mgmt contains no contact name |
 | 4.10 | Sample data | Create a real booking for a sample service, then Clear sample data | Every row in `sample_rows` is gone, the real booking stays with its service link empty, `sample_rows` is empty, the banner is gone, `activity_log` records the action |
 | 4.11 | Sample data | Run the reminder, campaign and accounts export tasks with sample data present | No email is sent to an `example.com` address and the export contains no sample record |
 | 4.12 | G-27 edit mode | As Manager, edit a page's heading and save; as Admin, open the same page | The heading is published; the Admin sees no Edit button and the save function refuses an Admin |
@@ -313,7 +313,7 @@ The financial tests of every build are LG-08 to LG-14 and ST-15 in the [[[defaul
 
 ## 5. Operations and Business Safeguard Tests
 
-Each test runs against App 5 with simulated suppliers (the provisioning runner, the Ubicloud API, SES, Groq, FreeAgent sandbox), or on the test client instance where it says so. The catalogue IDs are in [[[default:test-suite/ts-catalogue|Test Suite — Catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md).
+Each test runs against Mgmt with simulated suppliers (the provisioning runner, the Ubicloud API, SES, Groq, FreeAgent sandbox), or on the test client instance where it says so. The catalogue IDs are in [[[default:test-suite/ts-catalogue|Test Suite — Catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md).
 
 | # | Requirement | Test | Expected | Catalogue |
 |---|---|---|---|---|
@@ -323,8 +323,8 @@ Each test runs against App 5 with simulated suppliers (the provisioning runner, 
 | 5.4 | SR-60 | Send heartbeats with a database size of 1.1 GiB, then 2.1 GiB, and AI spend of £5.70, then £16.90 | The Owner is warned at 1.1 GiB and £5.70; bulk imports switch off at 2.1 GiB; AI and natural voice pause at £16.90; Mybizz is messaged at each hard limit | RL-14 |
 | 5.5 | SR-61 | Make 21 AI requests within one minute; then pause AI and open a voice form | The 21st waits; with AI paused the form works with typing and the built-in voice | RL-14 |
 | 5.6 | SR-62 | Simulate 25,000 marketing sends, then 50,000 sends in one month | Marketing pauses at 25,000 while bookings and invoices send; everything but sign-in pauses at 50,000; both resume on the first of the next month | RL-14 |
-| 5.7 | SR-63 | On the test client instance, open a simulated incident and walk the incident response plan | Every step is in App 5's incident record with its time; the client notice is sent and recorded | RL-22 |
-| 5.8 | SR-64 | Move a simulated clock past each reminder's lead time; stop Wise transactions for 7 days | Each reminder is sent once at its lead time; the bank feed message is sent on day 7; App 5's request log to FreeAgent holds read requests only | RL-20, RL-21 |
+| 5.7 | SR-63 | On the test client instance, open a simulated incident and walk the incident response plan | Every step is in Mgmt's incident record with its time; the client notice is sent and recorded | RL-22 |
+| 5.8 | SR-64 | Move a simulated clock past each reminder's lead time; stop Wise transactions for 7 days | Each reminder is sent once at its lead time; the bank feed message is sent on day 7; Mgmt's request log to FreeAgent holds read requests only | RL-20, RL-21 |
 | 5.9 | SR-65, SR-66 | In Paddle's test environment: an annual client refers 7 new clients through its link; 6 buy the annual plan and one stays on the monthly plan; one annual payment is then refunded | 5 credits are applied to the next renewal as one flat discount and 0 stand in reserve after the refund (1 before it); the monthly referral stays pending; `plan_summary` shows Paddle's previewed total and lists the pending referrals; after the renewal is paid the 5 credits are used | RL-23 |
 
 ---

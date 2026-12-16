@@ -1,7 +1,7 @@
 ---
 title: "observability-requirements"
 doc-id: "mb-4a65dade"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Mybizz-CS — Observability Requirements
 
@@ -9,9 +9,9 @@ What the application logs, measures and alerts on, and how long logs are kept.
 
 **Standard:** [[[default:specifications-global/spec-observability]]](C:/dev/project-library-global/specifications-global/spec-observability.md)
 
-**Authority:** [[[default:adr-global/adr-observability-architecture|Observability Architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md) ADR, [[[default:adr-global/adr-mybizz-management-visibility|mb-5-mgmt Visibility and Control]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md) ADR. Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
+**Authority:** [[[default:adr-global/adr-observability-architecture|Observability Architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md) ADR, [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility|mb-5-mgmt Visibility and Control]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md) ADR. Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
 
-**Model:** each client instance records its own health, errors and audit trail in its own data tables and pushes a heartbeat and a usage report to App 5 on a schedule. App 5 never polls instances; its HTTP endpoints on each instance are for control and on-demand checks. No external monitoring tool is used. Anvil's App Logs, CPU and memory views, and profiling remain in use for investigating a single instance.
+**Model:** each client instance records its own health, errors and audit trail in its own data tables and pushes a heartbeat and a usage report to Mgmt on a schedule. Mgmt never polls instances; its HTTP endpoints on each instance are for control and on-demand checks. No external monitoring tool is used. Anvil's App Logs, CPU and memory views, and profiling remain in use for investigating a single instance.
 
 ---
 
@@ -39,7 +39,7 @@ logger.info("payment_recorded", extra={"function": "record_payment", "invoice_id
 ### Rules
 
 - Function entry and exit at DEBUG, with argument names and row ids only, never values.
-- Every call to an outside service (gateway, Amazon SES, R2, App 5) at INFO, with its duration.
+- Every call to an outside service (gateway, Amazon SES, R2, Mgmt) at INFO, with its duration.
 - Every caught and re-raised exception at ERROR, and written to `error_log`.
 - Never logged: credentials, keys, tokens, card data, passwords, TOTP codes, the content of Vault entries, the content of emails, or customer personal data beyond row ids (UK GDPR, the client's own privacy law, G-09).
 
@@ -92,17 +92,17 @@ Dashboards and reports read summary tables, never compute on page load ([[[defau
 | A DNS record of the client's domain no longer live | Notice on the Dashboard and in Settings → Domain |
 | A webhook that could not be applied | Notice on the Dashboard; the event stays unprocessed in `webhook_log` |
 
-### In App 5 (to Mybizz)
+### In Mgmt (to Mybizz)
 
-App 5 shows every client instance on one dashboard: last heartbeat, release version, background task health, error count and last error, usage against the account's limits, email volume, bounce and complaint rates, billing status, open tickets.
+Mgmt shows every client instance on one dashboard: last heartbeat, release version, background task health, error count and last error, usage against the account's limits, email volume, bounce and complaint rates, billing status, open tickets.
 
 **Critical — act now:**
-- No heartbeat from an active instance for 30 minutes (two missed heartbeats); App 5's status endpoint reports a fault, which UptimeRobot emails to Mybizz.
+- No heartbeat from an active instance for 30 minutes (two missed heartbeats); Mgmt's status endpoint reports a fault, which UptimeRobot emails to Mybizz.
 - An instance's error count in one hour above its threshold.
 - A background task failing on three consecutive runs.
 - Payment failures above 10% of payment attempts in one day.
 - A support ticket of type problem that stops a client's business, unacknowledged after 4 business hours (G-07).
-- A client's SES tenant paused by its reputation policy: App 5 notifies the client and Mybizz.
+- A client's SES tenant paused by its reputation policy: Mgmt notifies the client and Mybizz.
 - Either CloudWatch alarm on Mybizz's SES account: bounce rate above 4% or complaint rate above 0.08%.
 - A client reaching any hard limit of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md).
 - A container at 2 GiB above 80% of its memory.
@@ -111,7 +111,7 @@ App 5 shows every client instance on one dashboard: last heartbeat, release vers
 
 **Warning — watch:**
 - An instance's release version differs from `master_template`'s current release.
-- A container resized to 2 GiB, or the database service resized at 60 clients ([[[default:adr-global/adr-automatic-resizing]]](C:/dev/project-library-global/adr-global/adr-automatic-resizing.md)) (G-11).
+- A container resized to 2 GiB, or the database service resized at 60 clients ([[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md)) (G-11).
 - A client reaching any warning level of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md).
 - A client domain's registration expiring within 30 days.
 - A demo app's nightly reset failed (G-14).
@@ -121,13 +121,13 @@ App 5 shows every client instance on one dashboard: last heartbeat, release vers
 
 ---
 
-## Heartbeat to App 5
+## Heartbeat to Mgmt
 
-- Sent every 15 minutes by `server_management/heartbeat_tasks`, as an HTTP POST to App 5 with the instance's Bearer token ([[[default:specifications-global/spec-api-specification|API Specification (HTTP Endpoints)]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md)).
+- Sent every 15 minutes by `server_management/heartbeat_tasks`, as an HTTP POST to Mgmt with the instance's Bearer token ([[[default:specifications-global/spec-api-specification|API Specification (HTTP Endpoints)]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md)).
 - Contents: instance status, release version, schema fingerprint, background task status, error count since the last heartbeat, last error, queued retries.
 - Every heartbeat also carries the client database's size and the client's AI and voice spend for the month.
 - The daily usage report adds: row count, data table storage, emails sent and received, heavy-job activity, last team-member sign-in, last booking date.
-- No customer personal data is sent to App 5. Neither the heartbeat nor the usage report contains names, emails, or the content of any record.
+- No customer personal data is sent to Mgmt. Neither the heartbeat nor the usage report contains names, emails, or the content of any record.
 - A heartbeat that cannot be delivered is written to `health_log` and sent with the next one.
 
 ---

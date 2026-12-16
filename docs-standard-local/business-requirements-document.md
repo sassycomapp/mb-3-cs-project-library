@@ -1,7 +1,7 @@
 ---
 title: "business-requirements-document"
 doc-id: "mb-c29418ec"
-updated: "2026-12-15"
+updated: "2026-12-16"
 ---
 # Mybizz-CS — Business Requirements Document (BRD)
 
@@ -40,7 +40,7 @@ Mybizz-CS gives a consulting or service business one complete, private online pl
 |---|---|---|---|
 | BO-1 | Replace the separate-tool stack of a consulting or service business with one platform at one price | Every need in concept section 4.5 is met by a built feature; the price is £119 a month or £1,190 a year, or the fixed price in the client's currency, with no per-team-member fee, no commission and no add-on | [CLEAR] |
 | BO-2 | Reach 100 clients | 100 paying clients; £142,800 annual recurring revenue on the monthly plan | [CLEAR] |
-| BO-3 | Hold the margin | Break-even at 9 clients; net profit of £7,563.84 a month at 100 clients after every client-related and fixed cost; the highest cost of any one client held below its £119 by fair-use limits; a referring client's renewal never below its yearly cost; cost per client reviewed monthly in App 5 | [CLEAR] |
+| BO-3 | Hold the margin | Break-even at 9 clients; net profit of £7,563.84 a month at 100 clients after every client-related and fixed cost; the highest cost of any one client held below its £119 by fair-use limits; a referring client's renewal never below its yearly cost; cost per client reviewed monthly in Mgmt | [CLEAR] |
 | BO-4 | The client owns the client's data and customers | Each client in a separate app and database; data exportable as CSV at any time; backups in the client's own R2 bucket; no marketplace or shared directory | [CLEAR] |
 | BO-5 | A client goes live without help | Average onboarding-to-live time under 7 days through the onboarding wizard | [CLEAR] |
 | BO-6 | Keep clients | Client retention from year 1 to year 2 above 90% | [CLEAR] |
@@ -53,7 +53,7 @@ Mybizz-CS gives a consulting or service business one complete, private online pl
 
 | Role | Name/Group | Interest |
 |---|---|---|
-| Sponsor | The Mybizz founder | Product, revenue, margin, support load; operates App 5 |
+| Sponsor | The Mybizz founder | Product, revenue, margin, support load; operates Mgmt |
 | Primary users | Client Owners | Run the business on Mybizz-CS; configure it; own its data |
 | Primary users | Team members: Managers, Admins, Staff (practitioners and salespeople) | Daily operation: bookings, customers, deals, email, invoices, time |
 | Secondary users | The clients' customers | Book, order, pay, review, use the customer portal |
@@ -75,7 +75,7 @@ Mybizz-CS gives a consulting or service business one complete, private online pl
 - One isolated application instance per client, on the client's own domain, in its own container with its own database.
 - Five app languages: English at launch; French, German, Spanish and Italian added one at a time.
 - Two demo apps for prospects (G-14).
-- The Mybizz management app (App 5), built and running before the first paying client.
+- The Mybizz management app (Mgmt), built and running before the first paying client.
 - Available from launch in the United States, Canada, the United Kingdom and the European Union, with the United Kingdom as Mybizz's home market.
 
 ### Out of Scope
@@ -135,7 +135,7 @@ Every objective BO-1 to BO-8 is satisfied by at least one requirement; every req
 
 | # | Assumption or constraint | Certainty |
 |---|---|---|
-| AC-1 | **Multi-instance model:** the project uses the dependency-based five-app model — App 1 development, App 2 `master_template`, App 3 `blank_client_template`, App 4 one instance per client, App 5 management (reference section 1). This governs every downstream document | [CLEAR] |
+| AC-1 | **Multi-instance model:** the project uses the dependency-based five-app model — App 1 development, App 2 `master_template`, App 3 `blank_client_template`, App 4 one instance per client, Mgmt management (reference section 1). This governs every downstream document | [CLEAR] |
 | AC-2 | **Currency:** one system currency, derived from the tax country at onboarding and fixed, for books, reports and tax returns; the client prices every service and package in the system currency; the storefront displays and charges in the system currency, one nominated currency, or the currency of the customer's region, converted daily at the official rate with optional rounding and margin; each payment is recorded at the system-currency amount actually received; refunds are paid in the currency the customer paid in | [CLEAR] |
 | AC-3 | **Time zones:** one IANA time zone per instance; UTC storage; conversion at display time | [CLEAR] |
 | AC-4 | **Platform:** Anvil.works, full-stack Python, with the Material 3 theme; client instances on the Anvil App Server, which builds and extends each client's tables from App 3's table definitions; a release only adds tables and nullable columns | [CLEAR] |
@@ -143,7 +143,7 @@ Every objective BO-1 to BO-8 is satisfied by at least one requirement; every req
 | AC-6 | The four conditions before the first paying client of `spec-client-instance-hosting` section 10 are met: the full suite on the release image, the load measurement, the tested rebuild and the end-to-end release path | [PARTIAL] |
 | AC-7 | Each client instance has 1 GiB of container memory and 3 database connections, and stores about 100 MB of data a year | [CLEAR] |
 | AC-8 | Hosting costs £69.96 a month per application server of 12 places, and £116.22 to £466.37 a month for the shared database service by stage, with a standby throughout; about £862 a month at 100 clients (`spec-client-instance-hosting` section 11) | [CLEAR] |
-| AC-9 | Groq AI text and speech cost about £0.75 to £2.25 per client per month at heavy use, and Amazon SES about £0.07 per 1,000 emails; both are absorbed within the margin; App 5 measures them | [CLEAR] |
+| AC-9 | Groq AI text and speech cost about £0.75 to £2.25 per client per month at heavy use, and Amazon SES about £0.07 per 1,000 emails; both are absorbed within the margin; Mgmt measures them | [CLEAR] |
 | AC-10 | Every client has its own domain, which carries its website and every email address | [CLEAR] |
 | AC-11 | The client pays its payment providers' fees, its domain, and Cloudflare R2 storage above the free allowance in its own Cloudflare account; Mybizz absorbs Anvil, Hetzner, Ubicloud, Amazon SES and Groq costs | [CLEAR] |
 | AC-14 | Amazon grants Mybizz's AWS account SES production access before the first paying client | [PARTIAL] |
@@ -156,16 +156,16 @@ Every objective BO-1 to BO-8 is satisfied by at least one requirement; every req
 
 | KPI | Target | Measured by | Certainty |
 |---|---|---|---|
-| First clients onboarded | 10 | App 5 client registry | [CLEAR] |
-| Clients, goal | 100 | App 5 client registry | [CLEAR] |
-| Monthly revenue at 100 clients | £11,900 | App 5 billing | [CLEAR] |
-| Net profit at 100 clients | £7,563.84 a month | FreeAgent, read by App 5 | [CLEAR] |
-| Break-even | 9 clients | App 5 client registry and FreeAgent | [CLEAR] |
-| Client retention, year 1 to year 2 | above 90% | App 5 client registry | [CLEAR] |
-| Average onboarding-to-live time | under 7 days | Registration date to onboarding completion, App 5 and `business_profile.onboarding_completed_at` | [CLEAR] |
-| Support tickets per client per month | under 2 | App 5 tickets | [CLEAR] |
-| Problem tickets acknowledged within 4 business hours | 100% | App 5 tickets | [INFERRED] |
-| Hosting, email and AI cost per client | known every month | App 5 usage records | [CLEAR] |
+| First clients onboarded | 10 | Mgmt client registry | [CLEAR] |
+| Clients, goal | 100 | Mgmt client registry | [CLEAR] |
+| Monthly revenue at 100 clients | £11,900 | Mgmt billing | [CLEAR] |
+| Net profit at 100 clients | £7,563.84 a month | FreeAgent, read by Mgmt | [CLEAR] |
+| Break-even | 9 clients | Mgmt client registry and FreeAgent | [CLEAR] |
+| Client retention, year 1 to year 2 | above 90% | Mgmt client registry | [CLEAR] |
+| Average onboarding-to-live time | under 7 days | Registration date to onboarding completion, Mgmt and `business_profile.onboarding_completed_at` | [CLEAR] |
+| Support tickets per client per month | under 2 | Mgmt tickets | [CLEAR] |
+| Problem tickets acknowledged within 4 business hours | 100% | Mgmt tickets | [INFERRED] |
+| Hosting, email and AI cost per client | known every month | Mgmt usage records | [CLEAR] |
 
 ---
 
@@ -179,7 +179,7 @@ Every objective BO-1 to BO-8 is satisfied by at least one requirement; every req
 | Founder capacity: every ticket lands with the founder | Medium | High | Self-service help on every screen (G-06), a target under 2 tickets per client per month, at-risk alerts (G-12) | [CLEAR] |
 | Early churn: a client who sees no value in the first weeks leaves quietly | Medium | Medium | At-risk alerts, the onboarding wizard with help videos, sample data showing every report from the first day, the demo apps before purchase | [CLEAR] |
 | Competitors copy features | Medium | Medium | One price for the whole team in each market's own currency, founder-direct support, an ownership architecture marketplaces cannot offer | [CLEAR] |
-| Cost per client rises (hosting, email, AI, voice) | Medium | Medium | Usage recorded in App 5, monthly review | [CLEAR] |
+| Cost per client rises (hosting, email, AI, voice) | Medium | Medium | Usage recorded in Mgmt, monthly review | [CLEAR] |
 | A client's sending harms the email reputation of others | Low | Medium | One SES tenant per client, automatic suppression of bounces and complaints, marketing only to opted-in contacts | [CLEAR] |
 | The market does not name the problem | Medium | Medium | Marketing names the five-tool problem before the features | [CLEAR] |
 | A schema change must be applied by hand to up to 100 instances | High | Medium | Migration discipline in `deployment-procedures.md`; schema fingerprint in every heartbeat | [CLEAR] |

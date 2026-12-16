@@ -1,7 +1,7 @@
 ---
 title: "spec-sm-syndication"
 doc-id: "mb-620f6900"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Mybizz-CS — Social Media Syndication Specification
 
@@ -43,7 +43,7 @@ Instagram accepts no shared website links, so Instagram is shared as an image wi
 
 ## 4. The AI captions
 
-The captions are written by a new assist in the shared AI helper: the social caption assist, specified in `spec-ai-implementation.md`. It runs through App 5, as every AI request does, at no cost to the client.
+The captions are written by a new assist in the shared AI helper: the social caption assist, specified in `spec-ai-implementation.md`. It runs through Mgmt, as every AI request does, at no cost to the client.
 
 | Platform | Caption |
 |---|---|

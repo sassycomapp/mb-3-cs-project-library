@@ -1,7 +1,7 @@
 ---
 title: "software-requirements-specification"
 doc-id: "mb-f157e3fc"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Mybizz-CS — Software Requirements Specification (SRS)
 
@@ -24,7 +24,7 @@ The testable requirements the software must meet.
 This document states the testable requirements of Mybizz-CS for developers, for the agents that build it, and for testing. It is the technical companion of the PRD.
 
 ### 1.2 Scope
-App 1 (`mb-3-cs-app1`) and what it releases into App 2 (`master_template`) and App 3 (`blank_client_template`) for the client instances, and the interfaces of the client instances with App 5. App 5's own internals are specified in App 5's own run. Product scope: PRD sections 2 and 7.
+App 1 (`mb-3-cs-app1`) and what it releases into App 2 (`master_template`) and App 3 (`blank_client_template`) for the client instances, and the interfaces of the client instances with Mgmt. Mgmt's own internals are specified in Mgmt's own run. Product scope: PRD sections 2 and 7.
 
 ### 1.3 Definitions and Acronyms
 
@@ -36,7 +36,7 @@ Domain terms are defined in `GLOSSARY.md` once Step 16 produces it; until then, 
 | Release image | App 3, App 2 and `m3` on the pinned Anvil App Server, built once per release in `mb-3-cs-deploy` |
 | Role decorator | The server-side check in `server_auth/rbac` that refuses a call from a role not allowed |
 | Payment hold | The 15-minute `pending` state of a booking whose online payment has not yet succeeded |
-| Heartbeat | The 15-minute report from a client instance to App 5 |
+| Heartbeat | The 15-minute report from a client instance to Mgmt |
 | Schema fingerprint | A hash of an instance's table and column names, sent in the heartbeat |
 | R2 | Cloudflare R2 object storage; one bucket per client |
 | SES | Amazon Simple Email Service; every email received and sent; one tenant per client |
@@ -56,7 +56,7 @@ Domain terms are defined in `GLOSSARY.md` once Step 16 produces it; until then, 
 ## 2. Overall Description
 
 ### 2.1 Product Perspective
-Mybizz-CS is a dependent-instance application of the five-app model ([[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model (Specification)]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)). App 1 is developed; each release is pushed into App 2; every client instance depends on App 2 and holds only the schema, the startup module and its data. App 5, the Mybizz management app, is a separate application that the instances call through HTTP endpoints. `[CLEAR]`
+Mybizz-CS is a dependent-instance application of the five-app model ([[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model (Specification)]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)). App 1 is developed; each release is pushed into App 2; every client instance depends on App 2 and holds only the schema, the startup module and its data. Mgmt, the Mybizz management app, is a separate application that the instances call through HTTP endpoints. `[CLEAR]`
 
 ### 2.2 Product Functions
 The 37 features of `mb-3-cs-concept.md` section 7, summarised in PRD section 5. `[CLEAR]`
@@ -99,8 +99,8 @@ Anvil's platform constraints apply by default: the App Server builds and extends
 | SR-07 | Every Vault view requires a valid TOTP code, with no remembered session; every access emails the Owner; 5 wrong codes lock the Vault for 15 minutes and email the Owner | FR-02 | Test of each condition | [CLEAR] |
 | SR-08 | Onboarding saves after each step in `business_profile.onboarding_status`; reopening goes to the next unfinished step; steps 5 and 6 cannot be passed until confirmed | FR-03 | Test: leave at each step and return | [CLEAR] |
 | SR-08a | The contact import maps the columns of the HubSpot, Mailchimp and Acuity exports without manual mapping, matches existing contacts by email, and creates no duplicate | FR-03, FR-17 | Test with an export of each tool | [CLEAR] |
-| SR-08b | The domain step reports each DNS record live or not; the MX record is written only after the Owner confirms | FR-03, FR-18 | Test against App 5 with a test domain | [CLEAR] |
-| SR-09 | The legal acknowledgement is recorded once with its timestamp, in the instance and in App 5, and cannot be reversed | FR-03 | Test: second acknowledgement attempt changes nothing; App 5 record present | [CLEAR] |
+| SR-08b | The domain step reports each DNS record live or not; the MX record is written only after the Owner confirms | FR-03, FR-18 | Test against Mgmt with a test domain | [CLEAR] |
+| SR-09 | The legal acknowledgement is recorded once with its timestamp, in the instance and in Mgmt, and cannot be reversed | FR-03 | Test: second acknowledgement attempt changes nothing; Mgmt record present | [CLEAR] |
 | SR-10 | Dashboard and analytics read `daily_summary`, `service_performance`, `practitioner_performance` and `campaign_metrics` only, never aggregate source tables on load | FR-04 | Code review and query count on dashboard load | [CLEAR] |
 | SR-11 | Settings tabs are filtered on the server by role: Owner all 14; Manager Business Profile, Brand Palette, Storefront Currency, Email, Theme | FR-05 | Access-matrix test | [CLEAR] |
 | SR-12 | Public pages are served by Anvil Routing at the addresses of `scaffold-spec.md` (Public routes); each route's `Route.meta` sets title, description and Open Graph tags in the first response | FR-06, FR-21 | Route test of every address, read without running scripts | [CLEAR] |
@@ -143,35 +143,35 @@ Anvil's platform constraints apply by default: the App Server builds and extends
 | SR-40 | Every server function the customer portal calls filters to the signed-in customer's own records | FR-24 | Access test with two customers | [CLEAR] |
 | SR-41 | Tooltips and the morning briefing are switched per user in `users.preferences` | FR-25, FR-27 | Test | [CLEAR] |
 | SR-41a | Every visible screen text is set from a phrase key; no form's Designer text holds visible words; a missing phrase in a language falls back to English and is logged | FR-25 | Code scan of every `form_template.yaml`; test with a phrase removed | [CLEAR] |
-| SR-42 | Every AI and speech request goes through `server_ai/ai_request_layer` to App 5 with the instance's Bearer token; no AI provider key exists in the instance | FR-26, FR-27 | Code scan; Vault and secrets scan | [CLEAR] |
-| SR-43 | An AI or voice failure returns a clear message (spoken for voice) and leaves the form usable | FR-26, FR-27 | Test with App 5 unreachable | [CLEAR] |
+| SR-42 | Every AI and speech request goes through `server_ai/ai_request_layer` to Mgmt with the instance's Bearer token; no AI provider key exists in the instance | FR-26, FR-27 | Code scan; Vault and secrets scan | [CLEAR] |
+| SR-43 | An AI or voice failure returns a clear message (spoken for voice) and leaves the form usable | FR-26, FR-27 | Test with Mgmt unreachable | [CLEAR] |
 | SR-44 | Assists 9 and 10 and voice tier 5 run on the sample data while it exists; on real data below the thresholds in the AI specification they answer with what is needed | FR-26, FR-27 | Test with sample data, then with thin real data | [CLEAR] |
 | SR-44a | Clear sample data deletes every row recorded in `sample_rows`, empties links from real rows to sample rows, empties `sample_rows`, recomputes the summary tables and writes an `activity_log` row; it is refused for every role but Owner | FR-26 | Test (test specification 4.10) | [CLEAR] |
 | SR-44b | No email, reminder, campaign or payment is sent for a sample record, and no sample record is exported | FR-26, FR-28 | Test (test specification 4.11) | [CLEAR] |
 | SR-45 | Voice tier 3 and tier 5 questions are read-only; no voice question changes data; voice tier 4 writes nothing until the user confirms the filled-in form | FR-27 | Test: every voice query function performs no write; tier 4 test | [CLEAR] |
-| SR-45a | A voice tier 5 request to App 5 carries figures and placeholder labels only, never a person's name | FR-27 | Payload inspection | [CLEAR] |
+| SR-45a | A voice tier 5 request to Mgmt carries figures and placeholder labels only, never a person's name | FR-27 | Payload inspection | [CLEAR] |
 | SR-46 | Profit and loss, outstanding invoices, tax and statements are computed in server code from `invoice`, `payments` and recorded `expenses`; each export button writes one ZIP in that package's import format, as `integration-architecture.md` (Accounting Export) sets out, leaving out void expenses, draft and cancelled invoices and sample records | FR-28 | Calculation tests; an import test of each ZIP into the package's free trial | [CLEAR] |
 | SR-47 | The daily backup writes every table to the client's R2 bucket; `activity_log` holds no row older than 30 days after the nightly archive | FR-29 | Test | [CLEAR] |
 | SR-48 | Export all data produces a CSV of every table as a background task | FR-29 | Test | [CLEAR] |
 | SR-49 | No card number, CVV or full card data is stored in any table or log | FR-30 | Table and log scans | [CLEAR] |
 | SR-50 | Every colour on every screen comes from the Colour Scheme; `m3x_theming` (`m3-custom-theme`) sets the palette from `business_profile.palette` and follows the device's light or dark setting | FR-31 | UI conformance scans (Step 29); visual check in light and dark | [CLEAR] |
-| SR-51 | A Help message is sent to App 5 with the Bearer token and returns a reference number; App 5's replies appear in the Help view | FR-32 | Test against App 5 | [CLEAR] |
-| SR-52 | Usage (memory, storage, email volume) is reported to App 5 daily; above 80% of a container's memory App 5 raises it to 2 GiB once, and raises the database service to `standard-4` at 60 active clients and to `standard-8` at 130, counting every Mybizz business, each in the next maintenance window; App 5 never reduces a size and messages Mybizz at each resize | FR-33 | Test against a simulated runner and Ubicloud API (RL-13) | [CLEAR] |
-| SR-53 | The heartbeat reaches App 5 every 15 minutes with release version and schema fingerprint and no customer personal data | FR-34 | Test against App 5; payload inspection | [CLEAR] |
-| SR-53a | AI and speech requests pass through App 5 without their content being stored or logged; App 5 records only each client's usage counts; Mybizz's Groq organisation has Zero Data Retention on | FR-26, FR-34 | Test against App 5: after an AI and a speech request, no App 5 table or log holds their content; Groq's Data Controls show Zero Data Retention on | [CLEAR] |
-| SR-54 | The usage report carries the last team-member sign-in and last booking date, from which App 5 raises the at-risk alerts | FR-34 | Test against App 5 | [CLEAR] |
+| SR-51 | A Help message is sent to Mgmt with the Bearer token and returns a reference number; Mgmt's replies appear in the Help view | FR-32 | Test against Mgmt | [CLEAR] |
+| SR-52 | Usage (memory, storage, email volume) is reported to Mgmt daily; above 80% of a container's memory Mgmt raises it to 2 GiB once, and raises the database service to `standard-4` at 60 active clients and to `standard-8` at 130, counting every Mybizz business, each in the next maintenance window; Mgmt never reduces a size and messages Mybizz at each resize | FR-33 | Test against a simulated runner and Ubicloud API (RL-13) | [CLEAR] |
+| SR-53 | The heartbeat reaches Mgmt every 15 minutes with release version and schema fingerprint and no customer personal data | FR-34 | Test against Mgmt; payload inspection | [CLEAR] |
+| SR-53a | AI and speech requests pass through Mgmt without their content being stored or logged; Mgmt records only each client's usage counts; Mybizz's Groq organisation has Zero Data Retention on | FR-26, FR-34 | Test against Mgmt: after an AI and a speech request, no Mgmt table or log holds their content; Groq's Data Controls show Zero Data Retention on | [CLEAR] |
+| SR-54 | The usage report carries the last team-member sign-in and last booking date, from which Mgmt raises the at-risk alerts | FR-34 | Test against Mgmt | [CLEAR] |
 | SR-55 | A service with pricing model `duration` offers time slots sized by its duration; a service with `unit` offers Order and no slot; only active services appear publicly | FR-10 | Test both pricing models and an inactive service | [CLEAR] |
 | SR-56 | Quote numbers are `QT-{year}-{sequence}` with no gap or repeat; accepting a quote at `/quote/{token}` creates its invoice, links it and moves a linked deal to `won` in one transaction; a second acceptance changes nothing; a quote past `valid_until` is `expired` the next morning | FR-35 | Concurrency and state tests | [CLEAR] |
 | SR-57 | Staff list and change only the deals they own | FR-35 | Access test | [CLEAR] |
 | SR-58 | With `config.demo_mode` on, `email_service` delivers every email to the signed-in visitor's own address only, payments use test keys, and the nightly reset returns the demo to its starting state and removes demo sign-ins | FR-36 | Test in a demo instance | [CLEAR] |
 | SR-59 | Each client database user is created with a connection limit of 3, a statement timeout of 60 seconds and an idle-in-transaction timeout of 120 seconds | FR-37 | Database service check (RL-16) | [CLEAR] |
-| SR-60 | The heartbeat carries the client database's size and the month's AI and voice spend; App 5 warns the Owner at 1 GiB and £5.60, and at 2 GiB switches off bulk imports and at £16.80 pauses AI and natural voice until the next month | FR-37 | Test against App 5 with simulated heartbeats (RL-14) | [CLEAR] |
+| SR-60 | The heartbeat carries the client database's size and the month's AI and voice spend; Mgmt warns the Owner at 1 GiB and £5.60, and at 2 GiB switches off bulk imports and at £16.80 pauses AI and natural voice until the next month | FR-37 | Test against Mgmt with simulated heartbeats (RL-14) | [CLEAR] |
 | SR-61 | The instance refuses a 21st AI request within a minute and makes it wait; with AI paused, voice falls back to typing and the browser's built-in voice and every form keeps working | FR-37 | Test in App 1 (RL-14) | [CLEAR] |
-| SR-62 | App 5 pauses a client's marketing email at 25,000 sent in a month and all email except sign-in at 50,000, resuming on the first of the next month; a paused SES tenant is reported to the Owner and Mybizz | FR-37 | Test against simulated SES (RL-14) | [CLEAR] |
-| SR-63 | An incident record in App 5 holds the times of detection, containment, the insurer's call, the ICO report and each client notice; a client notice is sent from App 5 and recorded | FR-38 | Incident drill on the test client instance (RL-22) | [CLEAR] |
-| SR-64 | App 5 sends each business reminder at its lead time, reads statutory deadlines from FreeAgent with read requests only, and messages Mybizz when no Wise transaction has reached FreeAgent for 7 days | FR-39 | Simulated clock and FreeAgent sandbox (RL-20, RL-21) | [CLEAR] |
-| SR-65 | App 5 records every referral in its `referrals` table as `pending`, `confirmed`, `used` or `void`; a referred client's first annual payment confirms its referral and a refund of it returns it to pending; App 5 sets on the referring client's Paddle subscription one flat discount for the next billing period of one month's price per confirmed credit, at most 5, keeps further confirmed credits in reserve and carries them forward, and marks the credits taken as used once the renewal is paid | FR-40 | Paddle test environment (RL-23) | [CLEAR] |
-| SR-66 | App 5 writes `plan_summary` through `/management/plan-summary` daily and after every change, its total equal to Paddle's next-transaction preview; the Plan and billing tab is shown to the Owner only; every referral kit item carries `plan_summary.referral_link` and the discount line; the badge and pop-up appear on the public website only when `business_profile.referral_badge_on` or `referral_popup_on` is True, and the pop-up sets no cookie | FR-40 | Test client instance (RL-23, BR-10) | [CLEAR] |
+| SR-62 | Mgmt pauses a client's marketing email at 25,000 sent in a month and all email except sign-in at 50,000, resuming on the first of the next month; a paused SES tenant is reported to the Owner and Mybizz | FR-37 | Test against simulated SES (RL-14) | [CLEAR] |
+| SR-63 | An incident record in Mgmt holds the times of detection, containment, the insurer's call, the ICO report and each client notice; a client notice is sent from Mgmt and recorded | FR-38 | Incident drill on the test client instance (RL-22) | [CLEAR] |
+| SR-64 | Mgmt sends each business reminder at its lead time, reads statutory deadlines from FreeAgent with read requests only, and messages Mybizz when no Wise transaction has reached FreeAgent for 7 days | FR-39 | Simulated clock and FreeAgent sandbox (RL-20, RL-21) | [CLEAR] |
+| SR-65 | Mgmt records every referral in its `referrals` table as `pending`, `confirmed`, `used` or `void`; a referred client's first annual payment confirms its referral and a refund of it returns it to pending; Mgmt sets on the referring client's Paddle subscription one flat discount for the next billing period of one month's price per confirmed credit, at most 5, keeps further confirmed credits in reserve and carries them forward, and marks the credits taken as used once the renewal is paid | FR-40 | Paddle test environment (RL-23) | [CLEAR] |
+| SR-66 | Mgmt writes `plan_summary` through `/management/plan-summary` daily and after every change, its total equal to Paddle's next-transaction preview; the Plan and billing tab is shown to the Owner only; every referral kit item carries `plan_summary.referral_link` and the discount line; the badge and pop-up appear on the public website only when `business_profile.referral_badge_on` or `referral_popup_on` is True, and the pop-up sets no cookie | FR-40 | Test client instance (RL-23, BR-10) | [CLEAR] |
 
 Every functional requirement FR-01 to FR-40 of the PRD appears in this table at least once.
 
@@ -179,8 +179,8 @@ Every functional requirement FR-01 to FR-40 of the PRD appears in this table at 
 
 - **User interfaces:** Material 3 exactly as `m3-custom-theme` defines it, with no departure (`DESIGN.md` names the choices); screens built to `spec-ui-standards` (project-library-global); the admin area, customer portal and public website as in `scaffold-spec.md` (Navigation Architecture); WhatsUp on the phone's browser.
 - **Hardware interfaces:** the device microphone for WhatsUp, through `anvil.js`, and the device camera for expense receipts, through the file upload, each with the user's permission.
-- **Software interfaces:** Stripe, Amazon SES, SNS and S3, Cloudflare R2, and App 5 (for Groq, management, DNS and SES provisioning), as `integration-architecture.md` sets out.
-- **Communication interfaces:** HTTPS only. Inbound HTTP endpoints: one webhook endpoint per gateway; `/_/api/email/inbound`, `/_/api/email/events`, `/_/api/email/unsubscribe` for SES; `/_/api/blog-image/{slug}`; the management endpoints for App 5, with the instance's Bearer token. Outbound: HTTPS to SES and every other service; SMTP with STARTTLS to the SES SMTP endpoint for Anvil's Users service email.
+- **Software interfaces:** Stripe, Amazon SES, SNS and S3, Cloudflare R2, and Mgmt (for Groq, management, DNS and SES provisioning), as `integration-architecture.md` sets out.
+- **Communication interfaces:** HTTPS only. Inbound HTTP endpoints: one webhook endpoint per gateway; `/_/api/email/inbound`, `/_/api/email/events`, `/_/api/email/unsubscribe` for SES; `/_/api/blog-image/{slug}`; the management endpoints for Mgmt, with the instance's Bearer token. Outbound: HTTPS to SES and every other service; SMTP with STARTTLS to the SES SMTP endpoint for Anvil's Users service email.
 
 ### 3.3 Performance Requirements
 
@@ -203,7 +203,7 @@ Every functional requirement FR-01 to FR-40 of the PRD appears in this table at 
 - Webhooks: [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md).
 - Background tasks and polling: [[[default:adr-global/adr-real-time-and-background-tasks|Real-Time Updates and Background Task Architecture]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) ADR.
 - Data access: [[[default:adr-global/adr-data-access-patterns|Data Access Patterns and Query Limitations]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) ADR.
-- Dark mode: [[[default:adr-global/adr-dark-mode|Dark Mode]]](C:/dev/project-library-global/adr-global/adr-dark-mode.md) ADR.
+- Dark mode: [[[default:shared-features/shared-f-010/decisions/adr-dark-mode|Dark Mode]]](C:/dev/project-library-global/shared-features/shared-f-010/decisions/adr-dark-mode.md) ADR.
 - Platform: [[[default:adr-global/adr-anvil-platform-constraints|Anvil Platform Constraints and Design Boundaries]]](C:/dev/project-library-global/adr-global/adr-anvil-platform-constraints.md) ADR.
 - Imports between modules are relative, so that code runs from `master_template`'s package in a client instance (`scaffold-spec.md`).
 
@@ -211,10 +211,10 @@ Every functional requirement FR-01 to FR-40 of the PRD appears in this table at 
 
 - **Roles:** five roles in `users.role` — `owner`, `manager`, `admin`, `staff`, `customer`. Every callable server function carries one decorator from `server_auth/rbac` naming the roles allowed; the decorator reads the signed-in user from `anvil.users.get_user()` and refuses the call before the function body runs. The interface hides what a role cannot use, from `globals.session_user`, but that is never relied on. `[CLEAR]`
 - **Customer isolation:** functions allowed to `customer` take no contact or customer id from the client; they derive it from the signed-in user. `[CLEAR]`
-- **Secrets:** `encryption_key` is the only Anvil Secret; credentials are in `vault`, encrypted by `vault_service`; App 5's Bearer token for the instance is held in the Vault. `[CLEAR]`
+- **Secrets:** `encryption_key` is the only Anvil Secret; credentials are in `vault`, encrypted by `vault_service`; Mgmt's Bearer token for the instance is held in the Vault. `[CLEAR]`
 - **Reliability:** outside-service calls that fail are queued in `server_shared/retry_queue` and retried every 15 minutes; the Owner is notified after repeated failure. Webhook application is idempotent by `event_id`. `[CLEAR]`
 - **Recoverability:** daily backups and pre-release and pre-migration backups to the client's R2 bucket; restore by Mybizz from R2 (UF-33). `[CLEAR]`
-- **Observability:** structured logging, `health_log`, `error_log` and `activity_log`, heartbeat to App 5, as `observability-requirements.md` sets out. `[CLEAR]`
+- **Observability:** structured logging, `health_log`, `error_log` and `activity_log`, heartbeat to Mgmt, as `observability-requirements.md` sets out. `[CLEAR]`
 - **Maintainability:** feature-based packages, never renamed; one module per responsibility (`scaffold-spec.md`); every public function typed and documented; response envelope `{'success', 'data' | 'error'}`. `[CLEAR]`
 - **Accessibility:** WCAG 2.2 AA (`spec-ui-standards`, project-library-global). `[CLEAR]`
 

@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-explainer"
 doc-id: "mb-dc62ff9a"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Mybizz-CS — Architecture Explainer
 
@@ -29,7 +29,7 @@ The difficulty with "one copy per client" is keeping 100 copies up to date. Mybi
 
 **App 4 — the client apps.** One per client: a container running the release image, with the client's own database. A client app holds the client's data and nothing else; all code and screens come from App 2. The client uses the app but never sees its code, its container or its database.
 
-**App 5 — the management app.** Mybizz's own control room: registering clients, setting up new client apps with their storage, email and domain, watching usage and health, billing, handling support tickets and feedback, and passing AI requests to the AI services. App 5 exists before the first paying client, because Mybizz cannot run the business without it.
+**App 5 — the management app.** Mybizz's own control room: registering clients, setting up new client apps with their storage, email and domain, watching usage and health, billing, handling support tickets and feedback, and passing AI requests to the AI services. Mgmt exists before the first paying client, because Mybizz cannot run the business without it.
 
 **Why App 3 must stay empty.** If anyone adds a screen or server code to App 3, it quietly overrides App 2 for every client, and later fixes to that screen or code stop reaching clients. So the rule is absolute: App 3 holds the database structure, the startup module and the scheduled jobs only, and the image build stops if it holds anything more. Any change for one client is built in App 1 and released through App 2 to everyone. App 3 carries a README stating this rule.
 
@@ -41,7 +41,7 @@ Apps 1, 2, 3 and 5 live on Mybizz's own Anvil Business account.
 
 Each client app runs in a container of its own on a Mybizz Hetzner server, with its own database in Mybizz's Ubicloud service: the free Anvil App Server runs the release image, Ubicloud looks after the database's updates, failover and backups, and a failed server is rebuilt from the release image. A client therefore has its own memory and its own database, and no client's work can slow another's. Mybizz pays for the hosting, so the client is Mybizz's client and never has to deal with Anvil, Hetzner or Ubicloud.
 
-Heavy work (imports, backups, AI, sending campaigns) runs in the background, so the client's pages stay fast, and Mybizz watches each client's usage from App 5.
+Heavy work (imports, backups, AI, sending campaigns) runs in the background, so the client's pages stay fast, and Mybizz watches each client's usage from Mgmt.
 
 Each client app runs on the client's own domain. The client owns the domain, and every email address of the client is on it.
 
@@ -49,10 +49,10 @@ Each client app runs on the client's own domain. The client owns the domain, and
 
 ## 4. How a New Client Is Set Up
 
-1. The client registers and opens a free Cloudflare account, which holds the client's storage and the client's domain settings, and invites Mybizz into it. App 5 records the client and issues the client reference number.
-2. App 5 creates the client's database and starts the client's container from the current release image, which builds the client's tables.
-3. App 5 sets the client app's secret key and gives the client app a private token for talking to App 5.
-4. App 5 creates the client's storage bucket and the client's email identity, and loads the sample data.
+1. The client registers and opens a free Cloudflare account, which holds the client's storage and the client's domain settings, and invites Mybizz into it. Mgmt records the client and issues the client reference number.
+2. Mgmt creates the client's database and starts the client's container from the current release image, which builds the client's tables.
+3. Mgmt sets the client app's secret key and gives the client app a private token for talking to Mgmt.
+4. Mgmt creates the client's storage bucket and the client's email identity, and loads the sample data.
 5. The client works through the onboarding wizard inside their own app. The wizard's domain step points the client's domain at the client's app and at the email service, so the website and every email address work at once.
 
 ---
@@ -63,7 +63,7 @@ Each client app runs on the client's own domain. The client owns the domain, and
 2. The change is tested and released from App 1.
 3. The developer pushes the release into App 2, and the release's database changes into App 3.
 4. App 2 and App 3 are packed into the new release image, which is checked and tested, and run first on a test client app.
-5. App 5 moves every client app to the new release image. Each client app adds the release's new tables and columns to its own database as it starts.
+5. Mgmt moves every client app to the new release image. Each client app adds the release's new tables and columns to its own database as it starts.
 
 A release only ever adds tables and columns; it never removes or renames one, so no client's data is lost and a release can be rolled back.
 
@@ -77,7 +77,7 @@ Keeping history out of the app does three things. It keeps each client well insi
 
 The last 30 days of the audit trail stay in the app, so the owner can check recent activity quickly. Anything in the bucket can be brought back into the app, either to restore it or simply to look at it.
 
-Each backup in the bucket is locked for as long as it is kept, so nobody, not even someone who has stolen Mybizz's keys, can delete or scramble it. App 5 checks every day that each client's backup arrived, and once a month a backup is restored on the test client app to prove it works.
+Each backup in the bucket is locked for as long as it is kept, so nobody, not even someone who has stolen Mybizz's keys, can delete or scramble it. Mgmt checks every day that each client's backup arrived, and once a month a backup is restored on the test client app to prove it works.
 
 ---
 
@@ -179,7 +179,7 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 **G-06 Ease of use, in-app help and language.** Screens follow the order in which a business owner thinks. Each feature's tooltip opens a short help video in a pop-up, so a business owner learns by watching, exactly where the question arises; tooltips can be switched off. The client chooses the app's language — English, French, German, Spanish or Italian — and screens, emails and videos follow it. Every piece of screen text, every email and every document is looked up by a short key from one phrase file per language instead of being typed into the screens, which is what makes a new language possible without rebuilding a screen. AI translates each key from English with a fixed glossary of product terms, and a language is offered only when every key is translated.
 
-**G-22 AI assistance.** One AI helper is used everywhere instead of separate AI tools on each page. The helper opens in a floating window over the current page and picks the right assist for that page. Because every assist runs through the same helper and the same server path, the first assist is the hard work and each further assist is mostly a new prompt. AI requests pass through App 5, so Mybizz's AI keys never sit in client apps and Mybizz can see each client's AI use. If the AI fails, the page still works and says so. The assists that need a history of data show their worth from the first day on the sample data (section 11).
+**G-22 AI assistance.** One AI helper is used everywhere instead of separate AI tools on each page. The helper opens in a floating window over the current page and picks the right assist for that page. Because every assist runs through the same helper and the same server path, the first assist is the hard work and each further assist is mostly a new prompt. AI requests pass through Mgmt, so Mybizz's AI keys never sit in client apps and Mybizz can see each client's AI use. If the AI fails, the page still works and says so. The assists that need a history of data show their worth from the first day on the sample data (section 11).
 
 **G-23 WhatsUp voice.** The owner speaks into their phone's browser; the speech is turned into text on the server and handled by the same AI path as typed requests; the answer is shown and spoken back. This gives voice input to every assist, voice task creation, spoken answers to everyday questions, a short spoken morning briefing, follow-up questions in one conversation, filling in a whole form by speaking it, and business questions that need analysis across the data. For those analysis questions the app works out the figures itself and the AI only puts them into words, with people's names replaced by labels, so no customer name reaches the AI. WhatsUp is a home screen shortcut, not an app, and uses no WhatsApp, so there is no third party to pay or depend on.
 
@@ -193,17 +193,17 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 ### Mybizz running the business
 
-**G-07 Help, support tickets and feedback.** The Help button in every client app sends a problem or a suggestion straight to App 5, where the founder is notified and replies. A problem that stops a client's business is acknowledged within hours, and the fix reaches every client through App 2. The reply appears back in the client's Help view, so the conversation stays in one place.
+**G-07 Help, support tickets and feedback.** The Help button in every client app sends a problem or a suggestion straight to Mgmt, where the founder is notified and replies. A problem that stops a client's business is acknowledged within hours, and the fix reaches every client through App 2. The reply appears back in the client's Help view, so the conversation stays in one place.
 
 **G-11 Hosting.** Section 3.
 
-**G-12 Mybizz management app.** Section 2. App 5 is where Mybizz runs Mybizz-CS as a business: clients, setup, usage, health, billing, updates, support, and the AI gateway. Each client app regularly reports simple signs of life — when a team member last signed in, when the last booking was made — and App 5 raises an alert when a client goes quiet or a ticket waits too long. That gives the founder the chance to step in before a client leaves.
+**G-12 Mybizz management app.** Section 2. Mgmt is where Mybizz runs Mybizz-CS as a business: clients, setup, usage, health, billing, updates, support, and the AI gateway. Each client app regularly reports simple signs of life — when a team member last signed in, when the last booking was made — and Mgmt raises an alert when a client goes quiet or a ticket waits too long. That gives the founder the chance to step in before a client leaves.
 
-App 5 also looks after the shared resources without the founder watching. When a client app is running short of memory, App 5 gives it more; when the business reaches 60 clients, App 5 enlarges the shared database. Every client has fair-use limits on the shared database, email and AI, set far above heavy use, so one busy or misused client can never slow down or cost the others. App 5 warns the client before a limit, acts at the limit, and tells the founder in one daily summary, with an immediate message only when a decision is needed.
+Mgmt also looks after the shared resources without the founder watching. When a client app is running short of memory, Mgmt gives it more; when the business reaches 60 clients, Mgmt enlarges the shared database. Every client has fair-use limits on the shared database, email and AI, set far above heavy use, so one busy or misused client can never slow down or cost the others. Mgmt warns the client before a limit, acts at the limit, and tells the founder in one daily summary, with an immediate message only when a decision is needed.
 
 **G-14 Demo apps.** A prospective client tries Mybizz-CS before paying, in two apps on Mybizz's own account: one running a business full of sample data, one empty for trying setup. Both reset every night, so a visitor can change anything. Emails really go out, but only to the visitor's own address, and payments run in the gateways' test modes, so the visitor sees everything a customer would and no real money moves.
 
-**G-13 Plan, billing and referrals.** The Owner sees the business's own subscription in Settings: the plan, the renewal date and a mock-up of the next annual invoice. App 5 sends these figures to the client's app, because only App 5 talks to Paddle, and the total on the mock-up is Paddle's own preview of the renewal. On the annual plan, every business that joins on the annual plan through the client's referral link takes one month off the client's next renewal, up to 5 months, so the client can see each referral turn from pending to confirmed on its own invoice. Mybizz supplies a referral kit (posts, an email banner, a website badge and a pop-up), so satisfied clients can spread the word in a few clicks. Each kit item says the client gains a discount, because advertising rules require it, and the website badge and pop-up stay off until the client switches them on, because the client's website belongs to the client.
+**G-13 Plan, billing and referrals.** The Owner sees the business's own subscription in Settings: the plan, the renewal date and a mock-up of the next annual invoice. Mgmt sends these figures to the client's app, because only Mgmt talks to Paddle, and the total on the mock-up is Paddle's own preview of the renewal. On the annual plan, every business that joins on the annual plan through the client's referral link takes one month off the client's next renewal, up to 5 months, so the client can see each referral turn from pending to confirmed on its own invoice. Mybizz supplies a referral kit (posts, an email banner, a website badge and a pop-up), so satisfied clients can spread the word in a few clicks. Each kit item says the client gains a discount, because advertising rules require it, and the website badge and pop-up stay off until the client switches them on, because the client's website belongs to the client.
 
 ---
 

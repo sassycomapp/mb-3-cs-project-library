@@ -1,7 +1,7 @@
 ---
 title: "adr-blank-client-template"
 doc-id: "mb-8829bc8a"
-updated: "2026-12-12"
+updated: "2026-12-16"
 ---
 # `adr-blank-client-template` ADR — App 3 as the Client App
 
@@ -52,7 +52,7 @@ open_form(LoginForm())
 
 ### Provisioning
 
-1. App 5's New client action creates the client's database and starts the client's container `[client-name]-cs` from the current release image.
+1. Mgmt's New client action creates the client's database and starts the client's container `[client-name]-cs` from the current release image.
 2. The App Server builds every table of App 3's table definitions in the client's empty database.
 3. The remaining steps follow `mb-3-cs-architecture-reference.md` section 5 and the [[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md).
 

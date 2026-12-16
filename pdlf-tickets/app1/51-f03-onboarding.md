@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-86b0678c"
-updated: "2026-12-11"
+updated: "2026-12-16"
 ---
 
 ## Financial realignment (2026-12-08)
@@ -17,7 +17,7 @@ Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where 
 
 ## Description
 
-**Feature:** G-03 Registration, onboarding and setup (UF-01, UF-02; architecture reference §5, §12 G-03; `spec-client-activation-runbook`; `spec-onboarding-implementation-plan` — the project's 10-step wizard governs; FR-03; SR-08, SR-08a, SR-08b, SR-09). Built last of the features because its ten steps use each of the parts before it.
+**Feature:** G-03 Registration, onboarding and setup (UF-01, UF-02; architecture reference §5, §12 G-03; `spec-client-activation-runbook`; `shared-features/shared-f-003/specification.md` — the project's 10-step wizard governs; FR-03; SR-08, SR-08a, SR-08b, SR-09). Built last of the features because its ten steps use each of the parts before it.
 **Depends on:** 17 (Vault — the gateway step), 18 (Settings links), 19 (design system), 20 (contact import), 22 (G-34 currency step), 23 (payments step), 29 (email addresses and domain), 33 (public website), 40 (legal acknowledgement), 42 (help language), 43 (the AI helper's website text).
 
 ### Forms
@@ -28,8 +28,8 @@ Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where 
 ### Server functions
 
 - `server_settings/onboarding_service` — the wizard's step state and completion
-- `server_settings/domain_service` — the website and email records' live checks (App 5 writes them in the client's Cloudflare DNS; the wizard checks until every one is live; the email-switch confirmation where the domain already receives email elsewhere)
-- The legal acknowledgement recording (SR-09): read the critical excerpts, tick, confirm — recorded once with its timestamp in the instance and in App 5, cannot be reversed (`business_profile.legal_ack_accepted_at`, `data_governance_ack_accepted_at`)
+- `server_settings/domain_service` — the website and email records' live checks (Mgmt writes them in the client's Cloudflare DNS; the wizard checks until every one is live; the email-switch confirmation where the domain already receives email elsewhere)
+- The legal acknowledgement recording (SR-09): read the critical excerpts, tick, confirm — recorded once with its timestamp in the instance and in Mgmt, cannot be reversed (`business_profile.legal_ack_accepted_at`, `data_governance_ack_accepted_at`)
 - The contact import step calls `contact_import_export` (ticket 20); the email step creates the Owner's personal address and the default sender (ticket 29's address service); the gateway step writes secret keys into the Vault (ticket 17)
 
 ### Tables
@@ -38,8 +38,8 @@ Source: `docs-local/b16-financial-realignment.md` and the Financial ADRs. Where 
 
 ### Acceptance tests
 
-- `BR-01`; `SR-08`, `SR-08a`, `SR-08b`, `SR-09`; UF-02; the onboarding rules (resumability ADRs: `adr-onboarding-resumability`, `adr-onboarding-finality`, `adr-onboarding-vs-settings-boundary`, `adr-onboarding-data-schema-alignment`)
-- UF-01's registration and provisioning steps 5–12 are App 5's side (its own run); the instance side begins at the Owner's first sign-in
+- `BR-01`; `SR-08`, `SR-08a`, `SR-08b`, `SR-09`; UF-02; the onboarding rules (resumability ADRs: `shared-features/shared-f-003/decisions/adr-onboarding-resumability.md`, `adr-onboarding-finality`, `adr-onboarding-vs-settings-boundary`, `shared-features/shared-f-003/decisions/adr-onboarding-data-schema-alignment.md`)
+- UF-01's registration and provisioning steps 5–12 are Mgmt's side (its own run); the instance side begins at the Owner's first sign-in
 
 ### Security criteria
 

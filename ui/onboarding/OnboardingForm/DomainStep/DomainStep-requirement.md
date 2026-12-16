@@ -2,7 +2,7 @@
 title: "DomainStep-requirement"
 status: draft
 doc-id: "mb-6566675c"
-updated: "2026-12-11"
+updated: "2026-12-16"
 ---
 # DomainStep — Screen Requirement
 
@@ -11,7 +11,7 @@ updated: "2026-12-11"
 | Item | Value |
 |---|---|
 | Module path | `onboarding.OnboardingForm.DomainStep` |
-| Purpose | Onboarding step 8: the list of website and email DNS records with a live status per record; App 5 writes them in the client's Cloudflare DNS, or the Owner copies them into another provider; the MX confirmation dialog (ticket 51, G-03; UF-02 step 8) |
+| Purpose | Onboarding step 8: the list of website and email DNS records with a live status per record; Mgmt writes them in the client's Cloudflare DNS, or the Owner copies them into another provider; the MX confirmation dialog (ticket 51, G-03; UF-02 step 8) |
 | Screen type and width | Onboarding — 600 px centred card (the wizard's step panel; the record list may widen to the card's content) |
 | Layout | Hosted by `onboarding.OnboardingForm`'s step card |
 | Route | None — a local step of the wizard |
@@ -28,7 +28,7 @@ updated: "2026-12-11"
 | Check timer | Anvil `Timer` (`tmr_ob_dns`) | The status updates every few minutes (DESIGN.md OnboardingForm step 8) | — | — | — |
 | MX confirmation dialog | `m3.Dialog` (`dlg_mx_confirm`) | A confirmation dialog appears before the MX record moves the domain's email into the Team Inbox (DESIGN.md OnboardingForm step 8) | — | — | — |
 | Email-created notice | `m3.Text` (`text_ob_email_created`) | The Owner's personal address and the default sender address are created (UF-02 step 8) | `body-small` | — | `onboarding.domain.email_created` |
-| Provider choice note | `m3.Text` (`text_ob_provider_note`) | App 5 writes the records, or the Owner copies them | `body-small` | — | `onboarding.domain.provider` |
+| Provider choice note | `m3.Text` (`text_ob_provider_note`) | Mgmt writes the records, or the Owner copies them | `body-small` | — | `onboarding.domain.provider` |
 
 ## 3. Data
 

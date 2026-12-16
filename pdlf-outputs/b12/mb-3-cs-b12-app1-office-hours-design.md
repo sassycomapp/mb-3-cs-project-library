@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-b12-app1-office-hours-design"
 doc-id: "mb-601323c5"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Design: Mybizz CS — complete business platform for consulting and service businesses
 
@@ -80,16 +80,16 @@ Approach B — because the documents fix the scope and the architecture (PRD §7
 ## Success Criteria
 
 - All 36 features pass their acceptance criteria (test suite, build-verified).
-- 10 founding clients onboarded (App 5 registry); 100 at capacity; $180,000 ARR at capacity; $73,200 gross margin (concept §15, BRD §8).
+- 10 founding clients onboarded (Mgmt registry); 100 at capacity; $180,000 ARR at capacity; $73,200 gross margin (concept §15, BRD §8).
 - Retention year 1 to 2 above 90%; onboarding-to-live under 7 days; under 2 tickets per client per month (BRD §8).
-- Cost per client known every month (App 5 usage records, F-33/F-34).
+- Cost per client known every month (Mgmt usage records, F-33/F-34).
 
 ## Dependencies
 
-- App 5 built and running before the first paying client (BRD §8 dependencies; D6).
+- Mgmt built and running before the first paying client (BRD §8 dependencies; D6).
 - The schema migration applied by David through Resolve (schema-migration-log.md).
 - AC-6 and AC-14 resolved before launch; OQ-2 proved in App 1 before Step 31 (PRD §9).
-- Outside services per integration-architecture.md (Stripe, Amazon SES, Cloudflare R2 and DNS, Groq through App 5).
+- Outside services per integration-architecture.md (Stripe, Amazon SES, Cloudflare R2 and DNS, Groq through Mgmt).
 
 ## The Assignment
 

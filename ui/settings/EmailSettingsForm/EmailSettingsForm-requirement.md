@@ -2,7 +2,7 @@
 title: "EmailSettingsForm-requirement"
 status: draft
 doc-id: "mb-0da9c6e9"
-updated: "2026-12-11"
+updated: "2026-12-16"
 ---
 # EmailSettingsForm — Screen Requirement
 
@@ -38,7 +38,7 @@ updated: "2026-12-11"
 | Default sender selector | `m3.DropdownMenu` (`dd_default_sender`) | For confirmations, reminders, invoices and receipts (`email_config.default_from_address_id`) | `outlined-select` | — | `email.default_sender` |
 | Help icon | `components.HelpTooltipComponent` (help entry `settings.email`) | The feature's tooltip and help video | — | — | `help.settings.email.tooltip` |
 
-The client enters no email credential: Amazon SES is set up by App 5 (DESIGN.md EmailSettingsForm Architecture).
+The client enters no email credential: Amazon SES is set up by Mgmt (DESIGN.md EmailSettingsForm Architecture).
 
 ## 3. Data
 

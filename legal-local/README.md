@@ -1,11 +1,11 @@
 ---
 title: "README"
 doc-id: "mb-6ca0214e"
-updated: "2026-11-10"
+updated: "2026-12-16"
 ---
 # legal-local
 
-The client's Owner is solely responsible for the content of the client's Privacy Policy and Terms and Conditions, and the application's clause builder helps the Owner write them: [[[default:adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture]]](C:/dev/project-library-global/adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md). This folder holds:
+The client's Owner is solely responsible for the content of the client's Privacy Policy and Terms and Conditions, and the application's clause builder helps the Owner write them: [[[default:shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture]]](C:/dev/project-library-global/shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md). This folder holds:
 
 | Document | What it is |
 |---|---|

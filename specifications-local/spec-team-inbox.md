@@ -1,7 +1,7 @@
 ---
 title: "spec-team-inbox"
 doc-id: "mb-17a38acb"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Mybizz-CS — Team Inbox and Email Specification
 
@@ -31,7 +31,7 @@ Each client is one SES tenant. SES keeps each tenant's sending reputation separa
 
 ## 3. The client's domain
 
-The onboarding wizard's step "Connect the client's domain" sets up the domain for the website and for email in one pass. The client's domain DNS is held in the client's Cloudflare account, the same account that holds the client's R2 storage. The client invites Mybizz's Cloudflare user with the roles Cloudflare R2 Admin and DNS. App 5 then writes every record through the Cloudflare API and checks each until it is live.
+The onboarding wizard's step "Connect the client's domain" sets up the domain for the website and for email in one pass. The client's domain DNS is held in the client's Cloudflare account, the same account that holds the client's R2 storage. The client invites Mybizz's Cloudflare user with the roles Cloudflare R2 Admin and DNS. Mgmt then writes every record through the Cloudflare API and checks each until it is live.
 
 | Record | Name | Value | Purpose |
 |---|---|---|---|
@@ -73,7 +73,7 @@ An email to an address on the domain that does not exist lands in **Unassigned**
 
 An email whose virus verdict fails is deleted unread and never stored. An email whose spam or DMARC verdict fails goes to the **Spam** folder; Spam is emptied after 30 days.
 
-The instance's AWS keys allow reading and deleting only under the client's own S3 prefix, and sending only from the client's own domain. App 5 creates the keys at provisioning; the keys are held in the client's Vault.
+The instance's AWS keys allow reading and deleting only under the client's own S3 prefix, and sending only from the client's own domain. Mgmt creates the keys at provisioning; the keys are held in the client's Vault.
 
 ## 6. The Team Inbox screen
 
@@ -136,7 +136,7 @@ The tables of the Team Inbox and email, in `authoritative-schema.md`:
 | `/_/api/email/events` | `server_inbox/` | SES bounce, complaint, delivery, open and click events |
 | `/_/api/email/unsubscribe` | `server_marketing/` | The unsubscribe link and one-click unsubscribe |
 
-App 5 holds the SES account, creates each client's SES tenant, domain identity, receipt rule, SNS topics and scoped AWS keys at provisioning, and writes the client's DNS records (section 3).
+Mgmt holds the SES account, creates each client's SES tenant, domain identity, receipt rule, SNS topics and scoped AWS keys at provisioning, and writes the client's DNS records (section 3).
 
 ## 12. What Mybizz sets up once
 

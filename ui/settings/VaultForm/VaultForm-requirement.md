@@ -2,7 +2,7 @@
 title: "VaultForm-requirement"
 status: draft
 doc-id: "mb-6924bf2a"
-updated: "2026-12-11"
+updated: "2026-12-16"
 ---
 # VaultForm — Screen Requirement
 
@@ -127,4 +127,4 @@ Owner only (access matrix `settings.VaultForm`).
 | UF-04 Opening the Vault | The whole flow: fresh sign-in if needed, the code on every open, view/add/replace, the emailed access record |
 | UF-03 Staff invitation | Not this form — the Owner configures keys here before inviting (the gateway keys) |
 | UF-38 Error recovery | The server-error and lockout states; `sop-vault-recovery.md` for a lost authenticator |
-| UF-01 Client registration | App 5 writes the client's keys into this Vault at provisioning; the Owner sees and replaces them here |
+| UF-01 Client registration | Mgmt writes the client's keys into this Vault at provisioning; the Owner sees and replaces them here |

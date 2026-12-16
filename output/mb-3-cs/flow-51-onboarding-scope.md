@@ -1,7 +1,7 @@
 ---
 title: "flow-51-onboarding-scope"
 doc-id: "mb-1a56ff10"
-updated: "2026-11-17"
+updated: "2026-12-16"
 ---
 # Scope Card — flow-51-onboarding
 
@@ -31,7 +31,7 @@ updated: "2026-11-17"
 
 ## Deferred to cards
 
-- App 5's provisioning steps (UF-01's system side)
+- Mgmt's provisioning steps (UF-01's system side)
 - Each step's help video
 - The assisted-setup request
 

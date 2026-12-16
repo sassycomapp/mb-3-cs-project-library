@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-87c74219"
-updated: "2026-12-11"
+updated: "2026-12-16"
 ---
 
 ## Description
@@ -19,7 +19,7 @@ updated: "2026-12-11"
 ### Server functions
 
 - `server_ai/assists` — the ten assists behind the request layer; the website-text and social-caption functions
-- `server_settings/sample_data_service` — the sample data loaded for the client's trade (loaded by App 5 at provisioning; this instance-side service records every row in `sample_rows`, sample contacts at `example.com`), and Clear sample data: removes every recorded row, empties the links from real rows, recomputes the summaries, refused for every role but Owner (UF-43)
+- `server_settings/sample_data_service` — the sample data loaded for the client's trade (loaded by Mgmt at provisioning; this instance-side service records every row in `sample_rows`, sample contacts at `example.com`), and Clear sample data: removes every recorded row, empties the links from real rows, recomputes the summaries, refused for every role but Owner (UF-43)
 
 ### Tables
 
@@ -33,7 +33,7 @@ updated: "2026-12-11"
 
 ### Security criteria
 
-- B5, AC-S13 — no AI content stored or logged in the instance or App 5; Groq Zero Data Retention on; no AI key in any instance
+- B5, AC-S13 — no AI content stored or logged in the instance or Mgmt; Groq Zero Data Retention on; no AI key in any instance
 - Sample data: never emailed, never paid, never exported (SR-44b); Clear is Owner-only and audited
 
 ## Comments

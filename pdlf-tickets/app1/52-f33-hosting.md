@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-a136aefd"
-updated: "2026-12-11"
+updated: "2026-12-16"
 ---
 
 ## Description
@@ -28,7 +28,7 @@ updated: "2026-12-11"
 ### Acceptance tests
 
 - `DC-07` — expensive functions bounded; `IN-11` — background tasks; `ST-09` — bounded searches
-- `SR-52` — the usage report's figures; the at-risk alert thresholds are App 5's side
+- `SR-52` — the usage report's figures; the at-risk alert thresholds are Mgmt's side
 - The 15-minute heartbeat degrades to every 30 minutes before anything else is skipped
 
 ### Security criteria

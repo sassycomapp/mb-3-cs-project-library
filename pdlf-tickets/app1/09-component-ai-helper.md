@@ -4,7 +4,7 @@ status: open
 labels: [ready-for-agent]
 created: 2026-11-17
 doc-id: "mb-e00bab3a"
-updated: "2026-12-11"
+updated: "2026-12-16"
 ---
 
 ## Description
@@ -32,7 +32,7 @@ updated: "2026-12-11"
 
 ### Security criteria
 
-- B5 — every request carries the instance's Bearer token to App 5, which alone holds Mybizz's Groq keys; Groq Zero Data Retention on
-- AC-S13 — a customer's name is never sent to the AI layer; nothing of the channel is stored or logged in the instance or App 5
+- B5 — every request carries the instance's Bearer token to Mgmt, which alone holds Mybizz's Groq keys; Groq Zero Data Retention on
+- AC-S13 — a customer's name is never sent to the AI layer; nothing of the channel is stored or logged in the instance or Mgmt
 
 ## Comments

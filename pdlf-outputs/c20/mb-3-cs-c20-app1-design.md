@@ -1,11 +1,11 @@
 ---
 title: "DESIGN"
 doc-id: "mb-98f1a0b5"
-updated: "2026-12-11"
+updated: "2026-12-16"
 ---
 # Mybizz CS — DESIGN
 
-This document is the design system of Mybizz CS. It is built on **`m3-custom-theme`** (dependency ID `UGGJBAZUZ74XZ7VU`, branch `master`, package name `m3`), the full Material 3 theme built on Anvil's Material 3 theme, and applies to every Mybizz CS screen: the public website, the admin area, the customer portal, and the Mybizz management app (App 5).
+This document is the design system of Mybizz CS. It is built on **`m3-custom-theme`** (dependency ID `UGGJBAZUZ74XZ7VU`, branch `master`, package name `m3`), the full Material 3 theme built on Anvil's Material 3 theme, and applies to every Mybizz CS screen: the public website, the admin area, the customer portal, and the Mybizz management app (Mgmt).
 
 ## The law of this document
 
@@ -63,7 +63,7 @@ The intended character is:
 
 - Bright gradients, flashy hero treatments, or decorative visual noise.
 - Childish or overly playful interface language.
-- Designing in dark mode first. Light mode is the design baseline; dark mode follows the device setting on every screen ([[[default:adr-global/adr-dark-mode|Dark Mode]]](C:/dev/project-library-global/adr-global/adr-dark-mode.md) ADR).
+- Designing in dark mode first. Light mode is the design baseline; dark mode follows the device setting on every screen ([[[default:shared-features/shared-f-010/decisions/adr-dark-mode|Dark Mode]]](C:/dev/project-library-global/shared-features/shared-f-010/decisions/adr-dark-mode.md) ADR).
 - Heavy animation, glassmorphism, or neumorphism.
 - Complex charts or visual systems beyond what is operationally useful.
 - Any value, role, colour, font or shape that is not the theme's.
@@ -154,7 +154,7 @@ No hardcoded colour exception is approved. A colour need that the colour roles c
 | Choice | Value |
 |---|---|
 | Starting palette | `professional_blue` — Mybizz's corporate colour (brand profile §13) |
-| Starting mode | `system` — dark mode follows the device setting ([[[default:adr-global/adr-dark-mode\|Dark Mode]]](C:/dev/project-library-global/adr-global/adr-dark-mode.md) ADR) |
+| Starting mode | `system` — dark mode follows the device setting ([[[default:shared-features/shared-f-010/decisions/adr-dark-mode\|Dark Mode]]](C:/dev/project-library-global/shared-features/shared-f-010/decisions/adr-dark-mode.md) ADR) |
 | User choice | Yes: each client chooses its own palette at onboarding (Settings → Brand Palette) and may change it at any time; the palette choice is per client instance. Dark mode has no user setting: it always follows the device. |
 | Menu style | `baseline` — the theme's default menu style, set once at start-up. (Flagged for David's approval with this document.) |
 | Logo and imagery | No brand asset files exist in `assets-local/` yet. When the logo and brand imagery are added there, the served copies are placed in App 1's `theme/assets/`; no file in `assets-local/` holds client data. |
@@ -363,9 +363,9 @@ This section defines the primary implementation-facing forms and pages in the My
 3. Business Profile — links to Settings → Business Profile; the AI helper offers the first website text.
 4. Brand Palette — links to Settings → Brand Palette.
 5. Tax country — dropdown plus confirm button. Required. The system currency, rate source and rate timing follow from it; all are fixed once confirmed.
-6. Legal Acknowledgement — two checkboxes plus confirm button. Required. Recorded with a timestamp in the instance and in the Mybizz management app. See [[[default:adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture|Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture]]](C:/dev/project-library-global/adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md) ADR.
+6. Legal Acknowledgement — two checkboxes plus confirm button. Required. Recorded with a timestamp in the instance and in the Mybizz management app. See [[[default:shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture|Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture]]](C:/dev/project-library-global/shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md) ADR.
 7. Payment Gateway — links to Settings → Payment Gateways. See [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md).
-8. Connect the Domain — the list of website and email DNS records with a live status per record; App 5 writes them in the client's Cloudflare DNS, or the Owner copies them into another provider. A confirmation dialog appears before the MX record moves the domain's email into the Team Inbox.
+8. Connect the Domain — the list of website and email DNS records with a live status per record; Mgmt writes them in the client's Cloudflare DNS, or the Owner copies them into another provider. A confirmation dialog appears before the MX record moves the domain's email into the Team Inbox.
 9. Import Contacts — CSV upload, source tool selector (HubSpot, Mailchimp, Acuity, Other), column mapping table, preview of the first rows, Import. Skippable.
 10. Completion — onboarding complete.
 
@@ -374,7 +374,7 @@ This section defines the primary implementation-facing forms and pages in the My
 - Back and forward navigation between steps.
 - "Go to Settings" links open the Settings tab and return to onboarding when done.
 - Legal acknowledgement is a required action in onboarding, not a Settings configuration.
-- Onboarding state is tracked in `business_profile.onboarding_status`; an Owner who leaves returns to the next unfinished step. See [[[default:adr-global/adr-onboarding-resumability|Onboarding Resumability]]](C:/dev/project-library-global/adr-global/adr-onboarding-resumability.md) ADR.
+- Onboarding state is tracked in `business_profile.onboarding_status`; an Owner who leaves returns to the next unfinished step. See [[[default:shared-features/shared-f-003/decisions/adr-onboarding-resumability|Onboarding Resumability]]](C:/dev/project-library-global/shared-features/shared-f-003/decisions/adr-onboarding-resumability.md) ADR.
 
 **Step 6 — Legal Acknowledgement (two checkboxes):**
 - `cb_legal_ack` (Checkbox) — "I understand I must configure my own Privacy Policy, Terms & Conditions and Cookie Policy in Settings → Legal Pages. Mybizz is not responsible for the content of those pages." Sets `business_profile.legal_ack_accepted`.
@@ -469,7 +469,7 @@ This section defines the primary implementation-facing forms and pages in the My
 ### EmailSettingsForm
 
 **Purpose:** Settings → Email: the client's email addresses (F-18, flow UF-39). Build detail: `spec-team-inbox.md`.
-**Architecture:** Opened from the Email tab. Addresses in `email_addresses`; the default sender in `email_config.default_from_address_id`. The client enters no email credential: Amazon SES is set up by App 5.
+**Architecture:** Opened from the Email tab. Addresses in `email_addresses`; the default sender in `email_config.default_from_address_id`. The client enters no email credential: Amazon SES is set up by Mgmt.
 
 **Key design rules:**
 - Address list: address, kind badge (personal or desk, outlined pill with the word), display name, members, status.
@@ -480,7 +480,7 @@ This section defines the primary implementation-facing forms and pages in the My
 ### DomainSettingsForm
 
 **Purpose:** Settings → Domain: the status of the client's domain for the website and email (F-03, F-18).
-**Architecture:** Reads `email_config` and the live DNS check from App 5.
+**Architecture:** Reads `email_config` and the live DNS check from Mgmt.
 
 **Key design rules:**
 - One row per record (website A, MX, three DKIM, MAIL FROM MX, SPF, DMARC): type, name, value with a copy button, status badge with its word (Live, Waiting, Wrong value).
@@ -539,8 +539,8 @@ This section defines the primary implementation-facing forms and pages in the My
 **Key design rules:**
 - Contains a document type selector (Privacy Policy, Terms & Conditions, Cookie Policy).
 - Embeds the ClauseBuilder component, parameterized by document type.
-- Publish/update button writes to the `privacy_policy`, `t_and_c` or `cookie_policy` table, publishes to the corresponding public page, raises the document's version and keeps the published text in R2 ([[[default:specifications-global/spec-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/specifications-global/spec-legal-documents-and-consent.md)).
-- See [[[default:adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture|Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture]]](C:/dev/project-library-global/adr-global/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md) ADR.
+- Publish/update button writes to the `privacy_policy`, `t_and_c` or `cookie_policy` table, publishes to the corresponding public page, raises the document's version and keeps the published text in R2 ([[[default:shared-features/shared-f-026/specification|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md)).
+- See [[[default:shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture|Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture]]](C:/dev/project-library-global/shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md) ADR.
 
 ### ClauseBuilder (Shared Custom Component)
 
@@ -594,7 +594,7 @@ This section defines the primary implementation-facing forms and pages in the My
 
 ### Cookie Banner
 
-**Purpose:** Asks each visitor for their cookie choice before any embedded map or video sets its cookies ([[[default:specifications-global/spec-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/specifications-global/spec-legal-documents-and-consent.md), sections 6 to 8).
+**Purpose:** Asks each visitor for their cookie choice before any embedded map or video sets its cookies ([[[default:shared-features/shared-f-026/specification|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md), sections 6 to 8).
 **Architecture:** Part of the public page layout; shown on the first visit and whenever the `mb_consent` cookie is missing, older than 12 months or older than the published Cookie Policy version.
 **Wireframe:** To be created.
 
@@ -733,7 +733,7 @@ AdminLayout (NavigationRailLayout)
 └── content slot — the page form opened with open_form() fills it; the layout stays
 ```
 
-**Sidebar navigation:** the groups, items and their visibility are defined once, in `mb-3-cs-architecture-reference.md` section 9. The admin area of the Mybizz management app (App 5) uses the same layout with its own menu.
+**Sidebar navigation:** the groups, items and their visibility are defined once, in `mb-3-cs-architecture-reference.md` section 9. The admin area of the Mybizz management app (Mgmt) uses the same layout with its own menu.
 
 **Key design rules:**
 - Sidebar uses NavigationLink components with lambda click handlers that capture their loop variables. `navigate_to` is never used.
@@ -930,7 +930,7 @@ These fields support the design. Their home is `authoritative-schema.md`, which 
 
 ## Mybizz Management App
 
-The Mybizz management app (App 5, F-34) is built before launch and uses this design system unchanged: the same theme, tokens, roles, typography and AdminLayout pattern, in the Professional Blue palette.
+The Mybizz management app (Mgmt, F-34) is built before launch and uses this design system unchanged: the same theme, tokens, roles, typography and AdminLayout pattern, in the Professional Blue palette.
 
 ---
 

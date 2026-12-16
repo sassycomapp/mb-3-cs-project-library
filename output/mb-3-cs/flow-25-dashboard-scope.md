@@ -1,7 +1,7 @@
 ---
 title: "flow-25-dashboard-scope"
 doc-id: "mb-733c427e"
-updated: "2026-11-17"
+updated: "2026-12-16"
 ---
 # Scope Card — flow-25-dashboard
 
@@ -27,7 +27,7 @@ updated: "2026-11-17"
 
 ## Deferred to cards
 
-- The at-risk alert thresholds (App 5's side)
+- The at-risk alert thresholds (Mgmt's side)
 - Marketing metric formulas
 
 **Corridor plan.** Team→tasks and tasks→data crossings cross at the empty bands at cols 3–5.

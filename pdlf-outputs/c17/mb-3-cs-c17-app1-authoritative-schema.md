@@ -1,7 +1,7 @@
 ---
 title: "authoritative-schema"
 doc-id: "mb-5a12f60b"
-updated: "2026-12-10"
+updated: "2026-12-16"
 ---
 # Mybizz CS — Authoritative Database Schema
 
@@ -167,7 +167,7 @@ Key–value settings.
 | `booking_sequence` | sequence | As above, for `BK-` numbers |
 | `order_sequence` | sequence | As above, for `ORD-` numbers |
 | `r2_bucket` | integration | Bucket name and endpoint; the keys are in the Vault |
-| `app5_endpoint` | integration | App 5's base address |
+| `mgmt_endpoint` | integration | Mgmt's base address |
 | `ses` | integration | SES region, tenant name, configuration set and the S3 prefix for received email; the keys are in the Vault |
 | `demo_mode` | features | bool; True only in the demo apps (F-36) |
 | `legal_versions` | content | The published version of each legal document: `{"privacy_policy": 3, "t_and_c": 2, "cookie_policy": 1}`; raised by one at each publish (F-22) |
@@ -286,7 +286,7 @@ Every credential, encrypted with `encryption_key` by `vault_service` (F-02).
 | `updated_at` | datetime | |
 | `updated_by` | link → users | |
 
-**Names:** `stripe_secret_key`, `stripe_webhook_secret`, `aws_access_key_id`, `aws_secret_access_key`, `ses_smtp_password`, `r2_access_key_id`, `r2_secret_access_key`, `app5_bearer_token`, `vault_totp_secret`.
+**Names:** `stripe_secret_key`, `stripe_webhook_secret`, `aws_access_key_id`, `aws_secret_access_key`, `ses_smtp_password`, `r2_access_key_id`, `r2_secret_access_key`, `mgmt_bearer_token`, `vault_totp_secret`.
 
 ---
 
@@ -1239,7 +1239,7 @@ Website pages (About, Contact and the others managed under Content & Website →
 | `metadata` | simpleObject | Client-level attributes (common aspect 4) |
 
 ### 8.6 `privacy_policy`, 8.7 `t_and_c` and 8.8 `cookie_policy`
-Clauses of the Privacy Policy, the Terms and Conditions and the Cookie Policy (F-22), as [[[default:specifications-global/spec-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/specifications-global/spec-legal-documents-and-consent.md) sets out. The three tables have the same columns; `cookie_policy` has one more, `feature_key`.
+Clauses of the Privacy Policy, the Terms and Conditions and the Cookie Policy (F-22), as [[[default:shared-features/shared-f-026/specification|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md) sets out. The three tables have the same columns; `cookie_policy` has one more, `feature_key`.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -1390,7 +1390,7 @@ Kept 90 days.
 | `updated_at` | datetime | When the row was last changed |
 
 ### 10.7 `plan_summary`
-One row, written only by App 5 through `/management/plan-summary` (`spec-api-specification`), daily and after every change; read by the Owner's Plan and billing page (F-37). Its amounts are display text in the subscription's currency, as Paddle states them, and are not money records of the client's business.
+One row, written only by Mgmt through `/management/plan-summary` (`spec-api-specification`), daily and after every change; read by the Owner's Plan and billing page (F-37). Its amounts are display text in the subscription's currency, as Paddle states them, and are not money records of the client's business.
 
 | Column | Type | Notes |
 |---|---|---|

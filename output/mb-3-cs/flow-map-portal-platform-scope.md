@@ -1,7 +1,7 @@
 ---
 title: "flow-map-portal-platform-scope"
 doc-id: "mb-353fac1a"
-updated: "2026-11-17"
+updated: "2026-12-16"
 ---
 # Scope Card — flow-map-portal-platform
 
@@ -17,12 +17,12 @@ updated: "2026-11-17"
 | Customer sign-in | Customer | 2nd factor |
 | Portal | Customer | 7 views |
 | Quote accept | Customer | one invoice |
-| AI + WhatsUp | Team | through App 5 |
+| AI + WhatsUp | Team | through Mgmt |
 | Expenses + accounts | Team | Wave/Xero/QuickBooks |
 | R2 data | Client storage | history+restore |
-| Help | Team | to App 5 |
-| At-risk alerts | Mybizz (App 5) | usage + inactivity |
-| Release | Mybizz (App 5) | reaches every client |
+| Help | Team | to Mgmt |
+| At-risk alerts | Mybizz (Mgmt) | usage + inactivity |
+| Release | Mybizz (Mgmt) | reaches every client |
 | Demo apps | System | nightly reset |
 | Plan + billing | Customer | mock-up invoice |
 | Referral kit | Customer | share + credits |

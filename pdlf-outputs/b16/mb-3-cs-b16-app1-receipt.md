@@ -3,7 +3,7 @@ title: "mb-3-cs-b16-app1-receipt"
 document: Step 16 Receipt — mb-3-cs b16 app1
 state: Generated from ledger steps row id 9; snapshot 2026-11-12
 doc-id: "mb-2aa6c3ea"
-updated: "2026-11-12"
+updated: "2026-12-16"
 ---
 
 # Step Receipt — mb-3-cs — Step 16 — app1
@@ -57,7 +57,7 @@ None — no deviation row was written. Two transient command-guard timeouts and 
 ## David's decisions and authorisations recorded this step
 
 - **The interview (seven rounds, 127 terms):** every round answered yes with refinements David dictated; the glossary carries them verbatim in intent. Q5: F-13 keeps its feature name Session packages in the concept and architecture documents; Avoid "session credit" not "credit". Q12: Meeting type's Avoid is "mode, channel, delivery mode" with no note. David added the party terms (Mybizz, the developer, Owner, User, Team member, Visitor, Prospect) and later Subscription (Plan's Avoid loses "subscription alone") and corrected the referral kit's email banner to "campaign emails (sequences and broadcasts)". Q49: the client's document is the Terms and Conditions; Mybizz's own terms are the Client service agreement; never "Terms of Service".
-- **Q9 authorisation — F-37 carried into Step 15 outputs:** the access matrix gained the PlanAndBilling tab (Owner only) and `get_plan_summary`/`update_referral_kit`; the test plan gained §20 (F-37: the mock-up invoice, the referral kit, BR-10); the threat model's B5 and the App 5 actor row gained the plan-summary push and the seven endpoints. Recorded with the proving-run finding below.
+- **Q9 authorisation — F-37 carried into Step 15 outputs:** the access matrix gained the PlanAndBilling tab (Owner only) and `get_plan_summary`/`update_referral_kit`; the test plan gained §20 (F-37: the mock-up invoice, the referral kit, BR-10); the threat model's B5 and the Mgmt actor row gained the plan-summary push and the seven endpoints. Recorded with the proving-run finding below.
 - **Q9 extension — the whole reviewed plan aligned to the glossary:** design-doc.md wording aligned beyond the Architecture section under David's authorisation ("Terms of Service"→Terms and Conditions, "delivery mode"→meeting type, "unlimited staff"/"staff"→team members, "appointment"→booking where the record is meant, the later settled terms); the exact change list is in the step conversation.
 - **M1:** §17's "the schema stays at 70 tables" corrected to the legal-documents-added-two-tables wording, the count left to authoritative-schema.md.
 - **M3:** Email template and Domain added to the glossary (Domain with David's exact wording and Avoid).

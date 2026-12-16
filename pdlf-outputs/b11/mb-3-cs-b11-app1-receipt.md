@@ -3,7 +3,7 @@ title: "mb-3-cs-b11-app1-receipt"
 document: Step 11 Receipt — mb-3-cs b11 app1
 state: Generated from ledger steps row id 5; snapshot 2026-10-31
 doc-id: "mb-93e783f5"
-updated: "2026-11-12"
+updated: "2026-12-16"
 ---
 
 # Step Receipt — Step 11, Init (run app1, route application)
@@ -59,7 +59,7 @@ updated: "2026-11-12"
 ## Developer decisions recorded in this step
 
 - Code graph = code files only; the 107 machine YAML files left to the next build; **Step 12 reads forms, tables and services directly from `anvil.yaml` and `form_template.yaml`, not from the graph**.
-- Users service work deferred for App 2 (release), App 3 and App 5 (own runs); App 5's `.env` and PR-09 deferred to its first feature run.
+- Users service work deferred for App 2 (release), App 3 and App 5 (own runs); Mgmt's `.env` and PR-09 deferred to its first feature run.
 - The OpenRouter key was **rotated by David months ago** (not revoked today); history not rewritten.
 - Stale old names in App 1's `AGENTS.md` and its reference copy are corrected by the engineer at the end of Step 11 — the agent must not change them.
 

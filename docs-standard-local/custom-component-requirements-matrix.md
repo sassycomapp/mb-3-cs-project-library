@@ -1,7 +1,7 @@
 ---
 title: "custom-component-requirements-matrix"
 doc-id: "mb-680c4ac6"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
 # Mybizz-CS — Custom Component Requirements Matrix
 
@@ -109,7 +109,7 @@ All custom components:
 - The host form passes its context; the component preselects the matching assist.
 - Result actions: copy, insert, replace, append, cancel.
 - Microphone input (speech-to-text through the server) and spoken output (browser speech synthesis, or Groq TTS where the natural-sounding voice is on).
-- Every request goes through the shared AI request layer in `server_ai/`, routed through App 5.
+- Every request goes through the shared AI request layer in `server_ai/`, routed through Mgmt.
 - On failure, shows a clear message and leaves the host form working.
 
 ### HelpTooltipComponent

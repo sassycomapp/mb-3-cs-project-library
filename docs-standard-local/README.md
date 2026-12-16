@@ -1,7 +1,7 @@
 ---
 title: "README"
 doc-id: "mb-73c33e9a"
-updated: "2026-11-17"
+updated: "2026-12-16"
 ---
 # docs-standard-local
 
@@ -22,7 +22,7 @@ The standard documents every Mybizz project keeps, canonical to this project. Ea
 | `client-storage.md` | The client's own R2 buckets: what they hold and how it is keyed |
 | `vault-implementation.md` | Where every secret is kept and who reads it |
 | `notification-system.md` | Every email and alert the application sends |
-| `observability-requirements.md` | Logging, metrics, alerts and the heartbeat to App 5 |
+| `observability-requirements.md` | Logging, metrics, alerts and the heartbeat to Mgmt |
 | `capacity-and-plan-tiers.md` | A client's use against its container's, its server's and the database service's limits |
 | `data-retention-schedule.md` | How long each kind of data is kept |
 | `backup-and-recovery.md` | Backups to the client's buckets, and restoring them |
