@@ -171,10 +171,9 @@ Any operation expected to run longer than 22 seconds is an `@anvil.server.backgr
 | Expired quotes | `server_sales/quote_tasks` | Daily 03:00 | Mark sent quotes past `valid_until` as `expired` |
 | Automatic tasks | `server_automation/automation_tasks` | Daily 03:00 | Follow-up tasks from enquiries without a booking |
 | Package expiry | `server_packages/package_tasks` | Daily 04:00 | Notify customers before expiry; lapse expired sessions |
-| Backup to R2 | `server_storage/backup_tasks` | Daily 01:00 | Export every table to the client's bucket |
-| Audit archive to R2 | `server_storage/audit_archive_tasks` | Daily 01:30 | Move `activity_log` entries older than 30 days to the bucket |
-| Consent archive to R2 | `server_storage/audit_archive_tasks` | Daily 01:40 | Move `consents` rows older than 30 days to the bucket; delete cookie files older than 2 years and acceptance files older than 7 years |
-| Email archive and Trash | `server_inbox/inbound_tasks` | Daily 01:45 | Move email bodies older than 90 days to the bucket; delete Trash older than 30 days |
+| Nightly storage run | `server_storage/storage_tasks` | Hourly, acting at 01:00 | The backup, then the history moves of `activity_log`, `webhook_log`, `consents` and email bodies ([[[default:shared-features/shared-f-008/specification]]](C:/dev/project-library-global/shared-features/shared-f-008/specification.md) section 1.2) |
+| Consent files | `server_storage/storage_tasks` | Daily 01:40 | Delete cookie files older than 2 years and acceptance files older than 7 years (f-026) |
+| Trash | `server_inbox/inbound_tasks` | Daily 01:45 | Delete Trash older than 30 days (f-018) |
 | Demo reset (demo apps only) | `server_shared/demo_service` | Daily 00:30 | Empty every table, reload the demo's sample data, remove demo sign-ins (f-014) |
 | Scheduled reports | `server_analytics/summary_tasks` | Daily 06:00 | Email the reports each user has scheduled (f-005) |
 

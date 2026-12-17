@@ -96,7 +96,6 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Task | Schedule (UTC) | Feature |
 |---|---|---|
 | Demo reset: empties every table and reloads the sample data; acts only in a demo instance | Daily at 00:30 | f-014 |
-| Email archive: bodies older than 90 days moved to R2, the row kept as an index | Daily at 03:30 | f-018 |
 | Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | f-032 |
 | Exchange rates: other currencies recalculated at the official rate | Daily at 05:00 | f-034 |
 | Booking reminders: email at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | f-031 |
@@ -476,16 +475,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `accounts/`, `server_accounts/`.
 
 ### f-008 Data, backups and history
-- Each client has one Cloudflare R2 bucket, in a free Cloudflare account in the client's own name; Mybizz reaches it as an invited member. The bucket's access keys are held in the client's Vault. Detail: `integration-architecture.md` (Client Storage).
-- Folders of the bucket: `backups/daily/`, `backups/weekly/`, `history/{table}/`, `audit/{year}/{month}/`, `webhooks/{service}/{year}/{month}/`, `email/messages/{address}/{year}/{month}/`, `email/attachments/`, `expenses/receipts/`, `exports/`.
-- Backups: scheduled background task exports every data table to the bucket daily; the last 7 daily and 4 weekly backups are kept. Each copy is locked for its retention period (daily 7 days, weekly 28 days): no key, Mybizz's included, can delete or overwrite it. Mgmt checks each night's copy daily, and a monthly restore drill on the test client instance proves a copy restores.
-- Webhook payloads (Stripe, Amazon SES) are written to the bucket on receipt; the data tables keep only the current state they produce.
-- Emails: bodies older than 90 days move to the bucket nightly and the row stays as an index; attachments are always in the bucket.
-- Exit: Mybizz writes the full export, `encryption_key` and the decrypted Vault into the bucket, then leaves the client's Cloudflare account.
-- History is not kept in the data tables; history records go to the bucket.
-- Audit trail: the last 30 days stay in the audit table; a scheduled task moves older entries to the bucket.
-- View: Settings → Data reads history from the bucket and displays it. Restore: Mybizz restores data from the bucket into the tables at the Owner's request. Export: all data as CSV at any time.
-- Packages: `server_storage/`.
+- Designed in [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md).
 
 ### f-009 Security and compliance
 - Server-side enforcement of every role check; rate limiting; encrypted credentials (f-002); audit trail (f-001, f-008); data isolation (section 3).

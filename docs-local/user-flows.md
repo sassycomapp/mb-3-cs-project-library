@@ -525,16 +525,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ## UF-33 Restoring or viewing data from R2 (f-008)
 
-**Viewing history (Owner) — Entry:** Settings → Data
-1. Choose what to view — audit history older than 30 days, webhook records, past backups.
-2. Choose the period; the records are read from the client's R2 bucket and shown.
-
-**Restoring (Mybizz, at the Owner's request through Help):**
-1. Mybizz selects the backup and the tables to restore.
-2. The data is restored into the instance from the client's R2 bucket.
-3. The Owner is told when the restore is complete.
-
-**Export:** Settings → Data → Export all data as CSV, at any time.
+Viewing history, exporting all data and restoring at the Owner's request are designed in [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) (rules 6, 9 and 10).
 
 ---
 

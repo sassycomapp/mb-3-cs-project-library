@@ -414,14 +414,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 ### Data, security and design
 
 **f-008 Data, backups and history**
-- Every client's backups go to the client's own Cloudflare R2 bucket: 7 daily and 4 weekly backups kept
-- The bucket keeps each kind of record in its own folder: backups, history, the activity log, payment and email service messages, emails, attachments, receipts and exports
-- Webhook responses (the messages Stripe and Amazon SES send back) go to the R2 bucket
-- History is not kept in the app's data tables; history goes to the R2 bucket
-- The last 30 days of the audit trail stay in the app; older entries go to the R2 bucket; emails older than 90 days and every attachment go to the R2 bucket
-- The client can view history from the R2 bucket in Settings, and Mybizz restores data from the bucket on request
-- All data can be exported as CSV at any time
-- On leaving, the client receives a full export and the decrypted Vault in the client's own R2 bucket
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-015 Sample data**
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)

@@ -1,7 +1,7 @@
 ---
 title: "backup-and-recovery"
 doc-id: "mb-24b2e108"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz Consulting Services — Backup and Recovery
 
@@ -14,9 +14,7 @@ What is backed up, how often, to which of the client's buckets, and how a client
 | Copy | Holds | Where | Kept |
 |---|---|---|---|
 | Ubicloud backup | Every client database in the service | Inside Ubicloud | 7 days, with restore to any minute |
-| Daily copy | The client's full data | The client's own R2 bucket, under `backups/daily/`, in the client's own Cloudflare account | The last 7, each locked for 7 days |
-| Weekly copy | The client's full data | The same bucket, under `backups/weekly/` | The last 4, each locked for 28 days |
-| Pre-release copy | The client's full data | The same bucket, under `backups/daily/` | As a daily copy |
+| Daily, weekly and pre-release copies | The client's full data | The client's own R2 bucket, in the client's own Cloudflare account | As [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) rules 3 and 4 set out |
 
 While a copy is locked, no key, Mybizz's included, can delete or overwrite it.
 
