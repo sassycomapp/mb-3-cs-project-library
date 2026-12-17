@@ -142,6 +142,5 @@ All custom components:
 
 ### PaletteSettingsForm (local)
 
-- Shows each of the eight palettes with a primary swatch, a sample filled and outlined button, a sample card, a sample heading and link, and the target business fit.
-- Choosing a palette previews it live across the screen through `m3x_theming.set_palette` (`m3-custom-theme`); Save stores it in `business_profile.palette`.
+- Shows and previews the palettes as [[[default:shared-features/shared-f-010/scope]]](C:/dev/project-library-global/shared-features/shared-f-010/scope.md) rule 8 and [[[default:shared-features/shared-f-010/specification]]](C:/dev/project-library-global/shared-features/shared-f-010/specification.md) section 1.3 set out.
 - Lives in the folder of SettingsForm.

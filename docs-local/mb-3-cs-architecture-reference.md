@@ -481,12 +481,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Designed in [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md).
 
 ### f-010 Design system
-- `m3-custom-theme` (dependency ID `UGGJBAZUZ74XZ7VU`), the full Material 3 theme built on Anvil's Material 3 theme, with the project deviations in `DESIGN.md`.
-- No hardcoded colours: every colour comes from the Colour Scheme, referenced as `%color:Name%` or `var(--anvil-m3-…)`; translucent colours are derived with `color-mix()`.
-- Eight palettes (`default`, `professional_blue`, `warm_coral`, `calm_teal`, `sophisticated_purple`, `sky_blue`, `forest_green`, `desert_rose`), each a complete Material 3 colour scheme in light and dark, held in `m3-custom-theme`; at startup App 1 calls `m3x_theming.set_palette(business_profile.palette)`, which sets the colour properties at runtime, so native and custom components change together.
-- Dark mode follows the device setting on every screen ([[[default:shared-features/shared-f-010/decisions/adr-dark-mode|Dark Mode]]](C:/dev/project-library-global/shared-features/shared-f-010/decisions/adr-dark-mode.md) ADR); App 1 calls `m3x_theming.set_mode("system")` at startup, which applies the palette's dark scheme and switches when the device setting changes.
-- Status colours `status-success`, `status-pending`, `status-error` are fixed platform colours; status is always shown with its word as well as its colour.
-- Two contexts (management interface, public website) from one design system.
+- Designed in [[[default:shared-features/shared-f-010/scope]]](C:/dev/project-library-global/shared-features/shared-f-010/scope.md).
 
 ### f-007 Help, support tickets and feedback
 - Designed in [[[default:shared-features/shared-f-007/scope]]](C:/dev/project-library-global/shared-features/shared-f-007/scope.md).

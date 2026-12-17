@@ -423,11 +423,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-010 Design system**
-- Material Design 3 exactly as `m3-custom-theme` defines it: every colour, type size, spacing, shape and elevation comes from the theme, and nothing departs from it
-- Two contexts from one design system: the management interface (clear, compact, fast) and the public website (warm, generous, trustworthy)
-- Eight brand palettes chosen at onboarding and changeable at any time: Default, Professional Blue, Warm Coral, Calm Teal, Sophisticated Purple, Sky Blue, Forest Green, Desert Rose
-- Dark mode on every screen, following the device's light or dark setting
-- Typography: Roboto on the M3 type scale; fully responsive on every screen size
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### Mybizz running the business
 

@@ -421,7 +421,7 @@ The startup form is `auth.LoginForm` (`anvil.yaml`: `startup: {module: auth.Logi
 3. A public address → the routing dependency opens the route's form.
 4. Not signed in → the sign-in form is shown.
 
-At startup App 1 calls `m3x_theming.apply_saved()`, then `m3x_theming.set_palette(business_profile.palette)` and `m3x_theming.set_mode("system")`, which applies the palette and follows the device's light or dark setting (`m3-custom-theme`).
+At startup App 1 applies the palette and the mode as [[[default:shared-features/shared-f-010/specification]]](C:/dev/project-library-global/shared-features/shared-f-010/specification.md) section 1.2 sets out.
 
 ### Users service
 

@@ -153,50 +153,14 @@ No hardcoded colour exception is approved. A colour need that the colour roles c
 
 | Choice | Value |
 |---|---|
-| Starting palette | `professional_blue` — Mybizz's corporate colour (brand profile §13) |
-| Starting mode | `system` — dark mode follows the device setting ([[[default:shared-features/shared-f-010/decisions/adr-dark-mode\|Dark Mode]]](C:/dev/project-library-global/shared-features/shared-f-010/decisions/adr-dark-mode.md) ADR) |
-| User choice | Yes: each client chooses its own palette at onboarding (Settings → Brand Palette) and may change it at any time; the palette choice is per client instance. Dark mode has no user setting: it always follows the device. |
+| Palette and mode | The starting palette, the client's choice and dark mode following the device: [[[default:shared-features/shared-f-010/scope]]](C:/dev/project-library-global/shared-features/shared-f-010/scope.md) rules 3 and 5 |
 | Menu style | `baseline` — the theme's default menu style, set once at start-up. (Flagged for David's approval with this document.) |
 | Logo and imagery | No brand asset files exist in `assets-local/` yet. When the logo and brand imagery are added there, the served copies are placed in App 1's `theme/assets/`; no file in `assets-local/` holds client data. |
 | Tone of text | Direct, honest, empathetic, confident but not arrogant, human, practical; the next action is always obvious (brand profile §10). English phrase texts follow that voice. |
 
-### Preset Palettes
+### Palettes
 
-The platform supports the eight palettes of `m3-custom-theme` for client customisation. Every palette is a complete Material 3 colour scheme, generated from locked source colours with the Material 3 algorithm, in light and dark, and checked to WCAG AA contrast by the theme. Only the palette changes; layout, typography, spacing and the interaction system remain fixed.
-
-| Palette | Best for | Intended effect |
-|---|---|---|
-| Professional Blue (starting and default) | Consultants, clinics, therapists | Trust, professionalism, stability |
-| Warm Coral | Salons, spas, lifestyle, beauty | Warmth, creativity, approachability |
-| Calm Teal | Fitness, wellness, physiotherapy, health services | Health, balance, growth |
-| Sophisticated Purple | Executive coaching, premium consulting, high-end services | Premium, refined, exclusive |
-| Sky Blue | IT support, online tutors, digital and remote services | Fresh, open, modern |
-| Forest Green | Gardeners, trades, outdoor and sustainability services, financial advisers | Growth, nature, dependability |
-| Desert Rose | Aestheticians, make-up artists, photographers, event planners | Elegant, warm, personal |
-| Default | Businesses that want the plain Material 3 look | Neutral, standard |
-
-The palette names stored in `business_profile.palette` are `default`, `professional_blue`, `warm_coral`, `calm_teal`, `sophisticated_purple`, `sky_blue`, `forest_green`, `desert_rose`. Source colours, the generation method and every colour value live in the theme (`m3-custom-theme.md` section 4), not here.
-
-### Palette Selector Requirements
-
-The palette selector (Settings → Brand Palette, and onboarding) shows for each palette:
-
-- Primary colour swatch.
-- Sample filled button.
-- Sample outlined button.
-- Sample card treatment.
-- Sample heading and link treatment.
-- A clear label stating the target business fit.
-
-Choosing a palette previews it live across the screen before it is saved.
-
-### Palette Governance
-
-- Palette switching is token-driven: the theme's module `m3x_theming` (`m3-custom-theme`) sets the palette on the page, which changes the `--m3x-*` properties and nothing else.
-- Switching a palette never requires page-specific redesign or branching CSS.
-- Every palette swap sets the full Colour Scheme — accent, surface, neutral, overlay and disabled colours.
-- The chosen palette applies to every screen of the client's instance: public website, admin area and customer portal.
-- Dark mode is applied by the same mechanism, from the palette's dark scheme, whenever the device prefers dark: App 1 sets the mode `system` at start-up.
+The eight palettes, what each suits, the palette selector and how a palette and the mode are applied are in [[[default:shared-features/shared-f-010/scope]]](C:/dev/project-library-global/shared-features/shared-f-010/scope.md) and its specification.
 
 ---
 
@@ -852,7 +816,7 @@ Every piece of screen text comes from a phrase key in `shared/translations/` (f-
 
 ### Storage Guidance
 
-At startup, App 1 calls `m3x_theming.apply_saved()`, which applies the browser's last palette at once and avoids a flash of the default palette, then `m3x_theming.set_palette(business_profile.palette)` and `m3x_theming.set_mode("system")`, so the server value always wins once loaded. The menu style is set once at start-up (`m3x_theming.set_menu_style("baseline")`), as is the motion scheme (`m3x_motion.set_scheme("standard")`).
+At startup the palette and the mode are applied as [[[default:shared-features/shared-f-010/specification]]](C:/dev/project-library-global/shared-features/shared-f-010/specification.md) section 1.2 sets out. The menu style is set once at start-up (`m3x_theming.set_menu_style("baseline")`), as is the motion scheme (`m3x_motion.set_scheme("standard")`).
 
 ---
 
