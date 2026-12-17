@@ -88,46 +88,13 @@ updated: "2026-12-17"
 
 ## UF-01 Client registration and provisioning (f-003, f-012)
 
-**New Client:**
-1. Registers on the Mybizz website: business name, trade, owner name, owner email, the client's own domain.
-2. Receives a confirmation email from Mybizz and confirms the email address.
-3. Sets up the client's storage and domain settings, guided step by step on the registration page with a short video: opens a free Cloudflare account on the client's own email address, adds a payment method, switches R2 on, adds the client's domain to Cloudflare, and invites Mybizz's Cloudflare user as a member with the roles Cloudflare R2 Admin and DNS. The account is the client's and stays the client's.
-4. Chooses the monthly plan or the annual plan, adds assisted setup if wanted, and pays the first month or the first year in Paddle's checkout. A client that arrived through a referral link finds the referral code filled in, and may type one otherwise; the form tells it that the referring client will see its business name and whether it has subscribed.
-
-**System (Mgmt):**
-5. Creates the client record and issues the client reference number.
-6. Creates the client's database and the client's app `[client-name]-cs` from the current release image, with its `encryption_key` and Bearer token; the app builds its tables.
-7. Accepts the client's Cloudflare invitation, creates the client's R2 bucket and a token that reaches that bucket only, and creates the client's Amazon SES tenant, domain identity and scoped AWS keys.
-
-8. Stores the Bearer token and the client's Mybizz-side credentials.
-9. Writes the bucket's keys and the AWS keys into the instance's Vault, and the SES SMTP credentials into the app's SMTP settings.
-10. Mgmt loads the sample data for the client's trade.
-11. Creates the Owner account in the instance with `business_profile.onboarding_status = "in_progress"`.
-
-**System:**
-12. Sends the Owner a welcome email from Mybizz's own address with a link to set a password. No password is ever sent by email.
+Registration, payment and the hand-over to Mgmt are [[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) section 1.1; Mgmt's New client action is `mb-5-mgmt` f-071 and the [[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md).
 
 ---
 
 ## UF-02 Owner onboarding (f-003)
 
-Onboarding is a resumable wizard, separate from Settings, with a progress indicator and a short help video on every step. Each step saves when completed. See [[[default:shared-features/shared-f-003/specification|Mybizz-CS Onboarding System - Engineering Plan]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md).
-
-1. **Owner sets a password** from the welcome link, enrols the Owner's second factor (f-001) and signs in → the onboarding wizard opens with a welcome and the progress indicator.
-2. **App language** — choose English, French, German, Spanish or Italian (the languages whose translation is complete); every later step and video follows the choice.
-3. **Business profile** — link to Settings → Business Profile tab; the AI helper offers the first website text from the profile.
-4. **Brand palette** — link to Settings → Brand Palette tab, with live preview.
-5. **System currency** — select from the list and confirm; fixed once confirmed.
-6. **Legal acknowledgement** — read the critical excerpts, tick, confirm; recorded with a timestamp in the instance and in Mgmt.
-7. **Payment gateway** — link to Settings → Payment Gateways: connect Stripe, with Stripe Tax; secret keys go into the Vault; test mode on.
-8. **Connect the domain** — the wizard shows the website and email records; Mgmt writes them in the client's Cloudflare DNS (or the Owner copies them into another domain provider) and the wizard checks them until every one is live. Where the domain already receives email elsewhere, the wizard says that switching moves all the domain's email into the Team Inbox and asks the Owner to confirm. The Owner's personal address and the default sender address are created.
-9. **Import contacts** — upload a CSV file exported from HubSpot, Mailchimp, Acuity or any other tool; the matching columns are filled in for the known tools; the Owner checks the mapping and imports; existing contacts with the same email are updated, not duplicated. The step can be skipped.
-10. **Onboarding complete** → the Owner is taken to the Dashboard, where the sample data banner shows.
-
-- **Bidirectional navigation:** the Settings form shows "Return to Onboarding" while onboarding is in progress.
-- **Resume:** an Owner who leaves mid-way returns to the next unfinished step.
-- **After onboarding:** Settings is used for all ongoing configuration (tabbed, role-governed). Credentials are changed only in the Vault (UF-04).
-- **Help:** every step's help video opens from its tooltip; the Owner can request assisted setup through Help.
+The wizard and its `mb-3-cs` steps are [[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) sections 1.2 to 1.5. The Owner first sets a password and enrols a second factor (f-001).
 
 ---
 
@@ -141,10 +108,9 @@ Onboarding is a resumable wizard, separate from Settings, with a progress indica
 
 ## UF-04 Opening the Vault (f-002)
 
-1. Owner opens Vault; if the last sign-in is older than five minutes, the Owner signs in again with password and second factor.
-2. Enters the current code from the Vault's authenticator app (required every time; no remembered session). On the first open, the Owner enrols the authenticator from a QR code. A lost authenticator is reset by the Owner: Reset Vault code, then the emailed link, then a new enrolment (`sop-vault-recovery.md`).
-3. Views, adds or replaces a credential (gateway keys, AWS keys, R2 keys).
-4. Closes the Vault. The Owner receives an email recording the access.
+1. Owner opens Vault, as in [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) sections 1.2 to 1.4.
+2. Adds, replaces or deletes one of the client's keys.
+3. Closes the Vault.
 
 ---
 

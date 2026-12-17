@@ -187,16 +187,10 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-002 The Vault**
-- Encrypted store for every credential (payment keys, email service keys, storage keys) — owner-only
-- Every view requires a code from an authenticator app, with no "remember me", and the owner is emailed on every access
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-003 Registration, onboarding and setup**
-- Self-registration: registration creates the client's reference number, records the client in the Mybizz management app and connects the client's Cloudflare R2 storage
-- An onboarding wizard with a progress indicator and a help video on every step, in this order: app language, business profile, brand palette, system currency, legal acknowledgement, payment gateway, connect the client's domain (website and email), import existing contacts
-- The import brings in contacts from HubSpot, Mailchimp, Acuity or any CSV file, with ready-made column matching
-- AI writes the first website text from the business profile
-- Setup can be left and resumed without losing progress; onboarding and Settings link to each other
-- Assisted setup, where Mybizz configures the instance, costs one month's subscription, once
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-005 Dashboard and analytics**
 - Revenue, bookings and customer totals with period comparison, metric cards, trend charts and an activity feed
@@ -204,8 +198,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - While sample data is present, a banner on every screen says so, with the Owner's **Clear sample data** button (section 8)
 
 **f-004 Settings Hub**
-- One tabbed control panel: business profile (including the app language), brand palette, system currency (view), storefront currency, legal acknowledgement (view), payment gateways with test and live modes, invoicing defaults, users and permissions, email (addresses, desks and signatures), domain, theme, feature switches, legal pages, data
-- Each role sees only the tabs its role allows
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### The client's public presence
 

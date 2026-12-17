@@ -48,7 +48,7 @@ client_code/
 │   └── SetPasswordForm/           set a password from an emailed link (new team member, customer, reset)
 │
 ├── onboarding/                    f-003
-│   ├── OnboardingForm/            10 steps, resumable (DESIGN.md OnboardingForm)
+│   ├── OnboardingForm/            the steps of f-003 specification 1.4
 │   │   ├── DomainStep/            (local) DNS records and live status
 │   │   └── ImportStep/            (local) CSV upload and column mapping
 │
@@ -63,7 +63,7 @@ client_code/
 │   └── RevenueReportForm/         reports, PDF and CSV export, scheduled reports
 │
 ├── settings/                      f-002, f-004, f-026, f-013
-│   ├── SettingsForm/              15 tabs (DESIGN.md SettingsForm)
+│   ├── SettingsForm/              the tabs of f-004 specification 1.2
 │   │   ├── PaletteSettingsForm/   (local) Brand Palette tab
 │   │   ├── BusinessProfileTab/    (local) including the app language
 │   │   ├── CurrencyTab/           (local) system currency (read-only), storefront display mode, rounding and margin
@@ -241,7 +241,7 @@ server_code/
 ├── server_auth/          rbac (role decorators), auth_service (invitations, set-password links, lockout)
 ├── server_dashboard/     dashboard_service
 ├── server_analytics/     reporting_service, report_export_service, summary_tasks
-├── server_settings/      settings_service, vault_service, vault_totp_service, policy_service, onboarding_service,
+├── server_settings/      settings_service, vault_service, policy_service, onboarding_service,
 │                         sample_data_service, domain_service, page_content_service
 ├── server_services/      catalogue_service, resource_service, group_session_service
 ├── server_bookings/      booking_service, availability_service, calendar_service, intake_service, booking_tasks
@@ -267,7 +267,7 @@ server_code/
                           email_service, export_service, retry_queue, demo_service
 ```
 
-- `vault_service` is the only module that reads the `encryption_key` Anvil Secret (f-002). It holds the encryption and decryption; no other module encrypts or decrypts.
+- `vault_service` is the only module that calls `anvil.secrets` (f-002 rule 6).
 - `payment_service` is the single gateway-agnostic payment service; client code and other server modules call it, never a gateway module directly (f-032).
 - `ai_request_layer` is the single route for every AI and speech request, through Mgmt (f-022, f-023).
 - `r2_service` is the only module that talks to Cloudflare R2 (f-008).
@@ -430,7 +430,7 @@ The Users service settings are f-001 ([[[default:shared-features/shared-f-001/sp
 ### Other services
 
 - Data Tables.
-- Email: Anvil's Email service with **Use Custom Mail Server** set to the SES SMTP endpoint (`email-smtp.eu-west-1.amazonaws.com`, port 587), its password from the Vault's `ses_smtp_password`, set at provisioning; it carries only the Users service's sign-in, confirmation and reset email. Every other email goes through `server_shared/email_service` and the SES API (`spec-team-inbox.md`).
+- Email: Anvil's Email service with **Use Custom Mail Server** set to the SES SMTP endpoint (`email-smtp.eu-west-1.amazonaws.com`, port 587), its password a platform credential set at provisioning (f-002); it carries only the Users service's sign-in, confirmation and reset email. Every other email goes through `server_shared/email_service` and the SES API (`spec-team-inbox.md`).
 
 ---
 
@@ -443,7 +443,7 @@ The Users service settings are f-001 ([[[default:shared-features/shared-f-001/sp
 
 - Routing is pinned to its version. `m3-custom-theme` is followed on its `master` branch, which holds only the released theme. A routing version change is a release with its own tests.
 - App 3 and every client instance depend on `master_template` (App 2), as `mb-3-cs-architecture-reference.md` section 1 sets out.
-- **Anvil Secret:** `encryption_key` only, used only by `vault_service`. Set once per instance at provisioning and never changed.
+- **Anvil Secrets:** `encryption_key` and the platform credentials, set at provisioning and read only by `vault_service` (f-002 specification 1.1).
 - **Native libraries:** `anvil.yaml` loads `@floating-ui/dom@1` from `cdn.jsdelivr.net` in `head_html`. Its purpose is not recorded. It is checked against the M3 theme's own requirements, then kept with its reason recorded here, or removed. No other external script is loaded.
 - **Runtime:** server Python 3.14 (`python314`) in every app; packages in each app's `requirements.txt` (`boto3`); client version 3.
 

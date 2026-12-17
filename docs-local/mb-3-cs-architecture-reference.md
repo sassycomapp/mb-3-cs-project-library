@@ -88,7 +88,7 @@ The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/
 | Startup form | `auth.LoginForm` in `master_template` |
 | Anvil dependencies | `master_template`; through it, `m3` (`UGGJBAZUZ74XZ7VU`) and Anvil Routing (`3PIDO5P3H4VPEMPL`) |
 | Users service settings | Email and password; two-factor authentication for every account holder, customers with a portal account included, the Owner on FIDO2 |
-| Python packages | `cryptography` (the Vault), `reportlab` (invoices and quotes) |
+| Python packages | `pyotp` (the Vault code), `reportlab` (invoices and quotes) |
 | Container and address | `[client-name]-cs` at the client's own domain |
 
 Scheduled tasks, in addition to those every App 3 holds:
@@ -131,9 +131,9 @@ Scheduled tasks, in addition to those every App 3 holds:
 
 1. The client registers. Mgmt creates the client record and the client reference number. As part of registration, the client opens a free Cloudflare account in the client's own name, adds a payment method, switches R2 on, adds the client's domain to Cloudflare DNS, and invites Mybizz's Cloudflare user as a member with the roles Cloudflare R2 Admin and DNS.
 2. Mgmt's New client action creates the client's database and database user, the instance's `encryption_key`, Bearer token and container keys, and the client's container `[client-name]-cs` from the current release image; the App Server builds the client's tables.
-3. Mgmt accepts the client's Cloudflare invitation, creates the client's R2 bucket and a token for that bucket only, creates the client's Amazon SES tenant, domain identity, receipt rule, SNS topics and scoped AWS keys (`spec-team-inbox.md`), and writes every key into the instance's Vault. The container's SMTP settings hold the SES SMTP endpoint and the client's SES credentials. The Bearer token and the client's Mybizz-side credentials are stored in Mgmt.
+3. Mgmt accepts the client's Cloudflare invitation, creates the client's R2 bucket and a token for that bucket only, creates the client's Amazon SES tenant, domain identity, receipt rule, SNS topics and scoped AWS keys (`spec-team-inbox.md`), and writes every key into the client's settings file as platform credentials (f-002). The container's SMTP settings hold the SES SMTP endpoint and the client's SES credentials.
 4. Mgmt loads the sample data for the client's trade (section 16).
-5. The client completes the onboarding wizard in the instance (f-003); its domain step has Mgmt add the client's domain to the container and write the client's DNS records (website, MX, DKIM, MAIL FROM, SPF, DMARC) through the Cloudflare API.
+5. Mgmt writes the website record of the client's domain at New client. The client completes the onboarding wizard in the instance (f-003); its domain step has Mgmt write the client's email records through the Cloudflare API.
 
 Procedure detail: [[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md).
 
@@ -284,19 +284,11 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Designed once in [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md). Packages: `auth/`, `server_auth/`.
 
 ### f-002 The Vault
-- One Anvil Secret per instance: `encryption_key`, used only by `vault_service.py`.
-- Every other credential (gateway keys, AWS keys for Amazon SES and S3, the SES SMTP password, R2 keys) is encrypted in the Vault's data table with that key.
-- Owner-only; every view requires a sign-in with the Owner's second factor in the last five minutes and a code from the Owner's authenticator app (TOTP), with no remembered session; every access emails the owner; after 5 failed codes the Vault locks for 15 minutes and the owner is emailed.
-- A lost Vault authenticator is reset by the Owner alone, after a fresh sign-in, through an emailed link: `sop-vault-recovery.md`.
-- Detail: `vault-implementation.md`, [[[default:shared-features/shared-f-002/specification|The Vault System]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md).
+- Designed in [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md); where it sits in `mb-3-cs`: `vault-implementation.md`.
 
 ### f-003 Registration, onboarding and setup
-- Registration happens in Mgmt (section 5); Mgmt issues the client reference number.
-- Onboarding in the instance is a resumable wizard on `NavigationRailLayout` with a Sidesheet, a progress indicator and a help video on every step: app language → business profile → brand palette → system currency → legal acknowledgement (timestamped) → payment gateway → connect the client's domain (website and email DNS records, written by Mgmt and checked until live) → import existing contacts.
-- The contact import reads a CSV file, with ready-made column mappings for the exports of HubSpot, Mailchimp and Acuity and a manual mapping for any other file; it matches existing contacts by email.
-- The AI helper's bio/profile writer offers the first website text from the business profile.
-- Progress is saved after each step; onboarding and Settings link to each other.
-- Packages: `onboarding/`, `server_settings/`. Engineering plan: [[[default:shared-features/shared-f-003/specification|Mybizz-CS Onboarding System - Engineering Plan]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md).
+- Designed in [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md); the `mb-3-cs` steps are in its specification, section 1.4.
+- Packages: `onboarding/`, `server_settings/`.
 
 ### f-005 Dashboard and analytics
 - Metric cards (revenue, bookings, customers) with current value, percentage change and trend; trend charts; activity feed; period comparison (week, month, custom range).
@@ -306,8 +298,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `dashboard/`, `analytics/`, `server_dashboard/`, `server_analytics/`.
 
 ### f-004 Settings Hub
-- One tabbed form; tabs: Business Profile (including the app language), Brand Palette, System Currency (read-only), Storefront Currency, Legal Acknowledgement (read-only), Payment Gateways (test/live), Invoicing (default payment terms, numbering, quote validity), Users and Permissions, Email (addresses, desks, members, signatures, auto-replies), Domain (DNS record status), Theme, Feature Switches (`marketing_enabled`, `blog_enabled`, comments), Legal Pages (Clause Builder, f-026), Data (history view, export, sample data, f-008), Plan and billing (f-013, Owner only). The Invoicing tab also holds the tax label and tax registration number; the Theme tab holds the public website header style only.
-- Tabs are shown per role: Owner sees all; Manager sees operational tabs, not financial or security tabs.
+- Designed in [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md); the `mb-3-cs` tabs and their roles are in its specification, section 1.2.
 - Packages: `settings/`, `server_settings/`.
 
 ### f-027 Public website
@@ -572,7 +563,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 | Public routing | Anvil Routing | Dependency ID `3PIDO5P3H4VPEMPL` |
 | Database | Anvil Data Tables | Each client instance's own database in Mybizz's Ubicloud managed PostgreSQL service; schema in `authoritative-schema.md` |
 | Authentication | Anvil Users service | Role checks by custom decorators |
-| Anvil Secrets | `encryption_key` only | Used only by `vault_service.py` |
+| Anvil Secrets | `encryption_key` and the platform credentials (f-002) | Used only by `vault_service.py` |
 | Storage, backups, history | Cloudflare R2 | One bucket per client |
 | Payments | Stripe | One payment service |
 | Email | Amazon SES (sending, receiving, tracking) | Mybizz's AWS account, one tenant per client; each container's SMTP settings hold the SES SMTP endpoint |

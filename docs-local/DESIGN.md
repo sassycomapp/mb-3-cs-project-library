@@ -1,7 +1,7 @@
 ---
 title: "DESIGN"
 doc-id: "mb-190df6bf"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz-CS — DESIGN
 
@@ -357,17 +357,7 @@ This section defines the primary implementation-facing forms and pages in the My
 **Architecture:** Onboarding is a separate form, not part of Settings. Configuration that belongs to Settings is done by linking to the Settings tab and returning to onboarding.
 **Wireframe:** `wireframe-onboarding-OnboardingForm.html`.
 
-**Flow structure (10 steps), each with its help video:**
-1. Welcome and orientation.
-2. App Language — choice of the languages whose translation is complete. Every later step follows it.
-3. Business Profile — links to Settings → Business Profile; the AI helper offers the first website text.
-4. Brand Palette — links to Settings → Brand Palette.
-5. Tax country — dropdown plus confirm button. Required. The system currency, rate source and rate timing follow from it; all are fixed once confirmed.
-6. Legal Acknowledgement — two checkboxes plus confirm button. Required. Recorded with a timestamp in the instance and in the Mybizz management app. See [[[default:shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture|Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture]]](C:/dev/project-library-global/shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md) ADR.
-7. Payment Gateway — links to Settings → Payment Gateways. See [[[default:adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic]]](C:/dev/project-library-global/adr-global/adr-stripe-only-online-gateway-and-mandatory-stripe-tax-basic.md).
-8. Connect the Domain — the list of website and email DNS records with a live status per record; Mgmt writes them in the client's Cloudflare DNS, or the Owner copies them into another practitioner. A confirmation dialog appears before the MX record moves the domain's email into the Team Inbox.
-9. Import Contacts — CSV upload, source tool selector (HubSpot, Mailchimp, Acuity, Other), column mapping table, preview of the first rows, Import. Skippable.
-10. Completion — onboarding complete.
+**Flow structure:** a welcome screen, the `mb-3-cs` steps of [[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) section 1.4 in its order, each with its help video, then the finish screen.
 
 **Key design rules:**
 - Progress indicator visible throughout (the theme's progress indicators).
@@ -382,49 +372,18 @@ This section defines the primary implementation-facing forms and pages in the My
 - "Confirm Acknowledgement" button (`btn_confirm_legal`) is enabled only when both checkboxes are ticked.
 - The acknowledgement is recorded once and cannot be reversed.
 
-**Per-step Continue button logic:**
-
-| Step | Continue Button | Logic |
-|------|----------------|-------|
-| 1 (Welcome) | Always enabled | Informational only |
-| 2 (App Language) | Always enabled | English is preselected; saves `business_profile.app_language` |
-| 3 (Business Profile) | Always enabled | Link step — can be completed later |
-| 4 (Brand Palette) | Always enabled | Link step — Professional Blue applies until a palette is chosen |
-| 5 (System Currency) | Disabled until confirmed | Enabled after `btn_confirm_currency` is clicked and `business_profile.system_currency` is set |
-| 6 (Legal Acknowledgement) | Disabled until confirmed | Enabled after both checkboxes are ticked and `btn_confirm_legal` is clicked |
-| 7 (Payment Gateway) | Always enabled | Link step — bookings that take payment stay unavailable until a gateway is connected |
-| 8 (Connect the Domain) | Always enabled | The website and email stay on their temporary addresses until every record is live; the status updates every few minutes |
-| 9 (Import Contacts) | Always enabled | Skippable |
-| 10 (Completion) | "Go to Dashboard" | Sets `onboarding_status = "completed"`, `onboarding_completed = True`, navigates to the Dashboard |
+**Per-step Continue button logic:** a required step's Continue is enabled when its feature's check passes; a skippable step also shows Skip (f-003 specification 1.2).
 
 ### SettingsForm
 
 **Purpose:** Single tabbed form for all configuration after onboarding (f-004).
-**Architecture:** One form with tab-based navigation using the theme's Tabs. The tab list is the one in `mb-3-cs-architecture-reference.md` f-004.
+**Architecture:** One form with tab-based navigation using the theme's Tabs (f-004).
 
-**Tab structure:**
-
-| Tab | Content | RBAC Visibility |
-|---|---|---|
-| Business Profile | Name, description, email, phone, address, timezone, app language, entity type, logo, social links, accreditations, home and services video addresses | Owner, Manager |
-| Brand Palette | Palette selection (PaletteSettingsForm — local component) | Owner, Manager |
-| System Currency | Currency display (read-only, fixed once confirmed in onboarding) | Owner |
-| Storefront Currency | Display mode (system currency, one nominated currency, or the currency of the customer's region), rounding and margin | Owner, Manager |
-| Legal Acknowledgement | Read-only acknowledgement history | Owner |
-| Payment Gateways | Stripe, test/live mode, Stripe Tax status (secret keys in the Vault) | Owner |
-| Invoicing | Default payment terms, tax label, tax registration number, invoice numbering, default quote validity | Owner |
-| Users and Permissions | Link to UserManagementForm | Owner |
-| Email | EmailSettingsForm: addresses, desks, members, signatures, auto-replies, default sender | Owner, Manager |
-| Domain | DomainSettingsForm: website and email DNS record status | Owner |
-| Theme | Public website header style | Owner, Manager |
-| Feature Switches | `marketing_enabled`, `blog_enabled`, blog comments | Owner |
-| Legal Pages | PolicyEditorForm (Clause Builder) | Owner |
-| Data | History view from R2, export all data as CSV, Clear sample data | Owner |
-| Plan and billing | PlanBillingTab: the plan, the next renewal date, the mock-up of the next annual invoice with confirmed referrals deducted and pending referrals listed; on the annual plan, the referral kit (link, social posts, email banner, website badge and pop-up switches) (f-013) | Owner |
+**Tab structure:** the `mb-3-cs` tabs, their order and the roles that see each are in [[[default:shared-features/shared-f-004/specification]]](C:/dev/project-library-global/shared-features/shared-f-004/specification.md) section 1.2.
 
 **Key design rules:**
 - Tab visibility is RBAC-governed; different roles see different tabs.
-- "Return to Onboarding" button in the header, visible only while onboarding is in progress.
+- "Return to setup" button in the header, visible only while setup is in progress (f-003 rule 11).
 - Secret keys are entered only in the Vault, which requires TOTP every time ([[[default:adr-global/adr-payment-security-boundary-vault|Payment Security Boundary: Secret Keys Deferred to the Vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md) ADR).
 - Legal Acknowledgement is read-only; the acknowledgement action belongs to onboarding.
 - Payment gateway configuration is a Settings function, not an onboarding function.
@@ -440,9 +399,9 @@ This section defines the primary implementation-facing forms and pages in the My
 
 **Key design rules:**
 - TOTP verification notice displayed prominently at top of form.
-- Stored secrets listed with name, last updated date, and usage context.
-- Each secret has View (masked reveal) and Delete actions.
-- Add Secret form at bottom with name and password input.
+- Entries listed with name, the feature that uses it, last change and who made it (f-002 rule 12).
+- Each entry the Owner entered has Replace and Delete actions; a value is never shown.
+- A registered name with no value has an Add action with a password input.
 - Secret values are encrypted at rest and never displayed after saving.
 - RBAC: Owner only.
 
@@ -459,11 +418,10 @@ This section defines the primary implementation-facing forms and pages in the My
 
 **Vault error state (TOTP failure):**
 - If the TOTP verification server call fails (not wrong code, but actual server error): show error banner "Unable to verify TOTP. Please try again or contact support." with a "Retry" button.
-- If the encryption key is missing from Anvil Secrets: show critical error "Vault is not configured. Contact Mybizz support." — this is a provisioning error, not a user error.
+- If the encryption key is missing from the instance's settings: show critical error "Vault is not configured. Contact Mybizz support." — this is a provisioning error, not a user error.
 
 **Vault loading state (encryption/decryption in progress):**
 - When adding a new secret: "Add Secret" button shows its loading state.
-- When viewing a secret (masked reveal): the reveal action shows the theme's loading indicator while the server decrypts and returns the value.
 - When deleting a secret: the row's removal is confirmed with the theme's feedback, and the row fades until deletion is confirmed.
 
 ### EmailSettingsForm

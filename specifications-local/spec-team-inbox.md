@@ -1,7 +1,7 @@
 ---
 title: "spec-team-inbox"
 doc-id: "mb-17a38acb"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz-CS — Team Inbox and Email Specification
 
@@ -31,7 +31,7 @@ Each client is one SES tenant. SES keeps each tenant's sending reputation separa
 
 ## 3. The client's domain
 
-The onboarding wizard's step "Connect the client's domain" sets up the domain for the website and for email in one pass. The client's domain DNS is held in the client's Cloudflare account, the same account that holds the client's R2 storage. The client invites Mybizz's Cloudflare user with the roles Cloudflare R2 Admin and DNS. Mgmt then writes every record through the Cloudflare API and checks each until it is live.
+The onboarding wizard's domain step sets up the domain for email (f-003); the website record is written at New client. The client's domain DNS is held in the client's Cloudflare account, the same account that holds the client's R2 storage. The client invites Mybizz's Cloudflare user with the roles Cloudflare R2 Admin and DNS. Mgmt then writes every record through the Cloudflare API and checks each until it is live.
 
 | Record | Name | Value | Purpose |
 |---|---|---|---|

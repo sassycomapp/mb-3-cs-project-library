@@ -150,7 +150,7 @@ tests"
 
 **Steps:**
 1. Attempt to process a payment
-2. `get_vault_secret('stripe_secret_key')` raises `KeyNotFoundError`
+2. `get_vault_secret('stripe_secret_key_live')` raises `VaultEntryMissing`
 
 **Expected:**
 - User sees "Unable to retrieve credential. Please contact support."
@@ -237,21 +237,7 @@ forms/tabs"
 
 ### Settings Tab Access Matrix
 
-| Settings Tab | Owner | Manager | Admin | Staff |
-|--------------|-------|---------|-------|-------|
-| Business Profile | ✅ | ✅ | ❌ | ❌ |
-| Palette | ✅ | ✅ | ❌ | ❌ |
-| System Currency | ✅ | ❌ | ❌ | ❌ |
-| Legal Acknowledgement | ✅ | ❌ | ❌ | ❌ |
-| Storefront Currency | ✅ | ✅ | ❌ | ❌ |
-| Payment Gateway | ✅ | ❌ | ❌ | ❌ |
-| Services | ✅ | ✅ | ❌ | ❌ |
-| Users & Permissions | ✅ | ❌ | ❌ | ❌ |
-| Email | ✅ | ✅ | ❌ | ❌ |
-| Domain | ✅ | ❌ | ❌ | ❌ |
-| Data (including Clear sample data) | ✅ | ❌ | ❌ | ❌ |
-| Theme | ✅ | ✅ | ❌ | ❌ |
-| Feature Flags | ✅ | ❌ | ❌ | ❌ |
+The tabs each role sees are [[[default:shared-features/shared-f-004/specification]]](C:/dev/project-library-global/shared-features/shared-f-004/specification.md) section 1.2; their tests are in `shared-f-004/tests.md`.
 
 ### Test Procedure
 
@@ -302,7 +288,7 @@ Each test runs against App 1 with the test suite's mail catcher in place of Amaz
 | 4.16 | f-006 language | Switch `app_language` to `fr` | Every screen of the admin menu shows no English phrase key or English text; emails use the French templates |
 | 4.17 | f-006 language | Run `ts_scan` (ST-14) | Every Designer text is a phrase key; every key exists in every offered language with the same placeholders |
 | 4.18 | f-001 | The acceptance tests of [[[default:shared-features/shared-f-001/tests]]](C:/dev/project-library-global/shared-features/shared-f-001/tests.md) | As each test states |
-| 4.19 | f-002 Vault reset | As Owner, Reset Vault code and follow the emailed link | The next Vault open asks for enrolment; no stored secret changed; the reset is in `activity_log` |
+| 4.19 | f-002 Vault reset | f-002-AT-19 | As f-002-AT-19 |
 | 4.20 | Retired | — | — |
 | 4.21 | Retired | — | — |
 | 4.22 | f-013 referral kit | As Owner on the annual plan, open Settings → Plan and billing; share the LinkedIn post; switch on the badge and the pop-up; open the public website twice in one visit | The tab shows the mock-up invoice from `plan_summary`; the post carries the referral link and the discount line; the badge shows in the footer; the pop-up shows once in the visit and sets no cookie; a Manager does not see the tab | BR-10 |

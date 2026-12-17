@@ -1,7 +1,7 @@
 ---
 title: "sop-vault-recovery"
 doc-id: "mb-fc887091"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz-CS — Vault Recovery Procedure
 
@@ -28,14 +28,12 @@ The Owner resets it alone:
 1. The Owner signs in with password and second factor (section 1 first, if that factor is lost too).
 2. In Settings → Vault, the Owner chooses Reset Vault code.
 3. The instance emails the Owner a single-use link, valid for 10 minutes.
-4. The link clears `vault_totp_secret`. No stored secret is read or changed.
-5. On the next open of the Vault, the Owner enrols a new authenticator from a QR code and confirms with one code.
-6. The reset is written to `activity_log`, and the Owner is emailed that the Vault code was reset.
+4. The link clears that Owner's Vault code; no entry is read or changed. The next opening enrols a new authenticator ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) section 1.4).
 
 ## 3. Rules
 
 - The two-factor reset email and the Vault reset link go only to the user's own email address.
-- Mybizz never sees, sets, sends or resets a second factor or a Vault code.
+- Mybizz never sees, sets, sends or resets a second factor (f-001) or a Vault code (f-002).
 - Control of the user's email account and password is what a reset requires; the Owner keeps both secure.
 
 ---

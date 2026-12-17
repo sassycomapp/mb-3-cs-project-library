@@ -1,57 +1,21 @@
 ---
 title: "vault-implementation"
 doc-id: "mb-fc24acf4"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz-CS — Vault Implementation
 
-**Scope:** `mb-3-cs` only. The Vault pattern every Mybizz application follows is [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md); this document holds what `mb-3-cs` stores in its Vault, its VaultForm and its build sequence.
+**Scope:** `mb-3-cs` only. The Vault's rules, entries, functions and tables are f-002, in [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md) and its folder. This document holds only where the Vault sits in `mb-3-cs`.
 
-## 1. What's Stored in the Vault
+## 1. Entries
 
-| Secret | Used by |
-|---|---|
-| `stripe_secret_key`, `stripe_webhook_secret` | Payment Gateway (Stripe) |
-| `aws_access_key_id`, `aws_secret_access_key` | Amazon SES sending and the client's received-email folder in S3 (`spec-team-inbox.md`); written by Mgmt |
-| `ses_smtp_password` | Anvil's Email service, Custom Mail Server on the SES SMTP endpoint; written by Mgmt |
-| `r2_access_key_id`, `r2_secret_access_key` | The client's R2 bucket; written by Mgmt |
-| `mgmt_bearer_token` | Calls between the instance and Mgmt |
-| `vault_totp_secret` | The Vault's authenticator-app code |
+`mb-3-cs` keeps the Stripe entries of f-032 and the entries of every other feature it uses, each registered in [[[default:shared-features/shared-f-002/schema]]](C:/dev/project-library-global/shared-features/shared-f-002/schema.md).
 
-Publishable keys (e.g. Stripe publishable key) are safe for client-side use and are stored in the `payment_config` table, not the Vault.
+## 2. VaultForm
 
-**SMTP constants** (identical for all clients, not stored in the Vault):
-- Host: `email-smtp.eu-west-1.amazonaws.com`
-- Port: `587` (STARTTLS)
+- Settings → Vault, shown to the Owner only.
+- Screen requirement: `ui/settings/VaultForm/VaultForm-requirement.md`; screen design: `DESIGN.md`, VaultForm.
 
-## 2. VaultForm UI
+## 3. Modules
 
-Standalone form accessed from Settings, visible to Owner only:
-- Second-factor notice, displayed prominently at the top: every open needs a sign-in with the Owner's second factor in the last five minutes and a code from the Owner's authenticator app (TOTP), with no remembered session.
-- Reset Vault code: emails the Owner a single-use link, valid for 10 minutes, which clears `vault_totp_secret`; the next open enrols a new authenticator (`sop-vault-recovery.md`).
-- Stored Secrets list — name, last updated date, usage context. View (masked reveal) and Delete actions per item.
-- Add New Secret form — name + password input (`hide_text=True`) at the bottom. Value never displayed again after saving.
-
-Screen requirement: `ui/settings/VaultForm/VaultForm-requirement.md`.
-
-## 3. Build Sequence
-
-Built after authentication and settings, before payments, bookings and services, which depend on it.
-
-### Deliverables
-- `vault` Data Table with encrypted secrets storage
-- `encryption_key` set in Anvil Secrets
-- `server_shared/encryption_service.py`
-- `server_shared/vault_service.py`
-- `server_shared/vault_step_up_service.py`
-- `settings/VaultForm`
-
-### Completion Criteria
-- `encryption_key` set in Anvil Secrets (only item there)
-- VaultForm requires a fresh authenticator code on every open, no grace period
-- First open enrols the Owner's authenticator (QR code and one confirming code); Reset Vault code clears `vault_totp_secret` through the emailed link (`sop-vault-recovery.md`)
-- Email notification sent to Owner on every Vault access
-- Secret keys stored encrypted in `vault` table
-- `get_vault_secret()` retrieves secrets correctly
-- Payment config uses Vault for secret keys (not stored in `payment_config` table)
-- Secret masking in `get_payment_config()` returns `'***'`
+- `server_settings/vault_service`: every function of f-002 specification section 2 (`scaffold-spec.md`).

@@ -71,7 +71,7 @@ The 37 features of `mb-3-cs-concept.md` section 7, summarised in PRD section 5. 
 Anvil's platform constraints apply by default: the App Server builds and extends each client's tables from App 3's table definitions, and a release only adds tables and nullable columns; one environment and one database per app; the Skulpt client runtime (money and date logic on the server only); no WebSocket push (client polling); lazy-loaded rows. Beyond the platform default:
 - App 3 holds no form or server module; one would silently override `master_template` for every client (reference section 2).
 - Every client instance runs in its own container with its own database, on Mybizz's Hetzner application servers and Ubicloud database service (`spec-client-instance-hosting`).
-- The only Anvil Secret is `encryption_key`.
+- Anvil Secrets hold `encryption_key` and the platform credentials (f-002).
 - Agents never read or write `.env`, never write `anvil.yaml`, and never commit. `[CLEAR]`
 
 ### 2.5 Assumptions and Dependencies
@@ -95,14 +95,13 @@ Anvil's platform constraints apply by default: the App Server builds and extends
 | SR-03a | As f-001 ([[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md)) | FR-01 | [[[default:shared-features/shared-f-001/tests]]](C:/dev/project-library-global/shared-features/shared-f-001/tests.md) | [CLEAR] |
 | SR-04 | As f-001 ([[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md)) | FR-01 | [[[default:shared-features/shared-f-001/tests]]](C:/dev/project-library-global/shared-features/shared-f-001/tests.md) | [CLEAR] |
 | SR-05 | As f-001 ([[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md)) | FR-01, FR-29 | [[[default:shared-features/shared-f-001/tests]]](C:/dev/project-library-global/shared-features/shared-f-001/tests.md) | [CLEAR] |
-| SR-06 | `vault_service` is the only module that reads `encryption_key`; every credential is stored encrypted in `vault` | FR-02 | Code scan: no other module reads the secret; table scan: no value in clear | [CLEAR] |
-| SR-07 | Every Vault view requires a valid TOTP code, with no remembered session; every access emails the Owner; 5 wrong codes lock the Vault for 15 minutes and email the Owner | FR-02 | Test of each condition | [CLEAR] |
+| SR-06 | f-002 The Vault ([[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md)) | FR-02 | f-002-AT-01 to AT-24 | [CLEAR] |
 | SR-08 | Onboarding saves after each step in `business_profile.onboarding_status`; reopening goes to the next unfinished step; steps 5 and 6 cannot be passed until confirmed | FR-03 | Test: leave at each step and return | [CLEAR] |
 | SR-08a | The contact import maps the columns of the HubSpot, Mailchimp and Acuity exports without manual mapping, matches existing contacts by email, and creates no duplicate | FR-03, FR-17 | Test with an export of each tool | [CLEAR] |
 | SR-08b | The domain step reports each DNS record live or not; the MX record is written only after the Owner confirms | FR-03, FR-18 | Test against Mgmt with a test domain | [CLEAR] |
 | SR-09 | The legal acknowledgement is recorded once with its timestamp, in the instance and in Mgmt, and cannot be reversed | FR-03 | Test: second acknowledgement attempt changes nothing; Mgmt record present | [CLEAR] |
 | SR-10 | Dashboard and analytics read `daily_summary`, `service_performance`, `practitioner_performance` and `campaign_metrics` only, never aggregate source tables on load | FR-04 | Code review and query count on dashboard load | [CLEAR] |
-| SR-11 | Settings tabs are filtered on the server by role: Owner all 14; Manager Business Profile, Brand Palette, Storefront Currency, Email, Theme | FR-05 | Access-matrix test | [CLEAR] |
+| SR-11 | Settings tabs are filtered on the server by role, as f-004 specification 1.2 (`shared-f-004`) | FR-05 | Access-matrix test | [CLEAR] |
 | SR-12 | Public pages are served by Anvil Routing at the addresses of `scaffold-spec.md` (Public routes); each route's `Route.meta` sets title, description and Open Graph tags in the first response | FR-06, FR-21 | Route test of every address, read without running scripts | [CLEAR] |
 | SR-12a | Edit-mode saves are accepted from Owner and Manager only, write the page's content in one call, and record an `activity_log` row | FR-06, FR-08, FR-21 | Access test; test of a save | [CLEAR] |
 | SR-13 | The homepage renders its sections in the order and visibility of the selected template; a section with no content does not render | FR-07, FR-09 | Test each template with and without optional content | [CLEAR] |
@@ -211,7 +210,7 @@ Every functional requirement FR-01 to FR-40 of the PRD appears in this table at 
 
 - **Roles:** f-001. `[CLEAR]`
 - **Customer isolation:** functions allowed to `customer` take no contact or customer id from the client; they derive it from the signed-in user. `[CLEAR]`
-- **Secrets:** `encryption_key` is the only Anvil Secret; credentials are in `vault`, encrypted by `vault_service`; Mgmt's Bearer token for the instance is held in the Vault. `[CLEAR]`
+- **Secrets:** as f-002 sets out. `[CLEAR]`
 - **Reliability:** outside-service calls that fail are queued in `server_shared/retry_queue` and retried every 15 minutes; the Owner is notified after repeated failure. Webhook application is idempotent by `event_id`. `[CLEAR]`
 - **Recoverability:** daily backups and pre-release and pre-migration backups to the client's R2 bucket; restore by Mybizz from R2 (UF-33). `[CLEAR]`
 - **Observability:** structured logging, `health_log`, `error_log` and `activity_log`, heartbeat to Mgmt, as `observability-requirements.md` sets out. `[CLEAR]`

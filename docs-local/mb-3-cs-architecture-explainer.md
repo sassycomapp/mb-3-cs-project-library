@@ -85,7 +85,7 @@ Each backup in the bucket is locked for as long as it is kept, so nobody, not ev
 
 **Roles and sign-in.** Every user has one role, checked by the server on every call (f-001).
 
-**The Vault.** Every key the client's app needs — payment, email service, storage — is encrypted and kept in the Vault. Only the Owner can open the Vault, only with a code from an authenticator app every time, and the Owner is emailed every time it is opened. One secret, the encryption key, sits in Anvil's own secret store; everything else is encrypted with it.
+**The Vault.** The keys the client enters for its own accounts are encrypted in the Vault, which only an Owner opens, with an authenticator code every time (f-002).
 
 **Card data.** Card details never pass through the client's app. Stripe handles them, which keeps the app clear of the heaviest card-security duties.
 
@@ -121,7 +121,7 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 **f-002 The Vault.** One locked place for every key, so keys are never scattered across settings screens (section 7).
 
-**f-003 Registration, onboarding and setup.** Registration happens through Mybizz, which creates the client's reference number and their app (section 4). Inside the app, an onboarding wizard walks the owner through the essentials in a natural order — which language, who you are, how you look, which currency, the legal acknowledgement, how you get paid, connecting your domain, bringing in your existing contacts — with a progress bar and a short help video on every step. Each step is saved, so the owner can stop and come back. The contact import reads the files that HubSpot, Mailchimp, Acuity and other tools export, and matches their columns for the owner. A paid done-for-you setup is available.
+**f-003 Registration, onboarding and setup.** The client registers and pays without help, Mybizz builds the client's app, and a wizard with a help video on every step sets it up; a paid done-for-you setup is available (f-003).
 
 **f-005 Dashboard and analytics.** The dashboard shows revenue, bookings and customers against the previous period. The figures are worked out in the background and stored ready, so the dashboard opens instantly instead of calculating on every visit. Deeper analytics break revenue down by service and practitioner, show which marketing earns money, export to PDF and CSV, and can be emailed on a schedule.
 

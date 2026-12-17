@@ -86,8 +86,7 @@ Dashboards and reports read summary tables, never compute on page load ([[[defau
 
 | Condition | Alert |
 |---|---|
-| Every Vault access | Email to the Owner (f-002) |
-| 5 failed Vault codes | Vault locked for 15 minutes; email to the Owner |
+| Every Vault event | Email to every Owner (f-002 rule 10) |
 | An integration call (Amazon SES, R2) still failing after its retries | Email to the Owner and a notice on the Dashboard |
 | A DNS record of the client's domain no longer live | Notice on the Dashboard and in Settings → Domain |
 | A webhook that could not be applied | Notice on the Dashboard; the event stays unprocessed in `webhook_log` |

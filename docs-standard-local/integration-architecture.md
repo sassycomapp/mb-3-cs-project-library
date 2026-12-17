@@ -25,7 +25,7 @@ Every outside service the application uses, and how it is connected.
 | Video hosts | YouTube, Vimeo, Dailymotion, direct addresses (f-029); loaded only after cookie consent | Client | none |
 | Help videos | Mybizz's help and explainer videos, one file per language, at `media.mybizz.live` (f-006); no cookie-setting Cloudflare feature is enabled there | Mybizz: a Mybizz-owned Cloudflare R2 bucket | none |
 
-Every credential a client instance uses is encrypted in the client's Vault (f-002). Mybizz's own AI keys and AWS account access never reach a client instance.
+Every credential a client instance uses is held as f-002 sets out: the client's keys in the Vault, platform credentials in the instance's settings. Mybizz's own AI keys and AWS account access never reach a client instance.
 
 ---
 
@@ -79,7 +79,7 @@ Every email of a client instance, received and sent, goes through **Amazon SES**
 | System: sign-in, email confirmation, password reset, set-password links | Anvil Users service → Anvil Email service, Custom Mail Server = SES SMTP (`email-smtp.eu-west-1.amazonaws.com`, port 587, STARTTLS) | The default sender address |
 
 - **Domain:** Mgmt writes the client domain's MX, three DKIM CNAMEs, the MAIL FROM MX, SPF and DMARC records in the client's Cloudflare DNS at onboarding step 8 (`spec-team-inbox.md` section 3). Every email is DKIM-signed and aligned for DMARC.
-- **Credentials:** the instance's AWS keys (`aws_access_key_id`, `aws_secret_access_key`) allow sending only from the client's domain and reading only the client's S3 prefix; `ses_smtp_password` is derived from them. All three are written by Mgmt into the Vault.
+- **Credentials:** the instance's AWS keys (`aws_access_key_id`, `aws_secret_access_key`) allow sending only from the client's domain and reading only the client's S3 prefix; the SES SMTP password is derived from them. All three are platform credentials written by Mgmt (f-002).
 - **Events:** SES reports deliveries, bounces, complaints, opens and clicks to `/_/api/email/events` through SNS. A hard bounce or a complaint adds the address to `email_suppressions` (scope `all`); an unsubscribe adds it with scope `marketing`.
 - **Unsubscribe:** every marketing email carries an unsubscribe link and the `List-Unsubscribe` and `List-Unsubscribe-Post` headers, served by `/_/api/email/unsubscribe`.
 - **Demo mode:** with `config.demo_mode` on, `email_service` sends every email to the signed-in visitor's own address (f-014).
@@ -106,7 +106,7 @@ Every email of a client instance, received and sent, goes through **Amazon SES**
 - **The client's part, at registration (UF-01):** the client opens the Cloudflare account, adds a payment method (Cloudflare switches R2 on only for an account with one, even within the free allowance), switches R2 on, adds the client's domain to Cloudflare DNS, and invites Mybizz's Cloudflare user as a member with the roles **Cloudflare R2 Admin** and **DNS**. The registration page guides each step, with a short video.
 - **Mybizz's part, automated by Mgmt:** Mgmt accepts the invitation through Cloudflare's API, creates the bucket, and creates an API token for Mybizz's Cloudflare user with Object Read & Write on that one bucket only. The bucket's S3 credentials come from that token (Access Key ID = the token's id; Secret Access Key = the SHA-256 hash of the token's value). Mgmt writes them into the instance's Vault through the management endpoints at provisioning, and keeps no copy.
 - **Cost:** Cloudflare's free allowance is 10 GB of storage, 1 million write operations and 10 million read operations a month; downloads are free. Usage above the allowance is billed by Cloudflare to the client's payment method; storage above 10 GB costs about £0.011 per GB per month (concept section 9.5).
-- The bucket's access keys are in the client's Vault; they never appear in code, in Anvil Secrets or in any document.
+- The bucket's access keys are platform credentials (f-002); they never appear in code or in any document.
 - `server_storage/r2_service` is the only module that reads or writes the bucket.
 - Every app runs on Python 3.14. R2 and Amazon SES are reached with `boto3`, installed from PyPI in the Python environment of App 1, App 2 and App 3 (Settings → Python versions, `requirements.txt`) and in the release image, so every client instance carries it. The test client instance proves both before the first release.
 
@@ -212,7 +212,7 @@ Scheduled tasks belong to the app that runs them. They are set up in App 3 (`bla
 ## Domain and Provisioning
 
 - Every client instance runs on the client's own domain, which the client registers and owns; the domain carries the website and every email address of the client (concept section 9.7).
-- At onboarding step 8, Mgmt writes the website `A` record and the email records in the client's Cloudflare DNS (or the Owner copies them into another domain provider), and the instance's environment is switched to the custom domain (f-027, f-018).
+- Mgmt writes the website `A` record at New client, and the email records at the wizard's domain step (f-003), in the client's Cloudflare DNS.
 - The website record is proxied through Cloudflare, with the web application firewall, DDoS protection and bot blocking switched on in the client's Cloudflare account. The email records stay unproxied.
 - `mybizz.live` is Mybizz's own website and holds the demo apps (`demo.mybizz.live`, `try.mybizz.live`). Client instances are not given `mybizz.live` subdomains.
 - Every client has unlimited email addresses on its own domain, in the Team Inbox (f-018).

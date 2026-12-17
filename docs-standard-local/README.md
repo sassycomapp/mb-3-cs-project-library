@@ -1,7 +1,7 @@
 ---
 title: "README"
 doc-id: "mb-73c33e9a"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # docs-standard-local
 
@@ -20,7 +20,7 @@ The standard documents every Mybizz project keeps, canonical to this project. Ea
 | `integration-architecture.md` | Every outside service and how it is connected |
 | `third-party-services-register.md` | Every outside service, the data it receives and its agreement |
 | `client-storage.md` | The client's own R2 buckets: what they hold and how it is keyed |
-| `vault-implementation.md` | Where every secret is kept and who reads it |
+| `vault-implementation.md` | Where the Vault sits in `mb-3-cs`; its design is f-002 |
 | `notification-system.md` | Every email and alert the application sends |
 | `observability-requirements.md` | Logging, metrics, alerts and the heartbeat to Mgmt |
 | `capacity-and-plan-tiers.md` | A client's use against its container's, its server's and the database service's limits |
