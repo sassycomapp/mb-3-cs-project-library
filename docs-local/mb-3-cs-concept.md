@@ -437,11 +437,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-012 Mybizz management app**
-- Built and running before the first paying client
-- Client registry and registration, provisioning of new client instances (the client's app and database, the client's R2 bucket, the client's Amazon SES identity and the client's DNS records), client reference numbers and credentials
-- Usage monitoring per client, health monitoring, billing, release distribution
-- At-risk alerts: Mybizz is alerted when a client has no team-member sign-in for 14 days, no bookings for 30 days, or a support ticket unanswered for 3 days, so the founder can act before the client leaves
-- Support tickets and feedback (f-007)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-014 Demo apps**
 - `demo.mybizz.live`: a full working business loaded with sample data; `try.mybizz.live`: an empty Mybizz-CS for exploring setup

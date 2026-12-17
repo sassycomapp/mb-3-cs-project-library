@@ -487,11 +487,8 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Section 4.
 
 ### f-012 Mybizz management app
-- Mgmt, `mb-5-mgmt`, is built and tested live before the first client.
-- Functions: client registry and registration (client reference numbers, credentials), provisioning (section 5) including the container and database, R2 bucket, Amazon SES identity and DNS records, usage monitoring (section 4), health monitoring, billing (monthly invoices to clients), release distribution, support tickets and feedback (f-007), the AI and voice gateway (f-022, f-023), the demo apps (f-014).
-- Mgmt holds Mybizz's AWS account access (SES, S3, SNS) and Mybizz's Cloudflare user.
-- Operations: the container and database resizes, **Add server**, **Rebuild server**, fair-use enforcement, the **Suspend** action for abuse, the **Rebuild** action, the daily backup check, the domain and certificate check, and the daily summary and immediate messages to Mybizz (section 4; [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility|Mybizz Management Visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)).
-- At-risk alerts: each client instance reports its last team-member sign-in and last booking date with its usage report. Mgmt alerts the founder when a client has no team-member sign-in for 14 days, no bookings for 30 days, or a support ticket unanswered for 3 days.
+- The instance's side is designed in [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md); Mgmt's side in [[[mb-5-mgmt-project-library:docs-local/mb-5-mgmt-concept]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/docs-local/mb-5-mgmt-concept.md).
+- Mybizz-CS registers its last booking date as a usage figure (f-012 `register_usage`).
 
 ### f-017 Sales pipeline, companies and quotes
 - Companies (`companies`): a business customer; contacts link to it through `contacts.company_id`.

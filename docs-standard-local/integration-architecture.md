@@ -155,8 +155,8 @@ Any operation expected to run longer than 22 seconds is an `@anvil.server.backgr
 
 | Task | Module | Schedule | Purpose |
 |---|---|---|---|
-| Heartbeat to Mgmt | `server_management/heartbeat_tasks` | Every 15 minutes | Health, release version, schema fingerprint, task status (`observability-requirements.md`) |
-| Usage report to Mgmt | `server_management/heartbeat_tasks` | Daily | Row count, storage, email volume, heavy-job activity, last team-member sign-in, last booking date (f-011, f-012) |
+| Heartbeat to Mgmt | `server_management/heartbeat_tasks` | Every 15 minutes | [[[default:shared-features/shared-f-012/specification]]](C:/dev/project-library-global/shared-features/shared-f-012/specification.md) section 1.5 |
+| Usage report to Mgmt | `server_management/heartbeat_tasks` | Daily, with a heartbeat | [[[default:shared-features/shared-f-012/specification]]](C:/dev/project-library-global/shared-features/shared-f-012/specification.md) section 1.5 step 2; Mybizz-CS registers its last booking date |
 | Payment hold expiry | `server_bookings/booking_tasks` | Every 5 minutes | Release `pending` bookings older than 15 minutes, with their slot and resource |
 | Webhook reconciliation | `server_payments/webhook_tasks` | Every 5 minutes | Retry `webhook_log` rows not yet processed; a late payment for a released booking follows the late-payment rule (`DESIGN.md`, Booking Status Lifecycle) |
 | Appointment reminders | `server_bookings/booking_tasks` | Every 15 minutes | Send the 24-hour and 1-hour reminders that fall due, each once |
