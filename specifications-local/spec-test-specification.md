@@ -1,7 +1,7 @@
 ---
 title: "spec-test-specification"
 doc-id: "mb-d8dcf41a"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz-CS — Test Specification (Canonical)
 
@@ -301,7 +301,7 @@ Each test runs against App 1 with the test suite's mail catcher in place of Amaz
 | 4.15 | f-014 demo mode | With `demo_mode` on, send a booking confirmation to a customer address | The email reaches the signed-in visitor's own address only |
 | 4.16 | f-006 language | Switch `app_language` to `fr` | Every screen of the admin menu shows no English phrase key or English text; emails use the French templates |
 | 4.17 | f-006 language | Run `ts_scan` (ST-14) | Every Designer text is a phrase key; every key exists in every offered language with the same placeholders |
-| 4.18 | f-001 two-factor | Sign in as each role without a second factor | Sign-in is refused; with the second factor it succeeds; the Owner with only an authenticator app enrolled is refused the Vault and refunds |
+| 4.18 | f-001 | The acceptance tests of [[[default:shared-features/shared-f-001/tests]]](C:/dev/project-library-global/shared-features/shared-f-001/tests.md) | As each test states |
 | 4.19 | f-002 Vault reset | As Owner, Reset Vault code and follow the emailed link | The next Vault open asks for enrolment; no stored secret changed; the reset is in `activity_log` |
 | 4.20 | Retired | — | — |
 | 4.21 | Retired | — | — |

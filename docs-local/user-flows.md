@@ -1,7 +1,7 @@
 ---
 title: "user-flows"
 doc-id: "mb-b1292280"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz-CS — User Flows
 
@@ -113,7 +113,7 @@ updated: "2026-12-16"
 
 Onboarding is a resumable wizard, separate from Settings, with a progress indicator and a short help video on every step. Each step saves when completed. See [[[default:shared-features/shared-f-003/specification|Mybizz-CS Onboarding System - Engineering Plan]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md).
 
-1. **Owner sets a password** from the welcome link, enrols a FIDO2 second factor (a security key or the device's passkey) and signs in → the onboarding wizard opens with a welcome and the progress indicator.
+1. **Owner sets a password** from the welcome link, enrols the Owner's second factor (f-001) and signs in → the onboarding wizard opens with a welcome and the progress indicator.
 2. **App language** — choose English, French, German, Spanish or Italian (the languages whose translation is complete); every later step and video follows the choice.
 3. **Business profile** — link to Settings → Business Profile tab; the AI helper offers the first website text from the profile.
 4. **Brand palette** — link to Settings → Brand Palette tab, with live preview.
@@ -135,9 +135,7 @@ Onboarding is a resumable wizard, separate from Settings, with a progress indica
 
 1. Owner or Manager opens Settings → Users and Permissions → Invite.
 2. Enters name, email and role (Manager, Admin or Staff); for Staff, assigns the services the practitioner delivers and sets the practitioner's schedule; chooses the invitee's personal email address on the client's domain and the desks the invitee belongs to (UF-39).
-3. The invitee receives an email with a link to set a password.
-4. The invitee enrols a second factor (authenticator app or security key), signs in and lands on the Dashboard, seeing only what the role allows.
-5. Owner or Manager can change a role, deactivate or reactivate a user at any time; deactivated users cannot sign in.
+3. Setting the password, signing in, and later role changes and deactivation follow f-001.
 
 ---
 
@@ -494,7 +492,7 @@ The client is responsible for the final wording being right for the client's bus
 
 **Entry:** customer sign-in on the client's website
 
-1. Customer signs in with password and second factor (or sets a password from the link in the first booking confirmation and enrols a second factor).
+1. Customer signs in (f-001), or sets a password from the link in the first booking confirmation.
 2. My Dashboard — upcoming bookings, package balances, open quotes, invoices due.
 3. My Bookings — view, reschedule or cancel within the allowed window; book again.
 4. My Packages — balance and expiry.
@@ -639,7 +637,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 4. Hold the booking for 15 minutes as **payment pending** and email the customer a payment link.
 5. Release the slot, and any resource, if the hold expires unpaid.
 
-**Session timeout:** after 30 minutes without activity the user is asked to sign in again; the user returns to where they were.
+**Session timeout:** f-001.
 
 **AI or voice unavailable:** a clear message is shown or spoken; the form keeps working (UF-30, UF-31).
 

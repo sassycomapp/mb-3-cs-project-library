@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-explainer"
 doc-id: "mb-dc62ff9a"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz-CS — Architecture Explainer
 
@@ -83,7 +83,7 @@ Each backup in the bucket is locked for as long as it is kept, so nobody, not ev
 
 ## 7. Security (f-001, f-002, f-009)
 
-**Roles.** Every user has one of five roles: Owner, Manager, Admin, Staff or Customer. The screens hide what a role cannot use, but the real protection is on the server: every server function checks the role before it does anything, so a user cannot get around a screen to reach data.
+**Roles and sign-in.** Every user has one role, checked by the server on every call (f-001).
 
 **The Vault.** Every key the client's app needs — payment, email service, storage — is encrypted and kept in the Vault. Only the Owner can open the Vault, only with a code from an authenticator app every time, and the Owner is emailed every time it is opened. One secret, the encryption key, sits in Anvil's own secret store; everything else is encrypted with it.
 
@@ -117,7 +117,7 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 ### The client's day-to-day business
 
-**f-001 Accounts, roles and access.** Sign-in, password reset and lockout after repeated failed attempts protect accounts. The five roles decide what each person can see and do, and the server enforces them. Every significant action is written to the audit trail.
+**f-001 Accounts, roles and sign-in.** Designed once for every product ([[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md)).
 
 **f-002 The Vault.** One locked place for every key, so keys are never scattered across settings screens (section 7).
 

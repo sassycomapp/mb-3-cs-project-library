@@ -147,7 +147,7 @@ Ranked by how acutely the target market feels each need:
 | 8 | Follow up every sale | Medium | f-017 Sales pipeline, companies and quotes |
 | 9 | Blog content for search engines and trust, shared to social media | Medium | f-030 Blog and content |
 | 10 | Landing pages for campaigns | Medium | f-028 Landing pages |
-| 11 | Control who sees what | Medium | f-001 Accounts, roles and access |
+| 11 | Control who sees what | Medium | f-001 Accounts, roles and sign-in |
 | 12 | Protect credentials | Medium | f-002 The Vault |
 | 13 | Legal pages | Medium-low | f-026 Clause Builder |
 | 14 | AI help with content and proposals | Emerging | f-022 AI assistance |
@@ -183,10 +183,8 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 
 ### The client's day-to-day business
 
-**f-001 Accounts, roles and access**
-- Email and password sign-in with two-factor authentication for every team member, password reset, rate-limited sign-in and account lockout
-- Five roles: Owner, Manager, Admin, Staff, Customer — each sees only what the role allows, enforced on the server
-- Full audit trail of every significant action
+**f-001 Accounts, roles and sign-in**
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-002 The Vault**
 - Encrypted store for every credential (payment keys, email service keys, storage keys) — owner-only

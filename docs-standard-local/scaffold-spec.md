@@ -1,7 +1,7 @@
 ---
 title: "scaffold-spec"
 doc-id: "mb-be462593"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz-CS — Scaffold Specification
 
@@ -423,17 +423,9 @@ The startup form is `auth.LoginForm` (`anvil.yaml`: `startup: {module: auth.Logi
 
 At startup App 1 calls `m3x_theming.apply_saved()`, then `m3x_theming.set_palette(business_profile.palette)` and `m3x_theming.set_mode("system")`, which applies the palette and follows the device's light or dark setting (`m3-custom-theme`).
 
-### Users service (set in the Anvil editor; agents never write `anvil.yaml`)
+### Users service
 
-| Setting | Value | Reason |
-|---|---|---|
-| Sign-in method | Email and password | f-001 |
-| Sign-up | Off | Owners are created at provisioning, other team members by invitation, customers by their first booking |
-| Confirm email | On | f-001 |
-| Remember me | 30 minutes | Matches the 30-minute session rule (f-001, UF-38) |
-| Require 2-factor authentication | On (`require_mfa: true`); authenticator apps and security keys (FIDO2) allowed; "Allow 2-factor reset by email" on | Every account holder signs in with a second factor, the Owner with FIDO2 (f-001); the Vault's own TOTP is in addition (f-002) |
-| Secure passwords | Required | f-001 |
-| User table | `users` | |
+The Users service settings are f-001 ([[[default:shared-features/shared-f-001/specification]]](C:/dev/project-library-global/shared-features/shared-f-001/specification.md), section 1.1).
 
 ### Other services
 

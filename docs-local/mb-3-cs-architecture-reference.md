@@ -280,17 +280,8 @@ The M3 Sidesheet is available on `NavigationDrawerLayout` and `NavigationRailLay
 
 Each feature below states its packages, data, rules and links. Tables and fields are in `authoritative-schema.md`; flows are in `user-flows.md`.
 
-### f-001 Accounts, roles and access
-- Anvil Users service, email and password; email confirmation required; password reset by email.
-- Every account holder signs in with a second factor (authenticator app or security key), customers with a portal account included; the Owner uses FIDO2 (a security key or the device's passkey). Guests book and pay without an account. A lost second factor is reset by the user through Anvil's reset by email ([[[default:specifications-global/spec-security|Security Specification]]](C:/dev/project-library-global/specifications-global/spec-security.md)).
-- Sign-in, sign-up and two-factor screens are the app's own (`auth/`), so they show the app language; Anvil's built-in forms are not used.
-- New users (team members and customers) set their own password from an emailed link; no password is ever sent by email.
-- Sessions end after 30 minutes without activity; the user signs in again and returns to the same place.
-- Five roles: Owner, Manager, Admin, Staff, Customer, held in the user's `role` field.
-- Every server function checks the role with the custom role decorators; the interface hides what a role cannot use, but the server is the enforcement.
-- Rate-limited sign-in and account lockout ([[[default:specifications-global/spec-security|Security Specification]]](C:/dev/project-library-global/specifications-global/spec-security.md)).
-- Every significant action writes an audit record (f-008 for retention).
-- Packages: `auth/`, `server_auth/`. Role limits: [[[default:specifications-global/spec-security-architecture|Security & Secrets Architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md).
+### f-001 Accounts, roles and sign-in
+- Designed once in [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md). Packages: `auth/`, `server_auth/`.
 
 ### f-002 The Vault
 - One Anvil Secret per instance: `encryption_key`, used only by `vault_service.py`.

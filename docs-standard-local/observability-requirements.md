@@ -1,7 +1,7 @@
 ---
 title: "observability-requirements"
 doc-id: "mb-4a65dade"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz-CS — Observability Requirements
 
@@ -63,7 +63,7 @@ logger.info("payment_recorded", extra={"function": "record_payment", "invoice_id
 |---|---|---|
 | `health_log` | `server_management/heartbeat_tasks`, every 15 minutes | Status, release version, schema fingerprint, background task status (last run, success or failure per task), queued retries |
 | `error_log` | Every server module, through `server_shared/logging_config` | Uncaught and re-raised exceptions: function, type, message, severity, user, resolved flag |
-| `activity_log` | Every server module | The audit trail: who did what, when (sign-in and sign-out, role changes, Vault access, payments and refunds, status changes of bookings, invoices and orders, settings changes, data exports) |
+| `activity_log` | Every server module | The audit trail (f-001) |
 
 All three are written by server functions only; no client code writes to them. `activity_log` is this project's audit table: the standard calls it `audit_log`.
 
@@ -136,7 +136,7 @@ Mgmt shows every client instance on one dashboard: last heartbeat, release versi
 
 | Record | Kept in the instance | Then |
 |---|---|---|
-| `activity_log` (audit) | 30 days | Moved to the client's R2 bucket nightly; kept there for the life of the client (f-008) |
+| `activity_log` (audit) | 30 days | Moved to the client's R2 bucket nightly (f-008); kept as f-001 rule 22 sets |
 | `health_log` | 30 days | Deleted |
 | `error_log` | 90 days | Deleted |
 | `webhook_log` rows | 90 days | Deleted; the payloads stay in R2 |

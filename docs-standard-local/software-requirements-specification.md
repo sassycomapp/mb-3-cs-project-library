@@ -1,7 +1,7 @@
 ---
 title: "software-requirements-specification"
 doc-id: "mb-f157e3fc"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz-CS — Software Requirements Specification (SRS)
 
@@ -89,12 +89,12 @@ Anvil's platform constraints apply by default: the App Server builds and extends
 
 | # | Requirement | Traces to PRD | Verification Method | Certainty |
 |---|---|---|---|---|
-| SR-01 | Every callable server function carries a role decorator; a call from a role not allowed returns `{'success': False}` and writes nothing | FR-01, FR-30 | Access-matrix test (IN-02) over every function and role | [CLEAR] |
-| SR-02 | No password is sent by email; new users set a password from a single-use, time-limited link | FR-01 | Test: invitation and provisioning emails contain no password; a used link is refused | [CLEAR] |
-| SR-03 | Sign-in is rate-limited per identifier in `rate_limits`; repeated failures lock the account as the Security Specification sets out | FR-01, FR-30 | Test: repeated failed sign-ins are refused | [CLEAR] |
-| SR-03a | Every account holder signs in with a second factor (Anvil's "Require 2-factor authentication"); the Owner's high-value functions are refused while any non-FIDO2 factor is enrolled; a lost second factor is reset by the user through Anvil's reset by email | FR-01 | Test SC-02; settings check ST-12 | [CLEAR] |
-| SR-04 | A session idle for 30 minutes requires sign-in again and then returns the user to the same form | FR-01 | Test with the clock advanced | [CLEAR] |
-| SR-05 | Every significant action writes an `activity_log` row: user, action type, description, metadata, time, IP address | FR-01, FR-29 | Test: role change, Vault access, payment, refund and status changes each write a row | [CLEAR] |
+| SR-01 | As f-001 ([[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md)) | FR-01, FR-30 | [[[default:shared-features/shared-f-001/tests]]](C:/dev/project-library-global/shared-features/shared-f-001/tests.md) | [CLEAR] |
+| SR-02 | As f-001 ([[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md)) | FR-01 | [[[default:shared-features/shared-f-001/tests]]](C:/dev/project-library-global/shared-features/shared-f-001/tests.md) | [CLEAR] |
+| SR-03 | As f-001 ([[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md)) | FR-01, FR-30 | [[[default:shared-features/shared-f-001/tests]]](C:/dev/project-library-global/shared-features/shared-f-001/tests.md) | [CLEAR] |
+| SR-03a | As f-001 ([[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md)) | FR-01 | [[[default:shared-features/shared-f-001/tests]]](C:/dev/project-library-global/shared-features/shared-f-001/tests.md) | [CLEAR] |
+| SR-04 | As f-001 ([[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md)) | FR-01 | [[[default:shared-features/shared-f-001/tests]]](C:/dev/project-library-global/shared-features/shared-f-001/tests.md) | [CLEAR] |
+| SR-05 | As f-001 ([[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md)) | FR-01, FR-29 | [[[default:shared-features/shared-f-001/tests]]](C:/dev/project-library-global/shared-features/shared-f-001/tests.md) | [CLEAR] |
 | SR-06 | `vault_service` is the only module that reads `encryption_key`; every credential is stored encrypted in `vault` | FR-02 | Code scan: no other module reads the secret; table scan: no value in clear | [CLEAR] |
 | SR-07 | Every Vault view requires a valid TOTP code, with no remembered session; every access emails the Owner; 5 wrong codes lock the Vault for 15 minutes and email the Owner | FR-02 | Test of each condition | [CLEAR] |
 | SR-08 | Onboarding saves after each step in `business_profile.onboarding_status`; reopening goes to the next unfinished step; steps 5 and 6 cannot be passed until confirmed | FR-03 | Test: leave at each step and return | [CLEAR] |
@@ -209,7 +209,7 @@ Every functional requirement FR-01 to FR-40 of the PRD appears in this table at 
 
 ### 3.5 Non-Functional Requirements
 
-- **Roles:** five roles in `users.role` — `owner`, `manager`, `admin`, `staff`, `customer`. Every callable server function carries one decorator from `server_auth/rbac` naming the roles allowed; the decorator reads the signed-in user from `anvil.users.get_user()` and refuses the call before the function body runs. The interface hides what a role cannot use, from `globals.session_user`, but that is never relied on. `[CLEAR]`
+- **Roles:** f-001. `[CLEAR]`
 - **Customer isolation:** functions allowed to `customer` take no contact or customer id from the client; they derive it from the signed-in user. `[CLEAR]`
 - **Secrets:** `encryption_key` is the only Anvil Secret; credentials are in `vault`, encrypted by `vault_service`; Mgmt's Bearer token for the instance is held in the Vault. `[CLEAR]`
 - **Reliability:** outside-service calls that fail are queued in `server_shared/retry_queue` and retried every 15 minutes; the Owner is notified after repeated failure. Webhook application is idempotent by `event_id`. `[CLEAR]`

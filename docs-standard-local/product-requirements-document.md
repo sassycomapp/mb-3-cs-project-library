@@ -1,7 +1,7 @@
 ---
 title: "product-requirements-document"
 doc-id: "mb-ad69f2ae"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz-CS — Product Requirements Document (PRD)
 
@@ -117,7 +117,7 @@ The project has several user types and needs role-based access control (section 
 
 | # | Requirement | Satisfies User Story | Acceptance Criteria | Certainty |
 |---|---|---|---|---|
-| FR-01 | f-001 Accounts, roles and access: email and password sign-in with a second factor for every account holder (the Owner's FIDO2), set-password links, five roles enforced on the server, lockout, 30-minute session timeout, audit trail | US-3, US-33 | A Staff user's call to an Owner-only function is refused by the server; no password is ever emailed; after 30 minutes idle the user signs in again and returns to the same place; every role change is in the audit table | [CLEAR] |
+| FR-01 | f-001 Accounts, roles and sign-in, as [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md) | US-3, US-33 | [[[default:shared-features/shared-f-001/tests]]](C:/dev/project-library-global/shared-features/shared-f-001/tests.md) | [CLEAR] |
 | FR-02 | f-002 The Vault: every credential encrypted; Owner only; TOTP on every view; email on every access; 15-minute lock after 5 wrong codes | US-4 | Opening the Vault twice in a row asks for a code twice; each opening emails the Owner; the sixth attempt after 5 wrong codes is refused for 15 minutes | [CLEAR] |
 | FR-03 | f-003 Registration and onboarding: registration in Mgmt issues the client reference; a 10-step resumable wizard with a help video per step: language, profile, palette, currency, legal acknowledgement, gateway, domain, contact import | US-1, US-2, US-39 | A registered client has a reference number and an instance on its domain; an Owner who leaves at step 6 returns to step 6; Continue at steps 5 and 6 stays disabled until confirmed; a HubSpot export imports with no manual mapping and creates no duplicate contact | [CLEAR] |
 | FR-04 | f-005 Dashboard and analytics: metric cards, trends, activity feed, period comparison, revenue by service and practitioner, marketing return, PDF and CSV export, scheduled reports, the sample data banner | US-20, US-40 | Dashboard figures match the summary tables; an export opens as PDF and as CSV; a scheduled report arrives by email | [CLEAR] |
