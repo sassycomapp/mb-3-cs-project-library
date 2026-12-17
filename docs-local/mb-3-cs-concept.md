@@ -441,9 +441,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 ### Mybizz running the business
 
 **f-007 Help, support tickets and feedback**
-- A Help button in every client's app sends the client's message to Mybizz as a support ticket or as feedback
-- Tickets and feedback are handled in the Mybizz management app; the founder is notified; response target within 24 hours on business days
-- A problem that stops a client's business is acknowledged within 4 business hours, and the fix reaches every client through `master_template` as soon as it is proven
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-011 Hosting**
 - Each client runs in its own app with its own database, on the client's own domain, hosted by Mybizz on its own Hetzner servers, with the database in Mybizz's Ubicloud service
@@ -550,7 +548,7 @@ Mybizz-CS is designed to be operated without technical knowledge. Every feature 
 
 ### 13.2 Direct support
 
-Clients reach Mybizz through the Help button in their app (f-007). A client's message becomes a support ticket or feedback in the Mybizz management app and notifies the founder. Response target: within 24 hours on business days. A problem that stops a client's business is acknowledged within 4 business hours. The support channel is operational before the first paying client is onboarded.
+Clients reach Mybizz through the Help button in their app (f-007); the Help button and Mybizz's response targets are in [[[default:shared-features/shared-f-007/scope]]](C:/dev/project-library-global/shared-features/shared-f-007/scope.md). The support channel is operational before the first paying client is onboarded.
 
 ### 13.3 Onboarding
 

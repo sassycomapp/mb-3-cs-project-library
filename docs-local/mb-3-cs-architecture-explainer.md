@@ -193,7 +193,7 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 ### Mybizz running the business
 
-**f-007 Help, support tickets and feedback.** The Help button in every client app sends a problem or a suggestion straight to Mgmt, where the founder is notified and replies. A problem that stops a client's business is acknowledged within hours, and the fix reaches every client through App 2. The reply appears back in the client's Help view, so the conversation stays in one place.
+**f-007 Help, support tickets and feedback.** The Help button sends a problem or a suggestion straight to Mybizz's support and shows the answer in the application; its design and Mybizz's response targets are in [[[default:shared-features/shared-f-007/scope]]](C:/dev/project-library-global/shared-features/shared-f-007/scope.md).
 
 **f-011 Hosting.** Section 3.
 

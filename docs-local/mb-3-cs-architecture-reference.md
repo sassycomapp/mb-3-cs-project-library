@@ -500,11 +500,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Two contexts (management interface, public website) from one design system.
 
 ### f-007 Help, support tickets and feedback
-- A Help item in the admin navigation opens a form: type (problem or feedback), subject, message, optional screenshot.
-- `server_support/` sends the message to Mgmt through the management endpoint with the instance's Bearer token.
-- Mgmt stores the ticket or feedback against the client, notifies the founder, and holds the reply thread; replies are shown in the client's Help view.
-- Response targets: within 24 hours on business days; a problem that stops a client's business is acknowledged within 4 business hours.
-- No customer data is sent with a ticket unless the client includes it.
+- Designed in [[[default:shared-features/shared-f-007/scope]]](C:/dev/project-library-global/shared-features/shared-f-007/scope.md).
 
 ### f-011 Hosting
 - Section 4.

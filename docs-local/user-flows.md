@@ -540,16 +540,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ## UF-34 Help: support tickets and feedback (f-007)
 
-**Client user — Entry:** Help
-1. Choose the type — **problem** or **feedback**.
-2. Enter a subject and a message; optionally attach a screenshot.
-3. Send → the message goes to Mgmt and a reference number is shown.
-4. Replies appear in the Help view, and the user is emailed when Mybizz replies.
-
-**Mybizz — Entry:** Mgmt → Tickets
-1. Open the ticket or feedback and reply.
-2. A problem that stops a client's business is acknowledged within 4 business hours; every other ticket is answered within 24 hours on business days.
-3. Close the ticket when resolved; feedback is tagged for product planning.
+The flow, for the client's team and for Mybizz, is designed in [[[default:shared-features/shared-f-007/scope]]](C:/dev/project-library-global/shared-features/shared-f-007/scope.md) and its specification.
 
 ---
 
