@@ -430,10 +430,8 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 **f-007 Help, support tickets and feedback**
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
-**f-011 Hosting**
-- Each client runs in its own app with its own database, on the client's own domain, hosted by Mybizz on its own Hetzner servers, with the database in Mybizz's Ubicloud service
-- Each client's app has its own memory and its own database; heavy jobs run as background tasks
-- Improvements reach every client automatically, with nothing for the client to install
+**f-011.1 Hosting on a shared Mybizz application server**
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-011.2 Enterprise hosting plan: a dedicated server**
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)

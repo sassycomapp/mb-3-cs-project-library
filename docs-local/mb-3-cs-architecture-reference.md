@@ -116,12 +116,9 @@ Scheduled tasks, in addition to those every App 3 holds:
 
 ## 4. Hosting and Capacity (f-011)
 
-- **Platform:** each client instance runs in its own container (1 GiB memory) on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud service, as [[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) sets out. Email goes through Amazon SES (f-018).
+- **Hosting, capacity, resizing, fair use and the Enterprise plan:** [[[default:shared-features/shared-f-011/scope]]](C:/dev/project-library-global/shared-features/shared-f-011/scope.md), designed in [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md). Email goes through Amazon SES (f-018).
 - **Usage reporting:** each client instance reports its memory use, storage, email volume, heavy-job activity, last team-member sign-in and last booking date to Mgmt through the management endpoints, on a schedule.
 - **Heavy jobs:** imports, exports, backups, AI generation, briefings, campaign sending and inbound email processing run as background tasks.
-- **Capacity:** no fixed client limit. Each application server holds 12 places, and Mgmt adds a server when the last has 2 places left. The database service has a standby from the first client and grows in stages, counting every Mybizz business: `standard-2` to client 59, `standard-4` from client 60 and `standard-8` from client 130 (Client Instance Hosting section 4).
-- **Automatic resizing:** above 80% memory use, Mgmt raises a client's container from 1 GiB to 2 GiB; Mgmt raises the database service to each stage in the Sunday maintenance window, with no client moved. Mgmt messages Mybizz at each resize and never reduces a size ([[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md)).
-- **Fair use:** every shared resource carries a per-client limit (database connections, query time, database size, email volumes, email reputation, AI and voice spend, AI request rate, data transfer). The database limits are held by PostgreSQL on each client's database user; Mgmt measures the rest, warns the client at each warning level, acts at each hard limit, and messages Mybizz ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)).
 - **Notifications:** Mgmt sends Mybizz one daily summary of routine actions and an immediate message for anything that needs a decision; every action is in Mgmt's audit record.
 
 ---
