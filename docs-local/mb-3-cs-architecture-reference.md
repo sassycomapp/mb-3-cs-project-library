@@ -445,18 +445,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `portal/`.
 
 ### f-006 Ease of use, in-app help and language
-- Every feature carries a tooltip; the tooltip opens the feature's short help video in a pop-up, using the video component (f-029); per-user on/off setting.
-- Help videos are held once per language in a Mybizz-owned Cloudflare R2 bucket at `media.mybizz.live` and played as direct video addresses; the pop-up plays the video in the app language. They set no cookies.
-- App language: `business_profile.app_language` (`en` / `fr` / `pt` / `es` / `de` / `it`). English is complete at launch; a language is offered once its translation is complete and checked.
-- Translation follows [[[default:specifications-global/spec-translation|Translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md):
-  - Every fixed text has a phrase key. The Designer holds the key; each form calls `translate_form(self)` after `init_components`, and code uses `t(key, **values)`. Server functions return phrase keys with values, never finished text.
-  - One phrase file per language (`en.py`, `fr.py`, `de.py`, `es.py`, `it.py`); Spanish is Spain's. Plural forms by each language's rule; dates, numbers and money through `formats.py`, on browser and server alike.
-  - System emails, invoice, quote and statement PDFs, sample data and the public website's fixed text are in the app language. Client-edited email templates are stored per language (`email_templates.language`).
-  - Anvil's Users emails (password reset, email confirmation, two-factor reset) carry all five languages, English first, set once in App 3.
-  - Stripe Checkout is given the app language as `locale`.
-  - AI translates every key from English, applying the glossary of product terms; a language is offered when every key exists in it (test ST-14). A wrong translation reported through Help is corrected in the phrase file and released to every client.
-  - No right-to-left language is offered.
-- Packages: `components/`, `shared/`.
+- Designed in [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md).
 
 ### f-022 AI assistance
 - Architecture and assists: `spec-ai-implementation.md`.

@@ -386,9 +386,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 ### Help, AI and voice
 
 **f-006 Ease of use, in-app help and language**
-- Every workflow follows the natural order of the task
-- Every feature has a plain-language tooltip that opens a short help video in a pop-up; tooltips are switchable on or off
-- The client chooses the app's language: English, French, German, Spanish or Italian; screens, emails and help videos follow that choice; English at launch, the other languages added one at a time
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-022 AI assistance**
 - One AI helper on every relevant page: a button opens a floating window, so the user never leaves the page; the helper preselects the assist that fits the page

@@ -1,7 +1,7 @@
 ---
 title: "globals-contract"
 doc-id: "mb-0542088e"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz-CS — globals.py Contract
 
@@ -52,8 +52,8 @@ Display only: it decides what the interface shows. Every server function checks 
 
 | Field | Value |
 |-------|-------|
-| **Type** | `str` — `en`, `fr`, `pt`, `es`, `de`, `it` — or `None` |
-| **Set by** | `LoginForm` and `PublicLayout` at startup, from `business_profile.app_language`; `OnboardingForm` step 2 and `BusinessProfileTab` on save |
+| **Type** | `str` — the language the screens show now: `en`, `fr`, `de`, `es`, `it` — or `None` |
+| **Set by** | `PublicLayout` at startup, from `business_profile.app_language`; `LoginForm` after sign-in, from `users.language`; the user's account form when the user changes language (f-006 specification 1.1) |
 | **Read by** | `shared/translations` (`t(key)`), `HelpTooltipComponent` (video language) |
 | **When None** | Use `en` |
 

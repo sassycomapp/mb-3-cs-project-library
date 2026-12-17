@@ -285,7 +285,7 @@ Each test runs against App 1 with the test suite's mail catcher in place of Amaz
 | 4.13 | f-030 preview tags | Fetch a published post's address without running scripts | The first response carries the post's `og:title`, `og:description`, `og:image` and `og:url` |
 | 4.14 | f-035 export | Download for Xero for one month, for a UK client | One ZIP holding `contacts.csv`, `sales-invoices.csv`, `bank-statement.csv` and `README.txt`; headers as Xero's templates; dates `DD/MM/YYYY`; plain decimal amounts; no void expense, draft invoice or sample record |
 | 4.15 | f-014 demo mode | With `demo_mode` on, send a booking confirmation to a customer address | The email reaches the signed-in visitor's own address only |
-| 4.16 | f-006 language | Switch `app_language` to `fr` | Every screen of the admin menu shows no English phrase key or English text; emails use the French templates |
+| 4.16 | f-006 language | Switch the signed-in user's language to `fr` | Every screen of the admin menu shows no English phrase key or English text; emails to that user use the French templates (`shared-f-006` tests) |
 | 4.17 | f-006 language | Run `ts_scan` (ST-14) | Every Designer text is a phrase key; every key exists in every offered language with the same placeholders |
 | 4.18 | f-001 | The acceptance tests of [[[default:shared-features/shared-f-001/tests]]](C:/dev/project-library-global/shared-features/shared-f-001/tests.md) | As each test states |
 | 4.19 | f-002 Vault reset | f-002-AT-19 | As f-002-AT-19 |
