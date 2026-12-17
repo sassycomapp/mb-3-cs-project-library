@@ -445,9 +445,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - Every email the demo apps send goes to the visitor's own email address; payments run in Stripe's test mode with test cards, so no real money moves
 
 **f-013 Plan, billing and referrals**
-- A Plan and billing tab in Settings, for the Owner only: the client's plan, its next renewal date and a mock-up of its next annual invoice, with each confirmed referral taken off as one month and each pending referral listed below the total
-- A referral kit for clients on the annual plan, supplied by Mybizz: the client's referral link, ready-made posts for LinkedIn, Facebook, X and WhatsApp, an email banner for the client's campaign emails, and a badge and a pop-up for the client's public website. The client chooses which to use; the badge and pop-up are off until the client switches them on
-- The referral rule is one suite rule for every Mybizz platform application, set in `project-library-global` (`adr-tiers-model.md`): one free month off the next annual renewal for each referred new client on the annual plan, at most 5 a renewal. The kit's message: buy Mybizz-CS for a year and get 2 months free at once; refer 5 businesses that do the same and the next year costs 5 months, up to 7 months off the full year. Every kit item says that the client gains a discount when someone joins
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ---
 
@@ -461,11 +459,11 @@ Every new client starts with three months of sample data for a business in the c
 
 ### 9.1 Price
 
-**£119 per client per month**, or **£1,190 a year** on the annual plan (pay for 10 months, get 2 months free), before tax ([[[default:adr-global/adr-tiers-model|Tiers Model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md)). One standard price for every client. A client that outgrows a shared server can take the Enterprise plan instead: **£299 a month**, or **£2,990 a year**, on a dedicated Hetzner server (f-011.2; decision 4 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md)). Unlimited team members are included. There is no commission on bookings or payments, and no add-on: AI, voice, email, accounts and hosting are all in the price.
+Prices, plans, assisted setup and the Enterprise plan are those of [[[default:adr-global/adr-tiers-model]]](C:/dev/project-library-global/adr-global/adr-tiers-model.md). Unlimited team members are included. There is no commission on bookings or payments, and no add-on: AI, voice, email, accounts and hosting are all in the price.
 
 ### 9.2 Billing model
 
-Billing is in advance, on the monthly or the annual plan. The monthly plan runs month to month, with no contract. The annual plan gives 12 months for the price of 10. Paddle, Mybizz's Merchant of Record, bills each client at the start of each month or year and issues its tax invoice ([[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md)). A client can leave at any time, effective at the end of the paid month or year, taking the client's R2 bucket with every backup, email and export in it.
+Billing, plan changes and leaving are designed in [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md); a client that leaves takes the client's R2 bucket with every backup, email and export in it.
 
 There is no free trial and no money-back period. A prospective client sees the whole product before paying in the two demo apps (f-014): `demo.mybizz.live`, a working business with sample data, and `try.mybizz.live`, an empty Mybizz-CS for trying setup.
 

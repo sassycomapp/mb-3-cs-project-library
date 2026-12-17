@@ -504,11 +504,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Visitors register for a demo sign-in with their email address; demo sign-ins are removed at the nightly reset.
 
 ### f-013 Plan, billing and referrals
-- Mgmt holds the plan, the referral codes and every referral, and applies the referral credits through Paddle ([[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) section 4.1). The instance never calls Paddle.
-- Mgmt writes the one `plan_summary` row through `/management/plan-summary`, daily and after every change: the plan, the renewal date, the mock-up invoice's lines and total as Paddle previews them, the pending referrals by business name, the reserve and the referral link. The amounts are display text in the subscription's currency.
-- The Plan and billing tab of SettingsForm (Owner only) shows the mock-up invoice from `plan_summary`; below the total it lists the pending referrals and the reserve. On the monthly plan it shows the annual plan's offer instead of the referral kit.
-- The referral kit, on the same tab, for the annual plan only: the referral link with a copy button; a social post per platform (LinkedIn, Facebook, X, WhatsApp), shared through the platform's own share window as the blog's Share panel does (f-030, `spec-sm-syndication.md`); and three switches in `business_profile`: `referral_banner_in_emails` adds the email banner to campaign emails, sequences and broadcasts (f-018), `referral_badge_on` shows the badge in the public website's footer (f-027), and `referral_popup_on` shows the pop-up once per visit on the public website, remembered for the visit only in the browser's session storage, so no cookie is set. All three are False by default.
-- Every kit item carries the referral link and the line that the client gains a discount when someone joins. The posts, banner, badge and pop-up are supplied by Mybizz in the release and are placeholders until Mybizz's marketing design sets them.
+- Designed in [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md).
 - Packages: `settings/`, `server_settings/`.
 
 ---

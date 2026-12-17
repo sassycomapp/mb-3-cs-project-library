@@ -660,25 +660,9 @@ The flow, for the client's team and for Mybizz, is designed in [[[default:shared
 
 ---
 
-## UF-45 Plan and billing: the mock-up invoice (f-013)
+## UF-45 Plan and billing, and UF-46 the referral kit (f-013)
 
-**Entry:** Settings → Plan and billing (Owner)
-
-1. The tab shows the plan and the next renewal date.
-2. On the annual plan, the mock-up of the next renewal invoice lists 12 months, the annual plan saving of 2 months, and one month off for each confirmed referral, at most 5, then the total as Paddle previews it, before tax.
-3. Below the total: each pending referral by business name, the confirmed referrals in reserve for the next renewal, and the referral link.
-4. On the monthly plan, the tab shows the annual plan's offer and how to move to it through Paddle's customer portal.
-
----
-
-## UF-46 Sharing the referral kit (f-013)
-
-**Entry:** Settings → Plan and billing → Referral kit (Owner, annual plan)
-
-1. Copy the referral link, or tap LinkedIn, Facebook, X or WhatsApp: the ready-made post is copied and the platform's own share window opens with the link.
-2. Switch on the email banner to add it to campaign emails, sequences and broadcasts.
-3. Switch on the website badge, the pop-up, or both; each appears on the public website at once and goes when switched off.
-4. A business that registers through the link appears as pending on the mock-up invoice, and as confirmed once its first annual payment completes.
+Designed in [[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) sections 1.4 and 1.7.
 
 ---
 

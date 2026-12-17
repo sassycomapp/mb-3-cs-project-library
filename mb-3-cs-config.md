@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-config"
 doc-id: "mb-00ff9b58"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # mb-3-cs-config — state
 
@@ -38,7 +38,7 @@ The one table of every repository, local path, GitHub repository, GBrain source 
 | Document | State |
 |---|---|
 | `docs-local/GLOSSARY.md` | the business's glossary: 131 terms, written at Step 16, marked common/trade |
-| `adr-local/` | four accepted ADRs — `adr-blank-client-template`, `adr-crm-package-replaces-marketing`, `adr-common-feature-reads-trade-data`, `adr-plan-summary-display-text` (the last two from Step 16); `adr-schema-scope-reduction` is superseded by suite design section 4.2 |
+| `adr-local/` | three accepted ADRs — `adr-blank-client-template`, `adr-crm-package-replaces-marketing`, `adr-common-feature-reads-trade-data` (the last from Step 16); `adr-schema-scope-reduction` is superseded by suite design section 4.2 |
 | `docs-local/schema-migration-log.md` | the schema changes applied to App 1 (44 tables); none pending |
 | `pdlf-outputs/` | one folder per step, holding no step records: the first run's records are in Git history at `45ac144` |
 | `docs-local/DESIGN.md` | the design system, written at Step 20 under the theme law (`m3-custom-theme` rules every value) |
