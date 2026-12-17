@@ -478,8 +478,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Designed in [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md).
 
 ### f-009 Security and compliance
-- Server-side enforcement of every role check; rate limiting; encrypted credentials (f-002); audit trail (f-001, f-008); data isolation (section 3).
-- UK GDPR, the client's own privacy law and PCI DSS: [[[default:specifications-global/spec-regulatory-compliance-baseline|Regulatory Compliance Baseline (Specification)]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md). Card data never touches the instance; gateways handle it.
+- Designed in [[[default:shared-features/shared-f-009/scope]]](C:/dev/project-library-global/shared-features/shared-f-009/scope.md).
 
 ### f-010 Design system
 - `m3-custom-theme` (dependency ID `UGGJBAZUZ74XZ7VU`), the full Material 3 theme built on Anvil's Material 3 theme, with the project deviations in `DESIGN.md`.

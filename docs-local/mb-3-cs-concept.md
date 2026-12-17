@@ -420,9 +420,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-009 Security and compliance**
-- UK GDPR, the client's own privacy law and PCI DSS alignment
-- Server-side role enforcement, rate limiting, encrypted credentials, full audit trail
-- Complete data isolation between clients, built into the structure of the platform
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-010 Design system**
 - Material Design 3 exactly as `m3-custom-theme` defines it: every colour, type size, spacing, shape and elevation comes from the theme, and nothing departs from it
