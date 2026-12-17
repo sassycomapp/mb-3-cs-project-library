@@ -1,7 +1,7 @@
 ---
 title: "pol-development"
 doc-id: "mb-10ef8ac3"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz-CS — Development Policy
 
@@ -33,7 +33,7 @@ inadequate.
 | The Vault | Anvil Secrets, for client credentials | Client API keys cannot go in Anvil Secrets, because that would require giving clients editor access. The Vault is an application-level encrypted secrets store ([[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md)). Anvil Secrets holds only `encryption_key` |
 | Amazon SES, called through `server_shared/email_service` and set as Anvil's Custom Mail Server | Anvil's built-in email, for every email received and sent | Anvil publishes no self-service way to sign a client's own domain with DKIM, and its email has no custom headers (one-click unsubscribe), no bounce or complaint reports and no spam scanning of received email. SES receives every email to the client's domain, signs every email sent from it, keeps each client's sending reputation separate, and reports bounces, complaints, opens and clicks (f-018, `spec-team-inbox.md`) |
 | Cloudflare R2 | Data Tables, for backups, history, webhook payloads, audit entries older than 30 days, email bodies older than 90 days, attachments and receipts | The client's cold data is kept in the client's own Cloudflare account, outside the instance, and the instance's tables stay small (f-008) |
-| Groq, called through Mgmt | — (Anvil has no AI or speech service) | AI text, speech-to-text and natural-sounding speech (f-022, f-023); Mgmt holds Mybizz's keys and records each client's usage, so no client instance holds an AI key |
+| Groq, called through Mgmt | — (Anvil has no AI or speech service) | AI text and speech-to-text (f-022, f-023), with spoken answers by Amazon Polly in the application's language; Mgmt holds Mybizz's keys and records each client's usage, so no client instance holds an AI key |
 
 A new exception is added to this table, with its reason, before it is built.
 

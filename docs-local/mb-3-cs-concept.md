@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-concept"
 doc-id: "mb-f23e1822"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz-CS — Concept
 
@@ -151,7 +151,7 @@ Ranked by how acutely the target market feels each need:
 | 12 | Protect credentials | Medium | f-002 The Vault |
 | 13 | Legal pages | Medium-low | f-026 Clause Builder |
 | 14 | AI help with content and proposals | Emerging | f-022 AI assistance |
-| 15 | Running the business by voice from a phone | Emerging | f-023 WhatsUp voice |
+| 15 | Running the business by voice, on a PC or a phone | Emerging | f-023 WhatsUp voice |
 
 The first five are felt by every service business owner. The rest make Mybizz-CS more complete than anything else at its price.
 
@@ -317,7 +317,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - CSV import and export
 
 **f-018 Email**
-- The domain-mailbox mode of the one Mybizz email feature on Amazon SES; Mybizz Front Desk Assistant uses its forwarding mode
+- The one Mybizz email feature on Amazon SES, in either mode, as the client chooses: forwarding, where the client keeps its existing mailbox and forwards enquiries to a unique inbound address, or domain mailboxes, where the client moves its domain's mail record to Amazon SES
 - Unlimited email addresses on the client's own domain: personal (`john@abc.com`) and desk (`help@`, `marketing@`, `accounts@`)
 - A Team Inbox inside Mybizz-CS: each team member sees their own address and the desks the team member belongs to; Inbox, Drafts, Sent, Archive, Spam and Trash; reply, reply all and forward; sort, filter and search; star and mark as unread; act on many emails at once; conversations grouped; an AI-drafted reply on request; works in the phone browser
 - Every email from a known contact appears on the contact's timeline; an unknown sender becomes a lead in one click
@@ -328,6 +328,26 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - Emails older than 90 days kept in the client's own storage, searchable, and part of the client's data at exit
 - No email account to set up and no email bill: every email travels through Amazon SES, paid by Mybizz (`spec-team-inbox.md`)
 
+**f-043 Knowledge, FAQs and saved replies**
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+
+**f-044 Webchat channel**
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+
+**f-045 Voice in webchat**
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+
+**f-046 WhatsApp channel**
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+
+**f-047 SMS channel**
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+
+**f-048 Enquiry handling: every channel in one place, replies drafted**
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+
+**f-049 Approval modes and action queue**
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 **f-019 Marketing email: sequences and broadcasts**
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
@@ -391,15 +411,17 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - The one Mybizz AI layer: platform applications such as Mybizz-CS run it on Mybizz's keys, reached through the Mybizz management app (Mgmt), within fair-use limits; usage is recorded per instance
 
 **f-023 WhatsUp voice**
-- Voice access to Mybizz-CS from any phone browser, saved as a home screen shortcut — no app to install, no WhatsApp
+- Voice access to Mybizz-CS on a PC (a button in the sidebar) or a phone (a home screen shortcut), the same on both — no app to install, no WhatsApp
+- One switch per user, in plain sight in WhatsUp and the AI helper: answers as Text, Voice or Both (default Both); Text is the one-tap mute
 - Speak to any AI assist instead of typing
 - Create tasks by voice from anywhere
 - Ask questions and hear the answers: schedule and bookings, payments and revenue, tasks, customers, and navigation ("Show me unpaid invoices")
-- Spoken morning briefing (20–30 seconds): today's bookings, outstanding invoices, overdue tasks, new leads, flagged items — switchable on or off
+- Morning briefing (20–30 seconds): today's bookings, outstanding invoices, overdue tasks, new leads, flagged items. It never plays by itself: a pop-up at the user's first sign-in of the day offers Play briefing, Read briefing or Not now; a per-user switch turns it off
 - Follow-up questions in one voice session, each answered in the context of the last
 - Voice form filling: the user speaks a complete record ("New booking — Sarah Johnson, Swedish massage, Friday 2pm") and Mybizz-CS fills in the form for the user to confirm
 - Business intelligence by voice: revenue, client and marketing questions and advice ("Which days of the week are my busiest?"), answered from the client's own figures
-- A natural-sounding voice, used where the browser's own voice is not good enough
+- Understands and answers in the language of the client's application: English, French, German, Spanish or Italian
+- A natural-sounding voice (Amazon Polly) the client chooses for that language; if it does not answer, the phone's own voice speaks in the same language
 - Voice questions fail gracefully: if the data cannot be retrieved, Mybizz-CS says so clearly
 
 ### Data, security and design
@@ -502,7 +524,7 @@ New costs are added to this list as they are identified.
 **Absorbed by Mybizz:**
 - **Hosting:** the container and database that run the client's application instance.
 - **Email:** every email received and sent, through Amazon SES, at about £0.07 per 1,000 emails.
-- **AI voice:** speech-to-text and natural-sounding speech (Groq).
+- **AI voice:** speech-to-text (Groq) and natural-sounding speech in the client's language (Amazon Polly).
 - **AI text:** the AI writing service behind the assists (Groq).
 
 ### 9.6 Revenue model

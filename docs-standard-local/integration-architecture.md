@@ -1,7 +1,7 @@
 ---
 title: "integration-architecture"
 doc-id: "mb-af335781"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz-CS — Integration Architecture
 
@@ -19,7 +19,8 @@ Every outside service the application uses, and how it is connected.
 | Amazon SES, SNS and S3 | Every email received and sent: Team Inbox, transactional, marketing and system email (f-018) | Mybizz; one SES tenant per client | Client's Vault (scoped keys); Mgmt (account access) |
 | Cloudflare R2 | Backups, history, webhook payloads, old emails, attachments, receipts, exports (f-008) | Client: a free Cloudflare account on the client's own email address; Mybizz is a member with R2 access | Client's Vault |
 | Cloudflare DNS | The client's domain records for the website and email (f-003, f-018) | Client, in the same Cloudflare account; Mybizz is a member with the DNS role | Mgmt only |
-| Groq | AI text, speech-to-text, natural-sounding speech (f-022, f-023) | Mybizz | Mgmt only |
+| Groq | AI text and speech-to-text (f-022, f-023) | Mybizz | Mgmt only |
+| Amazon Polly | Spoken answers in the application's language (f-023) | Mybizz | Mgmt only |
 | Google Maps embed | Optional map (f-027) | Client | none (embed address in `business_profile`) |
 | Video hosts | YouTube, Vimeo, Dailymotion, direct addresses (f-029); loaded only after cookie consent | Client | none |
 | Help videos | Mybizz's help and explainer videos, one file per language, at `media.mybizz.live` (f-006); no cookie-setting Cloudflare feature is enabled there | Mybizz: a Mybizz-owned Cloudflare R2 bucket | none |
@@ -129,9 +130,9 @@ Every email of a client instance, received and sent, goes through **Amazon SES**
 
 ## AI and Speech
 
-- Every AI text, speech-to-text and natural-sounding speech request goes from `server_ai/ai_request_layer` to Mgmt, with the instance's Bearer token. Mgmt holds Mybizz's Groq keys, calls Groq and records each client's usage (f-022, f-023).
-- Mgmt passes each AI and speech request to Groq and returns the result without storing or logging its content; it records only each client's usage counts. Mybizz's Groq organisation has Zero Data Retention switched on, so Groq keeps no copy either.
-- Browser speech synthesis is the default spoken voice; Groq TTS is used for the natural-sounding voice.
+- Every AI text, speech-to-text and spoken-answer request goes from `server_ai/ai_request_layer` to Mgmt, with the instance's Bearer token. Mgmt holds Mybizz's Groq and Amazon Polly keys, calls the service and records each client's usage (f-022, f-023).
+- Mgmt passes each AI and speech-to-text request to Groq and returns the result without storing or logging its content; it records only each client's usage counts. Mybizz's Groq organisation has Zero Data Retention switched on, so Groq keeps no copy either.
+- Mgmt passes each spoken-answer request to Amazon Polly, in the application's language and the client's chosen voice. If Polly does not answer, the browser's speech synthesis speaks in the same language.
 - An AI failure returns a clear message and leaves the form working.
 - Detail: `spec-ai-implementation.md`.
 

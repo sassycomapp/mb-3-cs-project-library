@@ -1,7 +1,7 @@
 ---
 title: "spec-ai-implementation"
 doc-id: "mb-c145dbbc"
-updated: "2026-12-16"
+updated: "2026-12-17"
 ---
 # Mybizz AI Implementation Specification
 
@@ -51,7 +51,7 @@ The AI helper component contains the following responsibilities:
 - A shared API request function used by every assist.
 - A copy-to-clipboard action on every result so users can immediately reuse generated output.
 - A microphone button wired to the Groq Whisper API for voice input.
-- A text-to-speech output function: browser SpeechSynthesis by default, and Groq TTS for the natural-sounding voice.
+- A text-to-speech output function: Amazon Polly, in the language of the client's application and the voice the client chose; browser SpeechSynthesis in the same language if Polly does not answer (suite design section 5.2).
 
 ### Context awareness
 
@@ -80,7 +80,7 @@ WhatsUp can be bookmarked as a home screen shortcut on the user's phone for one-
 | Component | Technology | Cost |
 |---|---|---|
 | Speech to text | Groq Whisper API | Mybizz absorbs — negligible at scale (about £0.015 per client per month at typical usage) |
-| Text to speech | Browser SpeechSynthesis API | Zero — browser-native |
+| Text to speech | Amazon Polly neural voices, in the application's language; browser SpeechSynthesis in the same language as fallback | Mybizz absorbs ($16 per million characters) |
 | Intent processing | The shared AI request pipeline | No additional cost |
 | Data retrieval | Existing Anvil server functions | No additional cost |
 
@@ -92,12 +92,12 @@ Groq Whisper transcribes (server-side, private) →
 AI layer interprets intent →
 Mybizz retrieves data / creates task / navigates →
 Response text generated →
-Browser text-to-speech speaks the response back to the user
+Amazon Polly speaks the response back to the user, in the application's language
 ```
 
 ### Browser compatibility
 
-Groq Whisper handles transcription server-side, so speech-to-text has no browser dependency. Browser SpeechSynthesis for text-to-speech is supported across Chrome, Edge, Safari, and Firefox on mobile. The voice module works on any modern browser without requiring Chrome specifically.
+Groq Whisper handles transcription server-side, so speech-to-text has no browser dependency. Amazon Polly's audio is played by any modern browser; the fallback, browser SpeechSynthesis, is supported across Chrome, Edge, Safari, and Firefox on mobile. The voice module works on any modern browser without requiring Chrome specifically.
 
 ---
 
@@ -131,7 +131,7 @@ The user speaks a task from anywhere — at their desk or on their phone. Mybizz
 
 ### Tier 3 — Voice queries with spoken response
 
-The user asks Mybizz a question and receives a spoken answer. These are read-only, single-data-point queries against the core application's data. The response is spoken back via browser text-to-speech.
+The user asks Mybizz a question and receives a spoken answer. These are read-only, single-data-point queries against the core application's data. The response is spoken back by Amazon Polly, in the application's language.
 
 **Schedule and bookings:**
 - "What is my schedule for tomorrow?"
@@ -222,7 +222,7 @@ Three features go beyond single question-and-answer voice.
 
 ### Proactive voice briefings
 
-Mybizz speaks to the user without being asked. On opening the app — or via the WhatsUp mobile shortcut — Mybizz delivers a short spoken morning brief covering what matters right now. No query is needed. The system decides what is worth saying based on the user's data.
+At the user's first sign-in of the day, on a PC or a phone, a pop-up notification offers a short morning brief covering what matters right now, with three buttons: Play briefing, Read briefing and Not now. The brief never plays without that click. The system decides what is worth saying based on the user's data.
 
 **Brief content:**
 - Today's booking schedule
@@ -236,15 +236,16 @@ Mybizz speaks to the user without being asked. On opening the app — or via the
 **Build requirements:**
 - A brief-generation server function that queries across bookings, invoices, tasks, and leads
 - A morning brief prompt that converts the data into a natural-sounding spoken summary
-- Text-to-speech delivery via browser SpeechSynthesis, or Groq TTS where the natural-sounding voice is switched on
-- A user setting to enable or disable the automatic brief
+- Text-to-speech delivery by Amazon Polly, in the application's language
+- The pop-up notification with Play briefing, Read briefing and Not now
+- A user setting to switch the brief off
 
 ### Conversational follow-up (multi-turn voice)
 
 Tiers 1 to 3 are single-shot — one question, one answer. Conversational follow-up adds multi-turn conversation within a voice session. The user can ask a follow-up question in the context of the previous answer.
 
 **Example:**
-- "What payments came in today?" → *[Mybizz answers: R2,400 from three clients]*
+- "What payments came in today?" → *[Mybizz answers: £240 from three clients]*
 - "And what's still outstanding from last week?" → *[Mybizz answers in context]*
 - "Send Naledi a reminder" → *[Mybizz creates the task]*
 
@@ -255,9 +256,9 @@ Tiers 1 to 3 are single-shot — one question, one answer. Conversational follow
 
 ### Natural-sounding voice
 
-Browser SpeechSynthesis is the default voice — functional but robotic. The natural-sounding voice uses Groq TTS and is built as part of Mybizz-CS. Mybizz switches a client to the natural-sounding voice where the browser's own voice is a barrier to using voice.
+Every spoken answer uses an Amazon Polly neural voice, in the language of the client's application (English, French, German, Spanish or Italian), in the voice of that language the client chose. If Polly does not answer, or the AI and voice cap is reached, browser SpeechSynthesis speaks the answer in the same language. The rule is in suite design section 5.2 (decision 21).
 
-**Cost:** Groq TTS pricing is in the same negligible range as Groq Whisper and is absorbed by Mybizz.
+**Cost:** Amazon Polly neural voices cost $16 per million characters, absorbed by Mybizz.
 
 ---
 
@@ -382,7 +383,7 @@ Each AI assist follows the same underlying execution pattern:
 2. Compose a prompt using page context plus user-supplied data.
 3. Send the request through one shared AI request function.
 4. Display the generated response inside the floating helper result area.
-5. Speak the response via browser SpeechSynthesis where appropriate (Tier 3 queries).
+5. Speak the response by Amazon Polly, in the application's language, where appropriate (Tier 3 queries).
 6. Allow the user to copy, edit, and save the result into the appropriate application field or workflow.
 
 The build advantage of this pattern is that the code structure repeats while prompts and field mappings change by assist type. That is why the first assist is the hardest and the rest become progressively easier to add.
@@ -403,9 +404,9 @@ The result interaction always includes:
 - Clear action choices such as replace, insert, append, or cancel where relevant.
 - An optional text-to-speech playback button for spoken output.
 
-### WhatsUp mobile UX
+### WhatsUp on PC and phone
 
-On mobile, voice interaction is the primary mode. The user opens Mybizz via a home screen bookmark, taps the microphone, speaks, and hears the response. The floating AI helper adapts to the mobile viewport. No app install is required.
+WhatsUp works the same on a PC and a phone. On a PC it opens from a sidebar button; on a phone, from a home screen shortcut; no app is installed. The user taps the microphone, speaks, and receives the answer in the application's language. One per-user switch, in plain sight in the voice view and the AI helper, sets answers as Text, Voice or Both (default Both); Text is the one-tap mute. The floating AI helper adapts to the screen size.
 
 ---
 
@@ -443,12 +444,12 @@ Generated content does not remain isolated in the helper. It transfers easily in
 
 ### Cost model
 
-| Service | Practitioner | Paid by | Estimated cost at 100 clients |
+| Service | Provider | Paid by | Estimated cost at 100 clients |
 |---|---|---|---|
 | AI text generation | LLM provider (configurable) | Mybizz | Depends on usage |
 | Speech to text | Groq Whisper API | Mybizz | About £1.50 per month in total |
-| Text to speech (default) | Browser SpeechSynthesis | No one | Zero |
-| Text to speech (natural voice) | Groq TTS | Mybizz | Same negligible range as Groq Whisper |
+| Text to speech | Amazon Polly, in the application's language | Mybizz | $16 per million characters |
+| Text to speech (fallback) | Browser SpeechSynthesis, same language | No one | Zero |
 | Morning briefings | LLM + Groq | Mybizz | One briefing per user per day |
 | Conversational follow-up | LLM | Mybizz | Minimal — short context window |
 | Assists 9 and 10 | LLM | Mybizz | Higher token use — larger data context |
@@ -465,7 +466,7 @@ Each client's AI and natural voice use is metered and limited ([[[default:adr-gl
 - **Budget:** £5.60 a month per client, covering AI writing and insight, speech to text and natural voice.
 - **Metering:** the shared service layer records the cost of every AI and voice request in the instance, and the heartbeat reports the month's total to Mgmt.
 - **Warning at £5.60** a month: the Owner and Mybizz are emailed.
-- **Stop at £16.80** a month: AI and natural voice pause until the next month. Voice input falls back to typing and spoken answers to the browser's built-in voice, so every screen keeps working.
+- **Stop at £16.80** a month: AI and natural voice pause until the next month. Voice input falls back to typing and spoken answers to the browser's built-in voice in the same language, so every screen keeps working.
 - **Rate:** at most 20 AI requests a minute per instance; further requests wait.
 - **Shared limit:** the Groq organisation carries a spend limit of £1,700 a month with alerts at 50%, 75% and 90%, which covers every client at its stop at 100 clients.
 
