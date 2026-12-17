@@ -193,9 +193,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-005 Dashboard and analytics**
-- Revenue, bookings and customer totals with period comparison, metric cards, trend charts and an activity feed
-- Advanced analytics: revenue by service and by practitioner, marketing return on investment, PDF and CSV export, scheduled reports by email
-- While sample data is present, a banner on every screen says so, with the Owner's **Clear sample data** button (section 8)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-004 Settings Hub**
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)

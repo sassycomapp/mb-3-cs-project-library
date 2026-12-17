@@ -81,7 +81,7 @@ updated: "2026-12-17"
 | UF-40 | Deals, companies and quotes | f-017 | Owner, Manager, Admin, Staff | Sales & Operations → Deals, Quotes |
 | UF-41 | Customer accepts a quote | f-017, f-025 | Customer | Quote email, customer portal |
 | UF-42 | Sharing a blog post | f-030 | Owner, Manager | Blog → Share |
-| UF-43 | Clearing the sample data | f-005, f-022 | Owner | Dashboard banner, Settings → Data |
+| UF-43 | Clearing the sample data | f-015, f-005 | Owner | Sample data banner, Settings → Data |
 | UF-44 | Trying the demo apps | f-014 | Prospect | `demo.mybizz.live`, `try.mybizz.live` |
 
 ---
@@ -659,7 +659,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ---
 
-## UF-43 Clearing the sample data (f-005, f-022)
+## UF-43 Clearing the sample data (f-015, f-005)
 
 **Entry:** the sample data banner, or Settings → Data (Owner)
 

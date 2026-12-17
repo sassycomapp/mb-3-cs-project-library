@@ -291,11 +291,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `onboarding/`, `server_settings/`.
 
 ### f-005 Dashboard and analytics
-- Metric cards (revenue, bookings, customers) with current value, percentage change and trend; trend charts; activity feed; period comparison (week, month, custom range).
-- Dashboard figures are read from pre-computed summary tables, refreshed by background task, not computed on page load.
-- Advanced analytics: revenue by service and by practitioner, marketing return on investment per campaign and landing page, PDF and CSV export, scheduled reports emailed by background task.
-- The sample data banner and the Owner's Clear sample data button (section 16).
-- Packages: `dashboard/`, `analytics/`, `server_dashboard/`, `server_analytics/`.
+- Designed in [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md); the `mb-3-cs` cards, alerts and views are in its specification, sections 1.2 to 1.4.
 
 ### f-004 Settings Hub
 - Designed in [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md); the `mb-3-cs` tabs and their roles are in its specification, section 1.2.

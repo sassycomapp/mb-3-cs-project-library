@@ -71,11 +71,10 @@ All three are written by server functions only; no client code writes to them. `
 
 Dashboards and reports read summary tables, never compute on page load ([[[default:adr-global/adr-data-access-patterns|Data Access Patterns and Query Limitations]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) ADR). The tasks and their schedules are in `integration-architecture.md` (Background Tasks).
 
+The summary tables and the feature that owns each are in [[[default:shared-features/shared-f-005/specification]]](C:/dev/project-library-global/shared-features/shared-f-005/specification.md) sections 1.1 and 3.
+
 | Table | Holds |
 |---|---|
-| `daily_summary` | Revenue, revenue by service, booking count, new contacts, per day |
-| `service_performance` | Revenue, booking count and completion rate per service, per day |
-| `practitioner_performance` | Revenue and booking count per practitioner, per day |
 | `campaign_metrics` | Emails sent, opens, clicks, conversions, unsubscribes, per campaign, per day |
 
 ---
