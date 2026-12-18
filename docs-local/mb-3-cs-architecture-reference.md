@@ -307,8 +307,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `landing_pages/`, `server_marketing/`.
 
 ### f-029 Visual and media presentation
-- Parallax hero; carousels are `m3.Carousel` in the hero layout, advanced every 6 seconds by a Timer on the host form, with a pause/play button; rotation stops when the visitor moves the carousel and never starts under reduced motion.
-- One video component for homepage, service pages and blog posts; accepts YouTube, Vimeo, Dailymotion and direct video addresses; hides itself when no address is set.
+- Designed in [[[default:shared-features/shared-f-029/scope]]](C:/dev/project-library-global/shared-features/shared-f-029/scope.md). Mybizz-CS places images on its pages, landing pages, blog posts and services; the services page video is `business_profile.services_video_url`.
 - Packages: `components/`.
 
 ### f-054 Service catalogue

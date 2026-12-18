@@ -550,7 +550,7 @@ All four templates draw from the same governed section inventory:
 1. **Hero (Parallax)** — ParallaxComponent with hero heading, subheading, and primary CTA.
 2. **Services showcase** — the theme's `Carousel` (hero layout) + service card grid (theme Cards). The carousel advances on a Timer on the form calling `next()`, with a pause/play theme IconButton beside it; rotation stops for good when the visitor moves the carousel, and does not start when the device asks for reduced motion.
 3. **Intro / About summary** — Short text section with heading + body text.
-4. **Video story** — VideoDisplayComponent, bound to `business_profile.home_video_url`, hidden when no URL configured.
+4. **Video story** — VideoDisplayComponent, from the Home page's video section (f-027), hidden when no address is set.
 5. **Testimonials** — testimonial cards with quote text and author details.
 6. **Trust / proof strip** — trust data points using theme text and card patterns.
 7. **CTA / contact band** — Headline, explanatory text, primary button, optional secondary action.
@@ -574,7 +574,7 @@ CTA appears twice near top. Trust data moved up to support conversion.
 Section order: Hero (concise) → Intro (very brief) → Trust strip (compact) → CTA band → Footer.
 Hides: carousel, full services grid, full testimonials, video. Uses fewer text blocks and more whitespace.
 
-**Video visibility rule:** Video section is controlled by `business_profile.home_video_url` and hidden automatically when no URL is configured, for all templates.
+**Video visibility rule:** the video section is hidden automatically when the Home page's video section has no address, for all templates.
 
 ### ErrorLayout
 
@@ -792,7 +792,7 @@ These fields support the design. Their home is `authoritative-schema.md`, which 
 
 ### business_profile
 
-`palette`, `palette_updated_at`, `app_language`, `blog_list_view`, `enable_comments`, `homepage_template`, `business_logo`, `accreditations`, `social_facebook`, `social_instagram`, `social_linkedin`, `social_x`, `google_maps_embed_url`, `contact_email`, `phone`, `home_video_url`, `home_video_type`, `services_video_url`, `services_video_type`, `tax_rate`, `tax_label`, `tax_registration_number`, `default_payment_terms_days`.
+`palette`, `palette_updated_at`, `app_language`, `blog_list_view`, `enable_comments`, `homepage_template`, `business_logo`, `accreditations`, `social_facebook`, `social_instagram`, `social_linkedin`, `social_x`, `google_maps_embed_url`, `contact_email`, `phone`, `services_video_url`, `tax_rate`, `tax_label`, `tax_registration_number`, `default_payment_terms_days`.
 
 ### blog_posts
 

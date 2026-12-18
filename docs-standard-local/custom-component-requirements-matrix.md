@@ -30,11 +30,12 @@ All custom components:
 
 ## Custom Component Matrix
 
-### Shared custom components (11)
+### Shared custom components (12)
 
 | Component | Feature | Used in | Uses | Why no native component serves |
 |---|---|---|---|---|
 | VideoDisplayComponent | f-029, f-006 | HomePage, services page, ServiceViewerForm, blog posts, HelpTooltipComponent | 5 | The M3 theme has no video embed; the native YouTube component handles one source only |
+| AudioDisplayComponent | f-029 | Pages and blog posts with an audio section | 2 | The M3 theme has no audio embed for podcast hosts |
 | FooterComponent | f-027 | Every public page (HomePage, About, Contact, Services, Blog listing, Blog post, Privacy Policy, Terms and Conditions, Cookie Policy) | 9 | No footer component; the footer combines logo, credentials, social links, policy links, map and contact |
 | ParallaxComponent | f-029 | HomePage hero, About, Services, landing pages | 4 | No parallax effect |
 | ClauseBuilder | f-026 | PolicyEditorForm, for each of the client's policies | 1 | No clause-level document editor |
@@ -67,8 +68,8 @@ All custom components:
 ### VideoDisplayComponent
 
 - **Display only:** no source selector or address input inside the component. Address inputs belong to the host forms (BlogEditorForm, ServiceEditorForm, Settings → Business Profile).
-- **Properties:** `video_url` and `video_type`, set in code by the host form.
-- **Sources:** YouTube, Vimeo, Dailymotion and direct video addresses; `video_type` ∈ `youtube`, `vimeo`, `dailymotion`, `direct`, detected from the address when the address is saved.
+- **Properties:** `video_url`, set in code by the host form.
+- **Sources:** YouTube (embedded from `youtube-nocookie.com`), Vimeo, Dailymotion and direct `https` video files; the host is worked out from the address when shown ([[[default:shared-features/shared-f-029/scope]]](C:/dev/project-library-global/shared-features/shared-f-029/scope.md) specification 1.3). Audio addresses use AudioDisplayComponent, built the same way for Spotify, Apple Podcasts and direct audio files.
 - **Visibility:** set in code — an empty or invalid address hides the component. No user-facing show/hide switch.
 - **Consent:** a YouTube, Vimeo or Dailymotion video loads only after the visitor accepts cookies; before that the component shows a placeholder naming the service with a Load button. A direct video address loads at once.
 - **Host contexts and address sources:**
@@ -76,7 +77,7 @@ All custom components:
 | Host context | Video address source | Governed by |
 |---|---|---|
 | Services page | `business_profile.services_video_url` | Settings → Business Profile |
-| HomePage | `business_profile.home_video_url` | Settings → Business Profile |
+| HomePage | The Home page's video section (`pages.components`, f-027) | Edit mode on the Home page |
 | Blog post (public view) | `blog_posts.video_url` | BlogEditorForm → Video Embed card |
 | ServiceViewerForm | `services.video_url` | ServiceEditorForm → video address field |
 | Process-flow help video | `media.mybizz.live`, one file per language | Mybizz |
