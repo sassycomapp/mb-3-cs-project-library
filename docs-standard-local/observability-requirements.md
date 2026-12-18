@@ -1,7 +1,7 @@
 ---
 title: "observability-requirements"
 doc-id: "mb-4a65dade"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Mybizz-CS — Observability Requirements
 
@@ -75,7 +75,7 @@ The summary tables and the feature that owns each are in [[[default:shared-featu
 
 | Table | Holds |
 |---|---|
-| `campaign_metrics` | Emails sent, opens, clicks, conversions, unsubscribes, per campaign, per day |
+| `campaign_metrics` | Emails sent, delivered, clicks, unsubscribes, bounces, complaints, conversions and revenue, per campaign, per day |
 
 ---
 

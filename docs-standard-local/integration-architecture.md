@@ -77,7 +77,7 @@ Designed in [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-libr
 - The CRM is Mybizz-CS's own: the `contacts` and `companies` tables and the contact timeline (`contact_events`). It is the single record of each person (f-016, f-017).
 - A booking, order, enquiry, landing page capture or received email creates or updates the contact in the same server call (`server_customers/contact_service`).
 - Every email to and from a contact is linked to the contact and shown on the timeline.
-- Unsubscribes, opens and clicks reported by SES update the contact's email preference and the campaign metrics.
+- Unsubscribes and clicks reported by SES update the contact's email preference and the campaign metrics.
 - No outside CRM or email platform holds a copy of the client's contacts.
 
 ---

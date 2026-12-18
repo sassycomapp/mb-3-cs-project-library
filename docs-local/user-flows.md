@@ -373,30 +373,28 @@ This is how a customer contacts the business with a question or a problem; there
 
 ---
 
-## UF-23 Email campaign setup (f-018)
+## UF-23 Email campaign setup (f-019)
 
 **Entry:** Customers & Marketing → Campaigns
 
-1. View the campaigns dashboard — active campaigns with enrolled count and performance.
-2. New Campaign → campaign editor.
-3. Choose a campaign type — New Client Welcome, Appointment Follow-Up, Re-engagement, Referral Request, or blank.
-4. Review the email sequence — preview each email and its delay.
-5. Set the trigger — event type, segment and delay before the first email.
-6. Activate — confirm settings → Activate Campaign.
-7. The campaign runs automatically — contacts are enrolled, emails are sent on schedule from the campaign's sender address, and opens, clicks, bounces and unsubscribes are reported by Amazon SES (payloads written to R2).
+1. View the campaigns: each with its type, status, enrolled count and figures.
+2. New Campaign, or open a ready-made sequence (New Client Welcome, Appointment Follow-Up, Re-engagement, Referral Request).
+3. Review each email and its delay; send a test to the user's own address.
+4. Set the trigger event, the exit event and the segment.
+5. Activate. Contacts are enrolled as the trigger happens, and each email is sent at its time from the campaign's sender address.
 
-**Background process:** an hourly background task processes active enrolments.
+Design: [[[default:shared-features/shared-f-019/scope]]](C:/dev/project-library-global/shared-features/shared-f-019/scope.md).
 
 ---
 
-## UF-24 Email broadcast (f-018)
+## UF-24 Email broadcast (f-019)
 
-**Entry:** Customers & Marketing → Broadcasts
+**Entry:** Customers & Marketing → Campaigns → New Broadcast
 
-1. New Broadcast → choose recipients (a segment or all contacts who have not unsubscribed) and the sender address (for example `marketing@`).
-2. Write the email in the email editor or start from a template; preview; send a test.
-3. Send now or schedule.
-4. View results — sent, opens, clicks, unsubscribes.
+1. Choose the recipients (a segment or every contact) and the sender address (for example `marketing@`).
+2. Write the email; preview; send a test.
+3. Check the recipient count against the month's marketing email; send now or schedule.
+4. View results: sent, delivered, clicks, unsubscribes, conversions and revenue.
 
 ---
 
@@ -404,7 +402,7 @@ This is how a customer contacts the business with a question or a problem; there
 
 **Entry:** Finance & Reports → Analytics → Marketing
 
-**Metrics:** total contacts and new this month; revenue (current against previous); email performance (sent, open rate, click rate, conversions); top lead sources by revenue; return on investment per campaign and landing page; actionable alerts.
+**Metrics:** total contacts and new this month; revenue (current against previous); email performance (sent, click rate, conversions); top lead sources by revenue; return on investment per campaign and landing page; actionable alerts.
 
 **Alert logic:** a nightly background task at 02:00 calculates the metrics and generates alerts.
 

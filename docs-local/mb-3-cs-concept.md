@@ -308,7 +308,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - Every email from a known contact appears on the contact's timeline; an unknown sender becomes a lead in one click
 - Spam and virus filtering on every incoming email
 - Confirmations, reminders, invoices, receipts, sign-in and password emails sent from the client's own domain
-- Marketing email: sequences (New Client Welcome, Appointment Follow-Up, Re-engagement, Referral Request), broadcasts, segment targeting, open and click tracking, campaign metrics, one-click unsubscribe, bounces and complaints blocked automatically
+- Marketing email: sequences (New Client Welcome, Appointment Follow-Up, Re-engagement, Referral Request), broadcasts, segment targeting, click tracking, campaign metrics, one-click unsubscribe, bounces and complaints blocked automatically
 - Every email signed with DKIM; Mybizz sets up the client's domain automatically
 - Emails older than 90 days kept in the client's own storage, searchable, and part of the client's data at exit
 - No email account to set up and no email bill: every email travels through Amazon SES, paid by Mybizz (f-018)

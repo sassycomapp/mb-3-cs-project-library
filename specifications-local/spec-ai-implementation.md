@@ -199,7 +199,7 @@ The user asks questions that need analysis across the client's data: comparisons
 
 **Marketing intelligence:**
 - "How many leads came in this week?"
-- "Which campaign had the best open rate?"
+- "Which campaign had the best click rate?"
 - "How many blog posts have I published this month?"
 
 **Predictive and advisory:**
