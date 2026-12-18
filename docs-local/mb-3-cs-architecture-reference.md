@@ -97,7 +97,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 |---|---|---|
 | Demo reset: as [[[default:shared-features/shared-f-014/specification]]](C:/dev/project-library-global/shared-features/shared-f-014/specification.md) section 1.3 | Daily at 00:30 | f-014 |
 | Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | f-032 |
-| Exchange rates: other currencies recalculated at the official rate | Daily at 05:00 | f-034 |
+| Exchange rates fetched when published; storefront prices in other currencies recalculated at the official rate | Hourly in UTC; prices once per local date | f-034 |
 | Booking reminders: email at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | f-031 |
 | Payment-pending bookings: releases each booking whose online payment has not succeeded within 30 minutes | Every 5 minutes | f-031 |
 | Package expiry: marks each purchased package past its expiry date as expired | Daily at 04:30 | f-056 |
@@ -342,11 +342,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `invoices/`, `server_payments/`. Integration patterns: [[[default:specifications-global/spec-integration|Integration Specification]]](C:/dev/project-library-global/specifications-global/spec-integration.md).
 
 ### f-034 System and display currencies
-- The rule: one system currency, derived from the tax country at onboarding and fixed, for books, reports and tax returns; the client prices every service and package in it; the storefront shows and charges the system currency, one nominated currency, or the currency of the customer's region; refunds are paid in the currency the customer paid in.
-- Settings → Storefront Currency (Owner, Manager): the display mode, rounding and margin. Other currencies are recalculated daily at the official rate.
-- In customer-region mode the customer's country sets the currency; the public website has a country selector. Bookings, orders, quotes, invoices and payments carry `currency`.
-- Invoices are valued at the official rate on issue; payments hold the amount actually received as `system_amount`; the difference is a realised exchange gain or loss.
-- The system currency is fixed once confirmed in onboarding.
+- Designed in [[[default:shared-features/shared-f-034/scope]]](C:/dev/project-library-global/shared-features/shared-f-034/scope.md).
 
 ### f-016 CRM and contacts
 - Designed in [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md).
