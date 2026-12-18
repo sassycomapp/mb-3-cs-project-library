@@ -41,7 +41,7 @@ A Mybizz-CS client instance holds only the tables its features need (the feature
 | `companies`, `quotes`, `quote_items` | Sales is a feature (f-017) |
 | `email_addresses`, `email_messages`, `email_suppressions` | The Team Inbox and email are a feature (f-018) |
 | `sample_rows` | The record of the sample data, so that clearing it removes only sample rows |
-| `cookie_policy`, `consents` | The Cookie Policy is the Clause Builder's third legal document, and every cookie choice and acceptance of the legal documents is recorded (f-026, f-009) |
+| `policies`, `policy_clauses`, `clause_library`, `consents` | The client's policies and Mybizz's suggested clauses, and every cookie choice and acceptance is recorded (f-026, f-009) |
 | `notifications`, `user_preferences`, `delivery_logs` | The notification engine every client instance inherits (`spec-mastertemplate-notification-system`) |
 
 ### Rule for any new table

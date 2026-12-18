@@ -459,77 +459,43 @@ This section defines the primary implementation-facing forms and pages in the My
 **Wireframe:** `wireframe-settings-PolicyEditorForm.html` (created).
 
 **Key design rules:**
-- Contains a document type selector (Privacy Policy, Terms & Conditions, Cookie Policy).
-- Embeds the ClauseBuilder component, parameterized by document type.
-- Publish/update button writes to the `privacy_policy`, `t_and_c` or `cookie_policy` table, publishes to the corresponding public page, raises the document's version and keeps the published text in R2 ([[[default:shared-features/shared-f-026/specification|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md)).
-- See [[[default:shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture|Legal Policy Responsibility Acknowledgement and Clause-Builder Architecture]]](C:/dev/project-library-global/shared-features/shared-f-026/decisions/adr-legal-policy-responsibility-acknowledgement-and-clause-builder-architecture.md) ADR.
+- Lists the client's policies and the standard policies not yet made; opens one policy at a time in the ClauseBuilder ([[[default:shared-features/shared-f-026/specification]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md) 1.1, 1.2).
+- A Publish button publishes the policy; editing changes nothing public until it is published again.
 
 ### ClauseBuilder (Shared Custom Component)
 
-**Purpose:** Standalone reusable clause editor for legal policy documents.
-**Architecture:** Shared custom component used by the Privacy Policy, Terms & Conditions and Cookie Policy editing flows.
+**Purpose:** The clause editor of one policy: the client's clauses by category, with Mybizz's suggested clauses beside them.
 **Wireframe:** `wireframe-custom-component-ClauseBuilder.html` (created).
 
 **Key design rules:**
-- Parameterized by document type (`privacy_policy`, `t_and_c` or `cookie_policy`).
-- Category dropdown selector for clause grouping.
-- Seeded clauses from master template (editable text, not deletable); custom clauses added by Owner (editable and deletable).
-- "+ Add Custom Clause" button reveals add form.
-- "Edit" link on each clause reveals edit form.
-- "Save" button writes changes to datatable and publishes to public page.
-- Has its own data model: `category`, `title`, `clause`, `sort_order`, `is_seeded`, `is_active`; `cookie_policy` adds `feature_key`, and a clause with a `feature_key` cannot be switched off while its feature is in use.
-- Used in 3 places (Privacy Policy, Terms & Conditions, Cookie Policy). Qualifies as shared.
+- A suggestion is added with one click and copied into the policy; the client also writes its own clauses.
+- Every clause can be edited, switched off, reordered by dragging or deleted.
+- A suggestion for a feature in use (maps, video, payments) is shown at the top of the Cookie Policy's suggestions.
 
-### PrivacyPolicyPage
+### PolicyPage
 
-**Purpose:** Public-facing page that renders the Owner's privacy policy.
-**Architecture:** Reads from `privacy_policy` table. Renders clauses grouped by category.
-**Wireframe:** To be created.
+**Purpose:** The public page of one published policy, at `/legal/{slug}`.
 
 **Key design rules:**
-- Uses standard public page layout with FooterComponent.
-- Clauses rendered in category order, then sort_order within category.
-- Only active clauses (`is_active = True`) are displayed.
-- Follows public-facing UI tone (comfortable density, generous whitespace).
-
-### TermsConditionsPage
-
-**Purpose:** Public-facing page that renders the Owner's terms and conditions.
-**Architecture:** Reads from `t_and_c` table. Renders clauses grouped by category.
-**Wireframe:** To be created.
-
-**Key design rules:**
-- Uses standard public page layout with FooterComponent.
-- Clauses rendered in category order, then sort_order within category.
-- Only active clauses (`is_active = True`) are displayed.
-- Follows public-facing UI tone (comfortable density, generous whitespace).
-
-### CookiePolicyPage
-
-**Purpose:** Public-facing page that renders the Owner's cookie policy.
-**Architecture:** Reads from `cookie_policy` table. Renders clauses grouped by category.
-**Wireframe:** To be created.
-
-**Key design rules:**
-- Same rules as PrivacyPolicyPage.
-- Opened from the cookie banner's More info button and from the footer.
+- Uses the standard public page layout with FooterComponent, in the public-facing tone (comfortable density, generous whitespace).
+- Shows the published text and its date; the Cookie Policy page is also opened by the banner's More info.
 
 ### Cookie Banner
 
-**Purpose:** Asks each visitor for their cookie choice before any embedded map or video sets its cookies ([[[default:shared-features/shared-f-026/specification|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md), sections 6 to 8).
+**Purpose:** Asks each visitor for their cookie choice before any embedded map or video sets its cookies ([[[default:shared-features/shared-f-026/specification|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md), 1.5).
 **Architecture:** Part of the public page layout; shown on the first visit and whenever the `mb_consent` cookie is missing, older than 12 months or older than the published Cookie Policy version.
 **Wireframe:** To be created.
 
 **Key design rules:**
 - Sits at the bottom of the screen and never blocks the page.
-- Text from the translation module; buttons Accept all and Refuse all with the same size and style, and More info as a text link.
+- Text from the translation module; buttons Accept all and Refuse all with the same size and style, and More info as a text link while a Cookie Policy is published.
 - Every choice is written as a `consents` row; the Cookie settings link in the footer opens the banner again and shows the visitor's consent number.
 
 ### Terms Acceptance Box
 
-- A Checkbox, never ticked in advance: "I accept the Terms and Conditions and have read the Privacy Policy", with both documents linked beside it.
-- Shown at a booking, an order, a package purchase, an online payment, customer portal sign-up and quote acceptance. The confirm button stays disabled until the box is ticked.
-- Confirming writes a `consents` row for `t_and_c` and for `privacy_policy` with the published versions and the contact.
+- A Checkbox, never ticked in advance, naming the published Terms and Conditions and Privacy Policy, both linked; not shown when neither is published ([[[default:shared-features/shared-f-026/specification]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md) 1.4).
+- Shown at a booking, an order, a package purchase, an online payment, Customer account creation and quote acceptance. The confirm button stays disabled until the box is ticked.
+- Confirming writes a `consents` row for each policy named, with its published version and the contact.
 
 ---
 
@@ -836,13 +802,9 @@ These fields support the design. Their home is `authoritative-schema.md`, which 
 
 `post_id`, `commenter_name`, `commenter_email`, `comment_text`, `status`, `created_at`, `updated_at`.
 
-### privacy_policy, t_and_c and cookie_policy
+### policies, policy_clauses, clause_library and consents
 
-`category`, `title`, `clause`, `sort_order`, `is_seeded`, `is_active`, `created_at`, `updated_at`; `cookie_policy` adds `feature_key`.
-
-### consents
-
-`consent_id`, `document`, `choice`, `policy_version`, `contact_id`, `created_at`.
+As [[[default:shared-features/shared-f-026/schema]]](C:/dev/project-library-global/shared-features/shared-f-026/schema.md) sets out.
 
 ### theme_config
 

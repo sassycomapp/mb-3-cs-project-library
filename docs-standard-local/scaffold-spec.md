@@ -96,9 +96,7 @@ client_code/
 │   ├── ContactPage/
 │   ├── ServicesPage/              public services listing
 │   ├── ServiceDetailPage/         public service detail; start of the booking and order flows
-│   ├── PrivacyPolicyPage/
-│   ├── TermsConditionsPage/
-│   ├── CookiePolicyPage/
+│   ├── PolicyPage/                public page of one published policy (f-026)
 │   ├── PageListForm/              admin: Content & Website → Pages (name, SEO title, address, published)
 │   ├── HomepageEditorForm/        admin: homepage layout, sections, testimonials (UF-17)
 │   └── MediaLibraryForm/          admin: Content & Website → Media
@@ -399,9 +397,7 @@ Within each item, what a role may see or do is enforced by the server (f-001).
 | `/blog` | `blog.BlogListForm` |
 | `/blog/:slug` | `blog.BlogPostForm` |
 | `/contact` | `public_pages.ContactPage` |
-| `/privacy` | `public_pages.PrivacyPolicyPage` |
-| `/terms` | `public_pages.TermsConditionsPage` |
-| `/cookies` | `public_pages.CookiePolicyPage` |
+| `/legal/:slug` | `public_pages.PolicyPage` |
 | `/landing/:slug` | `landing_pages.LandingPage` |
 | `/review/:token` | `reviews.ReviewSubmitForm` |
 | `/quote/:token` | `sales.QuoteAcceptPage` |

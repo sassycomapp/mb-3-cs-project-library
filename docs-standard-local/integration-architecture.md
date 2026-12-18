@@ -101,7 +101,7 @@ Designed in [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-libr
 | Email bodies older than 90 days | `email/messages/{address}/{year}/{month}/` | Nightly, by `inbound_tasks` | the `email_messages` row as an index |
 | Email attachments | `email/attachments/` | On receipt or send | their R2 keys in `email_messages.attachments` |
 | Expense receipts | `expenses/receipts/` | On save | `expenses.receipt_r2_key` |
-| Published legal documents | `legal/{document}/v{version}.html` | At every publish (f-026) | the current version in `config.legal_versions` |
+| Published policies | `legal/{slug}/v{version}.html` | At every publish (f-026) | the current version in `policies.version` |
 | Consent and acceptance records older than 30 days | `consents/{document}/{year}/{month}/` | Nightly, by `audit_archive_tasks`; cookie files deleted after 2 years, acceptance files after 7 years | the last 30 days of `consents` |
 | CSV and accounting exports, the exit export | `exports/` | On request | nothing |
 

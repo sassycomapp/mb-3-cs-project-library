@@ -403,13 +403,8 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `blog/`, `server_blog/`.
 
 ### f-026 Clause Builder
-- Clauses for the Privacy Policy, the Terms and Conditions and the Cookie Policy (`privacy_policy`, `t_and_c`, `cookie_policy`): seeded clauses, custom clauses, categories, order, active flag; a Cookie Policy clause with a `feature_key` is active exactly while its feature (`maps`, `video`, `payments`) is in use.
-- Publishing regenerates the public policy page immediately, raises the document's version in `config.legal_versions`, and writes the published text to R2 at `legal/{document}/v{version}.html`.
-- Acceptance: a booking, an order, a package purchase, an online payment, customer portal sign-up and quote acceptance each require the unticked box "I accept the Terms and Conditions and have read the Privacy Policy"; a new version is accepted at the next agreement or portal sign-in. The contact form and lead-capture forms link to the Privacy Policy beside the submit button.
-- Cookie banner on every public page (Accept all, Refuse all, More info), the `mb_consent` cookie, and a Cookie settings link in the footer; embedded maps and videos load only after consent.
-- Every choice, acceptance and privacy notice shown is a `consents` row, written by `policy_service`.
-- Standard: [[[default:shared-features/shared-f-026/specification|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md).
-- Packages: `settings/`, `server_settings/`.
+- Designed in [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md). Mybizz-CS's agreement points: a booking, an order, a package purchase, an online payment, Customer account creation and quote acceptance.
+- Packages: `settings/`, `server_settings/` (`policy_service`).
 
 ### f-024 Reviews and testimonials
 - Designed in [[[default:shared-features/shared-f-024/scope]]](C:/dev/project-library-global/shared-features/shared-f-024/scope.md); Mybizz-CS asks for a review after a completed booking.

@@ -37,7 +37,7 @@ All custom components:
 | VideoDisplayComponent | f-029, f-006 | HomePage, services page, ServiceViewerForm, blog posts, HelpTooltipComponent | 5 | The M3 theme has no video embed; the native YouTube component handles one source only |
 | FooterComponent | f-027 | Every public page (HomePage, About, Contact, Services, Blog listing, Blog post, Privacy Policy, Terms and Conditions, Cookie Policy) | 9 | No footer component; the footer combines logo, credentials, social links, policy links, map and contact |
 | ParallaxComponent | f-029 | HomePage hero, About, Services, landing pages | 4 | No parallax effect |
-| ClauseBuilder | f-026 | PolicyEditorForm for the Privacy Policy, the Terms and Conditions and the Cookie Policy | 3 | No clause-level document editor |
+| ClauseBuilder | f-026 | PolicyEditorForm, for each of the client's policies | 1 | No clause-level document editor |
 | AIHelperComponent | f-022, f-023 | Business Profile, ServiceEditorForm, FAQ editor, proposal editor, QuoteEditorForm, BlogEditorForm, Team Inbox compose, InvoiceEditorForm, Clause Builder explainer, ContactViewerForm, BookingCalendar insights, EditModeComponent, SharePanelComponent | 13 | No floating AI assistant with assist selection, voice input and spoken output |
 | StarRatingComponent | f-024 | Customer review form, ReviewViewerForm, homepage testimonials, customer portal My Reviews | 4 | No star rating input or display |
 | HelpTooltipComponent | f-006 | Every feature on every admin screen, every onboarding step | many | `m3.RichTooltip` shows the text and one action, but not the lookup of each feature's help entry in the app language or the user's tooltips switch |
@@ -96,10 +96,8 @@ All custom components:
 
 ### ClauseBuilder
 
-- Parameterised by document type: `privacy_policy`, `t_and_c` or `cookie_policy`.
-- Supports category selection, seeded clauses (editable, not deletable), custom clauses (editable and deletable), clause editing, drag reordering and switching clauses on or off.
-- Data model: `category`, `title`, `clause`, `sort_order`, `is_seeded`, `is_active`; `cookie_policy` adds `feature_key`.
-- On save: writes to the `privacy_policy`, `t_and_c` or `cookie_policy` table, publishes the public page immediately, raises the document's version and keeps the published text in R2.
+- Edits one policy's clauses (`policy_clauses`), with Mybizz's suggested clauses (`clause_library`) beside them; every clause can be edited, switched off, reordered or deleted.
+- Saving never changes the public page; PolicyEditorForm's Publish does ([[[default:shared-features/shared-f-026/specification]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md) 1.1, 1.2).
 - Hosted by PolicyEditorForm in Settings → Legal Pages.
 
 ### AIHelperComponent

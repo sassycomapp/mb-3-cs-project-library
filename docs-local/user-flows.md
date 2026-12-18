@@ -439,12 +439,11 @@ Design: [[[default:shared-features/shared-f-024/scope]]](C:/dev/project-library-
 
 **Entry:** Settings → Legal Pages
 
-1. Choose the document — Privacy Policy, Terms and Conditions or Cookie Policy.
-2. The pre-written clauses load, grouped by category.
-3. Edit clauses, add custom clauses, reorder by dragging, switch clauses on or off.
-4. Save and publish → the public page updates immediately, the document's version rises by one, and a copy of that version is kept in the client's R2 bucket.
+1. Open a policy, or create one: the Privacy Policy, the Terms and Conditions, the Cookie Policy, or one the client names.
+2. Add Mybizz's suggested clauses with one click, or write own clauses; edit, reorder, switch on or off, or delete any clause.
+3. Publish → the public page updates, the version rises by one, and a copy of that version is kept in the client's R2 bucket. Every policy is optional.
 
-The client is responsible for the final wording being right for the client's business and jurisdiction.
+The client is responsible for the final wording being right for the client's business and jurisdiction. Design: [[[default:shared-features/shared-f-026/scope]]](C:/dev/project-library-global/shared-features/shared-f-026/scope.md).
 
 ---
 

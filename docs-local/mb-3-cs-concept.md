@@ -357,9 +357,9 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - A Share button on every published post sends the post to Facebook, LinkedIn, WhatsApp or Instagram in one tap, with an AI-written caption in the client's language and a full preview; readers share posts too; visits and new contacts from every share are counted per platform (`spec-sm-syndication.md`)
 
 **f-026 Clause Builder**
-- Privacy Policy, Terms and Conditions and Cookie Policy built from pre-written clauses: edit, add, group, reorder, switch on or off, publish
+- The client's own Privacy Policy, Terms and Conditions, Cookie Policy and any other policy, built from Mybizz's suggested clauses and the client's own: edit, add, group, reorder, switch on or off, publish; every policy is optional
 - Every publish creates a new version of the document, kept in the client's own storage
-- Customers accept the Terms and Conditions and the Privacy Policy with a tick box at every agreement: a booking, an order, a package purchase, an online payment, customer portal sign-up and quote acceptance
+- Customers accept the published Terms and Conditions and Privacy Policy with a tick box at every agreement: a booking, an order, a package purchase, an online payment, Customer account creation and quote acceptance
 - A cookie banner asks each visitor before any map or video sets its cookies; every choice and every acceptance is recorded
 - The published page updates immediately; the client remains responsible for the final wording
 
