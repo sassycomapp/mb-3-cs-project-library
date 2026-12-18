@@ -842,14 +842,7 @@ The `invoice.status` field supports six values: `draft`, `sent`, `partially_paid
 
 Every invoice carries payment terms (`payment_terms_days`, from the Settings default unless changed on the invoice) and a `due_date` = issue date + payment terms.
 
-**Status transitions:**
-- `draft` → `sent` (when invoice is emailed to customer)
-- `sent` → `partially_paid` (when part of the total is recorded)
-- `sent` / `partially_paid` → `paid` (when the total is recorded)
-- `sent` → `overdue` (when the due date passes without payment; set by a nightly task, which also emails the customer a reminder)
-- `overdue` → `paid` (when payment is recorded)
-- `draft` → `cancelled` (drafts only; an issued invoice is never voided and is corrected by Credit Note)
-- `cancelled` and `paid` are terminal states
+**Status transitions:** [[[default:shared-features/shared-f-032/specification]]](C:/dev/project-library-global/shared-features/shared-f-032/specification.md) 1.2 step 6.
 
 **Status-based permitted actions in InvoiceViewerForm:**
 

@@ -338,16 +338,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `time_tracking/`, `server_time/`.
 
 ### f-032 Invoicing and payments
-- Every advance payment issues a Paid Invoice at once; completion issues a Balance Invoice only when a balance is due; quote acceptance (f-017) creates an invoice; invoices are also created manually or from time entries, orders and packages.
-- Payment terms per invoice (due on receipt, 7 days, 30 days, or set days); the due date is calculated from the issue date; default terms are set in Settings → Invoicing.
-- Tax: Stripe Tax calculates it; the app holds no tax rates; code, rate and amount are stored on each invoice line.
-- Lifecycle: draft → sent → partly paid → paid; overdue set by a nightly task, with a reminder email; only a draft can be cancelled; corrections by Credit Note (`CN-{year}-{sequence}`). Sequential numbering per instance (`INV-{year}-{sequence}`).
-- Payments received outside Stripe (bank transfer, cash) are recorded manually; refunds are full or partial, through the original gateway or recorded manually.
-- PDF generation, email delivery, payment recording, refunds.
-- Gateway: Stripe only, through Stripe Checkout. One payment service (`server_payments/`) sits in front of it.
-- Every payment, refund and chargeback is a `payments` row; Stripe's fee is recorded on it (`fee`) and shown in the accounts as an expense (f-035).
-- Gateway webhooks are received by HTTP endpoints, verified, applied, and their payloads written to R2 (f-008).
-- Test and live modes per gateway. Money logic runs in server modules only.
+- Designed in [[[default:shared-features/shared-f-032/scope]]](C:/dev/project-library-global/shared-features/shared-f-032/scope.md).
 - Packages: `invoices/`, `server_payments/`. Integration patterns: [[[default:specifications-global/spec-integration|Integration Specification]]](C:/dev/project-library-global/specifications-global/spec-integration.md).
 
 ### f-034 System and display currencies
