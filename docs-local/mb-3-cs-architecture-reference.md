@@ -293,11 +293,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `settings/`, `server_settings/`.
 
 ### f-027 Public website
-- Public pages are served through Anvil Routing: Home, About, Contact, Services listing and detail, Blog listing and post, Privacy Policy, Terms and Conditions, Cookie Policy, landing pages.
-- The contact form's enquiry becomes a contact, a lead and a front-desk message (f-020.1).
-- Google Maps embed on Contact and in the footer, optional.
-- Meta tags, semantic structure and clean addresses on every public page; fully responsive. Every public route sets its title, description and Open Graph tags on the server through the Routing dependency's `Route.meta` (`spec-sm-syndication.md`).
-- Front-end editing: for an Owner or Manager signed in, every public page shows an Edit button. Edit mode makes each text, image and video element of the page editable in place; the AI helper writes or rewrites the selected text; Save writes the page's content (`pages.components`, `config.home_config`, `landing_pages.config`, `blog_posts.content`) in one server call and publishes it; Cancel discards. Images are uploaded to `files`. Every save is recorded in `activity_log`.
+- Designed in [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md). Mybizz-CS's own public routes: `/services` and `/services/:slug` (f-031), `/blog` and `/blog/:slug` (f-030), `/landing/:slug` (f-028); homepage layouts are f-058's.
 - The instance runs on the client's own domain: an Anvil custom domain on the instance's environment, with a DNS `A` record written by Mgmt in the client's Cloudflare DNS (section 5).
 - Packages: `public_pages/`, `layouts/`, `components/` (the edit mode).
 

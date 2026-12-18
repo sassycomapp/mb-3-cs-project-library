@@ -121,7 +121,7 @@ All custom components:
 
 - Placed once on each public page form, landing page template and blog post template; visible only to a signed-in Owner or Manager.
 - Shows the Edit button; in edit mode marks every element whose name is registered as editable, edits it in place (text, image upload, video address), offers the AI helper for text, and saves every change in one server call (`DESIGN.md`, Edit Mode).
-- The host form registers its editable elements and the content record they belong to (`pages.components`, `config.home_config`, `landing_pages.config`, `blog_posts.content`).
+- The host form registers its editable elements and the content record they belong to (`pages.components`, `landing_pages.config`, `blog_posts.content`).
 
 ### SharePanelComponent
 

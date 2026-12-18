@@ -274,7 +274,7 @@ See [[[default:adr-global/adr-real-time-and-background-tasks|Real-Time Updates a
 
 **Editing a page on the page itself (Owner or Manager):** open any public page while signed in → Edit → each text, image and video becomes editable where it sits → select a text and open the AI helper to write or rewrite it → replace an image by uploading a new one → Save publishes at once; Cancel discards. The same edit mode works on landing pages and published blog posts.
 
-**Managing pages:** Content & Website → Pages → page name, SEO title, address and published state.
+**Managing pages:** Content & Website → Pages → page name, SEO title and description, address, published state and menu position; add a page of the client's own.
 
 **Publishing a blog post:** Content & Website → Blog → New Post → write in the rich text editor → choose the post layout (classic centred, two-column with sidebar, full-width immersive) → set excerpt, category, tags, featured image, video and author → SEO settings (title, description, slug, keywords) → Publish Now, Save Draft, or Schedule (date and time). On publishing, the social captions are written and the Share button appears (UF-42).
 
@@ -286,16 +286,12 @@ See [[[default:adr-global/adr-real-time-and-background-tasks|Real-Time Updates a
 
 **Entry:** Content & Website → Pages → Homepage
 
-1. Select a homepage layout — Classic, Services, Booking, Minimalist, or a further layout.
-2. Configure the hero — headline, subheadline, hero image, call to action.
-3. Configure features — up to 5 items (icon, title, description up to 100 characters).
-4. Configure the services showcase — on or off, number shown (1–6), display style.
-5. Configure testimonials — approved reviews (UF-27) are offered automatically; the Owner can also type in testimonials (name, text, rating, photo), up to 10 in total, and choose which appear.
-6. Configure the video section — a video address (YouTube, Vimeo, Dailymotion or direct); the section hides if empty.
-7. Configure the final call to action — headline, subheadline, button text and link.
-8. Preview → Save → live immediately.
+1. Select a homepage layout (f-058); the content of every section is kept when the layout changes.
+2. Switch optional sections on or off: features, services showcase, testimonials, video, gallery, call to action.
+3. Open the Home page and edit its texts, images and video in edit mode (UF-16); testimonials come from the homepage selection of reviews and testimonials (UF-27).
+4. Save → live at once; nothing is live until saved. A section with no content stays hidden.
 
-Changes auto-save every 30 seconds. The configuration is stored in the `config` table with `key = 'home_config'`.
+Design: [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md).
 
 ---
 
