@@ -17,7 +17,7 @@ Every feature carries the number and name it has in `mb-3-cs-concept.md` section
 | User flows | `docs-local/user-flows.md` |
 | Design system | `docs-local/DESIGN.md`; palette colour values in `m3-custom-theme` |
 | Custom components | `docs-standard-local/custom-component-requirements-matrix.md` |
-| AI and voice | `specifications-local/spec-ai-implementation.md` |
+| AI and voice | [[[default:shared-features/shared-f-022/specification]]](C:/dev/project-library-global/shared-features/shared-f-022/specification.md); [[[default:shared-features/shared-f-023/scope]]](C:/dev/project-library-global/shared-features/shared-f-023/scope.md) |
 | Calendar | `specifications-local/spec-calendar-feature.md` |
 | Email and the Team Inbox | [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) |
 | Social media sharing | `specifications-local/spec-sm-syndication.md` |
@@ -432,15 +432,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Designed in [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md); the helper is `AIHelperComponent` in `components/`, the request layer `server_ai/`.
 
 ### f-023 WhatsUp voice
-- Speech-to-text: audio is sent to the server, transcribed by Groq Whisper (through Mgmt, as f-022), and passed into the shared AI request layer.
-- Text-to-speech: Amazon Polly in the application's language and the client's chosen voice, through Mgmt; browser SpeechSynthesis in the same language if Polly does not answer (suite design section 5.2).
-- Voice tier 1: voice input to every assist. Tier 2: voice task creation. Tier 3: read-only single-answer queries (schedule and bookings, payments and revenue, tasks, customers, navigation) with spoken answers.
-- Morning briefing: a brief-generation server function reads bookings, invoices, tasks and leads; a briefing prompt produces a 20–30 second summary. At the user's first sign-in of the day a pop-up offers Play briefing, Read briefing or Not now; nothing plays without that click. Per-user briefing on/off setting.
-- Conversational follow-up: a short session context held in the component state is sent with each request; the session ends on close, timeout or navigation away.
-- One voice view for PC and phone; no app install. Per-user answer setting, Text, Voice or Both (default Both), shown as a switch in the voice view and the AI helper; Text mutes spoken answers.
-- Voice tier 4, voice form filling: one extraction prompt per supported form (booking, contact, invoice, task, quote); extracted values mapped to form fields and matched to existing records; confirmation before save; a partly filled form with the missing fields highlighted, never an error.
-- Voice tier 5, business intelligence by voice: the question is mapped to a fixed set of analysis functions that run in the instance's server code against its own tables and summary tables; the figures go to the AI layer with every person's name replaced by a placeholder label, and the instance puts the names back.
-- Every voice query fails gracefully with a spoken message.
+- Designed in [[[default:shared-features/shared-f-023/scope]]](C:/dev/project-library-global/shared-features/shared-f-023/scope.md); the voice view is `ai.WhatsUpForm` at `/whatsup`.
 
 ### f-035 Accounts
 - Expenses (`expenses`, `expense_categories`): date, supplier, category, amount, tax, payment method, notes and a receipt image stored in R2 (`expenses/receipts/`).
@@ -495,7 +487,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 | Payments | Stripe | One payment service |
 | Email | Amazon SES (sending, receiving, tracking) | Mybizz's AWS account, one tenant per client; each container's SMTP settings hold the SES SMTP endpoint |
 | AI text | Groq (practitioner configurable in Mgmt) | Called through Mgmt |
-| Speech | Groq Whisper (speech-to-text); Amazon Polly in the application's language (text-to-speech); browser SpeechSynthesis as fallback | Groq and Polly called through Mgmt |
+| Speech | Groq Whisper (speech-to-text); Amazon Polly in the listener's language (text-to-speech); browser SpeechSynthesis in the same language as fallback | Groq and Polly called through Mgmt |
 | Translation | `shared/translations/` | Phrase files per language, `formats.py`, `glossary.py` ([[[default:specifications-global/spec-translation\|Translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md)) |
 | Video | YouTube, Vimeo, Dailymotion, direct video addresses | Embedded; outside-service videos load only after cookie consent |
 | Help videos | Mybizz-owned Cloudflare R2 at `media.mybizz.live` | Direct video addresses; no cookies |

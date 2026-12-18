@@ -183,7 +183,7 @@ Every user story US-1 to US-45 is satisfied by at least one functional requireme
 
 ## 7. Out of Scope
 
-No feature of Mybizz-CS is deferred to a later release. Voice tier 4 (voice form filling) and voice tier 5 (business intelligence by voice) are built in this release, on the sample data, as `spec-ai-implementation.md` specifies. `[CLEAR]`
+No feature of Mybizz-CS is deferred to a later release. Voice tier 4 (voice form filling) and voice tier 5 (business intelligence by voice) are built in this release, on the sample data, as [[[default:shared-features/shared-f-023/scope]]](C:/dev/project-library-global/shared-features/shared-f-023/scope.md) specifies. `[CLEAR]`
 
 ---
 

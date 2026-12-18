@@ -108,7 +108,7 @@ All custom components:
 - Trigger button placed on the host form; floating window over the current page with assist selector, working area and result area.
 - The host form passes its context; the component preselects the matching assist.
 - Result actions: copy, insert, replace, append, cancel.
-- Microphone input (speech-to-text through the server) and spoken output (Amazon Polly in the application's language; browser speech synthesis in the same language if Polly does not answer).
+- Microphone input (speech-to-text through the server) and spoken output (Amazon Polly in the user's language; browser speech synthesis in the same language if Polly does not answer).
 - Every request goes through the shared AI request layer in `server_ai/`, routed through Mgmt.
 - On failure, shows a clear message and leaves the host form working.
 

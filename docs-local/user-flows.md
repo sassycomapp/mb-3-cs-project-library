@@ -478,24 +478,14 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
 
 ## UF-31 WhatsUp voice (f-023)
 
-**Entry:** the WhatsUp shortcut on the phone's home screen (added once from the app's "Add WhatsUp to home screen" option).
+**Entry:** the sidebar button on a PC, or the WhatsUp shortcut on a phone's home screen (added once from "Add WhatsUp to home screen").
 
-**Asking or creating:**
-1. Tap the microphone and speak.
-2. The speech is transcribed and understood.
-3. Mybizz-CS acts:
-   - **Voice to an assist** — the spoken request fills the assist and the result is shown (UF-30).
-   - **Task** — "Create a task — call Priya on Thursday" → the task is created and confirmed aloud.
-   - **Question** — "What is my schedule for tomorrow?" → the answer is shown and spoken.
-   - **Navigation** — "Show me unpaid invoices" → the screen opens.
-   - **Form filling** — "New booking — Sarah Johnson, Swedish massage, Friday 2pm" → the booking form opens filled in, with any missing field highlighted; nothing is saved until the user confirms. Works for bookings, contacts, invoices, tasks and quotes.
-   - **Business question** — "Which days of the week are my busiest?" → the answer is worked out from the client's own figures, shown and spoken.
-4. **Follow-up** — the user asks a further question in the same session; the answer takes the last answer into account. The session ends on close, after a pause, or on navigating away.
-5. If the data cannot be retrieved, Mybizz-CS says so clearly.
+1. Tap the microphone and speak, in the user's own language.
+2. Mybizz-CS acts on the request: an assist, a task, a question, opening a screen, filling a form for the user to confirm, or a question about the figures; the answer is shown and spoken as the user's Text / Voice / Both switch sets.
+3. A follow-up question in the same session takes the last answer into account.
+4. At the first sign-in of the day a pop-up offers the morning briefing: Play briefing, Read briefing or Not now; nothing plays without a click.
 
-**Morning briefing:**
-- With the briefing switched on, opening WhatsUp (or the app) in the morning plays a 20–30 second spoken summary: today's bookings, outstanding invoices, overdue tasks, new leads, flagged items.
-- The briefing is switched on or off per user in Account settings.
+Design: [[[default:shared-features/shared-f-023/scope]]](C:/dev/project-library-global/shared-features/shared-f-023/scope.md).
 
 ---
 

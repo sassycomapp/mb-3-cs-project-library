@@ -400,7 +400,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - Follow-up questions in one voice session, each answered in the context of the last
 - Voice form filling: the user speaks a complete record ("New booking — Sarah Johnson, Swedish massage, Friday 2pm") and Mybizz-CS fills in the form for the user to confirm
 - Business intelligence by voice: revenue, client and marketing questions and advice ("Which days of the week are my busiest?"), answered from the client's own figures
-- Understands and answers in the language of the client's application: English, French, German, Spanish or Italian
+- Understands and answers each team member in that user's own language: English, French, German, Spanish or Italian
 - A natural-sounding voice (Amazon Polly) the client chooses for that language; if it does not answer, the phone's own voice speaks in the same language
 - Voice questions fail gracefully: if the data cannot be retrieved, Mybizz-CS says so clearly
 
