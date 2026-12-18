@@ -57,7 +57,7 @@ updated: "2026-12-18"
 | UF-16 | Content management and edit mode | f-027, f-030 | Owner, Manager | Content & Website → Pages, Blog; Edit on a public page |
 | UF-17 | Homepage customisation | f-058, f-029 | Owner | Content & Website → Pages → Homepage |
 | UF-18 | Landing page creation | f-028 | Owner, Manager | Content & Website → Landing Pages |
-| UF-19 | Contact form submission | f-027, f-016, f-021 | Visitor | `/contact` |
+| UF-19 | Contact form submission | f-027, f-020, f-048 | Visitor | `/contact` |
 | UF-20 | Lead capture via landing page | f-020 | Campaign Visitor | `/landing/:slug` |
 | UF-21 | Contact management | f-016 | Owner, Manager, Admin | Customers & Marketing → Contacts |
 | UF-22 | Custom segment builder | f-016 | Owner, Manager | Customers & Marketing → Segments |
@@ -314,18 +314,11 @@ Changes auto-save every 30 seconds. The configuration is stored in the `config` 
 
 ---
 
-## UF-19 Contact form submission (f-027, f-016, f-021)
+## UF-19 Contact form submission (f-027, f-020, f-048)
 
 **Entry:** `/contact`
 
-**Fields:** name (required), email (required), phone (optional), message (required, up to 1,000 characters).
-
-**On submission:**
-1. Saves the submission to `contact_submissions`.
-2. Creates the contact, or updates the existing contact with the same email, and adds the enquiry to the contact's timeline.
-3. Creates a follow-up task for the business.
-4. Notifies the Owner, and sends the visitor an auto-reply if configured.
-5. The form resets and shows a thank-you message.
+The contact page holds the enquiry form of [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md) (f-020.1): the enquiry becomes a contact, a lead and a front-desk message (f-048), and the visitor sees a thank-you message.
 
 This is how a customer contacts the business with a question or a problem; there is no customer ticket system.
 
@@ -338,11 +331,10 @@ This is how a customer contacts the business with a question or a problem; there
 1. Visitor arrives from a campaign → page view recorded with the source.
 2. Views the content — headline, benefits, image or video, capture form.
 3. Submits the form.
-4. System: validates the email; creates the `leads` and `contacts` records together and sets `leads.converted_to_contact_id` at once; increments the conversion count; enrols the contact in the welcome sequence.
-5. A thank-you message is shown.
-6. The lead receives the welcome email with content, a call to action and an unsubscribe link.
+4. System: creates the contact and the lead together, with the source; enrols the contact in the form's sequence when the visitor ticked marketing consent (f-020.2, [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md)).
+5. The thank-you text, and the download when the form has one, are shown and emailed.
 
-**Owner:** receives a "new lead captured" notification. The lead appears in the CRM with lead status `new`.
+The lead appears on the sales board at `new_enquiry`.
 
 **Funnel:** a blog post's call to action links to the landing page, and the landing page's call to action links into the booking flow (UF-05), with the source carried through each step.
 

@@ -386,9 +386,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `inbox/`, `crm/`, `server_inbox/`, `server_marketing/`, `server_shared/`.
 
 ### f-020 Lead capture and marketing funnel
-- A lead capture submission creates the lead and the contact in one server call, linked, with source recorded.
-- Capture analytics per form; automatic enrolment into a sequence.
-- Funnel links: blog post call-to-action → landing page → booking flow, each step recording the source.
+- Designed in [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md).
 - Packages: `landing_pages/`, `server_marketing/`.
 
 ### f-021 Tasks and automation
