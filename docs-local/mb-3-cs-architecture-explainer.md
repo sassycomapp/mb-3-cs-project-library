@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-explainer"
 doc-id: "mb-dc62ff9a"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Mybizz-CS — Architecture Explainer
 
@@ -52,8 +52,8 @@ Each client app runs on the client's own domain. The client owns the domain, and
 1. The client registers and opens a free Cloudflare account, which holds the client's storage and the client's domain settings, and invites Mybizz into it. Mgmt records the client and issues the client reference number.
 2. Mgmt creates the client's database and starts the client's container from the current release image, which builds the client's tables.
 3. Mgmt sets the client app's secret key and gives the client app a private token for talking to Mgmt.
-4. Mgmt creates the client's storage bucket and the client's email identity, and loads the sample data.
-5. The client works through the onboarding wizard inside their own app. The wizard's domain step points the client's domain at the client's app and at the email service, so the website and every email address work at once.
+4. Mgmt creates the client's storage bucket and the client's email identity.
+5. The client works through the onboarding wizard inside the client's own app; when the wizard finishes, the app loads the sample business of the client's trade. The wizard's domain step points the client's domain at the client's app and at the email service, so the website and every email address work at once.
 
 ---
 
@@ -201,7 +201,7 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 Mgmt also looks after the shared resources without the founder watching. When a client app is running short of memory, Mgmt gives it more; when the business reaches 60 clients, Mgmt enlarges the shared database. Every client has fair-use limits on the shared database, email and AI, set far above heavy use, so one busy or misused client can never slow down or cost the others. Mgmt warns the client before a limit, acts at the limit, and tells the founder in one daily summary, with an immediate message only when a decision is needed.
 
-**f-014 Demo apps.** A prospective client tries Mybizz-CS before paying, in two apps on Mybizz's own account: one running a business full of sample data, one empty for trying setup. Both reset every night, so a visitor can change anything. Emails really go out, but only to the visitor's own address, and payments run in the gateways' test modes, so the visitor sees everything a customer would and no real money moves.
+**f-014 Demo apps.** A prospective client tries Mybizz-CS before paying, in one demo app on Mybizz's own account, running a business full of sample data. The demo resets every night, so a visitor can change anything. Emails really go out, but only to the visitor's own address, and payments run in the gateways' test modes, so the visitor sees everything a customer would and no real money moves.
 
 **f-013 Plan, billing and referrals.** The Owner sees the business's own subscription in Settings: the plan, the renewal date and a mock-up of the next annual invoice. Mgmt sends these figures to the client's app, because only Mgmt talks to Paddle, and the total on the mock-up is Paddle's own preview of the renewal. On the annual plan, every business that joins on the annual plan through the client's referral link takes one month off the client's next renewal, up to 5 months, so the client can see each referral turn from pending to confirmed on its own invoice. Mybizz supplies a referral kit (posts, an email banner, a website badge and a pop-up), so satisfied clients can spread the word in a few clicks. Each kit item says the client gains a discount, because advertising rules require it, and the website badge and pop-up stay off until the client switches them on, because the client's website belongs to the client.
 

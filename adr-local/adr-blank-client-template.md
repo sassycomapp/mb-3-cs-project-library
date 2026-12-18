@@ -1,7 +1,7 @@
 ---
 title: "adr-blank-client-template"
 doc-id: "mb-8829bc8a"
-updated: "2026-12-16"
+updated: "2026-12-18"
 ---
 # `adr-blank-client-template` ADR — App 3 as the Client App
 
@@ -35,7 +35,7 @@ Every client instance runs on the Anvil App Server, as one container with its ow
 | Anvil Secrets | No | `encryption_key` is set per instance at provisioning, as the container's encrypted setting |
 | Custom domain | No | The client's own domain is added to the client's container at onboarding |
 | Email service setting | No | Each container's SMTP settings hold the SES SMTP endpoint and the client's credentials |
-| Data | No | The sample data for the client's trade is loaded per instance at provisioning, and recorded in `sample_rows` |
+| Data | No | The sample data for the client's trade is loaded per instance when the onboarding wizard finishes (f-015 rule 4), and recorded in `sample_rows` |
 
 ### The startup module
 

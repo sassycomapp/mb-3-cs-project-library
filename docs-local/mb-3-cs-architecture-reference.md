@@ -17,7 +17,7 @@ Every feature carries the number and name it has in `mb-3-cs-concept.md` section
 | User flows | `docs-local/user-flows.md` |
 | Design system | `docs-local/DESIGN.md`; palette colour values in `m3-custom-theme` |
 | Custom components | `docs-standard-local/custom-component-requirements-matrix.md` |
-| AI, voice and sample data | `specifications-local/spec-ai-implementation.md` |
+| AI and voice | `specifications-local/spec-ai-implementation.md` |
 | Calendar | `specifications-local/spec-calendar-feature.md` |
 | Email and the Team Inbox | `specifications-local/spec-team-inbox.md` |
 | Social media sharing | `specifications-local/spec-sm-syndication.md` |
@@ -128,8 +128,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 1. The client registers. Mgmt creates the client record and the client reference number. As part of registration, the client opens a free Cloudflare account in the client's own name, adds a payment method, switches R2 on, adds the client's domain to Cloudflare DNS, and invites Mybizz's Cloudflare user as a member with the roles Cloudflare R2 Admin and DNS.
 2. Mgmt's New client action creates the client's database and database user, the instance's `encryption_key`, Bearer token and container keys, and the client's container `[client-name]-cs` from the current release image; the App Server builds the client's tables.
 3. Mgmt accepts the client's Cloudflare invitation, creates the client's R2 bucket and a token for that bucket only, creates the client's Amazon SES tenant, domain identity, receipt rule, SNS topics and scoped AWS keys (`spec-team-inbox.md`), and writes every key into the client's settings file as platform credentials (f-002). The container's SMTP settings hold the SES SMTP endpoint and the client's SES credentials.
-4. Mgmt loads the sample data for the client's trade (section 16).
-5. Mgmt writes the website record of the client's domain at New client. The client completes the onboarding wizard in the instance (f-003); its domain step has Mgmt write the client's email records through the Cloudflare API.
+4. Mgmt writes the website record of the client's domain at New client. The client completes the onboarding wizard in the instance (f-003); its domain step has Mgmt write the client's email records through the Cloudflare API. When the wizard finishes, the instance loads the sample business of the client's trade (section 16).
 
 Procedure detail: [[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md).
 
@@ -558,11 +557,4 @@ Each feature below states its packages, data, rules and links. Tables and fields
 
 ## 16. Sample Data
 
-Specified in `spec-ai-implementation.md` (Sample Data).
-
-- Provisioning loads three months of sample data for the client's trade, in the client's system currency and app language, into every business table, and computes the summary tables from it.
-- Every sample row is recorded in `sample_rows` (table name, row id).
-- Sample contacts use `example.com` addresses. The email, reminder, campaign and payment services and the accounts export skip every sample record.
-- A banner on every screen shows while `sample_rows` holds rows.
-- **Clear sample data** (Owner only, on the banner and in Settings, with a confirmation dialog) runs a background task: delete every recorded row, empty the links from real records to sample records, empty `sample_rows`, recompute the summary tables, record the action in `activity_log`.
-- Packages: `server_settings/` (`sample_data_service`: loading, the clearing task and the banner state).
+Designed in [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md). Mybizz-CS has one sample business per trade group (decision 29): consulting, coaching, health and wellness, beauty and lifestyle, creative and technical, and trades and skilled services; the demo app uses consulting. Each holds three months of contacts, companies, services, bookings, packages, orders, time entries, quotes, deals, invoices and payments, email campaigns with results, leads from several sources, tasks, blog posts and reviews. Package: `server_settings/` (`sample_data_service`).

@@ -449,7 +449,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 
 ## 8. Sample Data
 
-Every new client starts with three months of sample data for a business in the client's own trade, so the dashboard, reports, AI assists and voice questions show real-looking results from the first day. A banner on every screen says the client is viewing sample data. The Owner clears all of it with one button, **Clear sample data**, and everything the client created stays. Sample data never sends an email, takes a payment or appears in the client's accounts export. Specified in `spec-ai-implementation.md` (Sample Data).
+Every new client starts with three months of sample data for a business in the client's own trade, so the dashboard, reports, AI assists and voice questions show real-looking results from the first day. Designed in [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md).
 
 ---
 

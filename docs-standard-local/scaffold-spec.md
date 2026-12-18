@@ -1,7 +1,7 @@
 ---
 title: "scaffold-spec"
 doc-id: "mb-be462593"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Mybizz-CS — Scaffold Specification
 
@@ -17,7 +17,7 @@ The structure of App 1: its packages, forms, modules, navigation and startup.
 | Custom components | `docs-standard-local/custom-component-requirements-matrix.md` |
 | Design system | `docs-local/DESIGN.md`; palette colours in `m3-custom-theme` |
 | Calendar forms | `specifications-local/spec-calendar-feature.md` |
-| AI, voice and sample data | `specifications-local/spec-ai-implementation.md` |
+| AI and voice | `specifications-local/spec-ai-implementation.md` |
 | Email and the Team Inbox | `specifications-local/spec-team-inbox.md` |
 | Social media sharing | `specifications-local/spec-sm-syndication.md` |
 | Shared client state | `docs-standard-local/globals-contract.md` |

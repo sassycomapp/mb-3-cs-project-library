@@ -1,7 +1,7 @@
 ---
 title: "spec-ai-implementation"
 doc-id: "mb-c145dbbc"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Mybizz AI Implementation Specification
 
@@ -337,27 +337,7 @@ Analyses booking history and patterns to surface insights about availability, pe
 
 ## Sample Data
 
-Every new client instance starts with a full set of sample data, so the dashboard, reports, AI assists and voice questions show real-looking results from the client's first day.
-
-### What the sample data holds
-
-Three months of activity for a business in the client's own trade, in the client's system currency and app language: contacts, companies, services, bookings, packages, orders, time entries, quotes, deals, invoices and payments, email campaigns with results, leads from several sources, tasks, blog posts and reviews. The summary tables are computed from it, so every dashboard figure is filled.
-
-### How the sample data is kept apart
-
-- Every sample row is recorded in one table, `sample_rows` (table name and row id), so the instance always knows which rows are sample data.
-- Sample contacts use addresses at `example.com`, a domain reserved for examples that delivers no email. Mybizz-CS sends no email, reminder or campaign to a sample contact, takes no payment for a sample invoice, and leaves every sample record out of the accounts export.
-- While sample data exists, every screen shows a banner: "You are viewing sample data. Clear sample data."
-
-### Clearing the sample data
-
-- The Owner clears the sample data with one button: **Clear sample data**, on the dashboard banner and in Settings.
-- A confirmation dialog states that the step cannot be undone.
-- A background task deletes every row recorded in `sample_rows`, then empties `sample_rows` and recomputes the summary tables from the client's real data.
-- Rows the client created stay untouched. A real record that links to a sample record (a real booking for a sample service) keeps its own data, and the link is emptied.
-- The banner disappears when the task completes, and the activity log records who cleared the sample data and when.
-
----
+Designed in [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md).
 
 ---
 
