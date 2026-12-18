@@ -212,7 +212,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - Optional sections appear only when configured (video, services carousel)
 
 **f-028 Landing pages**
-- Three templates — Lead Capture, Event Registration, Video Sales Letter — with no site header or footer
+- Three templates — Lead Capture, Event Registration, Video Sales Letter — without the site menu
 - New landing pages are set up in the landing page editor, where the template and tracking are chosen; Owners and Managers edit a landing page's text, images and video on the page itself, with AI on request
 - Views and conversions tracked per landing page
 

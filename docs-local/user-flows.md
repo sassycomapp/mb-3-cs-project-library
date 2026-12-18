@@ -300,13 +300,13 @@ Design: [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-
 **Entry:** Content & Website → Landing Pages
 
 1. Choose a template — Lead Capture, Event Registration or Video Sales Letter.
-2. Basic settings — title, address slug (generated, unique), status (draft or published).
-3. Configure the template's content, or open the page and edit it in edit mode (UF-16).
-4. Preview on the blank layout (no header or footer).
-5. Publish → validated, saved to `landing_pages`, shareable address shown.
-6. Share — copy the address, send a test email, share to social media, embed, add to an email campaign.
+2. Basic settings — title, address slug (generated, unique, fixed once first published), SEO title and description, and the call to action: the capture form, the group session, or a booking route.
+3. Open the page and edit its content in edit mode (UF-16).
+4. The page shows without the site menu; a slim footer line keeps the published policies and Cookie settings.
+5. Publish → the call to action is checked, the shareable address is shown.
+6. Share — build campaign links with `utm_source`, `utm_medium` and `utm_campaign`, copy them, or share to social media.
 
-**Analytics:** views, conversions, conversion rate, referrer, device.
+**Figures:** views, leads, conversion rate, customers won and revenue per day and period ([[[default:shared-features/shared-f-028/scope]]](C:/dev/project-library-global/shared-features/shared-f-028/scope.md)).
 
 ---
 
@@ -324,7 +324,7 @@ This is how a customer contacts the business with a question or a problem; there
 
 **Entry:** `/landing/:slug` — blank layout
 
-1. Visitor arrives from a campaign → page view recorded with the source.
+1. Visitor arrives from a campaign link → the view is counted (f-027) and the campaign values are carried to the form and the booking.
 2. Views the content — headline, benefits, image or video, capture form.
 3. Submits the form.
 4. System: creates the contact and the lead together, with the source; enrols the contact in the form's sequence when the visitor ticked marketing consent (f-020.2, [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md)).

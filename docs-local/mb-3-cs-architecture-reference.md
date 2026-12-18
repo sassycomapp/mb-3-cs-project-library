@@ -303,9 +303,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `public_pages/`, `components/`.
 
 ### f-028 Landing pages
-- Templates: Lead Capture, Event Registration, Video Sales Letter, on a blank layout with no header or footer.
-- A landing page is created in LandingPageEditorForm (template, slug, tracking); its content is edited on the page itself in edit mode (f-027).
-- Each landing page counts views and conversions.
+- Designed in [[[default:shared-features/shared-f-028/scope]]](C:/dev/project-library-global/shared-features/shared-f-028/scope.md). Mybizz-CS offers all three templates; the call to action may lead to a service's booking.
 - Packages: `landing_pages/`, `server_marketing/`.
 
 ### f-029 Visual and media presentation
