@@ -311,7 +311,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - Marketing email: sequences (New Client Welcome, Appointment Follow-Up, Re-engagement, Referral Request), broadcasts, segment targeting, open and click tracking, campaign metrics, one-click unsubscribe, bounces and complaints blocked automatically
 - Every email signed with DKIM; Mybizz sets up the client's domain automatically
 - Emails older than 90 days kept in the client's own storage, searchable, and part of the client's data at exit
-- No email account to set up and no email bill: every email travels through Amazon SES, paid by Mybizz (`spec-team-inbox.md`)
+- No email account to set up and no email bill: every email travels through Amazon SES, paid by Mybizz (f-018)
 
 **f-043 Knowledge, FAQs and saved replies**
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)

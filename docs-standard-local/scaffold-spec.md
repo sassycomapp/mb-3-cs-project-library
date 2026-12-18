@@ -18,7 +18,7 @@ The structure of App 1: its packages, forms, modules, navigation and startup.
 | Design system | `docs-local/DESIGN.md`; palette colours in `m3-custom-theme` |
 | Calendar forms | `specifications-local/spec-calendar-feature.md` |
 | AI and voice | `specifications-local/spec-ai-implementation.md` |
-| Email and the Team Inbox | `specifications-local/spec-team-inbox.md` |
+| Email and the Team Inbox | [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) |
 | Social media sharing | `specifications-local/spec-sm-syndication.md` |
 | Shared client state | `docs-standard-local/globals-contract.md` |
 | Screen building rules | `spec-ui-standards` (project-library-global) and the screen requirements in `ui\` |
@@ -429,7 +429,7 @@ The Users service settings are f-001 ([[[default:shared-features/shared-f-001/sp
 ### Other services
 
 - Data Tables.
-- Email: Anvil's Email service with **Use Custom Mail Server** set to the SES SMTP endpoint (`email-smtp.eu-west-1.amazonaws.com`, port 587), its password a platform credential set at provisioning (f-002); it carries only the Users service's sign-in, confirmation and reset email. Every other email goes through `server_shared/email_service` and the SES API (`spec-team-inbox.md`).
+- Email: Anvil's Email service with **Use Custom Mail Server** set to the SES SMTP endpoint (`email-smtp.eu-west-1.amazonaws.com`, port 587), its password a platform credential set at provisioning (f-002); it carries only the Users service's sign-in, confirmation and reset email. Every other email goes through `server_shared/email_service` and the SES API (f-018).
 
 ---
 

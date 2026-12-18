@@ -48,7 +48,7 @@ Domain terms are defined in `GLOSSARY.md` once Step 16 produces it; until then, 
 - `business-requirements-document.md`, `product-requirements-document.md`
 - `mb-3-cs-concept.md`, `mb-3-cs-architecture-reference.md`, `user-flows.md`
 - `scaffold-spec.md`, `globals-contract.md`, `integration-architecture.md`, `observability-requirements.md`, `deployment-procedures.md`
-- `authoritative-schema.md`, `DESIGN.md`, `custom-component-requirements-matrix.md`, `spec-calendar-feature.md`, `spec-ai-implementation.md`, `spec-team-inbox.md`, `spec-sm-syndication.md`, `vault-implementation.md`, `spec-test-specification.md`, `mb-3-cs-feature-list.md`
+- `authoritative-schema.md`, `DESIGN.md`, `custom-component-requirements-matrix.md`, `spec-calendar-feature.md`, `spec-ai-implementation.md`, `spec-sm-syndication.md`, `vault-implementation.md`, `spec-test-specification.md`, `mb-3-cs-feature-list.md`
 - [[[default:specifications-global/spec-regulatory-compliance-baseline|Regulatory Compliance Baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md), [[[default:specifications-global/spec-security|Security Specification]]](C:/dev/project-library-global/specifications-global/spec-security.md), [[[default:specifications-global/spec-api-specification|API Specification (HTTP Endpoints)]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md)
 
 ---
@@ -127,7 +127,7 @@ Anvil's platform constraints apply by default: the App Server builds and extends
 | SR-31 | The system currency is derived from the tax country and cannot change once confirmed; the customer sees, pays and is refunded in the displayed currency at exactly the price shown; each payment's `system_amount` equals the amount actually received; invoices are valued at the official rate on issue | FR-16 | Test | [CLEAR] |
 | SR-32 | A booking, order, enquiry or capture with an email that matches a contact updates that contact; otherwise it creates one | FR-17 | Test | [CLEAR] |
 | SR-33 | A lead capture creates the `leads` row and the linked `contacts` row in one call and enrols the contact in the welcome sequence | FR-19 | Test | [CLEAR] |
-| SR-34 | Every outgoing email is sent by `server_shared/email_service` through SES from an address on the client's domain, DKIM-signed, in the client's tenant; no email is sent to an address in `email_suppressions` within its scope | FR-18 | Test with the mail catcher; SES sandbox test of DKIM | [CLEAR] |
+| SR-34 | Every outgoing email is sent and stopped as [[[default:shared-features/shared-f-018/specification]]](C:/dev/project-library-global/shared-features/shared-f-018/specification.md) section 1.3 sets out | FR-18 | Test with the mail catcher; SES sandbox test of DKIM | [CLEAR] |
 | SR-35 | A one-click unsubscribe stops all marketing email to that contact and nothing else; a hard bounce or complaint suppresses every email to that address | FR-18 | Test | [CLEAR] |
 | SR-35a | A received email is stored once per `Message-ID`, filed to its address or to Unassigned, linked to the contact with the sender's address, its attachments in R2; a failed virus verdict stores nothing; a failed spam or DMARC verdict files it in Spam | FR-18 | Test with recorded SES notifications | [CLEAR] |
 | SR-35b | A team member's Team Inbox calls return only the addresses the team member belongs to; an Owner's return every address | FR-18 | Access test | [CLEAR] |

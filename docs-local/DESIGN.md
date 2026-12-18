@@ -390,7 +390,7 @@ This section defines the primary implementation-facing forms and pages in the My
 
 ### EmailSettingsForm
 
-**Purpose:** Settings → Email: the client's email addresses (f-018, flow UF-39). Build detail: `spec-team-inbox.md`.
+**Purpose:** Settings → Email: the client's email addresses (f-018, flow UF-39). Design: [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md).
 **Architecture:** Opened from the Email tab. Addresses in `email_addresses`; the default sender in `email_config.default_from_address_id`. The client enters no email credential: Amazon SES is set up by Mgmt.
 
 **Key design rules:**

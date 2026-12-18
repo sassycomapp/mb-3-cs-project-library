@@ -68,25 +68,7 @@ The rule (f-034): one system currency, derived from the tax country at onboardin
 
 ## Email
 
-Every email of a client instance, received and sent, goes through **Amazon SES** in Mybizz's AWS account, region `eu-west-1`, with one SES tenant per client. Build detail: `spec-team-inbox.md`.
-
-| Email | Path | From |
-|---|---|---|
-| Received, to any address on the client's domain | MX → SES → S3 (client prefix) → SNS → `/_/api/email/inbound` → `inbound_tasks` → `email_messages` | — |
-| Team Inbox email: new, reply, forward | `server_shared/email_service` → SES API | The user's address or desk on the client's domain |
-| Transactional: booking confirmations with calendar invite, reminders, invoices, quotes, receipts, order updates, review requests, contact form auto-replies, Vault access notices | `server_shared/email_service` → SES API | `email_config.default_from_address_id` |
-| Marketing: sequences and broadcasts | `server_shared/email_service` → SES API, in batches within the SES sending rate | The campaign's sender address |
-| System: sign-in, email confirmation, password reset, set-password links | Anvil Users service → Anvil Email service, Custom Mail Server = SES SMTP (`email-smtp.eu-west-1.amazonaws.com`, port 587, STARTTLS) | The default sender address |
-
-- **Domain:** Mgmt writes the client domain's MX, three DKIM CNAMEs, the MAIL FROM MX, SPF and DMARC records in the client's Cloudflare DNS at onboarding step 8 (`spec-team-inbox.md` section 3). Every email is DKIM-signed and aligned for DMARC.
-- **Credentials:** the instance's AWS keys (`aws_access_key_id`, `aws_secret_access_key`) allow sending only from the client's domain and reading only the client's S3 prefix; the SES SMTP password is derived from them. All three are platform credentials written by Mgmt (f-002).
-- **Events:** SES reports deliveries, bounces, complaints, opens and clicks to `/_/api/email/events` through SNS. A hard bounce or a complaint adds the address to `email_suppressions` (scope `all`); an unsubscribe adds it with scope `marketing`.
-- **Unsubscribe:** every marketing email carries an unsubscribe link and the `List-Unsubscribe` and `List-Unsubscribe-Post` headers, served by `/_/api/email/unsubscribe`.
-- **Demo mode:** with `config.demo_mode` on, `email_service` sends every email to the signed-in visitor's own address (f-014).
-- **Mybizz's own email:** the welcome email at registration (UF-01) and client billing are sent by Mgmt from Mybizz's own domain through SES, never from a client's domain.
-- **Limits:** each client's SES tenant carries SES's standard reputation policy, which pauses that client's sending alone. Marketing email is capped at 25,000 a month and all email at 50,000 a month per client, with warnings at 20,000 and 40,000. Two CloudWatch alarms watch Mybizz's whole SES account ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md); [[[default:specifications-global/spec-integration|Integration Specification]]](C:/dev/project-library-global/specifications-global/spec-integration.md) section 2.6).
-- **Received email files** are deleted from S3 once processed; an S3 lifecycle rule deletes any left after 7 days.
-- **Cost:** about £0.07 per 1,000 emails sent or received, absorbed by Mybizz (concept section 9.5).
+Designed in [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) and its specification. Mybizz's own email to clients (the welcome email at registration and client billing) is sent by Mgmt from Mybizz's own domain.
 
 ---
 

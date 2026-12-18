@@ -19,7 +19,7 @@ Every feature carries the number and name it has in `mb-3-cs-concept.md` section
 | Custom components | `docs-standard-local/custom-component-requirements-matrix.md` |
 | AI and voice | `specifications-local/spec-ai-implementation.md` |
 | Calendar | `specifications-local/spec-calendar-feature.md` |
-| Email and the Team Inbox | `specifications-local/spec-team-inbox.md` |
+| Email and the Team Inbox | [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) |
 | Social media sharing | `specifications-local/spec-sm-syndication.md` |
 | The Vault | `docs-standard-local/vault-implementation.md`, [[[default:shared-features/shared-f-002/specification\|The Vault System]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) |
 | Testing | `specifications-local/spec-test-specification.md` |
@@ -127,7 +127,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 
 1. The client registers. Mgmt creates the client record and the client reference number. As part of registration, the client opens a free Cloudflare account in the client's own name, adds a payment method, switches R2 on, adds the client's domain to Cloudflare DNS, and invites Mybizz's Cloudflare user as a member with the roles Cloudflare R2 Admin and DNS.
 2. Mgmt's New client action creates the client's database and database user, the instance's `encryption_key`, Bearer token and container keys, and the client's container `[client-name]-cs` from the current release image; the App Server builds the client's tables.
-3. Mgmt accepts the client's Cloudflare invitation, creates the client's R2 bucket and a token for that bucket only, creates the client's Amazon SES tenant, domain identity, receipt rule, SNS topics and scoped AWS keys (`spec-team-inbox.md`), and writes every key into the client's settings file as platform credentials (f-002). The container's SMTP settings hold the SES SMTP endpoint and the client's SES credentials.
+3. Mgmt accepts the client's Cloudflare invitation, creates the client's R2 bucket and a token for that bucket only, creates the client's Amazon SES tenant, domain identity, receipt rule, SNS topics and scoped AWS keys (f-018), and writes every key into the client's settings file as platform credentials (f-002). The container's SMTP settings hold the SES SMTP endpoint and the client's SES credentials.
 4. Mgmt writes the website record of the client's domain at New client. The client completes the onboarding wizard in the instance (f-003); its domain step has Mgmt write the client's email records through the Cloudflare API. When the wizard finishes, the instance loads the sample business of the client's trade (section 16).
 
 Procedure detail: [[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md).
@@ -382,13 +382,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `crm/`, `server_customers/`, `server_marketing/`.
 
 ### f-018 Email
-- Build detail: `spec-team-inbox.md`.
-- Every email received and sent goes through Amazon SES in Mybizz's AWS account (`eu-west-1`), one SES tenant per client. Anvil's own email quota is not used.
-- Receiving: the client domain's MX record points to SES; SES scans each email, stores it in S3 and notifies the instance's endpoint `/_/api/email/inbound`; a background task stores it in `email_messages`, moves attachments to R2 and links it to a contact.
-- Team Inbox (`inbox/TeamInboxForm`): unlimited personal and desk addresses (`email_addresses`); each team member sees the addresses the team member belongs to; Inbox, Drafts, Sent, Archive, Spam, Trash; reply, reply all, forward; sort, filter, search; star, mark as unread; bulk actions; conversations by `Message-ID`; Add as lead; AI assist 6 drafts replies.
-- Sending: `server_shared/email_service` sends every email through the SES API from the client's domain, DKIM-signed: Team Inbox email, transactional email (confirmations, reminders, invoices, receipts) and marketing email. Anvil's Users service email goes through Anvil's Email service set to Custom Mail Server with the SES SMTP endpoint.
-- Marketing email: sequences and broadcasts, segment targeting, SES open and click tracking, one-click unsubscribe (`List-Unsubscribe` and `List-Unsubscribe-Post`), suppression of bounces and complaints (`email_suppressions`), sending in batches within the SES rate.
-- SES events and inbound notifications are recorded in `webhook_log` (`gateway` = `ses`) with their payloads in R2 (f-008).
+- Designed in [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md).
 - Packages: `inbox/`, `crm/`, `server_inbox/`, `server_marketing/`, `server_shared/`.
 
 ### f-020 Lead capture and marketing funnel

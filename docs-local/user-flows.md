@@ -496,7 +496,7 @@ Assists 9 (client sentiment summary) and 10 (booking and availability insights) 
    - **Task** — "Create a task — call Priya on Thursday" → the task is created and confirmed aloud.
    - **Question** — "What is my schedule for tomorrow?" → the answer is shown and spoken.
    - **Navigation** — "Show me unpaid invoices" → the screen opens.
-   - **Form filling** — "New booking — Sarah Johnson, Swedish massage, Friday 2pm" → the booking form opens filled in, with any missing field highlighted; nothing is saved until the user confirms. Works for bookings, contacts, invoices, tasks, quotes and deals.
+   - **Form filling** — "New booking — Sarah Johnson, Swedish massage, Friday 2pm" → the booking form opens filled in, with any missing field highlighted; nothing is saved until the user confirms. Works for bookings, contacts, invoices, tasks and quotes.
    - **Business question** — "Which days of the week are my busiest?" → the answer is worked out from the client's own figures, shown and spoken.
 4. **Follow-up** — the user asks a further question in the same session; the answer takes the last answer into account. The session ends on close, after a pause, or on navigating away.
 5. If the data cannot be retrieved, Mybizz-CS says so clearly.
@@ -537,7 +537,7 @@ The flow, for the client's team and for Mybizz, is designed in [[[default:shared
 
 ## UF-35 Team Inbox: reading, replying and managing email (f-018)
 
-**Entry:** Inbox. Each team member sees their own address and the desks the team member belongs to; Owners see every address. Build detail: `spec-team-inbox.md`.
+**Entry:** Inbox. Each team member sees their own address and the desks the team member belongs to; Owners see every address. Design: [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md).
 
 **Reading:**
 1. Choose an address on the left and a folder: Inbox, Drafts, Sent, Archive, Spam or Trash.
