@@ -603,12 +603,12 @@ Designed in [[[default:shared-features/shared-f-017/scope]]](C:/dev/project-libr
 
 ## UF-42 Sharing a blog post (f-030)
 
-**Entry:** Blog → a published post → Share (Owner, Manager). Build detail: `spec-sm-syndication.md`.
+**Entry:** Blog → a published post → Share (Owner, Manager). Design: [[[default:shared-features/shared-f-030/scope]]](C:/dev/project-library-global/shared-features/shared-f-030/scope.md).
 
 1. The Share panel shows the post's preview and one AI-written caption per platform, which can be edited or regenerated.
 2. Tap Facebook, LinkedIn, WhatsApp or Instagram: the caption is copied and the platform's own share window opens with the post's link and preview (Instagram, on a phone, through the phone's share menu with the post's image).
 3. Paste the caption and post.
-4. Visits and new contacts from each platform appear against the post.
+4. Visits and new leads from each platform appear against the post.
 
 ---
 

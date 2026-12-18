@@ -19,7 +19,7 @@ The structure of App 1: its packages, forms, modules, navigation and startup.
 | Calendar forms | `specifications-local/spec-calendar-feature.md` |
 | AI and voice | [[[default:shared-features/shared-f-022/specification]]](C:/dev/project-library-global/shared-features/shared-f-022/specification.md); [[[default:shared-features/shared-f-023/scope]]](C:/dev/project-library-global/shared-features/shared-f-023/scope.md) |
 | Email and the Team Inbox | [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) |
-| Social media sharing | `specifications-local/spec-sm-syndication.md` |
+| Social media sharing | [[[default:shared-features/shared-f-030/specification]]](C:/dev/project-library-global/shared-features/shared-f-030/specification.md) 1.4, 1.5 |
 | Shared client state | `docs-standard-local/globals-contract.md` |
 | Screen building rules | `spec-ui-standards` (project-library-global) and the screen requirements in `ui\` |
 
@@ -269,7 +269,7 @@ server_code/
 - `ai_request_layer` is the single route for every AI and speech request, through Mgmt (f-022, f-023).
 - `r2_service` is the only module that talks to Cloudflare R2 (f-008).
 - `email_service` is the only module that sends email; every email goes through Amazon SES; in demo mode it delivers to the signed-in visitor only (f-018, f-014).
-- `inbound_endpoint` and `events_endpoint` receive SES's notifications; `unsubscribe_endpoint` handles the unsubscribe link and one-click unsubscribe; `blog_image_endpoint` serves published posts' featured images (`spec-sm-syndication.md`).
+- `inbound_endpoint` and `events_endpoint` receive SES's notifications; `unsubscribe_endpoint` handles the unsubscribe link and one-click unsubscribe; `blog_image_endpoint` serves published posts' featured images (f-030 specification 1.2 step 5).
 - `management_endpoints` holds the HTTP endpoints Mgmt calls; `webhook_handlers` holds the gateway webhook endpoints.
 - Every `*_tasks` module holds that package's background tasks; the schedule is in `integration-architecture.md` (Background Tasks).
 
@@ -403,7 +403,7 @@ Within each item, what a role may see or do is enforced by the server (f-001).
 | `/quote/:token` | `sales.QuoteAcceptPage` |
 | `/whatsup` | `ai.WhatsUpForm` (signed-in team members only) |
 
-Every public route sets its title, description and Open Graph tags in `Route.meta` (`spec-sm-syndication.md`). The HTTP endpoints `/_/api/email/inbound`, `/_/api/email/events`, `/_/api/email/unsubscribe` and `/_/api/blog-image/{slug}` are served by the server modules above.
+Every public route sets its title, description and Open Graph tags in `Route.meta` ([[[default:shared-features/shared-f-027/specification]]](C:/dev/project-library-global/shared-features/shared-f-027/specification.md) 1.5). The HTTP endpoints `/_/api/email/inbound`, `/_/api/email/events`, `/_/api/email/unsubscribe` and `/_/api/blog-image/{slug}` are served by the server modules above.
 
 ---
 

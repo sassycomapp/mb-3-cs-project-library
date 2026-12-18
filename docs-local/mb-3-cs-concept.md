@@ -354,7 +354,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - New posts are written in the blog editor; Owners and Managers fix published posts on the page itself with the Edit button
 - Public listing in tiled grid or list-with-thumbnail view
 - Comment moderation, switchable on or off
-- A Share button on every published post sends the post to Facebook, LinkedIn, WhatsApp or Instagram in one tap, with an AI-written caption in the client's language and a full preview; readers share posts too; visits and new contacts from every share are counted per platform (`spec-sm-syndication.md`)
+- A Share button on every published post sends the post to Facebook, LinkedIn, WhatsApp or Instagram in one tap, with an AI-written caption in the business language and a full preview; readers share posts too; visits and new leads from every share are counted per platform
 
 **f-026 Clause Builder**
 - The client's own Privacy Policy, Terms and Conditions, Cookie Policy and any other policy, built from Mybizz's suggested clauses and the client's own: edit, add, group, reorder, switch on or off, publish; every policy is optional

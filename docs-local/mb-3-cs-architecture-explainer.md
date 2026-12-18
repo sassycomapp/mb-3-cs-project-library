@@ -165,7 +165,7 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 **f-021 Tasks and automation.** Tasks keep follow-ups from being forgotten. Some are created by hand, some automatically by events, and some by voice. Automation rules let a business say "when this happens, and these conditions are met, do this" — create a task, send an email, start a sequence.
 
-**f-030 Blog and content.** A full blog with three post layouts, search-engine settings per post, categories, view counts and moderated comments. New posts are written in the blog editor; published posts are fixed on the page itself. A Share button sends each published post to Facebook, LinkedIn, WhatsApp or Instagram through each platform's own share window, with an AI-written caption and a full preview, so Mybizz never holds anyone's social media password. Detail: `spec-sm-syndication.md`.
+**f-030 Blog and content.** A full blog with three post layouts, search-engine settings per post, categories, view counts and moderated comments. New posts are written in the blog editor; published posts are fixed on the page itself. A Share button sends each published post to Facebook, LinkedIn, WhatsApp or Instagram through each platform's own share window, with an AI-written caption and a full preview, so Mybizz never holds anyone's social media password. Detail: [[[default:shared-features/shared-f-030/scope]]](C:/dev/project-library-global/shared-features/shared-f-030/scope.md).
 
 **f-026 Clause Builder.** Legal pages are built from ready-written clauses that the business edits, arranges and publishes, instead of copying text from the internet.
 

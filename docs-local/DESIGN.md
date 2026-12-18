@@ -765,7 +765,7 @@ JavaScript stays minimal and is called through `anvil.js` (never `eval`). Approv
 - Palette application and the device light/dark watch, done by the theme's module `m3x_theming` (`m3-custom-theme`).
 - Parallax scroll effects.
 - Microphone capture and browser speech synthesis for WhatsUp voice (f-023).
-- Clipboard copy and the device share menu (`navigator.share`) for social media sharing (f-030, `spec-sm-syndication.md`).
+- Clipboard copy and the device share menu (`navigator.share`) for social media sharing (f-030).
 - Character counters for SEO fields.
 - Back-to-top.
 
@@ -796,7 +796,7 @@ These fields support the design. Their home is `authoritative-schema.md`, which 
 
 ### blog_posts
 
-`template`, `meta_title`, `meta_description`, `keywords`, `pullquote`, `video_url`, `video_type`, `scheduled_at`, `share_captions`.
+`template`, `meta_title`, `meta_description`, `keywords`, `pullquote`, `video_url`, `audio_url`, `scheduled_at`, `first_published_at`, `share_captions`.
 
 ### blog_comments
 

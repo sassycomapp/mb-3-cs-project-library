@@ -20,7 +20,7 @@ Every feature carries the number and name it has in `mb-3-cs-concept.md` section
 | AI and voice | [[[default:shared-features/shared-f-022/specification]]](C:/dev/project-library-global/shared-features/shared-f-022/specification.md); [[[default:shared-features/shared-f-023/scope]]](C:/dev/project-library-global/shared-features/shared-f-023/scope.md) |
 | Calendar | `specifications-local/spec-calendar-feature.md` |
 | Email and the Team Inbox | [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) |
-| Social media sharing | `specifications-local/spec-sm-syndication.md` |
+| Social media sharing | [[[default:shared-features/shared-f-030/specification]]](C:/dev/project-library-global/shared-features/shared-f-030/specification.md) 1.4, 1.5 |
 | The Vault | `docs-standard-local/vault-implementation.md`, [[[default:shared-features/shared-f-002/specification\|The Vault System]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) |
 | Testing | `specifications-local/spec-test-specification.md` |
 
@@ -387,12 +387,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `crm/`, `server_automation/`.
 
 ### f-030 Blog and content
-- Rich text editor; post layouts classic centred, two-column with sidebar, full-width immersive; pullquotes; featured image and video.
-- SEO title, description, slug and keywords per post; statuses draft, scheduled, published, archived (scheduled posts publish at their set time by background task); categories; view counts.
-- Public listing in tiled grid or list-with-thumbnails view.
-- Comments with moderation (approve, spam, delete), switchable in Settings.
-- New posts are written in BlogEditorForm; published posts are corrected in edit mode on the page itself (f-027).
-- Social media sharing: the Share panel, AI captions per platform (`blog_posts.share_captions`), platform share links, `?ref=` tracking, the `/_/api/blog-image/{slug}` endpoint and reader share buttons, as `spec-sm-syndication.md` specifies.
+- Designed in [[[default:shared-features/shared-f-030/scope]]](C:/dev/project-library-global/shared-features/shared-f-030/scope.md), sharing included.
 - Packages: `blog/`, `server_blog/`.
 
 ### f-026 Clause Builder

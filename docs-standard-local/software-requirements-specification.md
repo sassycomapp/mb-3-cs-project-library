@@ -48,7 +48,7 @@ Domain terms are defined in `GLOSSARY.md` once Step 16 produces it; until then, 
 - `business-requirements-document.md`, `product-requirements-document.md`
 - `mb-3-cs-concept.md`, `mb-3-cs-architecture-reference.md`, `user-flows.md`
 - `scaffold-spec.md`, `globals-contract.md`, `integration-architecture.md`, `observability-requirements.md`, `deployment-procedures.md`
-- `authoritative-schema.md`, `DESIGN.md`, `custom-component-requirements-matrix.md`, `spec-calendar-feature.md`, `spec-sm-syndication.md`, `vault-implementation.md`, `spec-test-specification.md`, `mb-3-cs-feature-list.md`
+- `authoritative-schema.md`, `DESIGN.md`, `custom-component-requirements-matrix.md`, `spec-calendar-feature.md`, `vault-implementation.md`, `spec-test-specification.md`, `mb-3-cs-feature-list.md`
 - [[[default:specifications-global/spec-regulatory-compliance-baseline|Regulatory Compliance Baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md), [[[default:specifications-global/spec-security|Security Specification]]](C:/dev/project-library-global/specifications-global/spec-security.md), [[[default:specifications-global/spec-api-specification|API Specification (HTTP Endpoints)]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md)
 
 ---
@@ -134,7 +134,7 @@ Anvil's platform constraints apply by default: the App Server builds and extends
 | SR-35c | Email bodies older than 90 days are moved to R2 nightly and the row kept as an index; Trash older than 30 days is deleted | FR-18, FR-29 | Test with the clock advanced | [CLEAR] |
 | SR-36 | Each automation run is recorded in `automation_runs`; an automation runs once per triggering event | FR-20 | Test | [CLEAR] |
 | SR-37 | A blog post with `scheduled_at` in the past is published by the next run of the 15-minute task | FR-21 | Test | [CLEAR] |
-| SR-37a | Publishing a post writes four captions to `blog_posts.share_captions`; every shared link carries its `?ref=`; `/_/api/blog-image/{slug}` returns the image of a published post only | FR-21 | Test | [CLEAR] |
+| SR-37a | Publishing a post writes four captions to `blog_posts.share_captions`; every shared link carries `utm_source` (the platform), `utm_medium` `social` and `utm_campaign` `blog`; `/_/api/blog-image/{slug}` returns the image of a published post only | FR-21 | Test | [CLEAR] |
 | SR-38 | Seeded clauses can be edited and switched off but not deleted; publishing regenerates the public page immediately | FR-22 | Test | [CLEAR] |
 | SR-38a | Every publish raises the policy's version and writes `legal/{slug}/v{version}.html`; every agreement point requires the unticked acceptance box while the Terms or the Privacy Policy is published, and writes a `consents` row for each policy named | FR-22 | Test | [CLEAR] |
 | SR-38b | No embedded map or video loads before the visitor accepts cookies or clicks Load; every cookie choice writes a `consents` row with no contact; rows older than 30 days move nightly to `consents/{document}/{year}/{month}/`, kept 2 years for cookies and 7 years for acceptances | FR-22, FR-30 | Test | [CLEAR] |

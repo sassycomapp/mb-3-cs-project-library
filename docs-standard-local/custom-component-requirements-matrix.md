@@ -126,12 +126,12 @@ All custom components:
 
 ### SharePanelComponent
 
-- Specified in `spec-sm-syndication.md`; design in `DESIGN.md`, Share Panel.
+- Specified in [[[default:shared-features/shared-f-030/specification]]](C:/dev/project-library-global/shared-features/shared-f-030/specification.md) 1.4; design in `DESIGN.md`, Share Panel.
 - Property: the blog post row; reads and saves `blog_posts.share_captions`; copies with `navigator.clipboard.writeText` and opens platform share links or `navigator.share` through `anvil.js`.
 
 ### ReaderShareComponent
 
-- Icon buttons for Facebook, LinkedIn, WhatsApp and Copy link; each shared link carries `?ref=` (`spec-sm-syndication.md`).
+- Icon buttons for Facebook, LinkedIn, WhatsApp and Copy link; each shared link carries `utm_source`, `utm_medium` `social` and `utm_campaign` `blog` ([[[default:shared-features/shared-f-030/specification]]](C:/dev/project-library-global/shared-features/shared-f-030/specification.md) 1.5).
 
 ### StarRatingComponent
 
