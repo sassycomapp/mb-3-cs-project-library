@@ -99,7 +99,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | f-032 |
 | Exchange rates: other currencies recalculated at the official rate | Daily at 05:00 | f-034 |
 | Booking reminders: email at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | f-031 |
-| Payment-pending bookings: releases each booking whose online payment has not succeeded within 15 minutes | Every 5 minutes | f-031 |
+| Payment-pending bookings: releases each booking whose online payment has not succeeded within 30 minutes | Every 5 minutes | f-031 |
 | Package expiry: marks each purchased package past its expiry date as expired | Daily at 04:30 | f-056 |
 | Email sequences and broadcasts: sends each due sequence step and scheduled broadcast | Every 15 minutes | f-019 |
 | Automation: runs each due automation rule and task reminder | Every 15 minutes | f-021 |
@@ -317,20 +317,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `services/`, `server_services/`.
 
 ### f-031 Bookings and scheduling
-- Booking flow as in `user-flows.md`; one continuous flow with no external redirects.
-- Calendar: month, week (seven days across, times down) and day views for Owner, Manager, Admin and Staff; Staff see only their own bookings, enforced on the server; one server call per period, returning only the visible period; colours from status tokens, never hardcoded; refreshed every 60 seconds while open. Build detail: `spec-calendar-feature.md`.
-- Availability: business hours per weekday, practitioner schedules, blocked dates, date exceptions.
-- Meeting types: at the business; at the customer's location (address captured; travel buffer before and after, set per service); video call (link generated and sent with confirmation and reminders); phone call.
-- Group sessions: one session with a place limit; each place is a booking against the session.
-- Resources: rooms and equipment are bookable resources; a service may require a resource, and a slot is available only when practitioner and resource are both free.
-- Payment option per service: pay in full now, pay a deposit now, pay on the day, or invoice with payment terms; a customer with a package can use a package session (f-056, f-032).
-- Bookings paid now, or booked on pay on the day or invoice terms, are confirmed at once; a booking whose online payment has not succeeded is held as payment pending for 15 minutes with an emailed payment link, then released.
-- Every confirmation and reschedule email carries a calendar invite.
-- Resources (rooms and equipment) are managed under Services → Resources.
-- Reminders at 24 hours and 1 hour, sent by a scheduled task (f-031), through Amazon SES (f-018).
-- Recurring bookings (weekly, every two weeks, monthly); reschedule without cancellation; special requests; statuses pending, confirmed, completed, no_show, cancelled. Marking a booking completed triggers its invoice (or balance invoice) and the review request. Bookings are cancelled, never deleted.
-- Double-booking is prevented on the server at the moment of confirmation.
-- Optional Google Calendar busy-time sync per team member (`calendar_connections`): Google OAuth with the `calendar.events` and `calendar.freebusy` scopes, refresh token in the Vault; busy times are removed from the free times, each booking is written to the calendar (`bookings.google_event_id`), and a calendar watch picks up a deleted or moved event. This is the one Mybizz booking engine; Mybizz Front Desk Assistant uses the same engine in its meetings-only form.
+- Designed in [[[default:shared-features/shared-f-031/scope]]](C:/dev/project-library-global/shared-features/shared-f-031/scope.md); Mybizz-CS uses every part, f-031.1 to f-031.6. The calendar's forms: `spec-calendar-feature.md`.
 - Packages: `bookings/`, `server_bookings/`.
 
 ### f-055 Orders for delivered work

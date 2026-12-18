@@ -906,16 +906,7 @@ The list form provides invoice discovery and status awareness:
 
 The `bookings.status` field supports five values: `pending`, `confirmed`, `completed`, `no_show`, `cancelled`.
 
-**Status transitions:**
-- `pending` → `confirmed` (online payment succeeds, or manual confirmation)
-- `pending` → `cancelled` (payment hold expires, or the booking is cancelled)
-- `confirmed` → `completed` (the appointment took place; triggers the invoice or balance invoice, and the review request)
-- `confirmed` → `no_show` (the customer did not attend)
-- `confirmed` → `cancelled` (cancelled after confirmation)
-- `cancelled` → `confirmed` (only when an online payment succeeds after the payment hold released the booking, and the slot, resource and places are still free; the re-check runs inside the same transaction that confirms the booking. Otherwise the payment is refunded in full, and the customer and the Owner are notified)
-- `completed` and `no_show` are terminal; `cancelled` is terminal except for the late-payment path above
-
-Bookings booked on pay on the day or invoice terms are `confirmed` at once. Bookings are never deleted; they are cancelled, so their history is kept.
+**Status transitions:** [[[default:shared-features/shared-f-031/specification]]](C:/dev/project-library-global/shared-features/shared-f-031/specification.md) 1.5.
 
 **Status badges:** per "Status Badges" — confirmed `status-success`, pending `status-pending`, completed Primary, no-show `status-error`, cancelled On Surface Variant.
 
@@ -969,7 +960,7 @@ The booking flow uses three server round-trips maximum ([[[default:adr-global/ad
 - Back navigation preserves state — no re-fetch if data is cached in `booking_flow_state.cached_context`.
 - Step transitions show the theme's loading indicator during server calls.
 - Server calls time out with a retry message, per the platform's server-call standard.
-- Mid-payment navigation: booking holds for 15 minutes, then expires.
+- Mid-payment navigation: booking holds for 30 minutes, then expires.
 
 ### BookingListForm Columns
 

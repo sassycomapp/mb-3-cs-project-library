@@ -1,13 +1,13 @@
 ---
 title: "spec-calendar-feature"
 doc-id: "mb-2e6a1c57"
-updated: "2026-12-16"
+updated: "2026-12-18"
 ---
 # Mybizz-CS — Calendar Feature Specification
 
 **Feature:** f-031 Bookings and scheduling — the booking calendar
 **Package:** `bookings/` (client), `server_bookings/` (server)
-**Authority:** Build specification for the booking calendar. Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct. Flows: `user-flows.md` UF-05 to UF-08 and UF-11.
+**Authority:** The Mybizz-CS forms of the booking calendar. The calendar's behaviour, roles and server function are [[[default:shared-features/shared-f-031/specification]]](C:/dev/project-library-global/shared-features/shared-f-031/specification.md) 1.11; where this file differs, the shared specification is correct. Flows: `user-flows.md` UF-05 to UF-08 and UF-11.
 
 ---
 

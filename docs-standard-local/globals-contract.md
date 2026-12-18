@@ -176,7 +176,7 @@ Display only: it decides what the interface shows. Every server function checks 
 
 - The resource a service needs is not a key: the server finds a free resource when it offers slots and reserves it at `confirm_booking`.
 - `confirm_booking` re-checks the slot, the practitioner, the resource, the places and the price on the server; nothing in this dict is trusted.
-- **Reset:** cleared to `{}` on confirmation, on cancellation, and when the 15-minute payment hold expires (UF-38).
+- **Reset:** cleared to `{}` on confirmation, on cancellation, and when the 30-minute payment hold expires (UF-38).
 
 ### order_flow_state
 

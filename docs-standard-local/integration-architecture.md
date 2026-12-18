@@ -52,7 +52,7 @@ Every credential a client instance uses is held as f-002 sets out: the client's 
 | Invoice with payment terms | Nothing | Confirmed at once; invoice issued with the service's terms |
 | Use a package session | Nothing (one session drawn) | Confirmed at once |
 
-A booking whose online payment has not yet succeeded is held as `pending` for 15 minutes with an emailed payment link, then released with its slot and resource (UF-38).
+A booking whose online payment has not yet succeeded is held as `pending` for 30 minutes with an emailed payment link, then released with its slot and resource (UF-38).
 
 ### Recording payments and refunds
 
@@ -139,7 +139,7 @@ Any operation expected to run longer than 22 seconds is an `@anvil.server.backgr
 |---|---|---|---|
 | Heartbeat to Mgmt | `server_management/heartbeat_tasks` | Every 15 minutes | [[[default:shared-features/shared-f-012/specification]]](C:/dev/project-library-global/shared-features/shared-f-012/specification.md) section 1.5 |
 | Usage report to Mgmt | `server_management/heartbeat_tasks` | Daily, with a heartbeat | [[[default:shared-features/shared-f-012/specification]]](C:/dev/project-library-global/shared-features/shared-f-012/specification.md) section 1.5 step 2; Mybizz-CS registers its last booking date |
-| Payment hold expiry | `server_bookings/booking_tasks` | Every 5 minutes | Release `pending` bookings older than 15 minutes, with their slot and resource |
+| Payment hold expiry | `server_bookings/booking_tasks` | Every 5 minutes | Release `pending` bookings older than 30 minutes, with their slot and resource |
 | Webhook reconciliation | `server_payments/webhook_tasks` | Every 5 minutes | Retry `webhook_log` rows not yet processed; a late payment for a released booking follows the late-payment rule (`DESIGN.md`, Booking Status Lifecycle) |
 | Appointment reminders | `server_bookings/booking_tasks` | Every 15 minutes | Send the 24-hour and 1-hour reminders that fall due, each once |
 | Scheduled blog posts | `server_blog/blog_tasks` | Every 15 minutes | Publish posts whose `scheduled_at` has passed |
