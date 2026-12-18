@@ -113,7 +113,7 @@ Anvil's platform constraints apply by default: the App Server builds and extends
 | SR-17b | Every Stripe payment row carries Stripe's fee from the balance transaction; the accounts show it as an expense | FR-15, FR-28 | Test in Stripe test mode | [CLEAR] |
 | SR-18 | Bookings on pay on the day, invoice terms or a package session are `confirmed` at once | FR-11 | Test each option | [CLEAR] |
 | SR-19 | Booking status changes follow `DESIGN.md` (Booking Status Lifecycle); no booking row is ever deleted | FR-11 | State-transition test; no delete call on `bookings` in code | [CLEAR] |
-| SR-20 | Marking a booking `completed` issues a Balance Invoice only when a balance is due, creates the review task and sends the review request, in one server call; an advance payment issues its Paid Invoice when received | FR-11, FR-15, FR-23 | Test | [CLEAR] |
+| SR-20 | Marking a booking `completed` issues a Balance Invoice only when a balance is due, and fires `booking_completed`, which queues the review request (f-024), in one server call; an advance payment issues its Paid Invoice when received | FR-11, FR-15, FR-23 | Test | [CLEAR] |
 | SR-21 | Each 24-hour and 1-hour reminder is sent once, with the call link for a video call | FR-11 | Test with the reminder task over a booking's life | [CLEAR] |
 | SR-22 | Staff calling `get_calendar_items` receive only their own bookings, whatever filter they send | FR-11 | Access test (`spec-calendar-feature.md` section 11) | [CLEAR] |
 | SR-23 | An order's status moves only ordered → in progress → delivered; each change emails the customer | FR-12 | State-transition test | [CLEAR] |

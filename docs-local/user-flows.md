@@ -422,14 +422,16 @@ Design: [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-
 ## UF-27 Reviews and testimonials (f-024)
 
 **Customer:**
-1. After an appointment is completed, the customer receives a review request email (and an automatic task is created for the business).
-2. Opens the link, gives a star rating (1–5) and a comment, and submits.
+1. After an appointment is completed, the customer receives a review request email, at most one in 30 days.
+2. Opens the link, gives a star rating (1–5) and an optional comment, and submits.
 3. The review also appears in the customer portal under My Reviews.
 
 **Owner — Entry:** Customers & Marketing → Reviews
-4. New reviews arrive as **awaiting approval** and are not public.
-5. Approve or decline each review. Approved reviews become available as homepage testimonials (UF-17).
-6. Typed-in testimonials are added on the Homepage page (UF-17) and are marked as entered by the business.
+4. New reviews arrive as **awaiting approval** and are not public; the dashboard shows how many wait.
+5. Approve or decline each review. Approved reviews show on the website with their average rating, and can be chosen for the homepage (UF-17).
+6. Typed-in testimonials are added on the Homepage page (UF-17) and show as provided by the business.
+
+Design: [[[default:shared-features/shared-f-024/scope]]](C:/dev/project-library-global/shared-features/shared-f-024/scope.md).
 
 ---
 

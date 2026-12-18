@@ -412,10 +412,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `settings/`, `server_settings/`.
 
 ### f-024 Reviews and testimonials
-- After a completed appointment, an automatic task and a review-request email go to the customer.
-- A review is a star rating (1–5) and a comment, linked to the contact, booking and practitioner.
-- Reviews are hidden until the client approves them; approved reviews feed the homepage testimonials section.
-- The client can also type in testimonials, marked as entered by the business; up to 10 testimonials are shown in total.
+- Designed in [[[default:shared-features/shared-f-024/scope]]](C:/dev/project-library-global/shared-features/shared-f-024/scope.md); Mybizz-CS asks for a review after a completed booking.
 - Packages: `reviews/`, `server_reviews/`; the star rating is `StarRatingComponent` in `components/`.
 
 ### f-025 Customer portal
