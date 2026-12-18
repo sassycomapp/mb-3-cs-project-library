@@ -378,10 +378,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - The system currency is fixed once confirmed in onboarding.
 
 ### f-016 CRM and contacts
-- One `contacts` record per person with status Lead, Customer or Inactive, optionally linked to a company (f-017); activity timeline from bookings, emails (received and sent, f-018), quotes, deals, notes, forms.
-- Contacts are created automatically by bookings, enquiries, landing page forms and Add as lead in the Team Inbox.
-- Pre-built segments (New Leads, Active Customers, Inactive Customers, High Value) and a custom segment builder over tags, status, total spend and booking history.
-- CSV import and export.
+- Designed in [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md).
 - Packages: `crm/`, `server_customers/`, `server_marketing/`.
 
 ### f-018 Email

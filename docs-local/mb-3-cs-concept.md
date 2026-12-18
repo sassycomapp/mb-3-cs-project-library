@@ -299,11 +299,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 ### Customers and marketing
 
 **f-016 CRM and contacts**
-- One contact record per person: Lead, Customer or Inactive
-- Full activity timeline, including every email to and from the contact; name, email, phone, company, source, tags, notes, preferences, lifetime value, total bookings, average transaction value, last contact date
-- Contacts created automatically from bookings, enquiries, landing page forms and emails
-- Pre-built segments (New Leads, Active Customers, Inactive Customers, High Value) and a custom segment builder (tags, status, spend, booking history)
-- CSV import and export
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-018 Email**
 - The one Mybizz email feature on Amazon SES, in either mode, as the client chooses: forwarding, where the client keeps its existing mailbox and forwards enquiries to a unique inbound address, or domain mailboxes, where the client moves its domain's mail record to Amazon SES
