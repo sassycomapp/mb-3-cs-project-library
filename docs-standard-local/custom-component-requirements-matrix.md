@@ -1,7 +1,7 @@
 ---
 title: "custom-component-requirements-matrix"
 doc-id: "mb-680c4ac6"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Mybizz-CS — Custom Component Requirements Matrix
 
@@ -104,7 +104,7 @@ All custom components:
 
 ### AIHelperComponent
 
-- Specified in full in `spec-ai-implementation.md`.
+- Designed in [[[default:shared-features/shared-f-022/specification]]](C:/dev/project-library-global/shared-features/shared-f-022/specification.md), section 1.2.
 - Trigger button placed on the host form; floating window over the current page with assist selector, working area and result area.
 - The host form passes its context; the component preselects the matching assist.
 - Result actions: copy, insert, replace, append, cancel.

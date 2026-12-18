@@ -32,32 +32,7 @@ The AI and voice feature set achieves six outcomes:
 
 ## Architectural Model
 
-### Core concept
-
-The architecture is a single reusable AI helper custom component used across the app. Users interact with one trigger button placed in relevant forms, which opens a floating AI window containing a menu of available assists, a dynamic working area, and an output area for generated results.
-
-This architecture is preferable to embedding separate AI implementations into individual pages because it centralises the integration point, reduces maintenance effort, and allows the same component to serve all ten assists. It also keeps the user on the current page, which preserves workflow continuity and reduces interface disruption.
-
-Voice input is an additional input modality wired into the same component: the user speaks instead of typing, but the text flows through the same shared AI request pipeline. Voice does not require a separate component or a separate integration point.
-
-### Component responsibilities
-
-The AI helper component contains the following responsibilities:
-
-- A reusable trigger button that can be dropped into any relevant interface.
-- A floating modal or panel that opens without forcing page navigation.
-- A menu or selector listing the available AI assists.
-- A dynamic content region that loads the selected assist's fields, instructions, and result view.
-- A shared API request function used by every assist.
-- A copy-to-clipboard action on every result so users can immediately reuse generated output.
-- A microphone button wired to the Groq Whisper API for voice input.
-- A text-to-speech output function: Amazon Polly, in the language of the client's application and the voice the client chose; browser SpeechSynthesis in the same language if Polly does not answer (suite design section 5.2).
-
-### Context awareness
-
-The helper detects the page or workflow where it was opened and preselects the most relevant AI assist automatically. For example, the invoicing area opens with the invoice message generator preselected, while a profile or onboarding context defaults to the bio/profile writer.
-
-The user is not locked into one assist. The menu still allows switching, but the initial default feels intelligent and reduces friction.
+The AI helper, the request layer and the assists are designed in [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md). Voice input and spoken output, below, use the same helper and request layer.
 
 ---
 
@@ -264,22 +239,7 @@ Every spoken answer uses an Amazon Polly neural voice, in the language of the cl
 
 ## AI Feature Inventory
 
-The ten AI assists and their implementation order:
-
-| Priority | Service | Rationale |
-|---|---|---|
-| 1 | Bio/profile writer | Highest perceived value, easiest to build, strong onboarding impact |
-| 2 | Service description generator | Useful during setup, saves client time, straightforward prompt pattern |
-| 3 | FAQ generator | Naturally derived from service descriptions with little extra client effort |
-| 4 | Proposal generator | Strong direct revenue value, obvious premium-feeling feature |
-| 5 | Blog post drafts | Strong fit with content publishing and social/blog workflows already present in the app |
-| 6 | Email response suggestions | Everyday utility feature that keeps users inside the application |
-| 7 | Invoice message generator | Small but polished feature that improves professionalism |
-| 8 | Terms and conditions plain language explainer | Good strategic fit with clause-builder functionality |
-| 9 | Client sentiment summary | Works on sample data from the client's first day; on real data once the client clears the sample data |
-| 10 | Booking and availability insights | Works on sample data from the client's first day; on real data once the client clears the sample data |
-
-All ten assists are voice-addressable via Tier 1 from the moment voice is implemented.
+The assists are listed in [[[default:shared-features/shared-f-022/specification]]](C:/dev/project-library-global/shared-features/shared-f-022/specification.md), section 1.2. Each is voice-addressable through Tier 1.
 
 ---
 
@@ -317,72 +277,15 @@ The deeper voice features — proactive morning briefings, conversational follow
 
 ---
 
-## Data-Dependent Assists
+## Data-Dependent Assists, Sample Data and Further AI Functions
 
-Assists 9 and 10 and voice tier 5 sit in the same shared AI helper architecture. All three work on the sample data from the client's first day, and on the client's real data once the sample data is cleared. On real data that is too thin for a credible result, each says so and names what is needed.
-
-### Client sentiment summary (AI assist 9)
-
-Analyses stored communication history and client interaction patterns to produce a sentiment summary for a given client. Helps the business owner understand the health of a client relationship before a meeting or before sending a proposal.
-
-**Credible on real data when:** the client has at least 3 months of activity in Mybizz-CS and stored communication with the customer concerned.
-
-### Booking and availability insights (AI assist 10)
-
-Analyses booking history and patterns to surface insights about availability, peak demand, underused slots, and service popularity. Helps the business owner make decisions about scheduling and service offerings.
-
-**Credible on real data when:** the client has at least 3 months of booking history.
+Designed in [[[default:shared-features/shared-f-022/specification]]](C:/dev/project-library-global/shared-features/shared-f-022/specification.md), section 1.2 (contact summary, booking insights, website text, social captions), and [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md) for the sample data.
 
 ---
 
-## Sample Data
+## Data Flow and Screen
 
-Designed in [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md).
-
----
-
-## Further AI Functions
-
-Two further AI functions use the same helper, request layer and prompt pattern as the ten assists.
-
-### Website text (edit mode)
-
-In edit mode on a website page, a landing page or a published blog post (architecture reference f-027), the user selects a text element and opens the AI helper. The helper offers: write this text, rewrite it shorter, rewrite it warmer, rewrite it more professional, and translate it into the app language. The result replaces the selected text when the user accepts it; nothing is published until the user presses Save. During onboarding, the same function writes the first website text from the business profile.
-
-### Social captions
-
-On publishing a blog post, the social caption assist writes one caption per platform, as `spec-sm-syndication.md` specifies, in the app language. The captions are stored in `blog_posts.share_captions` and can be edited and regenerated in the Share panel.
-
----
-
-## Data Flow and Integration Pattern
-
-Each AI assist follows the same underlying execution pattern:
-
-1. Collect user input from either the current form context or the floating helper input fields (typed, or spoken via Groq Whisper).
-2. Compose a prompt using page context plus user-supplied data.
-3. Send the request through one shared AI request function.
-4. Display the generated response inside the floating helper result area.
-5. Speak the response by Amazon Polly, in the application's language, where appropriate (Tier 3 queries).
-6. Allow the user to copy, edit, and save the result into the appropriate application field or workflow.
-
-The build advantage of this pattern is that the code structure repeats while prompts and field mappings change by assist type. That is why the first assist is the hardest and the rest become progressively easier to add.
-
----
-
-## Screen and UX Considerations
-
-The AI helper feels like a contextual assistant rather than a separate subsystem. It is reachable anywhere it is relevant, but it does not dominate core workflows or interrupt form completion unnecessarily.
-
-The floating-window approach is central to that experience, because it keeps the current page visible and lets the user remain grounded in the task they were already performing. The component supports quick open, quick close, assist switching, result copying, voice input, spoken output, and clean handoff back into the host form.
-
-The result interaction always includes:
-
-- Readable generated output.
-- One-click copy to clipboard.
-- The ability to edit before saving or using the result.
-- Clear action choices such as replace, insert, append, or cancel where relevant.
-- An optional text-to-speech playback button for spoken output.
+The request pattern and the helper's screen are designed in [[[default:shared-features/shared-f-022/specification]]](C:/dev/project-library-global/shared-features/shared-f-022/specification.md), sections 1.1 and 1.2.
 
 ### WhatsUp on PC and phone
 
@@ -390,37 +293,9 @@ WhatsUp works the same on a PC and a phone. On a PC it opens from a sidebar butt
 
 ---
 
-## Host Contexts
+## Host Contexts and Technical Approach
 
-The host areas for the rollout are the areas associated with the assist list: onboarding and profile setup, services configuration, FAQs, proposals and quotes, blog and social publishing, website edit mode, the Team Inbox reply composer, invoicing, and clause-related legal explanation areas.
-
-Each host form uses the same helper button and the same floating component, with contextual defaults varying by form. This is the architectural principle of one component, one integration point, many assist types.
-
----
-
-## Technical Approach
-
-### Shared service layer
-
-One shared AI request layer (`server_ai/`) handles prompt submission, model invocation, result return, and error handling consistently across the app. Every AI and Groq request is routed through the Mybizz management app (Mgmt), which holds Mybizz's AI provider keys and records each client's AI usage; client instances hold no Mybizz AI keys. Mgmt passes each AI and speech request to Groq and returns the result without storing or logging its content; it records only each client's usage counts. Mybizz's Groq organisation has Zero Data Retention switched on, so Groq keeps no copy either. The Groq Whisper transcription call is handled server-side within this same layer: audio bytes are sent to the Anvil server module, passed through Mgmt to Groq, and the resulting text is returned to the client before being passed into the AI helper prompt pipeline.
-
-This keeps model choice and request logic centralised, making it easy to improve prompts, swap practitioners, or add common safeguards without touching every host form.
-
-### Prompt modularity
-
-Each assist is defined by:
-
-- its assist identity,
-- its required input fields,
-- its context mapping,
-- its prompt template,
-- and its result-handling behaviour.
-
-New assists are added by defining a new menu item and its associated prompt and configuration, not by rebuilding the component shell.
-
-### Save-back logic
-
-Generated content does not remain isolated in the helper. It transfers easily into the relevant workflow field, either through direct insertion or through user-controlled copy, edit and save actions. AI output feels embedded in normal business workflows rather than like a detached experiment.
+Designed in [[[default:shared-features/shared-f-022/specification]]](C:/dev/project-library-global/shared-features/shared-f-022/specification.md): the host pages are each assist's `host_pages`, the request layer is `ai_request`, and Mgmt's gateway carries every AI and speech request.
 
 ### Cost model
 
@@ -441,14 +316,7 @@ No additional cost passes to the client for any AI or voice feature.
 
 ### Usage limits
 
-Each client's AI and natural voice use is metered and limited ([[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)):
-
-- **Budget:** £5.60 a month per client, covering AI writing and insight, speech to text and natural voice.
-- **Metering:** the shared service layer records the cost of every AI and voice request in the instance, and the heartbeat reports the month's total to Mgmt.
-- **Warning at £5.60** a month: the Owner and Mybizz are emailed.
-- **Stop at £16.80** a month: AI and natural voice pause until the next month. Voice input falls back to typing and spoken answers to the browser's built-in voice in the same language, so every screen keeps working.
-- **Rate:** at most 20 AI requests a minute per instance; further requests wait.
-- **Shared limit:** the Groq organisation carries a spend limit of £1,700 a month with alerts at 50%, 75% and 90%, which covers every client at its stop at 100 clients.
+Set by [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) and counted by Mgmt's gateway ([[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md), rule 5).
 
 ---
 

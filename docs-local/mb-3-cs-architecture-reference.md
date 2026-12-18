@@ -429,14 +429,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Designed in [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md).
 
 ### f-022 AI assistance
-- Architecture and assists: `spec-ai-implementation.md`.
-- One reusable AI helper component, `AIHelperComponent` in `components/` (`custom-component-requirements-matrix.md`), with trigger button, floating window, assist selector, dynamic working area, result area, copy, insert/replace/append into the host form.
-- Context awareness: the host form passes its context; the helper preselects the matching assist.
-- One shared AI request layer (`server_ai/`): prompt composition, model call, result return, error handling. Each assist is defined by identity, input fields, context mapping, prompt template and result handling.
-- Two further AI functions use the same helper: the website-text assist in edit mode (f-027, f-028, f-030) and the social caption assist (f-030, `spec-sm-syndication.md`).
-- All ten assists are built. Assists 9 (client sentiment summary) and 10 (booking and availability insights) run on the sample data (section 16) until the client clears it, then on the client's real data; on thin real data each says so and names what is needed.
-- AI requests are routed through Mgmt, which holds Mybizz's AI provider keys and records usage per client within fair-use limits; each instance also writes its own `ai_usage` rows. Client instances hold no Mybizz AI keys. This is the one Mybizz AI layer: Mybizz Front Desk Assistant, an AI solution, runs the same layer on the client's own OpenRouter key.
-- The core application never depends on the AI: every AI failure returns a clear message and leaves the form usable.
+- Designed in [[[default:shared-features/shared-f-022/scope]]](C:/dev/project-library-global/shared-features/shared-f-022/scope.md); the helper is `AIHelperComponent` in `components/`, the request layer `server_ai/`.
 
 ### f-023 WhatsUp voice
 - Speech-to-text: audio is sent to the server, transcribed by Groq Whisper (through Mgmt, as f-022), and passed into the shared AI request layer.

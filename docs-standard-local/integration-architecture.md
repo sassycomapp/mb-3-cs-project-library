@@ -116,7 +116,7 @@ Designed in [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-libr
 - Mgmt passes each AI and speech-to-text request to Groq and returns the result without storing or logging its content; it records only each client's usage counts. Mybizz's Groq organisation has Zero Data Retention switched on, so Groq keeps no copy either.
 - Mgmt passes each spoken-answer request to Amazon Polly, in the application's language and the client's chosen voice. If Polly does not answer, the browser's speech synthesis speaks in the same language.
 - An AI failure returns a clear message and leaves the form working.
-- Detail: `spec-ai-implementation.md`.
+- AI: [[[default:shared-features/shared-f-022/specification]]](C:/dev/project-library-global/shared-features/shared-f-022/specification.md); voice: `spec-ai-implementation.md`.
 
 ---
 
