@@ -1,7 +1,7 @@
 ---
 title: "integration-architecture"
 doc-id: "mb-af335781"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Mybizz-CS — Integration Architecture
 
@@ -174,7 +174,7 @@ Any operation expected to run longer than 22 seconds is an `@anvil.server.backgr
 | Nightly storage run | `server_storage/storage_tasks` | Hourly, acting at 01:00 | The backup, then the history moves of `activity_log`, `webhook_log`, `consents` and email bodies ([[[default:shared-features/shared-f-008/specification]]](C:/dev/project-library-global/shared-features/shared-f-008/specification.md) section 1.2) |
 | Consent files | `server_storage/storage_tasks` | Daily 01:40 | Delete cookie files older than 2 years and acceptance files older than 7 years (f-026) |
 | Trash | `server_inbox/inbound_tasks` | Daily 01:45 | Delete Trash older than 30 days (f-018) |
-| Demo reset (demo apps only) | `server_shared/demo_service` | Daily 00:30 | Empty every table, reload the demo's sample data, remove demo sign-ins (f-014) |
+| Demo reset (demo apps only) | `server_shared/demo_service` | Daily 00:30 | As [[[default:shared-features/shared-f-014/specification]]](C:/dev/project-library-global/shared-features/shared-f-014/specification.md) section 1.3 |
 | Scheduled reports | `server_analytics/summary_tasks` | Daily 06:00 | Email the reports each user has scheduled (f-005) |
 
 Times are in the business's time zone.
@@ -213,7 +213,7 @@ Scheduled tasks belong to the app that runs them. They are set up in App 3 (`bla
 - Every client instance runs on the client's own domain, which the client registers and owns; the domain carries the website and every email address of the client (concept section 9.7).
 - Mgmt writes the website `A` record at New client, and the email records at the wizard's domain step (f-003), in the client's Cloudflare DNS.
 - The website record is proxied through Cloudflare, with the web application firewall, DDoS protection and bot blocking switched on in the client's Cloudflare account. The email records stay unproxied.
-- `mybizz.live` is Mybizz's own website and holds the demo apps (`demo.mybizz.live`, `try.mybizz.live`). Client instances are not given `mybizz.live` subdomains.
+- `mybizz.live` is Mybizz's own website and holds the demo app (`demo-cs.mybizz.live`). Client instances are not given `mybizz.live` subdomains.
 - Every client has unlimited email addresses on its own domain, in the Team Inbox (f-018).
 - Provisioning steps: `mb-3-cs-architecture-reference.md` section 5, UF-01, [[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md).
 

@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-reference"
 doc-id: "mb-7d6be180"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Mybizz-CS — Architecture Reference
 
@@ -95,7 +95,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 
 | Task | Schedule (UTC) | Feature |
 |---|---|---|
-| Demo reset: empties every table and reloads the sample data; acts only in a demo instance | Daily at 00:30 | f-014 |
+| Demo reset: as [[[default:shared-features/shared-f-014/specification]]](C:/dev/project-library-global/shared-features/shared-f-014/specification.md) section 1.3 | Daily at 00:30 | f-014 |
 | Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | f-032 |
 | Exchange rates: other currencies recalculated at the official rate | Daily at 05:00 | f-034 |
 | Booking reminders: email at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | f-031 |
@@ -498,10 +498,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `sales/`, `server_sales/`.
 
 ### f-014 Demo apps
-- Two instances of Mybizz-CS on Mybizz's development account: `demo.mybizz.live` (sample data, section 16) and `try.mybizz.live` (empty), each with `config.demo_mode` set.
-- A scheduled task resets both instances every night: every table is emptied, and the demo instance's sample data is loaded again.
-- In demo mode, `email_service` sends every email to the signed-in visitor's own address, whatever its recipient; payments use Stripe's test keys and test cards; the Vault, Users and Permissions and Domain tabs are read-only.
-- Visitors register for a demo sign-in with their email address; demo sign-ins are removed at the nightly reset.
+- Designed in [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md); Mybizz-CS's demo is `demo-cs.mybizz.live`.
 
 ### f-013 Plan, billing and referrals
 - Designed in [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md).

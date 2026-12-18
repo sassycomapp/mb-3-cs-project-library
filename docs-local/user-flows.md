@@ -1,7 +1,7 @@
 ---
 title: "user-flows"
 doc-id: "mb-b1292280"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Mybizz-CS — User Flows
 
@@ -82,7 +82,7 @@ updated: "2026-12-17"
 | UF-41 | Customer accepts a quote | f-017, f-025 | Customer | Quote email, customer portal |
 | UF-42 | Sharing a blog post | f-030 | Owner, Manager | Blog → Share |
 | UF-43 | Clearing the sample data | f-015, f-005 | Owner | Sample data banner, Settings → Data |
-| UF-44 | Trying the demo apps | f-014 | Prospect | `demo.mybizz.live`, `try.mybizz.live` |
+| UF-44 | Trying the demo app | f-014 | Prospect | `demo-cs.mybizz.live` |
 
 ---
 
@@ -651,12 +651,9 @@ The flow, for the client's team and for Mybizz, is designed in [[[default:shared
 
 ---
 
-## UF-44 Trying the demo apps (f-014)
+## UF-44 Trying the demo app (f-014)
 
-1. A prospect opens `demo.mybizz.live` (a business full of sample data) or `try.mybizz.live` (an empty Mybizz-CS) from the Mybizz website and signs in with the prospect's own email address.
-2. The prospect uses every feature. Every email the app sends goes to the prospect's own address; payments run in test mode with the test card shown on screen.
-3. Every night both apps are reset and every demo sign-in is removed.
-4. The prospect registers from the demo's Register button (UF-01).
+Designed in [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md) and its specification section 1.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-concept"
 doc-id: "mb-f23e1822"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Mybizz-CS — Concept
 
@@ -440,9 +440,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-014 Demo apps**
-- `demo.mybizz.live`: a full working business loaded with sample data; `try.mybizz.live`: an empty Mybizz-CS for exploring setup
-- Both apps reset every night, so visitors can change or break anything
-- Every email the demo apps send goes to the visitor's own email address; payments run in Stripe's test mode with test cards, so no real money moves
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 **f-013 Plan, billing and referrals**
 - A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
@@ -465,7 +463,7 @@ Prices, plans, assisted setup and the Enterprise plan are those of [[[default:ad
 
 Billing, plan changes and leaving are designed in [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md); a client that leaves takes the client's R2 bucket with every backup, email and export in it.
 
-There is no free trial and no money-back period. A prospective client sees the whole product before paying in the two demo apps (f-014): `demo.mybizz.live`, a working business with sample data, and `try.mybizz.live`, an empty Mybizz-CS for trying setup.
+There is no free trial and no money-back period. A prospective client sees the whole product before paying in the demo app (f-014), `demo-cs.mybizz.live`, a working business with sample data.
 
 ### 9.3 Hosting
 

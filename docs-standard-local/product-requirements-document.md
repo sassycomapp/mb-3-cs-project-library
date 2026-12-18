@@ -1,7 +1,7 @@
 ---
 title: "product-requirements-document"
 doc-id: "mb-ad69f2ae"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Mybizz-CS — Product Requirements Document (PRD)
 
@@ -156,7 +156,7 @@ The project has several user types and needs role-based access control (section 
 | FR-40 | f-013 Plan, billing and referrals, as in [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md) | | [CLEAR] |
 | FR-39 | Business reminders: insurance renewal, Cyber Essentials renewal, Hetzner, Ubicloud and runner key rotation and every statutory deadline, the last read from FreeAgent | US-31 | Each reminder reaches Mybizz at its lead time: insurance 30 days, Cyber Essentials 60 days, keys 14 days, statutory deadlines 30 days; Mgmt makes no write to FreeAgent | [CLEAR] |
 | FR-35 | f-017 Sales: deals pipeline with owners, companies, quotes accepted online and turned into invoices | US-37 | Accepting a quote creates its invoice and wins its deal in one call; Staff list only their own deals | [CLEAR] |
-| FR-36 | f-014 Demo apps: a sample-data demo and an empty demo, reset nightly, emails to the visitor only, payments in test mode | US-41 | After the nightly reset both demos are back to their starting state; no demo email reaches any address but the signed-in visitor's | [CLEAR] |
+| FR-36 | f-014 Demo app, as in [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md) | US-41 | f-014's acceptance tests pass | [CLEAR] |
 
 Every user story US-1 to US-45 is satisfied by at least one functional requirement; every requirement cites stories that exist.
 

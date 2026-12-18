@@ -1,7 +1,7 @@
 ---
 title: "software-requirements-specification"
 doc-id: "mb-f157e3fc"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Mybizz-CS — Software Requirements Specification (SRS)
 
@@ -162,7 +162,7 @@ Anvil's platform constraints apply by default: the App Server builds and extends
 | SR-55 | A service with pricing model `duration` offers time slots sized by its duration; a service with `unit` offers Order and no slot; only active services appear publicly | FR-10 | Test both pricing models and an inactive service | [CLEAR] |
 | SR-56 | Quote numbers are `QT-{year}-{sequence}` with no gap or repeat; accepting a quote at `/quote/{token}` creates its invoice, links it and moves a linked deal to `won` in one transaction; a second acceptance changes nothing; a quote past `valid_until` is `expired` the next morning | FR-35 | Concurrency and state tests | [CLEAR] |
 | SR-57 | Staff list and change only the deals they own | FR-35 | Access test | [CLEAR] |
-| SR-58 | With `config.demo_mode` on, `email_service` delivers every email to the signed-in visitor's own address only, payments use test keys, and the nightly reset returns the demo to its starting state and removes demo sign-ins | FR-36 | Test in a demo instance | [CLEAR] |
+| SR-58 | Demo mode as [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md) rules 4 to 8 set out | FR-36 | f-014's acceptance tests | | [CLEAR] |
 | SR-59 | Each client database user is created with a connection limit of 3, a statement timeout of 60 seconds and an idle-in-transaction timeout of 120 seconds | FR-37 | Database service check (RL-16) | [CLEAR] |
 | SR-60 | The heartbeat carries the client database's size and the month's AI and voice spend; Mgmt warns the Owner at 1 GiB and £5.60, and at 2 GiB switches off bulk imports and at £16.80 pauses AI and natural voice until the next month | FR-37 | Test against Mgmt with simulated heartbeats (RL-14) | [CLEAR] |
 | SR-61 | The instance refuses a 21st AI request within a minute and makes it wait; with AI paused, voice falls back to typing and the browser's built-in voice and every form keeps working | FR-37 | Test in App 1 (RL-14) | [CLEAR] |
