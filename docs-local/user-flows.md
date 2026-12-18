@@ -452,16 +452,16 @@ The client is responsible for the final wording being right for the client's bus
 
 **Entry:** customer sign-in on the client's website
 
-1. Customer signs in (f-001), or sets a password from the link in the first booking confirmation.
+1. Customer signs in (f-001), or follows "Create your account" in the first confirmation email, or asks for access on the sign-in page.
 2. My Dashboard — upcoming bookings, package balances, open quotes, invoices due.
 3. My Bookings — view, reschedule or cancel within the allowed window; book again.
 4. My Packages — balance and expiry.
 5. My Quotes — view, download PDF, accept or decline (UF-41).
 6. My Invoices — view, download PDF, pay online.
 7. My Reviews — reviews written and pending review requests.
-8. Account — profile, password, email preferences.
+8. Account — details, language, password and second factor, marketing email, a copy or erasure of personal data.
 
-Every view shows only the signed-in customer's own records.
+Every view shows only the signed-in customer's own records. Design: [[[default:shared-features/shared-f-025/scope]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md).
 
 ---
 

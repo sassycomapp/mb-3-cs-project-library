@@ -369,7 +369,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - The client can also type in testimonials the business already has
 
 **f-025 Customer portal**
-- Each customer of the client signs in to: My Dashboard, My Bookings, My Packages, My Invoices, My Reviews, Account
+- Each customer of the client signs in to: My Dashboard, My Bookings, My Packages, My Quotes, My Invoices, My Reviews, Account
 - Customers book, reschedule, pay invoices, accept quotes and update their profile themselves
 - Customers contact the business through the contact form; there is no ticket system for customers
 

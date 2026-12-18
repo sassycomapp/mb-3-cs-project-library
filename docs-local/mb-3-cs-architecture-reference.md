@@ -416,10 +416,8 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `reviews/`, `server_reviews/`; the star rating is `StarRatingComponent` in `components/`.
 
 ### f-025 Customer portal
-- CustomerLayout (section 9): My Dashboard, My Bookings, My Packages, My Quotes, My Invoices, My Reviews, Account.
-- Customers set their password from the link in their first booking confirmation.
-- Customers book, reschedule, pay invoices, accept or decline quotes and edit their profile; every server function filters to the signed-in customer's own records.
-- No customer ticket system; customer contact goes through the contact form (f-027).
+- Designed in [[[default:shared-features/shared-f-025/scope]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md).
+- Mybizz-CS's own sections: My Bookings (f-031: view, reschedule or cancel within the allowed window, book again) and My Packages (f-056: balance and expiry).
 - Packages: `portal/`.
 
 ### f-006 Ease of use, in-app help and language
