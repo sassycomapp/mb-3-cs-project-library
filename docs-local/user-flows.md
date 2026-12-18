@@ -405,15 +405,17 @@ Design: [[[default:shared-features/shared-f-019/scope]]](C:/dev/project-library-
 ## UF-26 Tasks and automation rules (f-021)
 
 **Tasks — Entry:** Customers & Marketing → Tasks
-1. View tasks by due date, filtered by owner and status.
-2. Add a task linked to a contact (title, due date, notes) or open an automatic task.
-3. Complete a task — the completion is timestamped.
+1. View tasks by due date, filtered by assignee, contact and status; Staff see their own.
+2. Add a task (title, assignee, due date and time, contact, notes) or open one created automatically.
+3. Complete a task; the completion is timed.
 
 **Automation rules — Entry:** Customers & Marketing → Automations
-1. New Automation → choose the trigger event (for example, booking completed, enquiry received, invoice overdue, no booking for 90 days).
-2. Add conditions (for example, service, segment, tag).
-3. Add actions — create a task, send an email, enrol in a sequence, add a tag.
-4. Switch the automation on. A background task evaluates automations and records each run.
+1. New Automation → choose the business event (for example booking completed, enquiry received, invoice overdue, customer lapsed).
+2. Add conditions (service, segment, tag) and a wait in days.
+3. Add actions: create a task, send an email, enrol in a sequence, add a tag.
+4. Switch the rule on; each run is listed with its result.
+
+Design: [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md).
 
 ---
 

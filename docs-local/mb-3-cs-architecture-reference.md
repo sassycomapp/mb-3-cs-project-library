@@ -294,7 +294,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 
 ### f-027 Public website
 - Public pages are served through Anvil Routing: Home, About, Contact, Services listing and detail, Blog listing and post, Privacy Policy, Terms and Conditions, Cookie Policy, landing pages.
-- The contact form creates a contact and a follow-up task (f-016, f-021).
+- The contact form's enquiry becomes a contact, a lead and a front-desk message (f-020.1).
 - Google Maps embed on Contact and in the footer, optional.
 - Meta tags, semantic structure and clean addresses on every public page; fully responsive. Every public route sets its title, description and Open Graph tags on the server through the Routing dependency's `Route.meta` (`spec-sm-syndication.md`).
 - Front-end editing: for an Owner or Manager signed in, every public page shows an Edit button. Edit mode makes each text, image and video element of the page editable in place; the AI helper writes or rewrites the selected text; Save writes the page's content (`pages.components`, `config.home_config`, `landing_pages.config`, `blog_posts.content`) in one server call and publishes it; Cancel discards. Images are uploaded to `files`. Every save is recorded in `activity_log`.
@@ -390,10 +390,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `landing_pages/`, `server_marketing/`.
 
 ### f-021 Tasks and automation
-- Tasks linked to contacts, with due date, notes and completion timestamp.
-- Automatic tasks from events (enquiry without booking, review request after appointment).
-- Automation rules: trigger event + conditions + actions (create task, send email, enrol in sequence); evaluated by background task.
-- Voice-created tasks arrive through f-023.
+- Designed in [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-global/shared-features/shared-f-021/scope.md).
 - Packages: `crm/`, `server_automation/`.
 
 ### f-030 Blog and content
