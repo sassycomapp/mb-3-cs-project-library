@@ -387,10 +387,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Designed in [[[default:shared-features/shared-f-023/scope]]](C:/dev/project-library-global/shared-features/shared-f-023/scope.md); the voice view is `ai.WhatsUpForm` at `/whatsup`.
 
 ### f-035 Accounts
-- Expenses (`expenses`, `expense_categories`): date, supplier, category, amount, tax, payment method, notes and a receipt image stored in R2 (`expenses/receipts/`).
-- Reports, computed in server code: profit and loss by month (payments less refunds, against expenses and gateway fees), outstanding invoices, tax collected (invoices) and tax paid (expenses), customer statements (PDF).
-- Export: for a chosen period, **Download for Wave**, **Download for Xero** or **Download for QuickBooks** writes one ZIP to R2 (`exports/`) and downloads it, holding the period's customers, invoices, and payments, refunds, gateway fees and expenses as a bank statement, each in that package's own import format, with a `README.txt` naming the import screens in order (`integration-architecture.md`, Accounting Export).
-- Sample data is never exported.
+- Designed in [[[default:shared-features/shared-f-035/scope]]](C:/dev/project-library-global/shared-features/shared-f-035/scope.md).
 - Packages: `accounts/`, `server_accounts/`.
 
 ### f-008 Data, backups and history
