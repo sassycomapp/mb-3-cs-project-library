@@ -1,7 +1,7 @@
 ---
 title: "globals-contract"
 doc-id: "mb-0542088e"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Mybizz-CS — globals.py Contract
 
@@ -117,24 +117,24 @@ Display only: it decides what the interface shows. Every server function checks 
 |-------|-------|
 | **Type** | `app_tables.companies` row or `None` |
 | **Set by** | `CompanyListForm` (on selection) |
-| **Read by** | `CompanyViewerForm`, `DealEditorForm`, `QuoteEditorForm` |
+| **Read by** | `CompanyViewerForm`, `QuoteEditorForm` |
 | **When None** | Open `crm.CompanyListForm` |
 
-### current_deal
+### current_lead
 
 | Field | Value |
 |-------|-------|
-| **Type** | `app_tables.deals` row or `None` |
-| **Set by** | `DealBoardForm` (on selection) |
-| **Read by** | `DealEditorForm`, `QuoteEditorForm` (Create Quote on a deal) |
-| **When None** | Open `sales.DealBoardForm` |
+| **Type** | `app_tables.leads` row or `None` |
+| **Set by** | `PipelineBoardForm` (on selection) |
+| **Read by** | `QuoteEditorForm` (Create Quote on a lead) |
+| **When None** | Open `sales.PipelineBoardForm` |
 
 ### current_quote
 
 | Field | Value |
 |-------|-------|
 | **Type** | `app_tables.quotes` row or `None` |
-| **Set by** | `QuoteListForm` (on selection), `DealEditorForm` (Create Quote) |
+| **Set by** | `QuoteListForm` (on selection), `PipelineBoardForm` (Create Quote on a lead) |
 | **Read by** | `QuoteEditorForm` |
 | **When None** | Open `sales.QuoteListForm` |
 

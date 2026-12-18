@@ -171,7 +171,7 @@ server_code/
 - `server_storage/` holds all Cloudflare R2 access (f-008).
 - `server_inbox/` holds the Team Inbox: addresses, received email, conversations and the SES endpoints (f-018).
 - `server_shared/email_service` sends every outgoing email through Amazon SES (f-018).
-- `server_sales/` holds deals, companies and quotes (f-017).
+- `server_sales/` holds the sales board, companies and quotes (f-017).
 - `server_accounts/` holds expenses, the accounts reports and the accounting export (f-035).
 - `shared/translations/` holds the translation module, one phrase file per app language and the date, number and money formats; every screen text, email and document text is read from it (f-006).
 - `server_management/` holds the management HTTP endpoints called by Mgmt.
@@ -207,7 +207,7 @@ Inbox                              (every team member; unread count)
   Services                         (always)
   Orders                           (always)
   Packages                         (always)
-  Deals                            (always)
+  Pipeline                         (always)
   Quotes                           (always)
 ▼ Customers & Marketing
   Contacts                         (always)
@@ -456,7 +456,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Morning briefing: a brief-generation server function reads bookings, invoices, tasks and leads; a briefing prompt produces a 20–30 second summary. At the user's first sign-in of the day a pop-up offers Play briefing, Read briefing or Not now; nothing plays without that click. Per-user briefing on/off setting.
 - Conversational follow-up: a short session context held in the component state is sent with each request; the session ends on close, timeout or navigation away.
 - One voice view for PC and phone; no app install. Per-user answer setting, Text, Voice or Both (default Both), shown as a switch in the voice view and the AI helper; Text mutes spoken answers.
-- Voice tier 4, voice form filling: one extraction prompt per supported form (booking, contact, invoice, task, quote, deal); extracted values mapped to form fields and matched to existing records; confirmation before save; a partly filled form with the missing fields highlighted, never an error.
+- Voice tier 4, voice form filling: one extraction prompt per supported form (booking, contact, invoice, task, quote); extracted values mapped to form fields and matched to existing records; confirmation before save; a partly filled form with the missing fields highlighted, never an error.
 - Voice tier 5, business intelligence by voice: the question is mapped to a fixed set of analysis functions that run in the instance's server code against its own tables and summary tables; the figures go to the AI layer with every person's name replaced by a placeholder label, and the instance puts the names back.
 - Every voice query fails gracefully with a spoken message.
 
@@ -487,10 +487,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Mybizz-CS registers its last booking date as a usage figure (f-012 `register_usage`).
 
 ### f-017 Sales pipeline, companies and quotes
-- Companies (`companies`): a business customer; contacts link to it through `contacts.company_id`.
-- Deals (`deals`): title, contact, company, owner, stage (`lead` / `qualified` / `proposal` / `negotiation` / `won` / `lost`), value, expected close date, linked quote; a board view by stage and a list view; Staff see the deals they own, enforced on the server.
-- Quotes (`quotes`, `quote_items`): numbered `QT-{year}-{sequence}`, lines, tax from Stripe Tax, validity date, PDF; sent by email with a link to `/quote/{token}`, where the customer accepts or declines; acceptance creates the invoice in the same server call, links it to the quote and moves a linked deal to `won`; a quote past its validity date becomes `expired` nightly.
-- Quotes and deals appear on the contact's timeline (f-016).
+- Designed in [[[default:shared-features/shared-f-017/scope]]](C:/dev/project-library-global/shared-features/shared-f-017/scope.md).
 - Packages: `sales/`, `server_sales/`.
 
 ### f-014 Demo apps
@@ -554,4 +551,4 @@ Each feature below states its packages, data, rules and links. Tables and fields
 
 ## 16. Sample Data
 
-Designed in [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md). Mybizz-CS has one sample business per trade group (decision 29): consulting, coaching, health and wellness, beauty and lifestyle, creative and technical, and trades and skilled services; the demo app uses consulting. Each holds three months of contacts, companies, services, bookings, packages, orders, time entries, quotes, deals, invoices and payments, email campaigns with results, leads from several sources, tasks, blog posts and reviews. Package: `server_settings/` (`sample_data_service`).
+Designed in [[[default:shared-features/shared-f-015/scope]]](C:/dev/project-library-global/shared-features/shared-f-015/scope.md). Mybizz-CS has one sample business per trade group (decision 29): consulting, coaching, health and wellness, beauty and lifestyle, creative and technical, and trades and skilled services; the demo app uses consulting. Each holds three months of contacts, companies, services, bookings, packages, orders, time entries, quotes, leads with their values, invoices and payments, email campaigns with results, leads from several sources, tasks, blog posts and reviews. Package: `server_settings/` (`sample_data_service`).

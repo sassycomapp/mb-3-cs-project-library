@@ -1,7 +1,7 @@
 ---
 title: "spec-test-specification"
 doc-id: "mb-d8dcf41a"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Mybizz-CS — Test Specification (Canonical)
 
@@ -225,7 +225,7 @@ forms/tabs"
 | LandingPageListForm | ✅ | ✅ | ❌ | ❌ | ❌ |
 | LandingPageEditorForm | ✅ | ✅ | ❌ | ❌ | ❌ |
 | TeamInboxForm | ✅ (every address) | ✅ (own addresses and desks) | ✅ (own addresses and desks) | ✅ (own addresses and desks) | ❌ |
-| DealBoardForm | ✅ | ✅ | ✅ | ✅ (own deals) | ❌ |
+| PipelineBoardForm | ✅ | ✅ | ✅ | ✅ (own leads) | ❌ |
 | QuoteEditorForm | ✅ | ✅ | ✅ | ❌ | ❌ |
 | CompanyListForm | ✅ | ✅ | ✅ | ❌ | ❌ |
 | ExpenseEditorForm | ✅ | ✅ | ❌ | ❌ | ❌ |
@@ -275,8 +275,8 @@ Each test runs against App 1 with the test suite's mail catcher in place of Amaz
 | 4.3 | f-018 spam and virus | Deliver an SES notification with a failed virus verdict, then one with a failed spam verdict | The first is never stored; the second lands in Spam |
 | 4.4 | f-018 suppression | Report a hard bounce for an address, then send it a confirmation and a campaign | Both are refused; `email_suppressions` holds the address with scope `all` |
 | 4.5 | f-018 unsubscribe | Post to the one-click unsubscribe endpoint for a contact | The contact receives no further marketing email and still receives confirmations |
-| 4.6 | f-017 quote acceptance | Accept a sent quote at `/quote/{token}` | In one server call the quote is `accepted`, an invoice exists with the quote's lines and total, and a linked deal is `won`; a second acceptance changes nothing |
-| 4.7 | f-017 deal ownership | A Staff user lists deals | Only deals the Staff user owns are returned by the server |
+| 4.6 | f-017 quote acceptance | Accept a sent quote at `/quote/{token}` | In one server call the quote is `accepted`, an invoice exists with the quote's lines and total, and a linked lead is `won`; a second acceptance changes nothing |
+| 4.7 | f-017 lead ownership | A Staff user opens the pipeline | Only leads assigned to the Staff user are returned by the server |
 | 4.8 | f-023 voice tier 4 | Speak "New booking — Sarah Johnson, Swedish massage, Friday 2pm" | The booking form is filled in; no booking row exists until the user confirms |
 | 4.9 | f-023 voice tier 5 | Ask "Who are my top 5 clients by spend?" | The answer matches the instance's own figures; the request sent to Mgmt contains no contact name |
 | 4.10 | Sample data | Create a real booking for a sample service, then Clear sample data | Every row in `sample_rows` is gone, the real booking stays with its service link empty, `sample_rows` is empty, the banner is gone, `activity_log` records the action |

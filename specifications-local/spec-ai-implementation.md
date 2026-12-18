@@ -173,7 +173,7 @@ The user speaks a complete record. Mybizz parses the spoken input into structure
 
 Tier 2 (task creation) fills one field for one action. Tier 4 extracts several values from natural speech and maps each to a specific form field, so each supported form has its own extraction prompt.
 
-**Supported forms:** booking, contact, invoice, task, quote and deal.
+**Supported forms:** booking, contact, invoice, task and quote.
 
 **Build requirements:**
 - One extraction prompt per supported form, returning the form's fields as structured data
@@ -484,7 +484,7 @@ The credibility of this estimate depends on keeping the design centralised and r
 7. Add Tier 3 voice queries with the spoken response layer.
 8. Build the sample data, the `sample_rows` record and the Clear sample data button.
 9. Add sentiment summary and booking insights, built and shown on the sample data.
-10. Add voice tier 4 (voice form filling) for booking, contact, invoice, task, quote and deal.
+10. Add voice tier 4 (voice form filling) for booking, contact, invoice, task and quote.
 11. Add voice tier 5 (business intelligence by voice) with its analysis functions.
 12. Add the morning briefing, conversational follow-up and the natural-sounding voice.
 13. Add the website-text function in edit mode and the social caption assist.

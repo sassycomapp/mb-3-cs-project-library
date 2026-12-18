@@ -51,7 +51,7 @@ Mybizz-CS is an online business platform for consulting businesses and service b
 | Owner | Set up and run the whole business; see its performance; protect its credentials | Daily |
 | Manager | Run operations and marketing; manage team members | Daily |
 | Admin | Handle bookings, orders and customers | Daily |
-| Staff (practitioner or salesperson) | See and work the practitioner's own calendar; log time; work own deals; answer own email | Daily |
+| Staff (practitioner or salesperson) | See and work the practitioner's own calendar; log time; work own sales; answer own email | Daily |
 | Customer | Book, order, pay, accept quotes, review; see own bookings, packages, quotes and invoices | Occasional |
 | Visitor / Campaign Visitor | Learn about the business; enquire; respond to an offer | Occasional |
 | Mybizz (founder, Mgmt) | Register, provision, monitor, bill, support and update every client | Daily |
@@ -101,7 +101,7 @@ The project has several user types and needs role-based access control (section 
 | US-34 | As an Owner, I want my app and website in my brand palette, in light or dark following my device, so that the business looks like mine | UF-02 | Must | [CLEAR] |
 | US-35 | As a client user, I want each tooltip to open a short help video in my language, so that I learn the app without asking for support | UF-11 | Must | [CLEAR] |
 | US-36 | As an Owner, I want to sell to a chosen market in that market's own currency at prices I set, so that foreign customers pay in the customers' own currency, while my books stay in my system currency | UF-05 | Must | [CLEAR] |
-| US-37 | As a salesperson, I want my deals in a pipeline and quotes my customers accept online, so that every sale is followed and becomes an invoice without retyping | UF-40, UF-41 | Must | [CLEAR] |
+| US-37 | As a salesperson, I want my sales on one board and quotes my customers accept online, so that every sale is followed and becomes an invoice without retyping | UF-40, UF-41 | Must | [CLEAR] |
 | US-38 | As an Owner, I want to share each blog post to Facebook, LinkedIn, WhatsApp and Instagram in one tap with a ready caption, so that my posts reach my followers | UF-42 | Must | [CLEAR] |
 | US-39 | As an Owner, I want to choose the app's language, so that my team and customers use it in theirs | UF-02 | Must | [CLEAR] |
 | US-40 | As a new Owner, I want every report working on sample data from the first day, and one button to clear it, so that I see the value at once | UF-43 | Must | [CLEAR] |
@@ -155,7 +155,7 @@ The project has several user types and needs role-based access control (section 
 | FR-38 | Incident handling: an incident record in Mgmt with its timeline; the breach notice to affected clients | US-43 | An incident opened in Mgmt records detected, contained, insurer called, ICO reported and clients notified, each with its time; the notice to clients is sent from Mgmt and recorded | [CLEAR] |
 | FR-40 | f-013 Plan, billing and referrals, as in [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md) | | [CLEAR] |
 | FR-39 | Business reminders: insurance renewal, Cyber Essentials renewal, Hetzner, Ubicloud and runner key rotation and every statutory deadline, the last read from FreeAgent | US-31 | Each reminder reaches Mybizz at its lead time: insurance 30 days, Cyber Essentials 60 days, keys 14 days, statutory deadlines 30 days; Mgmt makes no write to FreeAgent | [CLEAR] |
-| FR-35 | f-017 Sales: deals pipeline with owners, companies, quotes accepted online and turned into invoices | US-37 | Accepting a quote creates its invoice and wins its deal in one call; Staff list only their own deals | [CLEAR] |
+| FR-35 | f-017 Sales pipeline, companies and quotes, as in [[[default:shared-features/shared-f-017/scope]]](C:/dev/project-library-global/shared-features/shared-f-017/scope.md) | US-37 | f-017's acceptance tests pass | [CLEAR] |
 | FR-36 | f-014 Demo app, as in [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md) | US-41 | f-014's acceptance tests pass | [CLEAR] |
 
 Every user story US-1 to US-45 is satisfied by at least one functional requirement; every requirement cites stories that exist.

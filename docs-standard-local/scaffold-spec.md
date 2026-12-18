@@ -195,8 +195,7 @@ client_code/
 │   └── ComposeForm/               new email, reply, forward; drafts saved automatically
 │
 ├── sales/                         f-017
-│   ├── DealBoardForm/             board by stage and list view
-│   ├── DealEditorForm/
+│   ├── PipelineBoardForm/         board by lead stage and list view
 │   ├── QuoteListForm/
 │   ├── QuoteEditorForm/
 │   └── QuoteAcceptPage/           public: accept or decline a quote
@@ -259,7 +258,7 @@ server_code/
 ├── server_ai/            ai_request_layer, assists, voice_service, briefing_service
 ├── server_storage/       r2_service, backup_tasks, history_service, audit_archive_tasks
 ├── server_inbox/         inbox_service, address_service, inbound_endpoint, events_endpoint, inbound_tasks
-├── server_sales/         deal_service, quote_service, quote_pdf, quote_tasks
+├── server_sales/         pipeline_service, quote_service, quote_pdf, quote_tasks
 ├── server_accounts/      expense_service, accounts_report_service, accounting_export_service
 ├── server_support/       help_service
 ├── server_management/    management_endpoints, heartbeat_tasks, usage_service
@@ -346,7 +345,7 @@ The tables, their columns, types and allowed values are in `authoritative-schema
 | Sales & Operations → Services | `services.ServicesForm` | every team member |
 | Sales & Operations → Orders | `orders.OrderListForm` | every team member |
 | Sales & Operations → Packages | `packages.PackageListForm` | every team member |
-| Sales & Operations → Deals | `sales.DealBoardForm` | every team member |
+| Sales & Operations → Pipeline | `sales.PipelineBoardForm` | every team member |
 | Sales & Operations → Quotes | `sales.QuoteListForm` | Owner, Manager, Admin |
 | Customers & Marketing → Contacts | `crm.ContactListForm` | every team member |
 | Customers & Marketing → Companies | `crm.CompanyListForm` | Owner, Manager, Admin |

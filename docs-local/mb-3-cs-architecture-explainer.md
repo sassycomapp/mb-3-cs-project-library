@@ -173,7 +173,7 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 **f-025 Customer portal.** Customers sign in to see and manage their own bookings, packages, quotes, invoices, reviews and details. Every request is limited on the server to that customer's own records. Customers contact the business through the contact form; there is no separate ticket system for them.
 
-**f-017 Sales pipeline, companies and quotes.** A team that sells needs to see every opportunity. A deal follows a sale from lead to won or lost, with its value and its owner, so each salesperson works the deals assigned to the salesperson. A company groups the contacts of one business customer. A quote is priced like an invoice, sent by email and accepted online by the customer, and the accepted quote becomes the invoice, so nothing is typed twice.
+**f-017 Sales pipeline, companies and quotes.** A team that sells needs to see every opportunity. One board follows each sale from enquiry to won or lost, with its value and its owner, so each salesperson works the sales assigned to the salesperson. A company groups the contacts of one business customer. A quote is priced like an invoice, sent by email and accepted online by the customer, and the accepted quote becomes the invoice, so nothing is typed twice.
 
 ### Help, AI and voice
 

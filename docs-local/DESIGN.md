@@ -1,7 +1,7 @@
 ---
 title: "DESIGN"
 doc-id: "mb-190df6bf"
-updated: "2026-12-17"
+updated: "2026-12-18"
 ---
 # Mybizz-CS — DESIGN
 
@@ -1054,7 +1054,7 @@ The booking flow uses three server round-trips maximum ([[[default:adr-global/ad
 
 ## Sales Design (f-017)
 
-- **DealBoardForm:** one column per stage (Lead, Qualified, Proposal, Negotiation, Won, Lost), each with its count and total value; a deal card shows title, contact or company, value, owner and expected close date; cards move by drag or by a stage menu. A list view with the same filters sits behind a view toggle.
+- **PipelineBoardForm:** one column per f-016 lead stage (New enquiry, Responded, Meeting booked, Proposal/quote, Won, Lost/not a fit, Stalled), each with its count and total value; a card shows the contact or company, value, assignee and expected close date; cards move by drag or by a stage menu. A list view with the same filters sits behind a view toggle.
 - **QuoteEditorForm:** as InvoiceEditorForm, with the validity date in place of payment terms; actions Save Draft and Send Quote.
 - **QuoteAcceptPage** (public, `/quote/{token}`): the quote laid out like the invoice PDF, with **Accept quote** (filled) and **Decline** (outlined); after acceptance, a confirmation with the invoice's payment link.
 - Quote status badges: draft On Surface Variant, sent `status-pending`, accepted `status-success`, declined `status-error`, expired On Surface Variant.
@@ -1097,7 +1097,7 @@ Every data-driven screen must define an empty state. The empty state pattern has
 | Reviews | Star icon | No reviews yet | Customers are invited to review after each completed appointment. Approved reviews can appear on your homepage. | (no action — explain how reviews arrive) |
 | Packages | Bundle icon | No packages yet | Packages let customers buy several sessions up front. | "+ Create Package" |
 | Inbox | Mail icon | No emails yet | Emails to your addresses arrive here. | "New Email" |
-| Deals | Pipeline icon | No deals yet | Deals follow each sale from lead to won. | "+ New Deal" |
+| Pipeline | Pipeline icon | No enquiries yet | The pipeline follows each sale from enquiry to won. | "+ New Enquiry" |
 | Quotes | Document icon | No quotes yet | Quotes are accepted online and become invoices. | "+ New Quote" |
 | Companies | Building icon | No companies yet | Companies group the contacts of a business customer. | "+ Add Company" |
 | Expenses | Receipt icon | No expenses yet | Record what the business spends, with a photo of each receipt. | "+ New Expense" |

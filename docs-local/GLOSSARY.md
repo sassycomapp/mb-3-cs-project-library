@@ -1,7 +1,7 @@
 ---
 title: "GLOSSARY"
 doc-id: "mb-614e0345"
-updated: "2026-12-16"
+updated: "2026-12-18"
 ---
 # Mybizz Consulting Services
 
@@ -16,10 +16,6 @@ Every term here is a **trade** term: Mybizz-CS's own trade of consulting and ser
 **Resource**:
 A bookable room or piece of equipment of a client's business, reserved by a booking when the service requires one and freed when the booking ends or is cancelled.
 _Avoid_: room, kit, asset.
-
-**Deal**:
-An opportunity a client's business is pursuing, tracked through its pipeline stages to won or lost, optionally carrying a quote.
-_Avoid_: opportunity, sale.
 
 **Package**:
 A named bundle of sessions of one service that a client's business offers for sale. The concept and architecture documents keep the feature's name, Session packages (f-056).
@@ -118,8 +114,8 @@ One line of an invoice — description, quantity, unit price, amount — which m
 _Avoid_: row, charge.
 
 **Quote**:
-A priced offer a client's business sends to a contact or company, valid until a date and optionally part of a deal. Draft, sent, then accepted or declined; it expires nightly when past its valid-until date. The customer accepts it at a private web address, accepting the Terms and Conditions and the Privacy Policy there; acceptance creates the invoice — exactly one, however often it is asked.
-_Avoid_: estimate, proposal (proposal is a deal stage).
+A priced offer a client's business sends to a contact or company, valid until a date and optionally for a lead. Draft, sent, then accepted or declined; it expires nightly when past its valid-until date. The customer accepts it at a private web address, accepting the Terms and Conditions and the Privacy Policy there; acceptance creates the invoice — exactly one, however often it is asked.
+_Avoid_: estimate, proposal (proposal/quote is a lead stage).
 
 **Quote line**:
 One line of a quote — description, quantity, unit price, amount — optionally naming the service priced.

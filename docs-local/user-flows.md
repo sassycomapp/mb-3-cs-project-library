@@ -78,7 +78,7 @@ updated: "2026-12-18"
 | UF-37 | Release reaches every client | f-012 | Mybizz | App 1 release |
 | UF-38 | Error recovery | f-031, f-032, f-001 | All users | Inline |
 | UF-39 | Email addresses and desks | f-018 | Owner, Manager | Settings → Email |
-| UF-40 | Deals, companies and quotes | f-017 | Owner, Manager, Admin, Staff | Sales & Operations → Deals, Quotes |
+| UF-40 | Pipeline, companies and quotes | f-017 | Owner, Manager, Admin, Staff | Sales & Operations → Pipeline, Quotes |
 | UF-41 | Customer accepts a quote | f-017, f-025 | Customer | Quote email, customer portal |
 | UF-42 | Sharing a blog post | f-030 | Owner, Manager | Blog → Share |
 | UF-43 | Clearing the sample data | f-015, f-005 | Owner | Sample data banner, Settings → Data |
@@ -354,9 +354,9 @@ This is how a customer contacts the business with a question or a problem; there
 
 **Overview:** total contacts, status breakdown (Lead, Customer, Inactive), pre-built segments, search, contact grid.
 
-**Actions:** open a segment; search; open a contact (statistics, company, activity timeline including every email, deals, quotes, active campaigns, packages, open invoices, quick actions); add a contact; bulk actions (add tag, enrol in a campaign, CSV export); CSV import with column mapping, as in onboarding step 9.
+**Actions:** open a segment; search; open a contact (statistics, company, activity timeline including every email, leads, quotes, active campaigns, packages, open invoices, quick actions); add a contact; bulk actions (add tag, enrol in a campaign, CSV export); CSV import with column mapping, as in onboarding step 9.
 
-**Companies:** Customers & Marketing → Companies → a company's details and its contacts, deals, quotes and invoices.
+**Companies:** Customers & Marketing → Companies → a company's details and its contacts, leads, quotes and invoices.
 
 **Automatic creation:** contacts are created or updated automatically from bookings, orders, enquiry forms, landing page captures and Add as lead in the Team Inbox.
 
@@ -607,17 +607,9 @@ The flow, for the client's team and for Mybizz, is designed in [[[default:shared
 
 ---
 
-## UF-40 Deals, companies and quotes (f-017)
+## UF-40 Pipeline, companies and quotes (f-017)
 
-**Deals — Entry:** Sales & Operations → Deals
-1. New Deal → title, contact (or company), owner, value, expected close date; the deal starts at stage `lead`.
-2. Move the deal through the stages on the board: lead, qualified, proposal, negotiation, won or lost (with a reason).
-3. Staff see and move only the deals they own; Owners, Managers and Admins see every deal.
-
-**Quotes — Entry:** Sales & Operations → Quotes, or Create Quote on a deal
-4. New Quote → customer, lines (typed or from services), tax from Stripe Tax, validity date (default from Settings → Invoicing).
-5. Send → the PDF is emailed to the customer with a link to accept or decline (UF-41); the quote and a linked deal show on the contact's timeline.
-6. A quote past its validity date becomes **expired** the next morning.
+Designed in [[[default:shared-features/shared-f-017/scope]]](C:/dev/project-library-global/shared-features/shared-f-017/scope.md) and its specification section 1.
 
 ---
 
@@ -625,8 +617,8 @@ The flow, for the client's team and for Mybizz, is designed in [[[default:shared
 
 1. The customer opens the link in the quote email (`/quote/{token}`) or My Quotes in the customer portal.
 2. Reads the quote and selects **Accept** or **Decline**.
-3. On acceptance, the invoice is created from the quote in the same step and emailed with a payment link; a linked deal moves to **won**; the business is notified.
-4. On decline, the business is notified and a linked deal stays open for follow-up.
+3. On acceptance, the invoice is created from the quote in the same step and emailed with a payment link; a linked lead moves to **won**; the business is notified.
+4. On decline, the business is notified and a linked lead stays open for follow-up.
 
 ---
 

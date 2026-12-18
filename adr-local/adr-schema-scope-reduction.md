@@ -1,7 +1,7 @@
 ---
 title: "adr-schema-scope-reduction"
 doc-id: "mb-d146fc2b"
-updated: "2026-12-16"
+updated: "2026-12-18"
 ---
 # Schema Scope — Tables In and Out of a Mybizz-CS Client Instance
 
@@ -38,7 +38,7 @@ A Mybizz-CS client instance holds only the tables its features need (the feature
 | `reviews`, `testimonials` | Reviews and testimonials are a feature (f-024) |
 | `resources` | Rooms and equipment are booked with an appointment where a service needs them (f-031). Providers are not resources: a provider is a user with `is_provider` set, linked as `provider_id` |
 | `expenses`, `expense_categories` | Built-in accounts are a feature (f-035) |
-| `companies`, `deals`, `quotes`, `quote_items` | Sales is a feature (f-017) |
+| `companies`, `quotes`, `quote_items` | Sales is a feature (f-017) |
 | `email_addresses`, `email_messages`, `email_suppressions` | The Team Inbox and email are a feature (f-018) |
 | `sample_rows` | The record of the sample data, so that clearing it removes only sample rows |
 | `cookie_policy`, `consents` | The Cookie Policy is the Clause Builder's third legal document, and every cookie choice and acceptance of the legal documents is recorded (f-026, f-009) |

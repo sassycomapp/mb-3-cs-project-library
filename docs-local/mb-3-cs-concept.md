@@ -107,7 +107,7 @@ Mybizz-CS is built for:
 - Teams of every size, with unlimited team members at no extra cost: owners, managers, administrators, practitioners and salespeople
 - Solo practitioners, who receive the full platform at the same price
 
-Each team member gets their own sign-in, access level and email address; each practitioner gets their own calendar and services; each salesperson works their own deals. A team grows without the price changing.
+Each team member gets their own sign-in, access level and email address; each practitioner gets their own calendar and services; each salesperson works the salesperson's own sales. A team grows without the price changing.
 
 ### 4.3 How services are delivered
 
@@ -374,10 +374,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - Customers contact the business through the contact form; there is no ticket system for customers
 
 **f-017 Sales pipeline, companies and quotes**
-- Deals pipeline: sales stages from lead to won or lost, with value, owner and expected close date
-- Companies: a business customer with several contacts
-- Quotes: a priced quote with lines and tax, sent by email, accepted by the customer online, and turned into an invoice on acceptance
-- Each salesperson sees and works the deals assigned to the salesperson
+- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
 
 ### Help, AI and voice
 
