@@ -101,7 +101,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Booking reminders: email at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | f-031 |
 | Payment-pending bookings: releases each booking whose online payment has not succeeded within 30 minutes | Every 5 minutes | f-031 |
 | Stock holds: `release_expired_stock_holds` releases each stock hold past its checkout's expiry | Every 5 minutes | f-039 |
-| Package expiry: marks each purchased package past its expiry date as expired | Daily at 04:30 | f-056 |
+| Package expiry: sends the 14-day notice and marks each purchased package past its expiry date as expired | Hourly in UTC, once per local date | f-056 |
 | Email sequences and broadcasts: sends each due sequence step and scheduled broadcast | Every 15 minutes | f-019 |
 | Automation: runs each due automation rule and task reminder | Every 15 minutes | f-021 |
 
