@@ -1,7 +1,7 @@
 ---
 title: "product-requirements-document"
 doc-id: "mb-ad69f2ae"
-updated: "2026-12-18"
+updated: "2026-12-19"
 ---
 # Mybizz-CS — Product Requirements Document (PRD)
 
@@ -123,7 +123,7 @@ The project has several user types and needs role-based access control (section 
 | FR-04 | f-005 Dashboard and analytics, as in [[[default:shared-features/shared-f-005/scope]]](C:/dev/project-library-global/shared-features/shared-f-005/scope.md) | US-20, US-40 | f-005's acceptance tests pass | [CLEAR] |
 | FR-05 | f-004 Settings Hub, as in [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md) | US-2, US-3 | f-004's acceptance tests pass | [CLEAR] |
 | FR-06 | f-027 Public website on the client's domain: Home, About, Contact, Services, Blog, Privacy Policy, Terms and Conditions, Cookie Policy, footer, optional map; edit mode for Owner and Manager | US-14, US-17 | Every public page loads on the client's domain at its clean address, works at compact and expanded widths, and carries its title, description and Open Graph tags in the first response; a Manager's edit is published on Save; an Admin sees no Edit button | [CLEAR] |
-| FR-07 | f-058 Homepage templates: Classic, Services, Booking, Minimalist and further layouts from one section set | US-15 | Switching the layout changes section order and visibility only; an optional section with no content does not render | [CLEAR] |
+| FR-07 | f-058 Homepage templates: Classic, Services, Booking and Minimalist layouts from one section set | US-15 | Switching the layout changes section order and visibility only; an optional section with no content does not render | [CLEAR] |
 | FR-08 | f-028 Landing pages: Lead Capture, Event Registration, Video Sales Letter, on a blank layout, with views and conversions counted | US-16 | A published landing page has no site menu, only the slim policy line; each counted view and each lead appears once in the day's figures | [CLEAR] |
 | FR-09 | f-029 Visual and media presentation: parallax hero, carousels, one video component for YouTube, Vimeo, Dailymotion and direct addresses | US-15 | A section with no video address is hidden; parallax stops when the device asks for reduced motion | [CLEAR] |
 | FR-10 | f-054 Service catalogue: duration or unit pricing, practitioners, meeting types, intake form, payment option, cancellation policy | US-5 | A `duration` service offers slots; a `unit` service offers Order and no slot | [CLEAR] |

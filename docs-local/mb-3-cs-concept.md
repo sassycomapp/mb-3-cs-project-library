@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-concept"
 doc-id: "mb-f23e1822"
-updated: "2026-12-18"
+updated: "2026-12-19"
 ---
 # Mybizz-CS — Concept
 
@@ -208,7 +208,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - Runs on the client's own domain
 
 **f-058 Homepage templates**
-- Four layouts — Classic, Services, Booking, Minimalist — plus further layouts, all built from the same sections
+- Four layouts — Classic, Services, Booking, Minimalist — all built from the same sections
 - Optional sections appear only when configured (video, services carousel)
 
 **f-028 Landing pages**

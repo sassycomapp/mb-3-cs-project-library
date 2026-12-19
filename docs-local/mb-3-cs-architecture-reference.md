@@ -300,7 +300,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `public_pages/`, `layouts/`, `components/` (the edit mode).
 
 ### f-058 Homepage templates
-- Four layouts — Classic, Services, Booking, Minimalist — plus further layouts, all composed from the same section components; a layout is a section order and visibility set.
+- Four layouts — Classic, Services, Booking, Minimalist — composed from f-027's common sections; a layout is a section order and visibility set.
 - Optional sections render only when configured: video (a video address is set), services carousel (active services exist).
 - Packages: `public_pages/`, `components/`.
 
