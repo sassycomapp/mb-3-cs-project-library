@@ -96,11 +96,12 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Task | Schedule (UTC) | Feature |
 |---|---|---|
 | Demo reset: as [[[default:shared-features/shared-f-014/specification]]](C:/dev/project-library-global/shared-features/shared-f-014/specification.md) section 1.3 | Daily at 00:30 | f-014 |
-| Overdue invoices: marks each overdue invoice and sends its reminder | Daily at 04:45 | f-032 |
+| Overdue invoices: marks each overdue invoice and sends its reminder | Hourly in UTC, once per local date | f-032 |
 | Exchange rates fetched when published; storefront prices in other currencies recalculated at the official rate | Hourly in UTC; prices once per local date | f-034 |
 | Booking reminders: email at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | f-031 |
 | Payment-pending bookings: releases each booking whose online payment has not succeeded within 30 minutes | Every 5 minutes | f-031 |
 | Stock holds: `release_expired_stock_holds` releases each stock hold past its checkout's expiry | Every 5 minutes | f-039 |
+| Long timers: flags each time-entry timer running longer than 12 hours | Hourly | f-057 |
 | Package expiry: sends the 14-day notice and marks each purchased package past its expiry date as expired | Hourly in UTC, once per local date | f-056 |
 | Email sequences and broadcasts: sends each due sequence step and scheduled broadcast | Every 15 minutes | f-019 |
 | Automation: runs each due automation rule and task reminder | Every 15 minutes | f-021 |
@@ -334,7 +335,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 ### f-057 Time tracking
 - Data: the `time_entries` table — contact, practitioner, service, optional booking, start, end, calculated duration, hourly rate, calculated total, description, billable flag, invoiced flag.
 - Practitioners log entries manually or with a start/stop timer.
-- Billable, uninvoiced entries for a contact are converted into invoice lines (f-032) and marked invoiced in the same server call.
+- Billable entries not yet invoiced become the lines of one draft invoice (f-032), and the invoice holds them in the same server call; cancelling the draft frees them.
 - Reports: hours and value per practitioner, per customer, per service.
 - Packages: `time_tracking/`, `server_time/`.
 
