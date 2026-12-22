@@ -1,7 +1,7 @@
 ---
 title: "README"
 doc-id: "mb-73c33e9a"
-updated: "2026-12-17"
+updated: "2026-12-22"
 ---
 # docs-standard-local
 
@@ -28,5 +28,4 @@ The standard documents every Mybizz project keeps, canonical to this project. Ea
 | `backup-and-recovery.md` | Backups to the client's buckets, and restoring them |
 | `incident-response-plan.md` | Handling a security incident, and the breach notices it requires |
 | `onboarding-implementation-plan.md` | Setting up a new client |
-| `client-exit-handover.md` | What a leaving client receives |
 | `deployment-procedures.md` | Releasing from App 1 through App 2, and rolling back |

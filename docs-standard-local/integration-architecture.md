@@ -1,7 +1,7 @@
 ---
 title: "integration-architecture"
 doc-id: "mb-af335781"
-updated: "2026-12-18"
+updated: "2026-12-22"
 ---
 # Mybizz-CS — Integration Architecture
 
@@ -209,14 +209,7 @@ Designed in [[[default:shared-features/shared-f-035/specification]]](C:/dev/proj
 
 ## Offboarding
 
-When a client leaves (step by step: `docs-standard-local/client-exit-handover.md`):
-
-1. A full export of every data table, every email, the instance's `encryption_key`, and the Vault's contents in decrypted form are written into the client's R2 bucket (`exports/`), beside the backups, history, emails and webhook payloads it already holds.
-2. The client confirms the export is in the bucket.
-3. Mybizz's Cloudflare user leaves the client's Cloudflare account, which also ends Mybizz's bucket token. The account and everything in it stay the client's.
-4. The client's domain is disconnected from the instance; Mgmt removes the client's DNS records for SES at the client's request, deletes the client's SES tenant, identity, receipt rule and AWS keys, and empties the client's S3 prefix; Mgmt's Remove action deletes the instance's container and database. Mgmt keeps only the records Mybizz is legally required to keep.
-
-Mybizz keeps none of the client's data after the client leaves.
+A leaving client's data is written to its own R2 bucket and its instance and services are removed, as [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-071/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-071/specification.md) sections 1.4 to 1.6 set out.
 
 ---
 
