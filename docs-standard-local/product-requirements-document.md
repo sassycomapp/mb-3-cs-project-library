@@ -1,7 +1,7 @@
 ---
 title: "product-requirements-document"
 doc-id: "mb-ad69f2ae"
-updated: "2026-12-19"
+updated: "2026-12-22"
 ---
 # Mybizz-CS — Product Requirements Document (PRD)
 
@@ -177,7 +177,7 @@ Every user story US-1 to US-45 is satisfied by at least one functional requireme
 | Capacity | 1 GiB container memory per client, raised to 2 GiB by Mgmt above 80% use; 12 places per application server; the database service with a standby, `standard-2` to 59 clients, `standard-4` from 60 and `standard-8` from 130; no fixed client limit; per-client fair-use limits on every shared resource | [CLEAR] |
 | Email delivery | Every email from a client's domain signed with DKIM and aligned for DMARC; bounces and complaints suppressed automatically; one SES tenant per client | [CLEAR] |
 | Language | Five app languages; no screen text typed into the Designer | [CLEAR] |
-| Support | Problem that stops a client's business acknowledged within 4 business hours; other tickets within 24 hours on business days | [CLEAR] |
+| Support | Problem that stops a client's business acknowledged within 4 business hours; other tickets within 24 hours; business hours are 09:00 to 17:00 UK time, every day | [CLEAR] |
 
 ---
 

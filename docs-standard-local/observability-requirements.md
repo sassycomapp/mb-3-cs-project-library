@@ -98,7 +98,7 @@ Mgmt shows every client instance on one dashboard: last heartbeat, release versi
 - No heartbeat from an active instance for 30 minutes (two missed heartbeats); Mgmt's status endpoint reports a fault, which UptimeRobot emails to Mybizz.
 - The same server error repeating past the threshold of f-012.
 - The same background task failing 3 times within 24 hours.
-- A support ticket of type problem that stops a client's business, unacknowledged after 4 business hours (f-007).
+- A support ticket of type problem that stops a client's business, unacknowledged after 4 business hours, counted 09:00 to 17:00 UK time every day (f-007).
 - A client's SES tenant paused by its reputation policy: Mgmt notifies the client and Mybizz.
 - Either CloudWatch alarm on Mybizz's SES account: bounce rate above 4% or complaint rate above 0.08%.
 - A client reaching any hard limit of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md).

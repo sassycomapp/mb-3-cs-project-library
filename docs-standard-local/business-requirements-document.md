@@ -1,7 +1,7 @@
 ---
 title: "business-requirements-document"
 doc-id: "mb-c29418ec"
-updated: "2026-12-18"
+updated: "2026-12-22"
 ---
 # Mybizz-CS — Business Requirements Document (BRD)
 
@@ -111,7 +111,7 @@ Mybizz-CS gives a consulting or service business one complete, private online pl
 | BR-13 | A client registers and sets up its instance itself through a resumable onboarding wizard with a help video on every step, including connecting its domain and importing its existing contacts; assisted setup is offered at one month's subscription, once | BO-5 | Must | [CLEAR] |
 | BR-14 | Mybizz provisions, monitors, bills and updates every client from one management app, and every release reaches every client through `master_template` | BO-2, BO-3, BO-7 | Must | [CLEAR] |
 | BR-15 | Mybizz is alerted when a client is at risk: no team-member sign-in for 14 days, no bookings for 30 days, a ticket unanswered for 3 days | BO-6, BO-7 | Must | [CLEAR] |
-| BR-16 | A client reaches Mybizz through a Help button; a problem that stops the client's business is acknowledged within 4 business hours, every other ticket answered within 24 hours on business days | BO-6, BO-7 | Must | [CLEAR] |
+| BR-16 | A client reaches Mybizz through a Help button; a problem that stops the client's business is acknowledged within 4 business hours, every other ticket answered within 24 hours; business hours are 09:00 to 17:00 UK time, every day | BO-6, BO-7 | Must | [CLEAR] |
 | BR-17 | Every feature explains itself through a tooltip that opens a short help video, in the client's app language, so a client rarely needs support | BO-5, BO-7 | Must | [CLEAR] |
 | BR-18 | Each client runs in its own container with its own database, with its own memory and its own database connections | BO-3 | Must | [CLEAR] |
 | BR-19 | Mybizz records each client's hosting, email and AI usage so that the cost per client is known every month | BO-3 | Must | [CLEAR] |
