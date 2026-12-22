@@ -1,7 +1,7 @@
 ---
 title: "observability-requirements"
 doc-id: "mb-4a65dade"
-updated: "2026-12-18"
+updated: "2026-12-22"
 ---
 # Mybizz-CS — Observability Requirements
 
@@ -96,9 +96,8 @@ Mgmt shows every client instance on one dashboard: last heartbeat, release versi
 
 **Critical — act now:**
 - No heartbeat from an active instance for 30 minutes (two missed heartbeats); Mgmt's status endpoint reports a fault, which UptimeRobot emails to Mybizz.
-- An instance's error count in one hour above its threshold.
-- A background task failing on three consecutive runs.
-- Payment failures above 10% of payment attempts in one day.
+- The same server error repeating past the threshold of f-012.
+- The same background task failing 3 times within 24 hours.
 - A support ticket of type problem that stops a client's business, unacknowledged after 4 business hours (f-007).
 - A client's SES tenant paused by its reputation policy: Mgmt notifies the client and Mybizz.
 - Either CloudWatch alarm on Mybizz's SES account: bounce rate above 4% or complaint rate above 0.08%.
@@ -108,6 +107,7 @@ Mgmt shows every client instance on one dashboard: last heartbeat, release versi
 - A client domain not resolving or its certificate invalid.
 
 **Warning — watch:**
+- More than 10% of at least 10 card payments failing in one day.
 - An instance's release version differs from `master_template`'s current release.
 - A container resized to 2 GiB, or the database service resized at 60 clients ([[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md)) (f-011).
 - A client reaching any warning level of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md).
@@ -115,7 +115,7 @@ Mgmt shows every client instance on one dashboard: last heartbeat, release versi
 - A demo app's nightly reset failed (f-014).
 - A background task running longer than twice its usual time.
 
-**At-risk (f-012):** no team-member sign-in for 14 days; no bookings for 30 days; a support ticket unanswered for 3 days.
+**At-risk:** the conditions of [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-073/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-073/scope.md) rule 10.
 
 ---
 
@@ -126,7 +126,7 @@ Mgmt shows every client instance on one dashboard: last heartbeat, release versi
 - Every heartbeat also carries the client database's size and the client's AI and voice spend for the month.
 - The daily usage report adds: row count, data table storage, emails sent and received, heavy-job activity, last team-member sign-in, last booking date.
 - No customer personal data is sent to Mgmt. Neither the heartbeat nor the usage report contains names, emails, or the content of any record.
-- A heartbeat that cannot be delivered is written to `health_log` and sent with the next one.
+- A heartbeat that cannot be delivered is not queued; the next one carries the current figures (f-012).
 
 ---
 

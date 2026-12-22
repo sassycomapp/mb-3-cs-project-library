@@ -1,7 +1,7 @@
 ---
 title: "backup-and-recovery"
 doc-id: "mb-24b2e108"
-updated: "2026-12-17"
+updated: "2026-12-22"
 ---
 # Mybizz Consulting Services — Backup and Recovery
 
@@ -35,7 +35,7 @@ The client's files, archived rows and email bodies already live in its R2 bucket
 
 ## Testing the Restore
 
-- **Monthly restore drill:** the test client instance restores one client's nightly copy into a scratch database, compares its row counts with the source, deletes the scratch database and reports the result to Mgmt.
+- **Monthly restore drill:** a scratch instance on the client's own server restores that client's latest nightly copy into a scratch database in Mybizz's database service, its row counts are compared with the copy's manifest, and the scratch instance and database are removed (`mb-5-mgmt` f-073).
 - **Lock test:** an attempt to delete a locked copy under `backups/` must fail (test RL-18).
 - **Rebuild test:** before the first paying client, the rebuild restores the test client instance in another region.
 
