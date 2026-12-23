@@ -60,7 +60,7 @@ Mybizz-CS gives a consulting or service business one complete, private online pl
 | Visitors | Visitors to a client's public website and landing pages | Find the business, enquire, become leads |
 | Prospects | Businesses trying the demo apps | See the whole product before paying |
 | Platform suppliers | Anvil; Hetzner; Ubicloud | Anvil's Business plan terms for Apps 1, 2, 3 and 5; Hetzner's and Ubicloud's terms for client instances |
-| Service providers | Stripe, Paddle, Amazon Web Services (SES), Cloudflare, Groq | Each practitioner's own terms and fees |
+| Service providers | Stripe, Paddle, Amazon Web Services (SES), Cloudflare, Groq | Each provider's own terms and fees |
 | Regulators | The Information Commissioner's Office (UK GDPR); each client's own data protection authority | Lawful processing of personal data |
 
 ---

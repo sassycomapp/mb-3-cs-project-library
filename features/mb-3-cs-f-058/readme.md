@@ -5,7 +5,7 @@ doc-id: "mb-9c446289"
 ---
 # mb-3-cs-f-058 — Readme
 
-Mybizz-CS's own feature; its name and number are in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md). It builds on [[[default:shared-features/shared-f-027/specification]]](C:/dev/project-library-global/shared-features/shared-f-027/specification.md) section 1.2.
+Mybizz-CS's own feature; its name and number are in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md). It builds on [[[default:shared-features/shared-f-027/specification]]](C:/dev/project-library-global/shared-features/shared-f-027/specification.md) section 1.2. This feature owns no table.
 
 ## Decisions of this feature
 
