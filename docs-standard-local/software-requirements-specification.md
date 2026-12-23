@@ -1,7 +1,7 @@
 ---
 title: "software-requirements-specification"
 doc-id: "mb-f157e3fc"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 # Mybizz-CS — Software Requirements Specification (SRS)
 
@@ -41,7 +41,7 @@ Domain terms are defined in `GLOSSARY.md` once Step 16 produces it; until then, 
 | R2 | Cloudflare R2 object storage; one bucket per client |
 | SES | Amazon Simple Email Service; every email received and sent; one tenant per client |
 | Phrase key | The key of one piece of screen text in `shared/translations/` |
-| Sample data | The three months of example records loaded at provisioning and recorded in `sample_rows` |
+| Sample data | The three months of example records loaded when the onboarding wizard finishes and recorded in `sample_rows` |
 
 ### 1.4 References
 
@@ -62,7 +62,7 @@ Mybizz-CS is a dependent-instance application of the five-app model ([[[default:
 The 37 features of `mb-3-cs-concept.md` section 7, summarised in PRD section 5. `[CLEAR]`
 
 ### 2.3 User Characteristics
-- Team members are business people, not technical users; every screen must be usable without training, with tooltips that open help videos (f-006), in the app language.
+- Team members are business people, not technical users; every screen must be usable without training, with tooltips that open help videos (f-006), in the user's own language.
 - Staff use the admin area on desktop and phone; WhatsUp is used on a phone, often on the move.
 - Customers and visitors use the public website and portal on any device, mostly phones.
 - Users include people who rely on keyboard, screen reader or high contrast (WCAG 2.1 AA). `[CLEAR]`
@@ -140,7 +140,7 @@ Anvil's platform constraints apply by default: the App Server builds and extends
 | SR-38b | No embedded map or video loads before the visitor accepts cookies or clicks Load; every cookie choice writes a `consents` row with no contact; rows older than 30 days move nightly to `consents/{document}/{year}/{month}/`, kept 2 years for cookies and 7 years for acceptances | FR-22, FR-30 | Test | [CLEAR] |
 | SR-39 | A review is not public until approved; the homepage shows at most 10 testimonials | FR-23 | Test | [CLEAR] |
 | SR-40 | Every server function the customer portal calls filters to the signed-in customer's own records | FR-24 | Access test with two customers | [CLEAR] |
-| SR-41 | Tooltips and the morning briefing are switched per user in `users.preferences` | FR-25, FR-27 | Test | [CLEAR] |
+| SR-41 | Tooltips and the morning briefing are switched per user in `users.tooltips_on` and `users.briefing_on` | FR-25, FR-27 | Test | [CLEAR] |
 | SR-41a | Every visible screen text is set from a phrase key; no form's Designer text holds visible words; a missing phrase in a language falls back to English and is logged | FR-25 | Code scan of every `form_template.yaml`; test with a phrase removed | [CLEAR] |
 | SR-42 | Every AI and speech request goes through `server_ai/ai_request_layer` to Mgmt with the instance's Bearer token; no AI provider key exists in the instance | FR-26, FR-27 | Code scan; Vault and secrets scan | [CLEAR] |
 | SR-43 | An AI or voice failure returns a clear message (spoken for voice) and leaves the form usable | FR-26, FR-27 | Test with Mgmt unreachable | [CLEAR] |

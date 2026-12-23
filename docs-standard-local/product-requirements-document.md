@@ -1,7 +1,7 @@
 ---
 title: "product-requirements-document"
 doc-id: "mb-ad69f2ae"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 # Mybizz-CS — Product Requirements Document (PRD)
 
@@ -103,7 +103,7 @@ The project has several user types and needs role-based access control (section 
 | US-36 | As an Owner, I want to sell to a chosen market in that market's own currency at prices I set, so that foreign customers pay in the customers' own currency, while my books stay in my system currency | UF-05 | Must | [CLEAR] |
 | US-37 | As a salesperson, I want my sales on one board and quotes my customers accept online, so that every sale is followed and becomes an invoice without retyping | UF-40, UF-41 | Must | [CLEAR] |
 | US-38 | As an Owner, I want to share each blog post to Facebook, LinkedIn, WhatsApp and Instagram in one tap with a ready caption, so that my posts reach my followers | UF-42 | Must | [CLEAR] |
-| US-39 | As an Owner, I want to choose the app's language, so that my team and customers use it in theirs | UF-02 | Must | [CLEAR] |
+| US-39 | As an Owner, I want to choose my business's language and let each user choose their own, so that my team and customers use the app in theirs | UF-02 | Must | [CLEAR] |
 | US-40 | As a new Owner, I want every report working on sample data from the first day, and one button to clear it, so that I see the value at once | UF-43 | Must | [CLEAR] |
 | US-41 | As a prospect, I want to try the whole product before paying, so that I buy with confidence | UF-44 | Must | [CLEAR] |
 | US-42 | As Mybizz, I want shared resources protected by per-client limits and grown automatically, so that no client harms another and I never watch a console | UF-36 | Must | [CLEAR] |

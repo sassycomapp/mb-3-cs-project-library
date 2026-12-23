@@ -525,7 +525,7 @@ The flow, for the client's team and for Mybizz, is designed in [[[default:shared
 
 **Replying and writing:**
 4. Reply, Reply All or Forward, or New Email: choose the sending address, add recipients (contacts are suggested while typing), subject, text and attachments; the address's signature is added.
-5. Ask the AI helper for a draft reply, in the app language, and edit it.
+5. Ask the AI helper for a draft reply, in the business language, and edit it.
 6. Send. The email leaves from the client's own domain and is saved in Sent. A draft is saved automatically while it is written.
 
 **Organising:**

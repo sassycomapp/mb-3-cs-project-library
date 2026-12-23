@@ -1,7 +1,7 @@
 ---
 title: "globals-contract"
 doc-id: "mb-0542088e"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 # Mybizz-CS — globals.py Contract
 
@@ -32,7 +32,7 @@ This document defines every shared state variable in `client_code/shared/globals
 
 | Field | Value |
 |-------|-------|
-| **Type** | `dict` — `role` (`owner`, `manager`, `admin`, `staff`, `customer`), `name`, `email`, `preferences` (`tooltips`, `morning_briefing`), `is_demo_visitor` (`bool`) — or `None` |
+| **Type** | `dict` — `role` (`owner`, `manager`, `admin`, `staff`, `customer`), `name`, `email`, `tooltips_on` (`bool`), `briefing_on` (`bool`), `is_demo_visitor` (`bool`) — or `None` |
 | **Set by** | `LoginForm` after sign-in; `AccountForm` when preferences change |
 | **Read by** | `AdminLayout`, `CustomerLayout` (which menu items to show), `HelpTooltipComponent`, `EditModeComponent` (Owner or Manager), `WhatsUpForm` (briefing) |
 | **When None** | Open `auth.LoginForm` |

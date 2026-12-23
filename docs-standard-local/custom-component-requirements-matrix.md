@@ -1,7 +1,7 @@
 ---
 title: "custom-component-requirements-matrix"
 doc-id: "mb-680c4ac6"
-updated: "2026-12-18"
+updated: "2026-12-23"
 ---
 # Mybizz-CS — Custom Component Requirements Matrix
 
@@ -41,7 +41,7 @@ All custom components:
 | ClauseBuilder | f-026 | PolicyEditorForm, for each of the client's policies | 1 | No clause-level document editor |
 | AIHelperComponent | f-022, f-023 | Business Profile, ServiceEditorForm, FAQ editor, proposal editor, QuoteEditorForm, BlogEditorForm, Team Inbox compose, InvoiceEditorForm, Clause Builder explainer, ContactViewerForm, BookingCalendar insights, EditModeComponent, SharePanelComponent | 13 | No floating AI assistant with assist selection, voice input and spoken output |
 | StarRatingComponent | f-024 | Customer review form, ReviewViewerForm, homepage testimonials, customer portal My Reviews | 4 | No star rating input or display |
-| HelpTooltipComponent | f-006 | Every feature on every admin screen, every onboarding step | many | `m3.RichTooltip` shows the text and one action, but not the lookup of each feature's help entry in the app language or the user's tooltips switch |
+| HelpTooltipComponent | f-006 | Every feature on every admin screen, every onboarding step | many | `m3.RichTooltip` shows the text and one action, but not the lookup of each feature's help entry in the user's language or the user's tooltips switch |
 | EditModeComponent | f-027, f-028, f-030 | Every public page, every landing page template, every blog post template | 15 | No in-place editing of a published page |
 | SharePanelComponent | f-030 | BlogEditorForm, BlogListForm | 2 | No share panel with captions and platform share links |
 | ReaderShareComponent | f-030 | BlogPostClassicTemplate, BlogPostTwoColumnTemplate, BlogPostFullWidthTemplate | 3 | No social share buttons |
@@ -114,8 +114,8 @@ All custom components:
 ### HelpTooltipComponent
 
 - A small help `m3.IconButton` placed beside a feature's heading or field; its accessible label is the feature's plain-language tooltip text.
-- Pressing it opens a persistent `m3.RichTooltip` holding the tooltip text and the action "Watch the video"; the action opens an `m3` Dialog with the feature's help video (VideoDisplayComponent) in the app language; closing returns focus to the icon.
-- Properties: `help_key` (the feature's help entry), set in code. Hidden when the user has switched tooltips off (`users.preferences.tooltips`).
+- Pressing it opens a persistent `m3.RichTooltip` holding the tooltip text and the action "Watch the video"; the action opens an `m3` Dialog with the feature's help video in f-006's own player (f-006 rule 9), in the user's language; closing returns focus to the icon.
+- Properties: `help_key` (the feature's help entry), set in code. Hidden when the user has switched tooltips off (`users.tooltips_on`).
 - Help entries (text and video address per language) are held in `master_template`, so every client receives new and corrected videos.
 
 ### EditModeComponent

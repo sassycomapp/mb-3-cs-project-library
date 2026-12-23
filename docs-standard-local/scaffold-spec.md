@@ -204,7 +204,7 @@ client_code/
 │   └── AccountsForm/              profit and loss, outstanding, tax, statements, export
 │
 ├── ai/                            f-023
-│   └── WhatsUpForm/               mobile voice view, opened from the home screen shortcut
+│   └── WhatsUpForm/               voice view for PC and phone, opened from the sidebar button or the home screen shortcut
 │
 ├── support/                       f-007
 │   └── HelpForm/                  problem or feedback, replies from Mgmt

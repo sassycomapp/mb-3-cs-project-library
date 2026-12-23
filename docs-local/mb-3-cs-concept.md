@@ -127,7 +127,7 @@ Mybizz-CS serves businesses in the United States, Canada, the United Kingdom and
 - Stripe for card payments, with Stripe Tax
 - One system currency for the books, and a choice of currency shown to customers
 - UTC storage with display in each user's time zone
-- Five app languages: English, French, German, Spanish and Italian, chosen by each client; English at launch, the other languages added one at a time
+- Five app languages: English, French, German, Spanish and Italian: the client chooses the business's language, and each user reads in their own; English at launch, the other languages added one at a time
 
 The United Kingdom is Mybizz's home market and the primary focus for direct, personal client relationships. Clients in the other markets are acquired through content and digital marketing.
 
@@ -514,7 +514,7 @@ The key messages are in [[[data-mybizz-mgt:marketing/mybizz-brand-profile]]](C:/
 
 ### 13.1 Self-service first
 
-Mybizz-CS is designed to be operated without technical knowledge. Every feature carries a plain-language tooltip that opens a short help video, in the client's app language (f-006). The platform is the support system.
+Mybizz-CS is designed to be operated without technical knowledge. Every feature carries a plain-language tooltip that opens a short help video, in the user's own language (f-006). The platform is the support system.
 
 ### 13.2 Direct support
 
