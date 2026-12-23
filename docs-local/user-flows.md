@@ -1,11 +1,11 @@
 ---
 title: "user-flows"
 doc-id: "mb-b1292280"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 # Mybizz-CS — User Flows
 
-**Authority:** Reference — defines the intended behaviour of every user flow in Mybizz-CS. Each flow carries the feature number it belongs to (the numbers of the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`, as in `mb-3-cs-concept.md`). Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
+**Authority:** Reference — defines the intended behaviour of every user flow in Mybizz-CS. Each flow carries the feature number it belongs to (the numbers of the suite feature register, `project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md`, as in `mb-3-cs-concept.md`). Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
 **Related ADRs:** [[[default:adr-global/adr-form-architecture-and-state|Form Architecture and State Management]]](C:/dev/project-library-global/adr-global/adr-form-architecture-and-state.md) ADR, [[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md)
 
 ---

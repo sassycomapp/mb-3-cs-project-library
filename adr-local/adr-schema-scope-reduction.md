@@ -1,11 +1,11 @@
 ---
 title: "adr-schema-scope-reduction"
 doc-id: "mb-d146fc2b"
-updated: "2026-12-18"
+updated: "2026-12-23"
 ---
 # Schema Scope — Tables In and Out of a Mybizz-CS Client Instance
 
-**Status:** Superseded by [[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) section 4.2
+**Status:** Superseded by [[[default:docs-platform/project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-design.md) section 4.2
 **Date:** 2026-10-31
 
 ---

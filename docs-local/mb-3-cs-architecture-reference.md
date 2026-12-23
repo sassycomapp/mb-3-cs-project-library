@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-reference"
 doc-id: "mb-7d6be180"
-updated: "2026-12-19"
+updated: "2026-12-23"
 ---
 # Mybizz-CS — Architecture Reference
 
@@ -9,11 +9,11 @@ updated: "2026-12-19"
 
 This document is the build standard for the architecture of Mybizz-CS. Agents build from this document. Where `mb-3-cs-concept.md` or `mb-3-cs-architecture-explainer.md` differs from this document on a technical fact, this document is correct.
 
-Every feature carries the number and name it has in `mb-3-cs-concept.md` section 7, the numbers of the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`. Detail that has its own home is linked, not repeated:
+Every feature carries the number and name it has in `mb-3-cs-concept.md` section 7, the numbers of the suite feature register, `project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md`. Detail that has its own home is linked, not repeated:
 
 | Subject | Home |
 |---|---|
-| Data tables and fields | `project-library-global/docs-platform/authoritative-schema.md` (the tables Mybizz-CS applies: every table of the features in the register's Mybizz-CS column, applied whole, as [[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) section 4.2 sets out) |
+| Data tables and fields | `project-library-global/docs-platform/authoritative-schema.md` (the tables Mybizz-CS applies: every table of the features in the register's Mybizz-CS column, applied whole, as [[[default:docs-platform/project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-design.md) section 4.2 sets out) |
 | User flows | `docs-local/user-flows.md` |
 | Design system | `docs-local/DESIGN.md`; palette colour values in `m3-custom-theme` |
 | Custom components | `docs-standard-local/custom-component-requirements-matrix.md` |
@@ -84,7 +84,7 @@ The method is [[[default:specifications-global/spec-client-app-and-deploy]]](C:/
 
 | Item | Mybizz-CS |
 |---|---|
-| Tables applied | every table of the features in the register's Mybizz-CS column, applied whole, as [[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) section 4.2 sets out |
+| Tables applied | every table of the features in the register's Mybizz-CS column, applied whole, as [[[default:docs-platform/project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-design.md) section 4.2 sets out |
 | Startup form | `auth.LoginForm` in `master_template` |
 | Anvil dependencies | `master_template`; through it, `m3` (`UGGJBAZUZ74XZ7VU`) and Anvil Routing (`3PIDO5P3H4VPEMPL`) |
 | Users service settings | Email and password; two-factor authentication for every account holder, customers with a portal account included, the Owner on FIDO2 |

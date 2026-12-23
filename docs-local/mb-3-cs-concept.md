@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-concept"
 doc-id: "mb-f23e1822"
-updated: "2026-12-19"
+updated: "2026-12-23"
 ---
 # Mybizz-CS — Concept
 
@@ -184,19 +184,19 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 ### The client's day-to-day business
 
 **f-001 Accounts, roles and sign-in**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-002 The Vault**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-003 Registration, onboarding and setup**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-005 Dashboard and analytics**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-004 Settings Hub**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 ### The client's public presence
 
@@ -260,10 +260,10 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - Shipping of goods (f-042) is a Mybizz-Ecom and Mybizz-Subs feature
 
 **f-039 Stock**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-040 Orders and counter sales**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-032 Invoicing and payments**
 - A Paid Invoice on every advance payment; a Balance Invoice on completion when a balance is due; manual invoices for any other work; invoices from time entries, orders, packages and accepted quotes
@@ -274,13 +274,13 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - Stripe as the only online gateway; test and live modes; at the counter, card payment by a QR code that opens Stripe Checkout on the customer's phone; bank transfer to the client's own account and cash recorded by hand
 
 **f-033 Tax by Stripe Tax Basic**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-036 Stripe disputes**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-037 Consumer protection rule sets**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-034 System and display currencies**
 - One system currency, derived from the tax country at onboarding and fixed, for books, reports and tax returns
@@ -299,7 +299,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 ### Customers and marketing
 
 **f-016 CRM and contacts**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-018 Email**
 - The one Mybizz email feature on Amazon SES, in either mode, as the client chooses: forwarding, where the client keeps its existing mailbox and forwards enquiries to a unique inbound address, or domain mailboxes, where the client moves its domain's mail record to Amazon SES
@@ -314,27 +314,27 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - No email account to set up and no email bill: every email travels through Amazon SES, paid by Mybizz (f-018)
 
 **f-043 Knowledge, FAQs and saved replies**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-044 Webchat channel**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-045 Voice in webchat**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-046 WhatsApp channel**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-047 SMS channel**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-048 Enquiry handling: every channel in one place, replies drafted**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-049 Approval modes and action queue**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 **f-019 Marketing email: sequences and broadcasts**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-020 Lead capture and marketing funnel**
 - Lead capture forms that create the lead and the contact together
@@ -374,12 +374,12 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - Customers contact the business through the contact form; there is no ticket system for customers
 
 **f-017 Sales pipeline, companies and quotes**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 ### Help, AI and voice
 
 **f-006 Ease of use, in-app help and language**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-022 AI assistance**
 - One AI helper on every relevant page: a button opens a floating window, so the user never leaves the page; the helper preselects the assist that fits the page
@@ -407,36 +407,36 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 ### Data, security and design
 
 **f-008 Data, backups and history**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-015 Sample data**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-009 Security and compliance**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-010 Design system**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 ### Mybizz running the business
 
 **f-007 Help, support tickets and feedback**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-011.1 Hosting on a shared Mybizz application server**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-011.2 Enterprise hosting plan: a dedicated server**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-012 Mybizz management app**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-014 Demo apps**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 **f-013 Plan, billing and referrals**
-- A shared feature, designed once for every product that uses it; its home is in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)
+- A shared feature, designed once for every product that uses it; its home is in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)
 
 ---
 

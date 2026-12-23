@@ -1,7 +1,7 @@
 ---
 title: "scaffold-spec"
 doc-id: "mb-be462593"
-updated: "2026-12-22"
+updated: "2026-12-23"
 ---
 # Mybizz-CS — Scaffold Specification
 
@@ -13,7 +13,7 @@ The structure of App 1: its packages, forms, modules, navigation and startup.
 
 | Subject | Home |
 |---|---|
-| Tables and fields | `project-library-global/docs-platform/authoritative-schema.md` (the tables Mybizz-CS applies: every table of the features in the register's Mybizz-CS column, applied whole, as [[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) section 4.2 sets out) |
+| Tables and fields | `project-library-global/docs-platform/authoritative-schema.md` (the tables Mybizz-CS applies: every table of the features in the register's Mybizz-CS column, applied whole, as [[[default:docs-platform/project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-design.md) section 4.2 sets out) |
 | Custom components | `docs-standard-local/custom-component-requirements-matrix.md` |
 | Design system | `docs-local/DESIGN.md`; palette colours in `m3-custom-theme` |
 | Calendar forms | `specifications-local/spec-calendar-feature.md` |

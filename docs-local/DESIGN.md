@@ -1,7 +1,7 @@
 ---
 title: "DESIGN"
 doc-id: "mb-190df6bf"
-updated: "2026-12-18"
+updated: "2026-12-23"
 ---
 # Mybizz-CS — DESIGN
 
@@ -18,7 +18,7 @@ This document is the design system of Mybizz-CS. It is built on **`m3-custom-the
 7. Not used: `Label`, `HtmlTemplate`, `HtmlPanel`, Anvil Extras, and any component outside the theme and `approved_components` ([[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) section 3).
 8. Generic Material 3 rules (accessibility, the `wrap_on` responsive mechanism, state-specification patterns) live in [[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) and are not repeated here.
 9. Where a technical fact here differs from `mb-3-cs-architecture-reference.md`, the architecture reference is correct.
-10. Feature numbers are those of the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`, as `mb-3-cs-concept.md` uses them.
+10. Feature numbers are those of the suite feature register, `project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md`, as `mb-3-cs-concept.md` uses them.
 
 The theme's component facts come from its own documentation in `m3-custom-theme-project-library/docs/` — `base-inventory.md`, `component-inventory.yaml` and `docs/components/<Component>.md` — and from nowhere else. A component property that is not in that documentation does not exist.
 

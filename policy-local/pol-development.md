@@ -1,7 +1,7 @@
 ---
 title: "pol-development"
 doc-id: "mb-509458a0"
-updated: "2026-12-18"
+updated: "2026-12-23"
 ---
 # Mybizz-CS — Development Policy
 
@@ -49,7 +49,7 @@ Backup protocol: see [[[default:specifications-global/spec-testing-methodology-s
 
 ## 3. Development Tooling
 
-- **OpenCode**, used through its web UI, with the PDLF step skills, working in WSL.
+- **Claude Code**, in the project's workspace, with the PDLF step skills, working in WSL.
 - **Anvil's AI agent**, in the Anvil editor, used for two jobs: wiring each form's empty event handlers to the server functions its spec sheet names, after `mb-form-builder` has built the form, as [[[default:docs-platform/mo-ui-production|UI Production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) sets out, and preparing schema changes from `schema-migration-log.md` (Step 17). The agent cannot apply a schema change; the developer applies every schema change in the Data Tables view through **Resolve**. What the agent can and cannot do, and how it is prompted: [[[default:anvil-docs/ai-agent/anvil-ai-agent|The Anvil AI Agent]]](C:/dev/project-library-global/anvil-docs/ai-agent/anvil-ai-agent.md).
 - **GitHub** is the shared source of truth for every Anvil app. Changes made in the Anvil Designer or by Anvil's AI agent are pulled into the local copy with Step 18's pull procedure before any agent edits code.
 

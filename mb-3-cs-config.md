@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-config"
 doc-id: "mb-00ff9b58"
-updated: "2026-12-17"
+updated: "2026-12-23"
 ---
 # mb-3-cs-config — state
 
@@ -10,7 +10,7 @@ updated: "2026-12-17"
 | Issuer | MyBizz |
 | Project | Mybizz Consulting Services (`mb-3-cs`) |
 | Repository type | Documentation (the business's project library) |
-| Status | The first PDLF run (Steps 3 and 11 to 22) is retired to Git history; the last commit of this library holding its material is `45ac144`. Mybizz-CS starts PDLF again as a new run when the build stage begins (decision 15 of [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md)). Next work: `planned-work\` in this library |
+| Status | The first PDLF run (Steps 3 and 11 to 22) is retired to Git history; the last commit of this library holding its material is `45ac144`. Mybizz-CS starts PDLF again as a new run when the build stage begins (decision 15 of [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md)). Next work: `planned-work\` in this library |
 
 ## Repositories
 
@@ -20,7 +20,6 @@ The one table of every repository, local path, GitHub repository, GBrain source 
 
 | Item | Value |
 |---|---|
-| `opencode.json` | present at the repository root |
 | `AGENTS.md` | present at the repository root; the project's reference document |
 | Role files | `docs/agents/` — `issue-tracker.md`, `triage-labels.md`, `domain.md` |
 | Commands folder | none |

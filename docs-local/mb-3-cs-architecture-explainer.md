@@ -1,13 +1,13 @@
 ---
 title: "mb-3-cs-architecture-explainer"
 doc-id: "mb-dc62ff9a"
-updated: "2026-12-18"
+updated: "2026-12-23"
 ---
 # Mybizz-CS — Architecture Explainer
 
 This document explains, in plain language, how Mybizz-CS is built and why it is built that way. It is written for the developer, not for the build agent. The build agent works from `mb-3-cs-architecture-reference.md`, which holds every technical fact; where the two documents ever differ, the reference is correct.
 
-Every feature carries the same number and name as in `mb-3-cs-concept.md` and in the reference: the numbers of the suite feature register, `project-library-global/project-suite-scope/mybizz-feature-register.md`.
+Every feature carries the same number and name as in `mb-3-cs-concept.md` and in the reference: the numbers of the suite feature register, `project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md`.
 
 ---
 
