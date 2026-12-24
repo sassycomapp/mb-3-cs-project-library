@@ -1,7 +1,7 @@
 ---
 title: "user-flows"
 doc-id: "mb-b1292280"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 # Mybizz-CS — User Flows
 
@@ -50,7 +50,7 @@ updated: "2026-12-23"
 | UF-09 | Ordering delivered work | f-055 | Customer | `/services` |
 | UF-10 | Buying and using a session package | f-056 | Customer | `/services`, customer portal |
 | UF-11 | Admin daily operations | f-005, f-031 | Owner, Manager, Admin, Staff | Dashboard |
-| UF-12 | Managing an order | f-055 | Owner, Admin, Staff | Sales & Operations → Orders |
+| UF-12 | Managing an order | f-055 | Owner, Manager, Admin, Staff | Sales & Operations → Work orders |
 | UF-13 | Time tracking and invoicing hours | f-057 | Staff, Owner | Finance & Reports → Time Entries |
 | UF-14 | Invoices, payment terms and refunds | f-032 | Owner, Manager | Finance & Reports → Invoices |
 | UF-15 | Payment webhooks | f-032, f-008 | System | Gateway webhook endpoints |
@@ -61,12 +61,12 @@ updated: "2026-12-23"
 | UF-20 | Lead capture via landing page | f-020 | Campaign Visitor | `/landing/:slug` |
 | UF-21 | Contact management | f-016 | Owner, Manager, Admin | Customers & Marketing → Contacts |
 | UF-22 | Custom segment builder | f-016 | Owner, Manager | Customers & Marketing → Segments |
-| UF-23 | Email campaign setup | f-018 | Owner, Manager | Customers & Marketing → Campaigns |
-| UF-24 | Email broadcast | f-018 | Owner, Manager | Customers & Marketing → Broadcasts |
+| UF-23 | Email campaign setup | f-019 | Owner, Manager | Customers & Marketing → Campaigns |
+| UF-24 | Email broadcast | f-019 | Owner, Manager | Customers & Marketing → Broadcasts |
 | UF-25 | Marketing dashboard | f-005 | Owner, Manager | Finance & Reports → Analytics → Marketing |
 | UF-26 | Tasks and automation rules | f-021 | Owner, Manager, Staff | Customers & Marketing → Tasks, Automations |
 | UF-27 | Reviews and testimonials | f-024 | Customer, Owner | Review email, Customers & Marketing → Reviews |
-| UF-28 | Clause Builder | f-026 | Owner | Settings → Legal Pages |
+| UF-28 | Clause Builder | f-026 | Owner, Manager | Settings → Legal Pages |
 | UF-29 | Customer portal | f-025 | Customer | Customer sign-in |
 | UF-30 | Using the AI helper | f-022 | Owner, Manager, Admin, Staff | AI button on a form |
 | UF-31 | WhatsUp voice | f-023 | Owner, Manager, Admin, Staff | Home screen shortcut |
@@ -101,7 +101,7 @@ The wizard and its `mb-3-cs` steps are [[[default:shared-features/shared-f-003/s
 ## UF-03 Staff invitation and sign-in (f-001, f-004)
 
 1. Owner or Manager opens Settings → Users and Permissions → Invite.
-2. Enters name, email and role (Manager, Admin or Staff); for Staff, assigns the services the practitioner delivers and sets the practitioner's schedule; chooses the invitee's personal email address on the client's domain and the desks the invitee belongs to (UF-39).
+2. Enters name, email and role (Owner, Manager, Admin or Staff; a Manager invites Admin and Staff only); for Staff, assigns the services the practitioner delivers and sets the practitioner's schedule; then adds the invitee's personal address and desks in Settings → Email (UF-39).
 3. Setting the password, signing in, and later role changes and deactivation follow f-001.
 
 ---
@@ -178,7 +178,7 @@ As UF-05, with these differences:
 
 1. Customer reads the service and selects Order.
 2. Enters details and the brief (text and optional attachments).
-3. Pays by the service's payment option (in full, deposit, or invoice with payment terms).
+3. Pays in full: delivered work takes no deposit and no invoice terms.
 4. Receives an order confirmation email. The order's status is **ordered**.
 
 The client then manages the order (UF-12).
@@ -206,9 +206,9 @@ The client then manages the order (UF-12).
 
 **Using the calendar:** Sales & Operations → Bookings → Calendar. Month, week or day view; Today, previous and next to move through time; filter by practitioner (Owner, Manager, Admin) or by room or equipment. Staff see only their own bookings. Clicking a booking opens it; clicking an empty slot starts a new booking with the practitioner, date and time filled in. The calendar refreshes itself every minute. Build detail: `spec-calendar-feature.md`.
 
-**Processing a booking:** open the booking → check details and payment status → confirm, reschedule or cancel. Confirming or rescheduling sends the customer an updated confirmation with a calendar invite. Cancelling frees the slot and any resource and returns a package session where the window allows. Bookings are cancelled, never deleted.
+**Processing a booking:** open the booking → check details and payment status → confirm, reschedule or cancel. Confirming or rescheduling sends the customer an updated confirmation with a calendar invite. Cancelling frees the slot and any resource and returns a package session. Bookings are cancelled, never deleted.
 
-**Completing an appointment:** mark the booking completed → the invoice is generated (or the deposit balance invoiced) → the review request is sent (UF-27).
+**Completing an appointment:** mark the booking completed → a pay-on-the-day booking or a deposit balance is invoiced → the review request is sent (UF-27).
 
 **No-show:** mark the booking no-show → the booking closes and the no-show is recorded on the customer's contact; any pay-on-the-day amount is not invoiced unless the client invoices a no-show fee manually.
 
@@ -221,7 +221,7 @@ The client then manages the order (UF-12).
 1. Open the order (status **ordered**) and review the brief.
 2. Set it to **in progress** → the customer is emailed.
 3. Deliver: attach the files and a message, set it to **delivered** → the customer is emailed with the delivery.
-4. Any balance due is invoiced (UF-14).
+4. No balance is left to invoice: the work is paid in full at ordering.
 
 ---
 
@@ -327,7 +327,7 @@ This is how a customer contacts the business with a question or a problem; there
 1. Visitor arrives from a campaign link → the view is counted (f-027) and the campaign values are carried to the form and the booking.
 2. Views the content — headline, benefits, image or video, capture form.
 3. Submits the form.
-4. System: creates the contact and the lead together, with the source; enrols the contact in the form's sequence when the visitor ticked marketing consent (f-020.2, [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md)).
+4. System: creates the contact and the lead together, with the source; enrols the contact in the form's sequence when the visitor ticked marketing consent; its emails are sent only once the visitor confirms from the confirmation email (f-020.2, [[[default:shared-features/shared-f-020/scope]]](C:/dev/project-library-global/shared-features/shared-f-020/scope.md)).
 5. The thank-you text, and the download when the form has one, are shown and emailed.
 
 The lead appears on the sales board at `new_enquiry`.
@@ -342,7 +342,7 @@ The lead appears on the sales board at `new_enquiry`.
 
 **Overview:** total contacts, status breakdown (Lead, Customer, Inactive), pre-built segments, search, contact grid.
 
-**Actions:** open a segment; search; open a contact (statistics, company, activity timeline including every email, leads, quotes, active campaigns, packages, open invoices, quick actions); add a contact; bulk actions (add tag, enrol in a campaign, CSV export); CSV import with column mapping, as in onboarding step 9.
+**Actions:** open a segment; search; open a contact (statistics, company, activity timeline including every email, leads, quotes, active campaigns, packages, open invoices, quick actions); add a contact; bulk actions (add tag, enrol in a campaign, CSV export); CSV import with column mapping, as in onboarding's `contact_import` step.
 
 **Companies:** Customers & Marketing → Companies → a company's details and its contacts, leads, quotes and invoices.
 
@@ -377,7 +377,7 @@ Design: [[[default:shared-features/shared-f-019/scope]]](C:/dev/project-library-
 
 ## UF-24 Email broadcast (f-019)
 
-**Entry:** Customers & Marketing → Campaigns → New Broadcast
+**Entry:** Customers & Marketing → Broadcasts → New Broadcast
 
 1. Choose the recipients (a segment or every contact) and the sender address (for example `marketing@`).
 2. Write the email; preview; send a test.
@@ -392,7 +392,7 @@ Design: [[[default:shared-features/shared-f-019/scope]]](C:/dev/project-library-
 
 **Metrics:** total contacts and new this month; revenue (current against previous); email performance (sent, click rate, conversions); top lead sources by revenue; return on investment per campaign and landing page; actionable alerts.
 
-**Alert logic:** a nightly background task at 02:00 calculates the metrics and generates alerts.
+**Alert logic:** the figures are refreshed hourly; alerts are generated at 02:00 in the business's time zone.
 
 **Actions:** drill into any metric; enrol contacts from an alert in one click; view detailed reports; change the period; export to PDF or CSV; schedule a report by email.
 
@@ -418,7 +418,7 @@ Design: [[[default:shared-features/shared-f-021/scope]]](C:/dev/project-library-
 ## UF-27 Reviews and testimonials (f-024)
 
 **Customer:**
-1. After an appointment is completed, the customer receives a review request email, at most one in 30 days.
+1. After an appointment is completed, or 3 days after work is delivered, the customer receives a review request email, at most one in 30 days.
 2. Opens the link, gives a star rating (1–5) and an optional comment, and submits.
 3. The review also appears in the customer portal under My Reviews.
 
@@ -469,7 +469,7 @@ Every view shows only the signed-in customer's own records. Design: [[[default:s
 5. Copy, edit, then Insert, Replace or Append into the form, or Cancel.
 6. If the AI is unavailable, the window says so and the form keeps working normally.
 
-Assists 9 (client sentiment summary) and 10 (booking and availability insights) give results on the sample data from the first day, and on the client's own data once the sample data is cleared (UF-43); on thin real data they say what they need.
+The customer sentiment summary and the booking and availability insights give results on the sample data from the first day, and on the client's own data once it has three months of it (UF-43); on thin real data they say what they need.
 
 ---
 
@@ -498,7 +498,7 @@ Design: [[[default:shared-features/shared-f-023/scope]]](C:/dev/project-library-
 
 **Export — Entry:** Finance & Reports → Accounts → Export
 1. Choose the period (From and To; last month by default).
-2. Download for Wave, Download for Xero or Download for QuickBooks → one ZIP of the period's full books, in that package's import format, is downloaded and kept in the bucket's `exports/` folder.
+2. Download for Wave, Download for Xero, Download for QuickBooks or Download ledger CSV → one ZIP of the period's full books, in that package's import format, is downloaded and kept in the bucket's `exports/` folder.
 
 ---
 
@@ -550,8 +550,8 @@ The flow, for the client's team and for Mybizz, is designed in [[[default:shared
 
 1. A change is built and tested in App 1 and tagged as a release.
 2. The developer pushes the release into App 2 (`master_template`) (Step 42).
-3. Every client instance runs the new release immediately through its dependency.
-4. If the release changes the schema, Mybizz applies the schema change to each client instance and records it in `schema-migration-log.md`.
+3. Mgmt's Release action moves every client container to the new release image, in stages: the test client instance, then 10% of clients, then all (spec-client-instance-hosting section 6).
+4. The release's new tables and columns are added to each client's database as its container starts; the change is recorded in `schema-migration-log.md`.
 
 ---
 
@@ -568,7 +568,7 @@ The flow, for the client's team and for Mybizz, is designed in [[[default:shared
 
 **AI or voice unavailable:** a clear message is shown or spoken; the form keeps working (UF-30, UF-31).
 
-**Integration unavailable (Amazon SES, R2, a payment gateway):** the action is queued and retried in the background; the Owner is notified if it keeps failing.
+**Integration unavailable (Amazon SES, R2, a payment gateway):** the action is refused or recorded as failed with a clear message, as the feature's specification sets out (an email shows "Email not sent"; an upload asks the user to try again).
 
 **Email not delivered:** a bounce or complaint reported by Amazon SES adds the address to the suppression list; the sender sees the failed email marked in Sent with the reason.
 
@@ -579,7 +579,7 @@ The flow, for the client's team and for Mybizz, is designed in [[[default:shared
 **Entry:** Settings → Email (Owner, Manager)
 
 1. Add an address: the part before the `@`, personal or desk, display name, members, signature.
-2. A personal address is created for each team member on invitation (UF-03); its member is that team member.
+2. The Owner or a Manager adds a personal address for a team member here; its member is that team member.
 3. A desk address (for example `help@`, `accounts@`) has several members, who share its read and unread state.
 4. Set an auto-reply with a start and end date, or deactivate an address.
 5. The Domain tab shows whether every DNS record is live.

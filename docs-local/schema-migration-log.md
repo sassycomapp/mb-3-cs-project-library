@@ -1,7 +1,7 @@
 ---
 title: "schema-migration-log"
 doc-id: "mb-dde289cd"
-updated: "2026-12-16"
+updated: "2026-12-24"
 ---
 # Schema Migration Log
 
@@ -33,7 +33,7 @@ Every schema change, recorded at Step 17 and read at Steps 41 and 42. The schema
 
 ## Applying this migration
 
-The migration is applied to App 1 only. Every schema change is applied by David in the Anvil editor; the Anvil agent only prepares the schema. Anvil's rule: the agent can change the Data Tables schema, but the change reaches the tables only when it is applied in the Data Tables view, through **Resolve** (`C:\dev\project-library-global\anvil-docs\ai-agent\anvil-ai-agent.md`).
+This section is history and is not run: the 2026-11-17 row supersedes it, and the schema is applied from `authoritative-schema.md`. The migration was applied to App 1 only. Every schema change is applied by David in the Anvil editor; the Anvil agent only prepares the schema. Anvil's rule: the agent can change the Data Tables schema, but the change reaches the tables only when it is applied in the Data Tables view, through **Resolve** (`C:\dev\project-library-global\anvil-docs\ai-agent\anvil-ai-agent.md`).
 
 ### Part A — by hand, before any prompt (Anvil editor → Data Tables)
 

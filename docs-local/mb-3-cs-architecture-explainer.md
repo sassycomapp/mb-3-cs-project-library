@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-explainer"
 doc-id: "mb-dc62ff9a"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 # Mybizz-CS — Architecture Explainer
 
@@ -49,7 +49,7 @@ Each client app runs on the client's own domain. The client owns the domain, and
 
 ## 4. How a New Client Is Set Up
 
-1. The client registers and opens a free Cloudflare account, which holds the client's storage and the client's domain settings, and invites Mybizz into it. Mgmt records the client and issues the client reference number.
+1. The client registers and opens a free Cloudflare account, which holds the client's storage and the client's domain settings, and invites Mybizz into it. The client then pays, and only after the first payment does Mgmt record the client and issue the client reference number.
 2. Mgmt creates the client's database and starts the client's container from the current release image, which builds the client's tables.
 3. Mgmt sets the client app's secret key and gives the client app a private token for talking to Mgmt.
 4. Mgmt creates the client's storage bucket and the client's email identity.
@@ -77,7 +77,7 @@ Keeping history out of the app does three things. It keeps each client well insi
 
 The last 30 days of the audit trail stay in the app, so the owner can check recent activity quickly. Anything in the bucket can be brought back into the app, either to restore it or simply to look at it.
 
-Each backup in the bucket is locked for as long as it is kept, so nobody, not even someone who has stolen Mybizz's keys, can delete or scramble it. Mgmt checks every day that each client's backup arrived, and once a month a backup is restored on the test client app to prove it works.
+Each backup in the bucket is locked for as long as it is kept, so nobody, not even someone who has stolen Mybizz's keys, can delete or scramble it. Mgmt checks every day that each client's backup arrived, and once a month a client's latest backup is restored into a temporary scratch copy on that client's own server, which is then removed, to prove it works.
 
 ---
 
@@ -103,7 +103,7 @@ Every screen follows the same pattern: the screen shows things, client modules h
 
 ## 9. Navigation and Layout
 
-Staff use the admin area, with a side menu grouped the way a business owner thinks: the Inbox, Sales and Operations, Customers and Marketing, Content and Website, Finance and Reports, then Settings, the Vault and Help. Customers use the customer portal, with a short menu of their own bookings, packages, quotes, invoices, reviews and account.
+Staff use the admin area, with a side menu grouped the way a business owner thinks: the Inbox, Sales and Operations, Customers and Marketing, Content and Website, Finance and Reports, then Settings, the Vault and Help. Customers use the customer portal, with a short menu of their own bookings, packages, orders, quotes, invoices, reviews and account.
 
 The public website uses proper web addresses for every page, so pages can be found by search engines and shared as links, with a proper preview of each page when it is shared. The admin area does not need public addresses, so it uses simpler screen switching, which is faster.
 
@@ -121,7 +121,7 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 **f-002 The Vault.** One locked place for every key, so keys are never scattered across settings screens (section 7).
 
-**f-003 Registration, onboarding and setup.** The client registers and pays without help, Mybizz builds the client's app, and a wizard with a help video on every step sets it up; a paid done-for-you setup is available (f-003).
+**f-003 Registration, onboarding and setup.** The client registers and pays without help, Mybizz builds the client's app, and a wizard with a help video on every step sets it up; a paid assisted setup, in which Mybizz takes the Owner through the wizard on a call, is available (f-003).
 
 **f-005 Dashboard and analytics.** The dashboard shows revenue, bookings and customers against the previous period. The figures are worked out in the background and stored ready, so the dashboard opens instantly instead of calculating on every visit. Deeper analytics break revenue down by service and practitioner, show which marketing earns money, export to PDF and CSV, and can be emailed on a schedule.
 
@@ -141,13 +141,13 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 **f-054 Service catalogue.** A service is priced either by time (a 60-minute session) or by deliverable (a logo). Time-priced services create calendar slots; deliverable-priced services do not. Each service also says how it is delivered: at the business, at the customer's place, online live, as delivered work, or to a group.
 
-**f-031 Bookings and scheduling.** The booking flow runs as one continuous sequence, from choosing a service to paying, without leaving the page. Behind it, the app works out real availability from business hours, each practitioner's schedule, blocked dates, travel time for visits to customers, places left in group sessions, and whether any needed room or equipment is free. The final check for a clash happens on the server at the moment of booking, so two customers can never take the same slot. Each service decides how the customer pays: in full or a deposit at booking, on the day, or by invoice with payment terms. If an online payment fails, the slot is held for 30 minutes while the customer is sent a payment link, so a slot is never lost to a card problem and never blocked for long. Reminders go out automatically, with the video link where needed.
+**f-031 Bookings and scheduling.** The booking flow runs as one continuous sequence, from choosing a service to paying, without leaving the page. Behind it, the app works out real availability from business hours, each practitioner's schedule, blocked dates, travel time for visits to customers, places left in group sessions, and whether any needed room or equipment is free. The final check for a clash happens on the server at the moment of booking, so two customers can never take the same slot. Each service decides how the customer pays: in full or a deposit at booking, on the day, or by invoice with payment terms. While an online payment is awaited, the slot is held for 30 minutes from the booking and the customer is emailed the payment link, so a slot is never lost to a card problem and never blocked for long. Reminders go out automatically, with the video link where needed.
 
 **f-055 Orders for delivered work.** Work with no appointment, such as a logo or a report, is ordered and paid online, then tracked from ordered to in progress to delivered, with the customer told at each step.
 
 **f-056 Session packages.** A customer can buy a bundle of sessions up front. Each booking uses one session from the bundle, and both the customer and the business can see what is left.
 
-**f-057 Time tracking.** Practitioners record time worked for a customer — by hand or with a start and stop timer — with the rate and whether it is billable. Billable hours turn into invoice lines, and the same step marks them as invoiced, so time can never be billed twice. Reports show hours and value by practitioner, customer and service.
+**f-057 Time tracking.** Team members record time worked for a customer — by hand or with a start and stop timer — with the rate and whether it is billable. Billable hours turn into invoice lines, and the same step marks them as invoiced, so time can never be billed twice. Reports show hours and value by team member, customer and service.
 
 **f-032 Invoicing and payments.** Any payment made in advance produces a paid invoice at once; when the work is completed, a second invoice is raised only if money is still owed. Invoices also come from accepted quotes, time entries, orders, packages or by hand. Each carries payment terms; an unpaid invoice past its due date becomes overdue and the customer is reminded. An issued invoice is never changed: a correction or refund is a Credit Note. Stripe is the only online gateway and Stripe Tax works out the tax. The server sets every amount, so it can never be changed in the browser. Stripe's fee is recorded, so the accounts show what the business really received.
 
@@ -171,9 +171,25 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 **f-024 Reviews and testimonials.** After an appointment the customer is invited to leave a rating and comment. Nothing appears publicly until the business approves it, and approved reviews become the testimonials on the homepage. A new client can also type in testimonials it already has, so the homepage is never empty while reviews build up.
 
-**f-025 Customer portal.** Customers sign in to see and manage their own bookings, packages, quotes, invoices, reviews and details. Every request is limited on the server to that customer's own records. Customers contact the business through the contact form; there is no separate ticket system for them.
+**f-025 Customer portal.** Customers sign in to see and manage their own bookings, packages, orders, quotes, invoices, reviews and details. Every request is limited on the server to that customer's own records. Customers contact the business through the contact form; there is no separate ticket system for them.
 
 **f-017 Sales pipeline, companies and quotes.** A team that sells needs to see every opportunity. One board follows each sale from enquiry to won or lost, with its value and its owner, so each salesperson works the sales assigned to the salesperson. A company groups the contacts of one business customer. A quote is priced like an invoice, sent by email and accepted online by the customer, and the accepted quote becomes the invoice, so nothing is typed twice.
+
+### Marketing email, tax, disputes, consumer rules and selling
+
+**f-019 Marketing email: sequences and broadcasts.** One-off mailings to chosen groups and automatic series that follow each customer, sent from the client's own domain, so no separate email marketing service is needed.
+
+**f-033 Tax by Stripe Tax Basic.** Stripe Tax, on the client's own Stripe account, works out the tax on every sale from what is sold and where, so the client keeps no tax table.
+
+**f-036 Stripe disputes.** When a customer disputes a payment, the client hears at once, sees the deadline and gets an evidence pack built from what the application already holds.
+
+**f-037 Consumer protection rule sets.** Every sale to a private customer carries at least the consumer rights of the customer's own country, without the client studying consumer law.
+
+**f-038 to f-041 Products and counter sales.** A catalogue of physical and digital products, stock counted per location, orders taken online and at the counter, collection from the client's premises and safe downloads.
+
+### The front desk
+
+**f-043 to f-049.** Every enquiry from email, the website form, webchat (with voice), WhatsApp and SMS arrives in one place, is tied to the right customer and gets a reply drafted from the client's approved knowledge. A person approves replies unless the client chooses otherwise, and one action queue shows what needs the team.
 
 ### Help, AI and voice
 

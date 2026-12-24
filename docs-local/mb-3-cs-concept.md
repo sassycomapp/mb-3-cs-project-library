@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-concept"
 doc-id: "mb-f23e1822"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 # Mybizz-CS — Concept
 
@@ -247,9 +247,9 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - Sessions are drawn down as they are booked; the customer and the client see the remaining balance
 
 **f-057 Time tracking**
-- Practitioners log time worked for a customer: start and end, service, hourly rate, billable or not, description
+- Team members log time worked for a customer: start and end, service, hourly rate, billable or not, description
 - Billable, uninvoiced time is turned into invoice lines
-- Hours reported per practitioner, per customer and per service
+- Hours reported per team member, per customer and per service
 
 **f-038 to f-041 Products and counter sales** (the global selling module)
 - A catalogue of physical and digital products, with options such as size and colour, images and categories: a studio's retail shelf, a consultant's learning materials, a content creator's ready-made downloads
@@ -344,6 +344,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 
 **f-021 Tasks and automation**
 - Manual tasks linked to contacts, with due dates and notes
+- Automatic follow-up of a quiet conversation, stopping on reply, opt-out or the set number of attempts
 - Automatic tasks from business activity (follow up an enquiry that did not book, request a review after an appointment)
 - Automation rules: when an event happens and conditions are met, Mybizz-CS creates tasks, sends emails or enrols contacts in sequences
 - Tasks created by voice (f-023)
@@ -369,7 +370,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - The client can also type in testimonials the business already has
 
 **f-025 Customer portal**
-- Each customer of the client signs in to: My Dashboard, My Bookings, My Packages, My Quotes, My Invoices, My Reviews, Account
+- Each customer of the client signs in to: My Dashboard, My Bookings, My Packages, My Orders, My Quotes, My Invoices, My Reviews, Account
 - Customers book, reschedule, pay invoices, accept quotes and update their profile themselves
 - Customers contact the business through the contact form; there is no ticket system for customers
 
@@ -383,10 +384,10 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 
 **f-022 AI assistance**
 - One AI helper on every relevant page: a button opens a floating window, so the user never leaves the page; the helper preselects the assist that fits the page
-- Ten assists: bio/profile writer, service description generator, FAQ generator, proposal generator, blog post drafts, email response suggestions, invoice message generator, terms and conditions plain-language explainer, client sentiment summary, booking and availability insights
+- Twelve assists: bio/profile writer, service description generator, FAQ generator, quote generator, blog post drafts, email response suggestions, invoice message generator, terms and conditions plain-language explainer, customer sentiment summary, booking insights, availability insights, product description generator
 - AI also writes website text in edit mode (f-027, f-028, f-030) and the social media captions of every published post (f-030)
 - Every result can be copied, edited and inserted into the form it belongs to
-- Client sentiment summary and booking insights work from the client's first day on sample data, and on the client's real data once the sample data is cleared
+- Customer sentiment summary, booking insights and availability insights work from the client's first day on sample data, and on the client's own data once it has three months of it; on thinner data they say what is missing
 - The core application never depends on the AI
 - The one Mybizz AI layer: platform applications such as Mybizz-CS run it on Mybizz's keys, reached through the Mybizz management app (Mgmt), within fair-use limits; usage is recorded per instance
 
@@ -465,7 +466,7 @@ There is no free trial and no money-back period. A prospective client sees the w
 
 ### 9.4 Assisted setup
 
-The onboarding wizard (f-003) takes a client from registration to a working business without help, with a help video on every step. A client who wants Mybizz to do the setup pays **one month's subscription, once,** for assisted setup: £119.
+The onboarding wizard (f-003) takes a client from registration to a working business without help, with a help video on every step. A client who wants Mybizz to take the Owner through the setup on a call pays **one month's subscription, once,** for assisted setup: £119.
 
 ### 9.5 Costs outside the monthly price
 
@@ -475,6 +476,8 @@ New costs are added to this list as they are identified.
 - **Stripe:** the connection is free; the client pays Stripe's own fees, including Stripe Tax Basic. Mybizz adds no markup. Mybizz works only with Stripe Tax Basic; tax registration, returns and payment are the client's own responsibility.
 - **Domain name:** the client registers and owns the client's own domain name.
 - **Cloudflare R2:** the client's backups and history are kept in a free Cloudflare account in the client's own name, set up at registration. Cloudflare asks for a payment method; storage above the free 10 GB a month is billed by Cloudflare to the client, at about £0.011 per GB a month.
+- **WhatsApp (f-046):** the client holds its own WhatsApp Business account and pays Meta directly for messages.
+- **SMS (f-047):** texts go from the client's own Android phone and number, on the client's own phone plan.
 
 **Absorbed by Mybizz:**
 - **Hosting:** the container and database that run the client's application instance.
@@ -524,8 +527,8 @@ Clients reach Mybizz through the Help button in their app (f-007); the Help butt
 
 | Option | Onboarding | Cost |
 |---|---|---|
-| Self-setup | The client registers and sets up their own instance through the onboarding wizard (f-003), with a help video on every step. Registration creates the client's reference number and records the client in the Mybizz management app. | Included |
-| Assisted setup | Mybizz configures the client's instance on their behalf | One month's subscription (one-time) |
+| Self-setup | The client registers and sets up their own instance through the onboarding wizard (f-003), with a help video on every step. After the first payment Mybizz issues the client reference number and records the client in the Mybizz management app. | Included |
+| Assisted setup | Mybizz takes the Owner through the onboarding wizard on a call; the Owner operates the instance throughout | One month's subscription (one-time) |
 
 Onboarding is streamlined and self-serving: the wizard takes a client from registration to a working business without help. There is no compulsory setup fee. Assisted setup is there for clients who want it.
 
@@ -541,7 +544,7 @@ The following are not part of Mybizz-CS:
 - A multi-vertical feature toggle system
 - A marketplace or shared directory of Mybizz clients
 - A support-ticket system for the client's own customers
-- A knowledge base, events management
+- A knowledge base built from documents or websites (f-043 holds approved FAQs and saved replies only), events management
 
 ---
 

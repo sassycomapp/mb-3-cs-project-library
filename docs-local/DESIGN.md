@@ -1,7 +1,7 @@
 ---
 title: "DESIGN"
 doc-id: "mb-190df6bf"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 # Mybizz-CS — DESIGN
 
@@ -154,7 +154,7 @@ No hardcoded colour exception is approved. A colour need that the colour roles c
 | Choice | Value |
 |---|---|
 | Palette and mode | The starting palette, the client's choice and dark mode following the device: [[[default:shared-features/shared-f-010/scope]]](C:/dev/project-library-global/shared-features/shared-f-010/scope.md) rules 3 and 5 |
-| Menu style | `baseline` — the theme's default menu style, set once at start-up. (Flagged for David's approval with this document.) |
+| Menu style | `baseline` — the theme's default menu style, set once at start-up. |
 | Logo and imagery | No brand asset files exist in `assets-local/` yet. When the logo and brand imagery are added there, the served copies are placed in App 1's `theme/assets/`; no file in `assets-local/` holds client data. |
 | Tone of text | Direct, honest, empathetic, confident but not arrogant, human, practical; the next action is always obvious (brand profile §10). English phrase texts follow that voice. |
 
@@ -328,15 +328,15 @@ This section defines the primary implementation-facing forms and pages in the My
 - Back and forward navigation between steps.
 - "Go to Settings" links open the Settings tab and return to onboarding when done.
 - Legal acknowledgement is a required action in onboarding, not a Settings configuration.
-- Onboarding state is tracked in `business_profile.onboarding_status`; an Owner who leaves returns to the next unfinished step. See [[[default:shared-features/shared-f-003/decisions/adr-onboarding-resumability|Onboarding Resumability]]](C:/dev/project-library-global/shared-features/shared-f-003/decisions/adr-onboarding-resumability.md) ADR.
+- Each step's state is in `onboarding_steps` (`business_profile.onboarding_status` says whether setup is in progress); an Owner who leaves returns to the next unfinished step. See [[[default:shared-features/shared-f-003/decisions/adr-onboarding-resumability|Onboarding Resumability]]](C:/dev/project-library-global/shared-features/shared-f-003/decisions/adr-onboarding-resumability.md) ADR.
 
-**Step 6 — Legal Acknowledgement (two checkboxes):**
-- `cb_legal_ack` (Checkbox) — "I understand I must configure my own Privacy Policy, Terms & Conditions and Cookie Policy in Settings → Legal Pages. Mybizz is not responsible for the content of those pages." Sets `business_profile.legal_ack_accepted`.
-- `cb_data_governance_ack` (Checkbox) — "I understand that Mybizz retains certain records for legal and compliance purposes as described above." Sets `business_profile.data_governance_ack_accepted`.
-- "Confirm Acknowledgement" button (`btn_confirm_legal`) is enabled only when both checkboxes are ticked.
+**Step 5 — Legal Acknowledgement (one switch):**
+- Acknowledgement text shown: "I understand I must configure my own Privacy Policy, Terms & Conditions and Cookie Policy in Settings → Legal Pages. Mybizz is not responsible for the content of those pages."
+- Data governance statement shown (f-026 specification 1.3), ending: "I understand that Mybizz retains certain records for legal and compliance purposes as described above."
+- One switch: switching it on calls `acknowledge_legal()`, which sets `legal_ack_accepted` and `data_governance_ack_accepted`, each with its time.
 - The acknowledgement is recorded once and cannot be reversed.
 
-**Per-step Continue button logic:** a required step's Continue is enabled when its feature's check passes; a skippable step also shows Skip (f-003 specification 1.2).
+**Per-step Continue button logic:** a required step's Done calls `complete_step`, which runs its feature's check and shows the message on failure; a skippable step also shows Skip (f-003 specification 1.2).
 
 ### SettingsForm
 
@@ -376,8 +376,10 @@ This section defines the primary implementation-facing forms and pages in the My
 - On failure: Error message "Invalid code. Please try again." with the input field cleared. After five failed codes the Vault locks and the Owner is emailed, because a six-digit code must not be open to unlimited guessing.
 - No grace period: TOTP is required on every VaultForm open, even if the user just verified within the same code window.
 
+**Enrolment and reset:** on first opening, the form enrols the Owner's Vault code (`vault_start_enrolment` shows the QR code, `vault_confirm_enrolment`). A lost code is reset by an emailed link (`vault_request_code_reset`), f-002 specification 1.3 and 1.4.
+
 **Vault empty state (no secrets stored):**
-- Displayed when the `vault` table has zero rows for this client instance.
+- Displayed, above the list of registered names with their Add actions, when no name has a value yet.
 - Shows: Lock icon (or vault icon), heading "No secrets stored yet", body text "Add your API keys and credentials below. They will be encrypted at rest and never displayed after saving.", "Add Your First Secret" primary button.
 
 **Vault error state (TOTP failure):**
@@ -391,12 +393,13 @@ This section defines the primary implementation-facing forms and pages in the My
 ### EmailSettingsForm
 
 **Purpose:** Settings → Email: the client's email addresses (f-018, flow UF-39). Design: [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md).
-**Architecture:** Opened from the Email tab. Addresses in `email_addresses`; the default sender in `email_config.default_from_address_id`. The client enters no email credential: Amazon SES is set up by Mgmt.
+**Architecture:** Opened from the Email tab. Addresses in `email_addresses`; the default sender in `email_config.default_from`. The client enters no email credential: Amazon SES is set up by Mgmt.
 
 **Key design rules:**
 - Address list: address, kind badge (personal or desk, outlined pill with the word), display name, members, status.
 - Add Address: the part before the `@` with the domain shown after it, kind, display name, members (multi-select of team members), signature (rich text), auto-reply text with start and end dates.
 - Default sender selector for confirmations, reminders, invoices and receipts.
+- Email mode (forwarding or domain mailboxes), changed by the Owner only (`set_email_mode`); in forwarding mode the inbound address is shown.
 - RBAC: Owner, Manager.
 
 ### DomainSettingsForm
@@ -421,7 +424,7 @@ This section defines the primary implementation-facing forms and pages in the My
 - Stripe Tax status.
 - Test Mode switch for sandbox and live keys.
 - Publishable key input — safe to expose in client-side code.
-- No secret key input on this form. Secret keys are stored exclusively in the Vault ([[[default:adr-global/adr-payment-security-boundary-vault|Payment Security Boundary: Secret Keys Deferred to the Vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md) ADR).
+- The Owner enters the Stripe restricted key on this form with a fresh second factor (`connect_stripe`, f-032 specification 1.1). The key is saved straight to the Vault, never to `payment_config`, and is never shown again. Secret keys are stored exclusively in the Vault ([[[default:adr-global/adr-payment-security-boundary-vault|Payment Security Boundary: Secret Keys Deferred to the Vault]]](C:/dev/project-library-global/adr-global/adr-payment-security-boundary-vault.md) ADR).
 - A Vault notice explains where secret keys are stored.
 - RBAC: Owner only.
 
@@ -444,13 +447,13 @@ This section defines the primary implementation-facing forms and pages in the My
 **Architecture:** Standalone form. Users stored in `users` table with role, permissions, account_status fields.
 
 **Key design rules:**
-- Role filter dropdown (All, Owner, Manager, Admin, Staff, Customer).
+- Role filter dropdown (All, Owner, Manager, Admin, Staff).
 - Invite User button (primary action).
 - User table with Name, Email, Role, Status, Actions columns.
 - Role badges as outlined pills with the role word; no colour coding by role.
-- Status indicators (Active, Inactive, Pending).
-- Row actions: Edit (all), Deactivate (active users), Reactivate (inactive users).
-- RBAC: Owner only.
+- Status indicators (Invited, Active, Deactivated).
+- Row actions: Edit (all), Deactivate (active users), Reactivate (deactivated users).
+- RBAC: Owner, Manager (a Manager manages Admin and Staff only).
 
 ### PolicyEditorForm
 
@@ -484,7 +487,6 @@ This section defines the primary implementation-facing forms and pages in the My
 
 **Purpose:** Asks each visitor for their cookie choice before any embedded map or video sets its cookies ([[[default:shared-features/shared-f-026/specification|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md), 1.5).
 **Architecture:** Part of the public page layout; shown on the first visit and whenever the `mb_consent` cookie is missing, older than 12 months or older than the published Cookie Policy version.
-**Wireframe:** To be created.
 
 **Key design rules:**
 - Sits at the bottom of the screen and never blocks the page.
@@ -503,23 +505,8 @@ This section defines the primary implementation-facing forms and pages in the My
 
 ### Architecture Principle
 
-Layouts are shells; content panels are swappable templates.
+Each public page is a routed form on the public layout. The variants of one page (homepage, blog list, blog post, landing page) are chosen inside that page form.
 The layout system should support variation without duplicating the design system.
-
-### Content Panel Pattern
-
-```text
-Public Layout (NavigationDrawerLayout)
-├── App Bar
-├── Navigation
-└── ContentPanel
-    ├── HomePageTemplate
-    ├── BlogListTemplate
-    ├── BlogPostTemplate
-    ├── AboutPageTemplate
-    ├── ContactPageTemplate
-    └── ServicePageTemplate
-```
 
 ### Template Governance
 
@@ -552,27 +539,26 @@ All four templates draw from the same governed section inventory:
 3. **Intro / About summary** — Short text section with heading + body text.
 4. **Video story** — VideoDisplayComponent, from the Home page's video section (f-027), hidden when no address is set.
 5. **Testimonials** — testimonial cards with quote text and author details.
-6. **Trust / proof strip** — trust data points using theme text and card patterns.
-7. **CTA / contact band** — Headline, explanatory text, primary button, optional secondary action.
-8. **Footer** — Shared FooterComponent across all public pages. Besides the business's own links and the Cookie settings link, it always shows the line "Report abuse: abuse@mybizz.live", linked as an email address, in the footer's smallest text style. The line cannot be removed or edited by the client.
+6. **CTA / contact band** — Headline, explanatory text, primary button, optional secondary action.
+7. **Footer** — Shared FooterComponent across all public pages. Besides the business's own links and the Cookie settings link, it always shows the line "Report abuse: abuse@mybizz.live", linked as an email address, in the footer's smallest text style. The line cannot be removed or edited by the client.
 
 #### Template Differentiation Matrix
 
 **Classic** (default, balanced):
-Section order: Hero → Intro → Services → Video → Testimonials → Trust strip → CTA band → Footer.
+Section order: Hero → Intro → Features → Services showcase → Testimonials → Video → Gallery → CTA band → Map → Contact → Footer.
 All major sections visible by default (video respects no-URL-hidden rule).
 
 **Services** (services-first):
-Section order: Hero (shorter) → Services showcase → Trust strip → Testimonials → Intro (shorter) → CTA band → Video (optional) → Footer.
-Services section moves directly below hero. About and video support but do not lead.
+Section order: Hero (shorter) → Services showcase → Features → Testimonials → CTA band → Video (optional) → Contact → Footer.
+Services section moves directly below hero. Video supports but does not lead.
 
 **Booking** (conversion-focused):
-Section order: Hero (strong booking CTA) → CTA band → Trust strip → Services showcase → Testimonials → Video (optional) → Intro (short reinforcing) → Footer.
-CTA appears twice near top. Trust data moved up to support conversion.
+Section order: Hero (strong booking CTA) → Services showcase → CTA band → Testimonials → Features → Map → Contact → Footer.
+CTA appears twice near top.
 
 **Minimalist** (clean, minimal):
-Section order: Hero (concise) → Intro (very brief) → Trust strip (compact) → CTA band → Footer.
-Hides: carousel, full services grid, full testimonials, video. Uses fewer text blocks and more whitespace.
+Section order: Hero (concise) → Intro (very brief) → Testimonials → Contact → Footer.
+Hides: carousel, services grid, video. Uses fewer text blocks and more whitespace.
 
 **Video visibility rule:** the video section is hidden automatically when the Home page's video section has no address, for all templates.
 
@@ -630,8 +616,8 @@ AdminLayout (NavigationRailLayout)
 - Active link highlighting via the theme's selected treatment.
 - Sign Out is always visible at sidebar bottom for all roles.
 - Vault link is Owner-only. Settings link is Owner/Manager only.
-- Navigation is `open_form('package.FormName')`: the page form opens in AdminLayout's content slot and the layout stays (`scaffold-spec.md`, Navigation Architecture).
-- App bar shows notifications icon and user menu icon (both icon-only buttons).
+- Navigation is `open_form(FormClass())`, with the form's class imported: the page form opens in AdminLayout's content slot and the layout stays (`scaffold-spec.md`, Navigation Architecture).
+- App bar shows the three always-available controls of UI Standards section 12 (Tooltips on/off, Help videos, Dashboard) and the notifications and user menu icons.
 
 **Responsive behavior:**
 - Desktop: fixed sidebar + content fills remainder.
@@ -792,7 +778,7 @@ These fields support the design. Their home is `authoritative-schema.md`, which 
 
 ### business_profile
 
-`palette`, `palette_updated_at`, `app_language`, `blog_list_view`, `enable_comments`, `homepage_template`, `business_logo`, `accreditations`, `social_facebook`, `social_instagram`, `social_linkedin`, `social_x`, `google_maps_embed_url`, `contact_email`, `phone`, `services_video_url`, `tax_rate`, `tax_label`, `tax_registration_number`, `default_payment_terms_days`.
+`palette`, `palette_updated_at`, `app_language`, `blog_list_view`, `enable_comments`, `homepage_template`, `business_logo`, `accreditations`, `social_facebook`, `social_instagram`, `social_linkedin`, `social_x`, `google_maps_embed_url`, `contact_email`, `phone`, `services_video_url`, `tax_label`, `tax_registration_number`, `default_payment_terms_days`.
 
 ### blog_posts
 
@@ -822,19 +808,18 @@ The Mybizz management app (Mgmt, f-012) is built before launch and uses this des
 
 ### Tax Handling
 
-Tax is set per client in Settings → Invoicing:
+Tax is calculated by Stripe Tax and recorded in Stripe Tax once per sale; the instance holds no tax rates (f-032, f-033). Each `invoice_items` row carries `tax_code`, `tax_rate`, `tax_amount` and `line_total`; the invoice carries `subtotal_amount`, `tax_amount` and `total_amount`. Set in Settings → Invoicing:
 
-- `business_profile.tax_rate` — a percentage, default 0 (no tax).
 - `business_profile.tax_label` — the name shown on invoices, for example VAT, GST or Sales Tax.
 - `business_profile.tax_registration_number` — shown on invoices when set.
 
 Calculation:
-- `invoice_items.amount` = `quantity` × `unit_price` (per line item)
-- Subtotal = sum of all `invoice_items.amount`
-- Tax = subtotal × the tax rate at the moment the invoice is issued, stored on the invoice as `tax_rate` and `tax_amount`
-- `invoice.total_amount` = subtotal + tax
+- each line holds `quantity`, `unit_price`, any `discount_amount` and `line_total`
+- `subtotal_amount` = sum of the line totals before tax
+- Tax = Stripe Tax's calculation for the sale, stored as `tax_rate` and `tax_amount` on each line and `tax_amount` on the invoice
+- `invoice.total_amount` = the total charged
 
-When the tax rate is 0, the invoice shows no tax line. A client registered for VAT in the United Kingdom sets 20% and label VAT.
+When `tax_amount` is 0, the invoice shows no tax line. A client registered for VAT in the United Kingdom sets the label VAT; Stripe Tax applies the rate.
 
 ### Invoice Status Lifecycle
 
@@ -850,6 +835,7 @@ Every invoice carries payment terms (`payment_terms_days`, from the Settings def
 |--------|------|------|----------------|--------|--------------|
 | Draft | Yes | Yes | No | Yes | Yes |
 | Sent | No | No | Yes | No | Yes |
+| Partially paid | No | No | Yes | No | Yes |
 | Paid | No | No | No | No | Yes (plus Refund) |
 | Overdue | No | No | Yes | No | Yes |
 | Cancelled | No | No | No | No | Yes |
@@ -860,6 +846,7 @@ Every invoice carries payment terms (`payment_terms_days`, from the Settings def
 |--------|------|------|
 | Draft | Yes | Yes |
 | Sent | Yes | No |
+| Partially paid | Yes | No |
 | Paid | Yes | No |
 | Overdue | Yes | No |
 | Cancelled | Yes | No |
@@ -871,7 +858,7 @@ The viewer must display all architecturally defined invoice fields:
 - Bill To: contact name, email, phone, address (from linked `contacts` record)
 - Invoice Date, Due Date, Payment Terms, Currency
 - Line Items table (description, quantity, unit price, amount)
-- Totals: Subtotal, Tax (shown only when the tax rate is above 0, with the client's tax label and registration number), Total
+- Totals: Subtotal, Tax (shown only when `tax_amount` is above 0, with the client's tax label and registration number), Total
 - Notes (if present on the invoice record)
 - Status-appropriate action buttons (per table above)
 
@@ -887,7 +874,7 @@ The editor supports both create and edit workflows:
 
 The list form provides invoice discovery and status awareness:
 - Search by invoice number or customer name
-- Filter by status (All, Draft, Sent, Paid, Overdue, Cancelled)
+- Filter by status (All, Draft, Sent, Partially paid, Paid, Overdue, Cancelled)
 - Row actions: View (all statuses), Edit (Draft only)
 - Primary action: "+ Create Invoice" opens InvoiceEditorForm in create mode
 
@@ -905,13 +892,13 @@ The `bookings.status` field supports five values: `pending`, `confirmed`, `compl
 
 **Status-based permitted actions in BookingViewerForm:**
 
-| Status | Edit | Reschedule | Mark Completed | Mark No-Show | Cancel | View Invoice |
-|--------|------|------------|----------------|--------------|--------|-------------|
-| Pending | Yes | Yes | No | No | Yes | No |
-| Confirmed | No | Yes | Yes | Yes | Yes | Yes |
-| Completed | No | No | No | No | No | Yes |
-| No-show | No | No | No | No | No | Yes |
-| Cancelled | No | No | No | No | No | No |
+| Status | Edit | Confirm | Reschedule | Mark Completed | Mark No-Show | Cancel | View Invoice |
+|--------|------|---------|------------|----------------|--------------|--------|-------------|
+| Pending | Yes | Yes | Yes | No | No | Yes | No |
+| Confirmed | No | No | Yes | Yes | Yes | Yes | Yes |
+| Completed | No | No | No | No | No | No | Yes |
+| No-show | No | No | No | No | No | No | Yes |
+| Cancelled | No | No | No | No | No | No | No |
 
 ### Booking Calendar
 
@@ -921,14 +908,14 @@ The booking calendar is specified in full in `spec-calendar-feature.md`.
 
 The booking flow uses three server round-trips maximum ([[[default:adr-global/adr-form-architecture-and-state|Form Architecture and State Management]]](C:/dev/project-library-global/adr-global/adr-form-architecture-and-state.md) ADR). Each step has a defined UI:
 
-**Round-trip 1: `get_booking_context(service_id)`**
+**Round-trip 1: load the service, its practitioners and its intake form**
 
 | Step | UI Elements | Server Call |
 |------|-------------|-------------|
 | 1. Select Service | Service cards (image, name, price, duration), search/filter. Selected card highlights with the primary-container treatment. | Part of RT1 (pre-loaded) |
 | 2. Select Practitioner | Practitioner cards (avatar, name, specialty). Available practitioners from RT1 response. Selected card highlights. | Client-side from RT1 cache |
 
-**Round-trip 2: `get_available_slots(practitioner_id, date_range)`**
+**Round-trip 2: `get_free_times(service, practitioner_or_any, date_from, date_to, places)`**
 
 | Step | UI Elements | Server Call |
 |------|-------------|-------------|
@@ -941,11 +928,11 @@ The booking flow uses three server round-trips maximum ([[[default:adr-global/ad
 | 4. Meeting Type | Cards: at the business, at my location (with address entry), video call, phone call — only the types the service offers. Selected option highlights. | None — from RT1 cache |
 | 5. Intake Form | Dynamic form fields from `booking_metadata_schemas`. Text inputs, dropdowns, textareas as defined by schema. | None — from RT1 cache |
 
-**Round-trip 3: `confirm_booking(booking_data)`**
+**Round-trip 3: `create_booking(...)`**
 
 | Step | UI Elements | Server Call |
 |------|-------------|-------------|
-| 6. Payment | Order summary card (service, practitioner, date, time, meeting type, address, amount). The service's payment option: pay in full, pay a deposit, pay on the day, invoice with payment terms, or use a package session. Button text follows the option ("Confirm & Pay", "Confirm Booking"). The theme's loading indicator during RT3. | RT3 |
+| 6. Details and payment | Customer details (name, email, phone; pre-filled when signed in) and notes; the f-026 acceptance box, with the confirm button disabled until it is ticked; order summary card (service, practitioner, date, time, meeting type, address, amount). The service's payment option: pay in full, pay a deposit, pay on the day, invoice with payment terms, or use a package session. Button text follows the option ("Confirm & Pay", "Confirm Booking"). The theme's loading indicator during RT3. | RT3 |
 | 7. Confirmation | Success card with check icon, booking ID, details summary. "View Booking" and "Book Another" buttons. | None — client-side |
 
 **Global booking flow rules:**
@@ -1003,18 +990,18 @@ The booking flow uses three server round-trips maximum ([[[default:adr-global/ad
 - **PipelineBoardForm:** one column per f-016 lead stage (New enquiry, Responded, Meeting booked, Proposal/quote, Won, Lost/not a fit, Stalled), each with its count and total value; a card shows the contact or company, value, assignee and expected close date; cards move by drag or by a stage menu. A list view with the same filters sits behind a view toggle.
 - **QuoteEditorForm:** as InvoiceEditorForm, with the validity date in place of payment terms; actions Save Draft and Send Quote.
 - **QuoteAcceptPage** (public, `/quote/{token}`): the quote laid out like the invoice PDF, with **Accept quote** (filled) and **Decline** (outlined); after acceptance, a confirmation with the invoice's payment link.
-- Quote status badges: draft On Surface Variant, sent `status-pending`, accepted `status-success`, declined `status-error`, expired On Surface Variant.
+- Quote status badges: draft On Surface Variant, sent `status-pending`, accepted `status-success`, declined `status-error`, expired On Surface Variant, superseded On Surface Variant.
 
 ## Accounts Design (f-035)
 
 - **ExpenseEditorForm:** date, supplier, category, amount, tax included, payment method, notes, and a receipt area with Take Photo (on a phone) and Upload; the receipt shows as a thumbnail.
-- **AccountsForm:** tabs Profit and Loss, Outstanding, Tax, Statements, Export; figures in tables with the period selector at the top; Export offers one period (From and To, last month by default) and four buttons: Download for Wave, Download for Xero, Download for QuickBooks, Download CSV. Profit and Loss carries a Realised Exchange Gains and Losses line.
+- **AccountsForm:** tabs Profit and Loss, Outstanding, Tax, Statements, Awaiting conversion, Export, and Audit trail (Owner only); figures in tables with the period selector at the top; Export offers one period (From and To, last month by default) and four buttons: Download for Wave, Download for Xero, Download for QuickBooks, Download ledger CSV. Profit and Loss carries a Realised Exchange Gains and Losses line.
 
 ---
 
 ## Empty States
 
-Every data-driven screen must define an empty state. The empty state pattern has three elements: a warm message, a primary action button, and a brief explanation of what will appear here. Every empty state is exactly four components: an icon, a heading, a body text and a primary action button ([[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) §10).
+Every data-driven screen must define an empty state. Every empty state carries a warm message, a brief explanation of what will appear here and a primary action button. It is exactly four components: an icon, a heading, a body text and a primary action button ([[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) §10).
 
 **General pattern:**
 ```text
@@ -1034,13 +1021,13 @@ Every data-driven screen must define an empty state. The empty state pattern has
 | Blog list | Article icon | No blog posts yet | Blog posts help you share expertise and attract visitors to your site. | "+ New Post" |
 | Landing page list | Page icon | No landing pages yet | Landing pages capture leads from marketing campaigns. Create one to start collecting sign-ups. | "+ Create Landing Page" |
 | Service list | Service icon | No services yet | Add your first service so clients can book appointments with you. | "+ Add Service" |
-| Segment list | People icon | No segments yet | Segments group your contacts by behaviour or attributes. They are created automatically or manually. | (no action — explain that segments are auto-created) |
-| Activity feed | Activity icon | No recent activity | Activity from bookings, emails, and contacts will appear here as your business operates. | (no action — explain that activity appears automatically) |
+| Segment list | People icon | No segments yet | Segments group your contacts by behaviour or attributes. They are created automatically or manually. | "+ New Segment" |
+| Activity feed | Activity icon | No recent activity | Activity from bookings, emails, and contacts will appear here as your business operates. | "Open Bookings" |
 | Vault | Lock icon | No secrets stored yet | Add your API keys and credentials below. They will be encrypted at rest and never displayed after saving. | "Add Your First Secret" |
-| Analytics dashboard | Chart icon | No data yet | Analytics will appear here once you have bookings, payments, and contacts in the system. | (no action — explain that data appears as the business operates) |
-| Order list | Package icon | No orders yet | Orders for delivered work appear here when customers order a fixed-price service. | (no action — explain how orders arrive) |
+| Analytics dashboard | Chart icon | No data yet | Analytics will appear here once you have bookings, payments, and contacts in the system. | "Open Bookings" |
+| Order list | Package icon | No orders yet | Orders for delivered work appear here when customers order a fixed-price service. | "View Services" |
 | Time entries | Timer icon | No time logged yet | Log time worked for a customer, then turn billable hours into an invoice. | "Start Timer" |
-| Reviews | Star icon | No reviews yet | Customers are invited to review after each completed appointment. Approved reviews can appear on your homepage. | (no action — explain how reviews arrive) |
+| Reviews | Star icon | No reviews yet | Customers are invited to review after each completed appointment. Approved reviews can appear on your homepage. | "Open Bookings" |
 | Packages | Bundle icon | No packages yet | Packages let customers buy several sessions up front. | "+ Create Package" |
 | Inbox | Mail icon | No emails yet | Emails to your addresses arrive here. | "New Email" |
 | Pipeline | Pipeline icon | No enquiries yet | The pipeline follows each sale from enquiry to won. | "+ New Enquiry" |

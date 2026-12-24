@@ -1,7 +1,7 @@
 ---
 title: "GLOSSARY"
 doc-id: "mb-614e0345"
-updated: "2026-12-18"
+updated: "2026-12-24"
 ---
 # Mybizz Consulting Services
 
@@ -26,7 +26,7 @@ A customer's purchase of a package: the sessions bought, the sessions remaining,
 _Avoid_: package balance, subscription.
 
 **Session**:
-One appointment's worth of a customer package: drawn down when a booking uses it, returned when the booking is cancelled inside the cancellation window.
+One appointment's worth of a customer package: drawn down when a booking uses it, returned when the booking is cancelled.
 _Avoid_: credit, appointment.
 
 ### The trade
@@ -84,7 +84,7 @@ The 30-minute reservation of a slot and any required resource while a booking aw
 _Avoid_: cart, reservation (as a noun for it), pending payment.
 
 **Order**:
-A customer's order of delivered work — a unit service, no slot — which is never deleted: it moves from ordered to in progress to delivered, or is cancelled.
+What a customer buys on the selling module (f-040): delivered work, session packages or products; never deleted. Each piece of delivered work on an order has a **work order** (f-055), which moves from ordered to in progress to delivered, or is cancelled.
 _Avoid_: purchase, project, sale order.
 
 **Brief**:
@@ -96,7 +96,7 @@ What the practitioner sends back for an order: a message and files, sent once th
 _Avoid_: deliverable, handover.
 
 **Time entry**:
-Recorded work by a practitioner for a contact — optionally from a booking — at an hourly rate from the service, billable or not; a billable entry becomes an invoice line exactly once.
+Recorded work by a team member for a contact — optionally from a booking — at an hourly rate from the service, billable or not; a billable entry becomes an invoice line exactly once.
 _Avoid_: timesheet, hours log.
 
 ### Money

@@ -328,7 +328,7 @@ The tables, their columns, types and allowed values are in `authoritative-schema
 | Customer portal | `CustomerLayout` (`NavigationDrawerLayout`), the same mechanism |
 | Public website | `PublicLayout`, Anvil Routing (`@router.route`) |
 
-- Each page form names its layout in the Designer. Opening a page is `open_form('package.FormName')`; the layout stays.
+- Each page form names its layout in the Designer. Opening a page is `open_form(FormClass())`, with the form's class imported; the layout stays.
 - Click handlers capture the loop variable: `lambda fn=form_name, **event_args: self._nav_click(fn)`.
 - `navigate_to` and `HTMLTemplate` are not used ([[[default:adr-global/adr-navigation-lambda-link-open-form|Navigation Standard: Lambda/Link/open_form]]](C:/dev/project-library-global/adr-global/adr-navigation-lambda-link-open-form.md) ADR, [[[default:adr-global/adr-htmltemplate-use|HTMLTemplate Use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) ADR).
 - The menu items, their order and who sees them are defined in `mb-3-cs-architecture-reference.md` section 9. The forms behind them:
@@ -411,8 +411,8 @@ Every public route sets its title, description and Open Graph tags in `Route.met
 
 The startup form is `auth.LoginForm` (`anvil.yaml`: `startup: {module: auth.LoginForm, type: form}`). Its `__init__` routes before `init_components()`:
 
-1. Signed in as Owner, Manager, Admin or Staff → `open_form('dashboard.DashboardForm')` and `return`; while `business_profile.onboarding_status` is `in_progress`, the Owner goes to `onboarding.OnboardingForm` instead.
-2. Signed in as Customer → `open_form('portal.MyDashboardForm')` and `return`.
+1. Signed in as Owner, Manager, Admin or Staff → `open_form(DashboardForm())` and `return`; while `business_profile.onboarding_status` is `in_progress`, the Owner goes to `onboarding.OnboardingForm` instead.
+2. Signed in as Customer → `open_form(MyDashboardForm())` and `return`.
 3. A public address → the routing dependency opens the route's form.
 4. Not signed in → the sign-in form is shown.
 

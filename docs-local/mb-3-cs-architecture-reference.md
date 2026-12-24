@@ -95,16 +95,16 @@ Scheduled tasks, in addition to those every App 3 holds:
 
 | Task | Schedule (UTC) | Feature |
 |---|---|---|
-| Demo reset: as [[[default:shared-features/shared-f-014/specification]]](C:/dev/project-library-global/shared-features/shared-f-014/specification.md) section 1.3 | Daily at 00:30 | f-014 |
-| Overdue invoices: marks each overdue invoice and sends its reminder | Hourly in UTC, once per local date | f-032 |
-| Exchange rates fetched when published; storefront prices in other currencies recalculated at the official rate | Hourly in UTC; prices once per local date | f-034 |
-| Booking reminders: email at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | f-031 |
-| Payment-pending bookings: releases each booking whose online payment has not succeeded within 30 minutes | Every 5 minutes | f-031 |
+| Demo reset: `demo_reset`, as [[[default:shared-features/shared-f-014/specification]]](C:/dev/project-library-global/shared-features/shared-f-014/specification.md) section 1.3 | Daily at 00:30 | f-014 |
+| Overdue invoices: `mark_overdue_invoices` marks each overdue invoice and sends its reminder | Hourly in UTC, once per local date | f-032 |
+| `fetch_exchange_rates` and `refresh_storefront_prices`: exchange rates fetched when published; storefront prices in other currencies recalculated at the official rate | Hourly in UTC; prices once per local date | f-034 |
+| Booking reminders: `send_booking_reminders` emails at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | f-031 |
+| Payment-pending bookings: `release_expired_holds` releases each booking whose online payment has not succeeded within 30 minutes | Every 5 minutes | f-031 |
 | Stock holds: `release_expired_stock_holds` releases each stock hold past its checkout's expiry | Every 5 minutes | f-039 |
-| Long timers: flags each time-entry timer running longer than 12 hours | Hourly | f-057 |
-| Package expiry: sends the 14-day notice and marks each purchased package past its expiry date as expired | Hourly in UTC, once per local date | f-056 |
-| Email sequences and broadcasts: sends each due sequence step and scheduled broadcast | Every 15 minutes | f-019 |
-| Automation: runs each due automation rule and task reminder | Every 15 minutes | f-021 |
+| Long timers: `flag_long_timers` flags each time-entry timer running longer than 12 hours | Hourly | f-057 |
+| Package expiry: `expire_packages` sends the 14-day notice and marks each purchased package past its expiry date as expired | Hourly in UTC, once per local date | f-056 |
+| Email sequences and broadcasts: `send_due_campaigns` sends each due sequence step and scheduled broadcast | Every 15 minutes | f-019 |
+| Automation: `run_automations` and `send_task_reminders` run each due automation rule and task reminder | Every 15 minutes | f-021 |
 | Calendar watches: `renew_calendar_watches` renews each team member's Google Calendar watch | Daily | f-031 |
 | Quote expiry: `expire_quotes` | Hourly | f-017 |
 | Review requests: `send_review_requests` | Hourly | f-024 |
@@ -113,6 +113,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Stripe events: `retry_stripe_events` | Every 5 minutes | f-032 |
 | Tax: `refresh_tax_display` (once per local date) and `refresh_tax_numbers` | Hourly | f-033 |
 | Disputes: `remind_disputes` | Hourly | f-036 |
+| Consumer notices: `send_subscription_notices` | Hourly | f-037 |
 | Downloads: `release_downloads` | Hourly | f-041 |
 | Work files: `remove_expired_work_files`, once per local date | Hourly | f-055 |
 | Lead follow-up: `run_followups` | Hourly | f-021 |
@@ -131,7 +132,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 ## 4. Hosting and Capacity (f-011)
 
 - **Hosting, capacity, resizing, fair use and the Enterprise plan:** [[[default:shared-features/shared-f-011/scope]]](C:/dev/project-library-global/shared-features/shared-f-011/scope.md), designed in [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md). Email goes through Amazon SES (f-018).
-- **Usage reporting:** each client instance reports its memory use, storage, email volume, heavy-job activity, last team-member sign-in and last booking date to Mgmt through the management endpoints, on a schedule.
+- **Usage reporting:** each client instance sends its storage, email volume, heavy-job activity, last team-member sign-in and last booking date to Mgmt in the heartbeat, once per local day (f-012); the provisioning runner reports each container's memory use.
 - **Heavy jobs:** imports, exports, backups, AI generation, briefings, campaign sending and inbound email processing run as background tasks.
 - **Notifications:** Mgmt sends Mybizz one daily summary of routine actions and an immediate message for anything that needs a decision; every action is in Mgmt's audit record.
 
@@ -139,7 +140,7 @@ Scheduled tasks, in addition to those every App 3 holds:
 
 ## 5. Provisioning and Registration (f-003, f-012)
 
-1. The client registers. Mgmt creates the client record and the client reference number. As part of registration, the client opens a free Cloudflare account in the client's own name, adds a payment method, switches R2 on, adds the client's domain to Cloudflare DNS, and invites Mybizz's Cloudflare user as a member with the roles Cloudflare R2 Admin and DNS.
+1. The client registers, then pays in Paddle's checkout (f-013); only after the first payment does Mgmt create the client record and the client reference number. As part of registration, the client opens a free Cloudflare account in the client's own name, adds a payment method, switches R2 on, adds the client's domain to Cloudflare DNS, and invites Mybizz's Cloudflare user as a member with the roles Cloudflare R2 Admin and DNS.
 2. Mgmt's New client action creates the client's database and database user, the instance's `encryption_key`, Bearer token and container keys, and the client's container `[client-name]-cs` from the current release image; the App Server builds the client's tables.
 3. Mgmt accepts the client's Cloudflare invitation, creates the client's R2 bucket and a token for that bucket only, creates the client's Amazon SES tenant, domain identity, receipt rule, SNS topics and scoped AWS keys (f-018), and writes every key into the client's settings file as platform credentials (f-002). The container's SMTP settings hold the SES SMTP endpoint and the client's SES credentials.
 4. Mgmt writes the website record of the client's domain at New client. The client completes the onboarding wizard in the instance (f-003); its domain step has Mgmt write the client's email records through the Cloudflare API. When the wizard finishes, the instance loads the sample business of the client's trade (section 16).
@@ -169,7 +170,8 @@ client_code/
   services/       settings/       shared/
   orders/         packages/       time_tracking/  reviews/
   portal/         ai/             support/        inbox/
-  sales/          accounts/
+  sales/          accounts/       products/       inventory/
+  storefront/     knowledge/      webchat/        queue/
 
 server_code/
   server_analytics/  server_auth/       server_blog/       server_bookings/
@@ -178,6 +180,8 @@ server_code/
   server_orders/     server_packages/   server_time/       server_reviews/
   server_automation/ server_ai/         server_storage/    server_inbox/
   server_support/    server_management/ server_sales/      server_accounts/
+  server_selling/    server_knowledge/  server_webchat/    server_channels/
+  server_pipeline/
 ```
 
 - The client-side CRM and marketing package is `crm/`; the server-side package is `server_marketing/` ([[[mb-3-cs-project-library:adr-local/adr-crm-package-replaces-marketing|Package Name: crm/ Replaces marketing/]]](C:/dev/dev-mb-3-cs/mb-3-cs-project-library/adr-local/adr-crm-package-replaces-marketing.md) ADR).
@@ -220,6 +224,10 @@ Inbox                              (every team member; unread count)
   Bookings                         (always)
   Services                         (always)
   Orders                           (always)
+  New order                        (always)
+  Work orders                      (always)
+  Collections                      (always)
+  Products                         (always)
   Packages                         (always)
   Pipeline                         (always)
   Quotes                           (always)
@@ -229,6 +237,8 @@ Inbox                              (every team member; unread count)
   Campaigns                        (marketing_enabled)
   Broadcasts                       (marketing_enabled)
   Segments                         (marketing_enabled)
+  Capture forms                    (Owner / Manager)
+  Knowledge                        (always)
   Tasks                            (always)
   Automations                      (marketing_enabled)
   Reviews                          (always)
@@ -240,13 +250,14 @@ Inbox                              (every team member; unread count)
 ▼ Finance & Reports
   Invoices                         (always)
   Payments                         (always)
+  Disputes                         (Owner / Manager)
   Expenses                         (always)
   Accounts                         (always)
   Time Entries                     (always)
   Reports                          (always)
   Analytics                        (always)
 Settings                           (Owner / Manager only)
-Vault                              (Owner only)
+Vault                              (Owner only; the Vault tab of Settings)
 Help                               (every team member)
 [Sign out — bottom of sidebar, all roles]
 ```
@@ -256,9 +267,11 @@ Help                               (every team member)
 My Dashboard                       (always)
 My Bookings                        (always)
 My Packages                        (always)
+My Orders                          (always)
 My Quotes                          (always)
 My Invoices                        (always)
 My Reviews                         (always)
+Withdraw                           (clients with EU consumers)
 Account                            (always)
 [Sign out — bottom of sidebar]
 ```
@@ -307,7 +320,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Packages: `settings/`, `server_settings/`.
 
 ### f-027 Public website
-- Designed in [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md). Mybizz-CS's own public routes: `/services` and `/services/:slug` (f-031), `/blog` and `/blog/:slug` (f-030), `/landing/:slug` (f-028); homepage layouts are f-058's.
+- Designed in [[[default:shared-features/shared-f-027/scope]]](C:/dev/project-library-global/shared-features/shared-f-027/scope.md). Mybizz-CS's own public routes: `/services` and `/services/:slug` (f-054), `/shop` and `/shop/{handle}` (f-038), `/blog` and `/blog/:slug` (f-030), `/landing/:slug` (f-028); homepage layouts are f-058's.
 - The instance runs on the client's own domain: an Anvil custom domain on the instance's environment, with a DNS `A` record written by Mgmt in the client's Cloudflare DNS (section 5).
 - Packages: `public_pages/`, `layouts/`, `components/` (the edit mode).
 
@@ -341,14 +354,14 @@ Each feature below states its packages, data, rules and links. Tables and fields
 
 ### f-056 Session packages
 - A package defines a service, a number of sessions, a price and an expiry period.
-- A purchased package holds a balance; each booking against it draws one session; cancellations within the allowed window return the session.
+- A purchased package holds a balance; each booking against it draws one session; a cancellation by the customer or the business returns the session, and a no-show keeps it used.
 - Packages: `packages/`, `server_packages/`.
 
 ### f-057 Time tracking
-- Data: the `time_entries` table — contact, practitioner, service, optional booking, start, end, calculated duration, hourly rate, calculated total, description, billable flag, invoiced flag.
-- Practitioners log entries manually or with a start/stop timer.
+- Data: the `time_entries` table — team member (`user_id`), contact, service, optional booking, start, end, calculated duration, billed duration, hourly rate, calculated total, description, billable flag, and the invoice and invoice line that hold it (an entry is invoiced while its invoice is not cancelled).
+- Team members log entries manually or with a start/stop timer.
 - Billable entries not yet invoiced become the lines of one draft invoice (f-032), and the invoice holds them in the same server call; cancelling the draft frees them.
-- Reports: hours and value per practitioner, per customer, per service.
+- Reports: hours and value per team member, per customer, per service.
 - Packages: `time_tracking/`, `server_time/`.
 
 ### f-032 Invoicing and payments
@@ -388,7 +401,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 
 ### f-025 Customer portal
 - Designed in [[[default:shared-features/shared-f-025/scope]]](C:/dev/project-library-global/shared-features/shared-f-025/scope.md).
-- Mybizz-CS's own sections: My Bookings (f-031: view, reschedule or cancel within the allowed window, book again) and My Packages (f-056: balance and expiry).
+- Mybizz-CS's own sections: My Bookings (f-031: view, reschedule or cancel within the allowed window, book again), My Packages (f-056: balance and expiry), My Orders (f-040: orders, delivered work and downloads) and, for clients with EU consumers, Withdraw (f-037).
 - Packages: `portal/`.
 
 ### f-006 Ease of use, in-app help and language
@@ -434,6 +447,51 @@ Each feature below states its packages, data, rules and links. Tables and fields
 - Designed in [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md).
 - Packages: `settings/`, `server_settings/`.
 
+### f-019 Marketing email: sequences and broadcasts
+- Designed in [[[default:shared-features/shared-f-019/scope]]](C:/dev/project-library-global/shared-features/shared-f-019/scope.md). Packages: `crm/`, `server_marketing/`.
+
+### f-033 Tax by Stripe Tax Basic
+- Designed in [[[default:shared-features/shared-f-033/scope]]](C:/dev/project-library-global/shared-features/shared-f-033/scope.md).
+
+### f-036 Stripe disputes
+- Designed in [[[default:shared-features/shared-f-036/scope]]](C:/dev/project-library-global/shared-features/shared-f-036/scope.md).
+
+### f-037 Consumer protection rule sets
+- Designed in [[[default:shared-features/shared-f-037/scope]]](C:/dev/project-library-global/shared-features/shared-f-037/scope.md).
+
+### f-038 Catalogue of physical and digital products
+- Designed in [[[default:shared-features/shared-f-038/scope]]](C:/dev/project-library-global/shared-features/shared-f-038/scope.md). Packages: `products/`, `storefront/`, `server_selling/`.
+
+### f-039 Stock
+- Designed in [[[default:shared-features/shared-f-039/scope]]](C:/dev/project-library-global/shared-features/shared-f-039/scope.md). Packages: `inventory/`, `server_selling/`.
+
+### f-040 Orders and counter sales
+- Designed in [[[default:shared-features/shared-f-040/scope]]](C:/dev/project-library-global/shared-features/shared-f-040/scope.md). Packages: `orders/`, `server_selling/`.
+
+### f-041 Collection and digital downloads
+- Designed in [[[default:shared-features/shared-f-041/scope]]](C:/dev/project-library-global/shared-features/shared-f-041/scope.md). Packages: `orders/`, `server_selling/`.
+
+### f-043 Knowledge, FAQs and saved replies
+- Designed in [[[default:shared-features/shared-f-043/scope]]](C:/dev/project-library-global/shared-features/shared-f-043/scope.md). Packages: `knowledge/`, `server_knowledge/`.
+
+### f-044 Webchat channel
+- Designed in [[[default:shared-features/shared-f-044/scope]]](C:/dev/project-library-global/shared-features/shared-f-044/scope.md). Packages: `webchat/`, `server_webchat/`.
+
+### f-045 Voice in webchat
+- Designed in [[[default:shared-features/shared-f-045/scope]]](C:/dev/project-library-global/shared-features/shared-f-045/scope.md). Packages: `webchat/`, `server_webchat/`.
+
+### f-046 WhatsApp channel
+- Designed in [[[default:shared-features/shared-f-046/scope]]](C:/dev/project-library-global/shared-features/shared-f-046/scope.md). Packages: `server_channels/`.
+
+### f-047 SMS channel
+- Designed in [[[default:shared-features/shared-f-047/scope]]](C:/dev/project-library-global/shared-features/shared-f-047/scope.md). Packages: `server_channels/`.
+
+### f-048 Enquiry handling: every channel in one place, replies drafted
+- Designed in [[[default:shared-features/shared-f-048/scope]]](C:/dev/project-library-global/shared-features/shared-f-048/scope.md). Packages: `inbox/`, `server_pipeline/`.
+
+### f-049 Approval modes and action queue
+- Designed in [[[default:shared-features/shared-f-049/scope]]](C:/dev/project-library-global/shared-features/shared-f-049/scope.md). Packages: `queue/`, `server_pipeline/`.
+
 ---
 
 ## 13. Technical Stack
@@ -449,7 +507,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 | Storage, backups, history | Cloudflare R2 | One bucket per client |
 | Payments | Stripe | One payment service |
 | Email | Amazon SES (sending, receiving, tracking) | Mybizz's AWS account, one tenant per client; each container's SMTP settings hold the SES SMTP endpoint |
-| AI text | Groq (practitioner configurable in Mgmt) | Called through Mgmt |
+| AI text | Groq (provider configurable in Mgmt) | Called through Mgmt |
 | Speech | Groq Whisper (speech-to-text); Amazon Polly in the listener's language (text-to-speech); browser SpeechSynthesis in the same language as fallback | Groq and Polly called through Mgmt |
 | Translation | `shared/translations/` | Phrase files per language, `formats.py`, `glossary.py` ([[[default:specifications-global/spec-translation\|Translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md)) |
 | Video | YouTube, Vimeo, Dailymotion, direct video addresses | Embedded; outside-service videos load only after cookie consent |

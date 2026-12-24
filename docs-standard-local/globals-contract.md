@@ -1,7 +1,7 @@
 ---
 title: "globals-contract"
 doc-id: "mb-0542088e"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 # Mybizz-CS — globals.py Contract
 
@@ -202,7 +202,7 @@ class ContactViewerForm(ContactViewerFormTemplate):
     def __init__(self, **properties):
         self.contact = getattr(app_state, 'current_contact', None)
         if self.contact is None:
-            open_form('crm.ContactListForm')
+            open_form(ContactListForm())
             return
         self.init_components(**properties)
 ```
