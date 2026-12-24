@@ -1,7 +1,7 @@
 ---
 title: "README"
 doc-id: "mb-73c33e9a"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # docs-standard-local
 
@@ -13,7 +13,7 @@ The standard documents every Mybizz project keeps, canonical to this project. Ea
 | `product-requirements-document.md` | What the product does, for whom |
 | `software-requirements-specification.md` | The testable requirements |
 | `globals-contract.md` | The client-side state in `globals.py` |
-| `authoritative-schema.md` | Every data table and column |
+| `project-library-global/docs-platform/authoritative-schema.md` | Every data table and column (held in `project-library-global`) |
 | `custom-component-requirements-matrix.md` | Every custom component and why it is needed |
 | `scaffold-spec.md` | The packages, forms, modules, navigation and startup |
 | `api-specification.md` | Every HTTP endpoint: webhooks and management endpoints |

@@ -1,7 +1,7 @@
 ---
 title: "capacity-and-plan-tiers"
 doc-id: "mb-e61ea2cc"
-updated: "2026-12-16"
+updated: "2026-12-24"
 ---
 # Mybizz Consulting Services — Capacity
 
@@ -25,6 +25,8 @@ The other per-client limits (email, AI and voice, data transfer) are in [[[defau
 
 ## Typical Client
 
+A typical client stores about 100 MB of data a year within 1 GiB of container memory and 3 database connections.
+
 ## Signs More Is Needed
 
 - A container above 80% of its memory.
@@ -43,4 +45,6 @@ Mgmt makes every raise itself and messages David ([[[default:shared-features/sha
 - Mgmt never reduces a size.
 
 ## Planned High-Traffic Events
+
+No planned event is recorded.
 

@@ -1,7 +1,7 @@
 ---
 title: "business-requirements-document"
 doc-id: "mb-c29418ec"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 # Mybizz-CS — Business Requirements Document (BRD)
 
@@ -45,7 +45,7 @@ Mybizz-CS gives a consulting or service business one complete, private online pl
 | BO-5 | A client goes live without help | Average onboarding-to-live time under 7 days through the onboarding wizard | [CLEAR] |
 | BO-6 | Keep clients | Client retention from year 1 to year 2 above 90% | [CLEAR] |
 | BO-7 | The founder, with part-time support from 20 clients, supports every client | Under 2 support tickets per client per month; at-risk alerts raised before a client leaves | [CLEAR] |
-| BO-8 | Serve businesses across Mybizz's markets | The United States, Canada, the United Kingdom and the European Union, from launch: Stripe, five app languages, and a fixed price in each market's own currency | [CLEAR] |
+| BO-8 | Serve businesses across Mybizz's markets | The United States, Canada, the United Kingdom and the European Union, from launch: Stripe and a fixed price in each market's own currency, with English at launch and French, German, Spanish and Italian added one at a time | [CLEAR] |
 
 ---
 
@@ -58,9 +58,9 @@ Mybizz-CS gives a consulting or service business one complete, private online pl
 | Primary users | Team members: Managers, Admins, Staff (practitioners and salespeople) | Daily operation: bookings, customers, sales, email, invoices, time |
 | Secondary users | The clients' customers | Book, order, pay, review, use the customer portal |
 | Visitors | Visitors to a client's public website and landing pages | Find the business, enquire, become leads |
-| Prospects | Businesses trying the demo apps | See the whole product before paying |
+| Prospects | Businesses trying the demo app | See the whole product before paying |
 | Platform suppliers | Anvil; Hetzner; Ubicloud | Anvil's Business plan terms for Apps 1, 2, 3 and 5; Hetzner's and Ubicloud's terms for client instances |
-| Service providers | Stripe, Paddle, Amazon Web Services (SES), Cloudflare, Groq | Each provider's own terms and fees |
+| Service providers | Stripe, Paddle, Amazon Web Services (SES, Polly), Cloudflare, Groq | Each provider's own terms and fees |
 | Regulators | The Information Commissioner's Office (UK GDPR); each client's own data protection authority | Lawful processing of personal data |
 
 ---
@@ -71,22 +71,22 @@ Mybizz-CS gives a consulting or service business one complete, private online pl
 
 - A complete platform for consulting businesses and service businesses, on the ground or in the cloud or both: teams of every size, with unlimited team members, and solo practitioners (concept section 4).
 - Every way such a business delivers work: at its premises, at the customer's location, online live, as delivered work, and to groups (concept section 4.3).
-- All 37 features of concept section 7, including AI assistance with all ten assists, WhatsUp voice tiers 1 to 5, and the sample data of concept section 8.
+- All 53 features of concept section 7, including AI assistance with all twelve assists, WhatsUp voice tiers 1 to 5, and the sample data of concept section 8.
 - One isolated application instance per client, on the client's own domain, in its own container with its own database.
 - Five app languages: English at launch; French, German, Spanish and Italian added one at a time.
-- Two demo apps for prospects (f-014).
+- One demo app for prospects, `demo-cs.mybizz.live` (f-014).
 - The Mybizz management app (Mgmt), built and running before the first paying client.
 - Available from launch in the United States, Canada, the United Kingdom and the European Union, with the United Kingdom as Mybizz's home market.
 
 ### Out of Scope
 
-- Product catalogue, shopping cart, inventory, shipping.
+- A shopping cart, and shipping or courier delivery of goods (Mybizz-Ecom).
 - Hotel and guest room reservations, and hospitality table bookings.
 - Membership tiers, subscription access control, and recurring billing for client businesses.
 - A multi-vertical feature toggle system.
 - A marketplace or shared directory of Mybizz clients.
 - A support-ticket system for the clients' own customers.
-- A knowledge base, events management.
+- A knowledge base built from documents or websites (f-043 holds approved FAQs and saved replies only), events management.
 - A native mobile app; voice and the Team Inbox run in the phone's browser.
 - Right-to-left app languages.
 
@@ -121,11 +121,13 @@ Mybizz-CS gives a consulting or service business one complete, private online pl
 | BR-23 | A client's salespeople follow every sale on one sales board and send quotes that customers accept online and that become invoices | BO-1 | Must | [CLEAR] |
 | BR-24 | A client uses the app in its chosen language: English, French, German, Spanish or Italian | BO-1, BO-8 | Must | [CLEAR] |
 | BR-25 | A new client sees every report, assist and voice question working from the first day, on sample data the Owner clears with one button | BO-5, BO-6 | Must | [CLEAR] |
-| BR-26 | A prospect tries the whole product before paying, in two demo apps that reset every night | BO-2 | Must | [CLEAR] |
+| BR-26 | A prospect tries the whole product before paying, in a demo app that resets every night | BO-2 | Must | [CLEAR] |
 | BR-27 | No client's heavy or abusive use can slow, stop or cost money for another client: every shared resource carries a per-client fair-use limit, and the platform grows each client's container and the shared database without the founder acting, telling the founder each time | BO-3, BO-7 | Must | [CLEAR] |
 | BR-28 | A security incident is handled under Mybizz's insurance and the law: recorded with its timeline, the insurer called before any outside supplier, affected clients told without undue delay, and the Information Commissioner's Office told within 72 hours of a breach of personal data Mybizz controls | BO-4, BO-6 | Must | [CLEAR] |
 | BR-29 | Mybizz never lets its insurance, its Cyber Essentials certificate or a statutory filing lapse: each is reminded to the founder before its deadline | BO-7 | Must | [CLEAR] |
 | BR-30 | A client chooses the monthly plan or the annual plan (12 months for the price of 10) and may buy assisted setup for one month's price; an annual client earns one month off its next renewal for each new client that joins on the annual plan through its referral, up to 5 months per renewal, with further confirmed referrals kept in reserve, never paid in cash; the Owner sees the next renewal as a mock-up invoice with pending and confirmed referrals; Mybizz supplies each annual client a referral kit that says the client gains a discount | BO-2, BO-3 | Must | [CLEAR] |
+| BR-31 | A client sells physical and digital products online for collection or download and at the counter, with stock counted per location | BO-1 | Must | [CLEAR] |
+| BR-32 | A client answers enquiries from webchat, WhatsApp, SMS and email in one place, with AI-drafted replies approved as the client's approval mode sets | BO-1 | Must | [CLEAR] |
 
 Every objective BO-1 to BO-8 is satisfied by at least one requirement; every requirement cites an objective that exists.
 
@@ -143,9 +145,9 @@ Every objective BO-1 to BO-8 is satisfied by at least one requirement; every req
 | AC-6 | The four conditions before the first paying client of `spec-client-instance-hosting` section 10 are met: the full suite on the release image, the load measurement, the tested rebuild and the end-to-end release path | [PARTIAL] |
 | AC-7 | Each client instance has 1 GiB of container memory and 3 database connections, and stores about 100 MB of data a year | [CLEAR] |
 | AC-8 | Hosting costs £69.96 a month per application server of 12 places, and £116.22 to £466.37 a month for the shared database service by stage, with a standby throughout; about £862 a month at 100 clients (`spec-client-instance-hosting` section 11) | [CLEAR] |
-| AC-9 | Groq AI text and speech cost about £0.75 to £2.25 per client per month at heavy use, and Amazon SES about £0.07 per 1,000 emails; both are absorbed within the margin; Mgmt measures them | [CLEAR] |
+| AC-9 | Groq AI text and speech-to-text and Amazon Polly spoken answers cost about £0.75 to £2.25 per client per month at heavy use, and Amazon SES about £0.07 per 1,000 emails; both are absorbed within the margin; Mgmt measures them | [CLEAR] |
 | AC-10 | Every client has its own domain, which carries its website and every email address | [CLEAR] |
-| AC-11 | The client pays its payment providers' fees, its domain, and Cloudflare R2 storage above the free allowance in its own Cloudflare account; Mybizz absorbs Anvil, Hetzner, Ubicloud, Amazon SES and Groq costs | [CLEAR] |
+| AC-11 | The client pays its payment providers' fees, its domain, and Cloudflare R2 storage above the free allowance in its own Cloudflare account; Mybizz absorbs Anvil, Hetzner, Ubicloud, Amazon SES, Amazon Polly and Groq costs | [CLEAR] |
 | AC-14 | Amazon grants Mybizz's AWS account SES production access before the first paying client | [PARTIAL] |
 | AC-12 | Capacity has no fixed client limit; servers are added 12 places at a time and the database service grows by stage | [CLEAR] |
 | AC-13 | Launch with no marketing budget: founder-led, the United Kingdom first, the other markets through content | [CLEAR] |
@@ -177,7 +179,7 @@ Every objective BO-1 to BO-8 is satisfied by at least one requirement; every req
 | The Anvil App Server behaves differently from Anvil's hosted service | Medium | High | One pinned App Server version; the full test suite on the release image before every release (AC-6) | [CLEAR] |
 | Mybizz's Anvil account fails or is compromised; releases and provisioning stop | Low | Medium | Client instances keep running; account-level procedures in `deployment-procedures.md`; two-factor authentication | [CLEAR] |
 | Founder capacity: every ticket lands with the founder | Medium | High | Self-service help on every screen (f-006), a target under 2 tickets per client per month, at-risk alerts (f-012) | [CLEAR] |
-| Early churn: a client who sees no value in the first weeks leaves quietly | Medium | Medium | At-risk alerts, the onboarding wizard with help videos, sample data showing every report from the first day, the demo apps before purchase | [CLEAR] |
+| Early churn: a client who sees no value in the first weeks leaves quietly | Medium | Medium | At-risk alerts, the onboarding wizard with help videos, sample data showing every report from the first day, the demo app before purchase | [CLEAR] |
 | Competitors copy features | Medium | Medium | One price for the whole team in each market's own currency, founder-direct support, an ownership architecture marketplaces cannot offer | [CLEAR] |
 | Cost per client rises (hosting, email, AI, voice) | Medium | Medium | Usage recorded in Mgmt, monthly review | [CLEAR] |
 | A client's sending harms the email reputation of others | Low | Medium | One SES tenant per client, automatic suppression of bounces and complaints, marketing only to opted-in contacts | [CLEAR] |

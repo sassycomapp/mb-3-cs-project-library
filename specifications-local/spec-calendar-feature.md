@@ -1,7 +1,7 @@
 ---
 title: "spec-calendar-feature"
 doc-id: "mb-2e6a1c57"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # Mybizz-CS — Calendar Feature Specification
 
@@ -71,7 +71,8 @@ BookingCalendarForm
     │   └── btn_view_day (Button)                    "Day"
     ├── flow_filters (FlowPanel)
     │   ├── dd_practitioner (DropdownMenu)               "All practitioners" + each practitioner; hidden for Staff
-    │   └── dd_resource (DropdownMenu)               "All resources" + each room/equipment; hidden when the client has no resources
+    │   ├── dd_resource (DropdownMenu)               "All resources" + each room/equipment; hidden when the client has no resources
+    │   └── cb_show_cancelled (Checkbox)             "Show cancelled"
     ├── flow_legend (FlowPanel)                      status legend: pending, confirmed, completed, no-show, cancelled, blocked
     └── col_content (ColumnPanel)                    the active view form is added here
 ```
@@ -166,7 +167,7 @@ A blocked period appears in the list as a `card_event` with the blocked token an
 | Blocked dates, closures, date exceptions | Blocked colour, with the reason in the day view |
 | Today | Marked in every view |
 
-All times are stored in UTC and shown in the signed-in user's time zone.
+All times are stored in UTC and shown in the business's time zone (`business_profile.timezone`).
 
 ---
 
@@ -223,7 +224,7 @@ Rules:
     "resource_name": None,
     "places_taken": None,         # group session only
     "place_limit": None,
-    "payment_status": "paid",     # bookings.payment_status (authoritative-schema.md)
+    "payment_status": "paid",     # bookings.payment_status (shared-f-031 schema.md)
     "is_recurring": False,
     "notes": ""
 }
@@ -271,7 +272,7 @@ class BookingCalendarForm(BookingCalendarFormTemplate):
             "get_calendar_items", start, end,
             practitioner_id=self.dd_practitioner.selected_value,
             resource_id=self.dd_resource.selected_value,
-            show_cancelled=self.show_cancelled,
+            show_cancelled=self.cb_show_cancelled.checked,
         )
         self.hdg_period_title.text = self.period_title(view_name, self.anchor_date)
         self.col_content.clear()
@@ -294,6 +295,7 @@ Use only:
 - `DataGrid` (`dg_`) with `DataRowPanel` (`drp_`) for the month grid
 - `Button` (`btn_`) and `IconButton` (`btn_`) for actions; grouped Buttons for the segmented view selector
 - `DropdownMenu` (`dd_`) for filters, `DatePicker` (`dp_`) for go-to-date
+- `Checkbox` (`cb_`) for the show-cancelled filter
 
 Do not use:
 - `Label` (banned)
@@ -320,5 +322,5 @@ Do not use:
 - No colour value appears in any calendar form or item; every colour is a theme token.
 - The week view shows seven day columns with bookings at their start times.
 - Clicking a booking opens it; clicking an empty slot opens a new booking with practitioner, date and time filled in.
-- Times display in the user's time zone.
+- Times display in the business's time zone.
 - The calendar refreshes within 60 seconds of a booking change made elsewhere.

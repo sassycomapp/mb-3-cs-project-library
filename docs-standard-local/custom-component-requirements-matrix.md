@@ -1,7 +1,7 @@
 ---
 title: "custom-component-requirements-matrix"
 doc-id: "mb-680c4ac6"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 # Mybizz-CS — Custom Component Requirements Matrix
 
@@ -18,7 +18,7 @@ A custom component is a reusable interactive UI element that:
 
 An element that meets rule 1 but is used in only one place is a **local component**: it lives in the folder of the one form that uses it.
 
-Page layouts (homepage, blog and landing page templates) are forms, not custom components; they are listed in `DESIGN.md` under Template and Layout Architecture. The booking calendar is a feature module, specified in `spec-calendar-feature.md`.
+Page layouts (the blog and landing page templates, which are forms, and the homepage layouts, which are section orders of one HomePage form) are not custom components; they are listed in `DESIGN.md` under Template and Layout Architecture. The booking calendar is a feature module, specified in `spec-calendar-feature.md`.
 
 All custom components:
 - live in the `client_code/components/` package;
@@ -30,20 +30,20 @@ All custom components:
 
 ## Custom Component Matrix
 
-### Shared custom components (12)
+### Shared custom components (11)
 
 | Component | Feature | Used in | Uses | Why no native component serves |
 |---|---|---|---|---|
-| VideoDisplayComponent | f-029, f-006 | HomePage, services page, ServiceViewerForm, blog posts, HelpTooltipComponent | 5 | The M3 theme has no video embed; the native YouTube component handles one source only |
+| VideoDisplayComponent | f-029 | HomePage, services page, ServiceViewerForm, blog posts | 4 | The M3 theme has no video embed; the native YouTube component handles one source only |
 | AudioDisplayComponent | f-029 | Pages and blog posts with an audio section | 2 | The M3 theme has no audio embed for podcast hosts |
 | FooterComponent | f-027 | Every public page (HomePage, About, Contact, Services, Blog listing, Blog post, Privacy Policy, Terms and Conditions, Cookie Policy) | 9 | No footer component; the footer combines logo, credentials, social links, policy links, map and contact |
 | ParallaxComponent | f-029 | HomePage hero, About, Services, landing pages | 4 | No parallax effect |
 | ClauseBuilder | f-026 | PolicyEditorForm, for each of the client's policies | 1 | No clause-level document editor |
-| AIHelperComponent | f-022, f-023 | Business Profile, ServiceEditorForm, FAQ editor, proposal editor, QuoteEditorForm, BlogEditorForm, Team Inbox compose, InvoiceEditorForm, Clause Builder explainer, ContactViewerForm, BookingCalendar insights, EditModeComponent, SharePanelComponent | 13 | No floating AI assistant with assist selection, voice input and spoken output |
+| AIHelperComponent | f-022, f-023 | Business Profile, ServiceEditorForm, FAQ editor, product editor, QuoteEditorForm, BlogEditorForm, Team Inbox compose, InvoiceEditorForm, Clause Builder explainer, ContactViewerForm, BookingCalendar insights, EditModeComponent, SharePanelComponent | 13 | No floating AI assistant with assist selection, voice input and spoken output |
 | StarRatingComponent | f-024 | Customer review form, ReviewViewerForm, homepage testimonials, customer portal My Reviews | 4 | No star rating input or display |
 | HelpTooltipComponent | f-006 | Every feature on every admin screen, every onboarding step | many | `m3.RichTooltip` shows the text and one action, but not the lookup of each feature's help entry in the user's language or the user's tooltips switch |
 | EditModeComponent | f-027, f-028, f-030 | Every public page, every landing page template, every blog post template | 15 | No in-place editing of a published page |
-| SharePanelComponent | f-030 | BlogEditorForm, BlogListForm | 2 | No share panel with captions and platform share links |
+| SharePanelComponent | f-030 | BlogEditorForm, BlogAdminListForm | 2 | No share panel with captions and platform share links |
 | ReaderShareComponent | f-030 | BlogPostClassicTemplate, BlogPostTwoColumnTemplate, BlogPostFullWidthTemplate | 3 | No social share buttons |
 
 ### Local components (1)
@@ -69,7 +69,7 @@ All custom components:
 
 - **Display only:** no source selector or address input inside the component. Address inputs belong to the host forms (BlogEditorForm, ServiceEditorForm, Settings → Business Profile).
 - **Properties:** `video_url`, set in code by the host form.
-- **Sources:** YouTube (embedded from `youtube-nocookie.com`), Vimeo, Dailymotion and direct `https` video files; the host is worked out from the address when shown ([[[default:shared-features/shared-f-029/scope]]](C:/dev/project-library-global/shared-features/shared-f-029/scope.md) specification 1.3). Audio addresses use AudioDisplayComponent, built the same way for Spotify, Apple Podcasts and direct audio files.
+- **Sources:** YouTube (embedded from `youtube-nocookie.com`), Vimeo, Dailymotion and direct `https` video files; the host is worked out from the address when shown ([[[default:shared-features/shared-f-029/specification]]](C:/dev/project-library-global/shared-features/shared-f-029/specification.md) 1.3). Audio addresses use AudioDisplayComponent, built the same way for Spotify, Apple Podcasts and direct audio files.
 - **Visibility:** set in code — an empty or invalid address hides the component. No user-facing show/hide switch.
 - **Consent:** a YouTube, Vimeo or Dailymotion video loads only after the visitor accepts cookies; before that the component shows a placeholder naming the service with a Load button. A direct video address loads at once.
 - **Host contexts and address sources:**
@@ -80,7 +80,7 @@ All custom components:
 | HomePage | The Home page's video section (`pages.components`, f-027) | Edit mode on the Home page |
 | Blog post (public view) | `blog_posts.video_url` | BlogEditorForm → Video Embed card |
 | ServiceViewerForm | `services.video_url` | ServiceEditorForm → video address field |
-| Process-flow help video | `media.mybizz.live`, one file per language | Mybizz |
+| Help videos | Not this component: f-006's own player (f-006 rule 9) | Mybizz |
 
 ### FooterComponent
 

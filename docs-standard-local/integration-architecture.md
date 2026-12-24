@@ -1,7 +1,7 @@
 ---
 title: "integration-architecture"
 doc-id: "mb-af335781"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # Mybizz-CS — Integration Architecture
 
@@ -16,12 +16,15 @@ Every outside service the application uses, and how it is connected.
 | Service | Used for | Account owner | Credentials kept in |
 |---|---|---|---|
 | Stripe | Card payments, global (f-032) | Client | Client's Vault |
-| Amazon SES, SNS and S3 | Every email received and sent: Team Inbox, transactional, marketing and system email (f-018) | Mybizz; one SES tenant per client | Client's Vault (scoped keys); Mgmt (account access) |
-| Cloudflare R2 | Backups, history, webhook payloads, old emails, attachments, receipts, exports (f-008) | Client: a free Cloudflare account on the client's own email address; Mybizz is a member with R2 access | Client's Vault |
+| Amazon SES, SNS and S3 | Every email received and sent: Team Inbox, transactional, marketing and system email (f-018) | Mybizz; one SES tenant per client | Client's settings file, as platform credentials (scoped keys); Mgmt (account access) |
+| Cloudflare R2 | Backups, history, webhook payloads, old emails, attachments, receipts, exports (f-008) | Client: a free Cloudflare account on the client's own email address; Mybizz is a member with R2 access | Client's settings file, as platform credentials |
 | Cloudflare DNS | The client's domain records for the website and email (f-003, f-018) | Client, in the same Cloudflare account; Mybizz is a member with the DNS role | Mgmt only |
 | Groq | AI text and speech-to-text (f-022, f-023) | Mybizz | Mgmt only |
 | Amazon Polly | Spoken answers in the listener's language (f-023, f-045) | Mybizz | Mgmt only |
 | Google Maps embed | Optional map (f-027) | Client | none (embed address in `business_profile`) |
+| Google Calendar | Busy-time sync per team member (f-031.2) | Mybizz (one OAuth client); each team member's own calendar | OAuth client: settings file; each member's refresh token: client's Vault |
+| WhatsApp Business Platform | The WhatsApp channel (f-046) | Client, who pays Meta | Client's Vault |
+| SMSGate | Texts through the client's own Android phone (f-047) | Client | Client's Vault |
 | Video and audio hosts | YouTube, Vimeo, Dailymotion, Spotify, Apple Podcasts, direct `https` files (f-029); loaded only after cookie consent | Client | none |
 | Help videos | Mybizz's help and explainer videos, one file per language, at `media.mybizz.live` (f-006); no cookie-setting Cloudflare feature is enabled there | Mybizz: a Mybizz-owned Cloudflare R2 bucket | none |
 
@@ -43,6 +46,8 @@ Every credential a client instance uses is held as f-002 sets out: the client's 
 - All payments go to the business's own Stripe account. There are no per-provider payment accounts.
 
 ### Payment options (f-031, f-055, f-032)
+
+A delivered-work order (f-055) is paid in full at ordering; the options other than paying in full are for bookings.
 
 | Option | Taken at booking or ordering | Then |
 |---|---|---|
@@ -86,7 +91,7 @@ Designed in [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-libr
 
 - **The account is the client's.** Each client has a free Cloudflare account in the client's own name, on the client's own email address, with one R2 bucket in it. Mybizz owns no Cloudflare account for any client, and no bucket or account is shared between clients.
 - **The client's part, at registration (UF-01):** the client opens the Cloudflare account, adds a payment method (Cloudflare switches R2 on only for an account with one, even within the free allowance), switches R2 on, adds the client's domain to Cloudflare DNS, and invites Mybizz's Cloudflare user as a member with the roles **Cloudflare R2 Admin** and **DNS**. The registration page guides each step, with a short video.
-- **Mybizz's part, automated by Mgmt:** Mgmt accepts the invitation through Cloudflare's API, creates the bucket, and creates an API token for Mybizz's Cloudflare user with Object Read & Write on that one bucket only. The bucket's S3 credentials come from that token (Access Key ID = the token's id; Secret Access Key = the SHA-256 hash of the token's value). Mgmt writes them into the instance's Vault through the management endpoints at provisioning, and keeps no copy.
+- **Mybizz's part, automated by Mgmt:** Mgmt accepts the invitation through Cloudflare's API, creates the bucket, and creates an API token for Mybizz's Cloudflare user with Object Read & Write on that one bucket only. The bucket's S3 credentials come from that token (Access Key ID = the token's id; Secret Access Key = the SHA-256 hash of the token's value). Mgmt writes them into the client's settings file as platform credentials (f-002).
 - **Cost:** Cloudflare's free allowance is 10 GB of storage, 1 million write operations and 10 million read operations a month; downloads are free. Usage above the allowance is billed by Cloudflare to the client's payment method; storage above 10 GB costs about £0.011 per GB per month (concept section 9.5).
 - The bucket's access keys are platform credentials (f-002); they never appear in code or in any document.
 - `server_storage/r2_service` is the only module that reads or writes the bucket.
@@ -94,19 +99,19 @@ Designed in [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-libr
 
 | Object | Folder | Written | Kept in the tables |
 |---|---|---|---|
-| Backup of every data table | `backups/daily/`, `backups/weekly/` | Daily, by `backup_tasks`; also before every release and every schema migration. The last 7 daily and the last 4 weekly backups are kept; the release and migration backups are kept for 30 days | nothing |
-| History records | `history/{table}/` | When the history is created | current state only |
+| Backup of every data table | `backups/daily/`, `backups/weekly/` | Daily, by `backup_tasks`; also before every release and every schema migration. The last 7 daily and the last 4 weekly backups are kept; a pre-release copy is deleted once its 7-day lock ends | nothing |
+| History rows | `history/{table}/{year}/{month}/` | Nightly, by the storage run | the rows still within the table's period |
 | Audit entries older than 30 days | `audit/{year}/{month}/` | Nightly, by `audit_archive_tasks` | the last 30 days of `activity_log` |
 | Webhook payloads (Stripe, SES) | `webhooks/{service}/{year}/{month}/` | On receipt | `webhook_log` row: gateway, event id, type, received time, status, error, R2 key |
 | Email bodies older than 90 days | `email/messages/{address}/{year}/{month}/` | Nightly, by `inbound_tasks` | the `email_messages` row as an index |
 | Email attachments | `email/attachments/` | On receipt or send | their R2 keys in `email_messages.attachments` |
 | Expense receipts | `expenses/receipts/` | On save | `expenses.receipt_r2_key` |
 | Published policies | `legal/{slug}/v{version}.html` | At every publish (f-026) | the current version in `policies.version` |
-| Consent and acceptance records older than 30 days | `consents/{document}/{year}/{month}/` | Nightly, by `audit_archive_tasks`; cookie files deleted after 2 years, acceptance files after 7 years | the last 30 days of `consents` |
+| Consent and acceptance records older than 30 days | `consents/{policy_key}/{year}/{month}/` | Nightly, by `audit_archive_tasks`; cookie files deleted after 2 years, acceptance files after 7 years, and after 10 years for the acceptances of f-037's keys | the last 30 days of `consents` |
 | CSV and accounting exports, the exit export | `exports/` | On request | nothing |
 
 - Settings → Data reads history from the bucket and shows it (UF-33). Mybizz restores from the bucket at the Owner's request. All data can be exported as CSV at any time.
-- If R2 is unavailable, the write is queued and retried (Background Tasks); the Owner is told if it keeps failing.
+- If R2 is unavailable, a failed step of the nightly storage run is tried again the next hour and shows on the Dashboard's errors card (f-008 specification 1.2).
 
 ---
 
@@ -124,7 +129,7 @@ Designed in [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-libr
 
 - Stripe's HTTP endpoint is in `server_payments/webhook_handlers`; SES's notifications arrive at `server_inbox/inbound_endpoint` and `server_inbox/events_endpoint`, verified by their SNS signature ([[[default:adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency]]](C:/dev/project-library-global/adr-global/adr-monetary-precision-stripe-minor-unit-scaling-and-webhook-idempotency.md)).
 - The handler verifies the signature, refuses an event whose `event_id` is already in `webhook_log`, writes the `webhook_log` row and the payload to R2, returns HTTP 200 at once, and starts a background task to apply the event.
-- The background task applies the result (booking confirmed, invoice paid, refund recorded, unsubscribe set) and sets `processed`. A duplicate delivery never creates a duplicate record.
+- The background task applies the result (booking confirmed, invoice paid, refund recorded, unsubscribe set) and sets the row's `status` to `processed`. A duplicate delivery never creates a duplicate record.
 - Management endpoints for Mgmt are in `server_management/management_endpoints`, secured with the instance's Bearer token ([[[default:specifications-global/spec-api-specification|API Specification (HTTP Endpoints)]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md)).
 
 ---
@@ -135,31 +140,7 @@ Any operation expected to run longer than 22 seconds is an `@anvil.server.backgr
 
 ### Scheduled
 
-| Task | Module | Schedule | Purpose |
-|---|---|---|---|
-| Heartbeat to Mgmt | `server_management/heartbeat_tasks` | Every 15 minutes | [[[default:shared-features/shared-f-012/specification]]](C:/dev/project-library-global/shared-features/shared-f-012/specification.md) section 1.5 |
-| Usage report to Mgmt | `server_management/heartbeat_tasks` | Daily, with a heartbeat | [[[default:shared-features/shared-f-012/specification]]](C:/dev/project-library-global/shared-features/shared-f-012/specification.md) section 1.5 step 2; Mybizz-CS registers its last booking date |
-| Payment hold expiry | `server_bookings/booking_tasks` | Every 5 minutes | Release `pending` bookings older than 30 minutes, with their slot and resource |
-| Webhook reconciliation | `server_payments/webhook_tasks` | Every 5 minutes | Retry `webhook_log` rows not yet processed; a late payment for a released booking follows the late-payment rule (`DESIGN.md`, Booking Status Lifecycle) |
-| Appointment reminders | `server_bookings/booking_tasks` | Every 15 minutes | Send the 24-hour and 1-hour reminders that fall due, each once |
-| Scheduled blog posts | `server_blog/blog_tasks` | Every 15 minutes | Publish posts whose `scheduled_at` has passed |
-| Automation rules | `server_automation/automation_tasks` | Every 15 minutes | Evaluate automations, act, record each run |
-| Integration retry queue | `server_shared/retry_queue` | Every 15 minutes | Retry queued SES and R2 calls; notify the Owner after repeated failure |
-| Campaign enrolment | `server_marketing/campaign_tasks` | Hourly | Process active enrolments, send the next email |
-| Dashboard summaries | `server_analytics/summary_tasks` | Hourly | Refresh `daily_summary`, `service_performance`, `practitioner_performance` |
-| Marketing metrics and alerts | `server_analytics/summary_tasks` | Daily 02:00 | Campaign metrics, marketing alerts (UF-25) |
-| Lifecycle stages | `server_customers` via `summary_tasks` | Daily 02:00 | Recalculate contact status and segments |
-| Overdue invoices | `server_payments/invoice_tasks` | Daily 03:00 | Mark unpaid invoices past due as `overdue`; email the reminder |
-| Expired quotes | `server_sales/quote_tasks` | Daily 03:00 | Mark sent quotes past `valid_until` as `expired` |
-| Automatic tasks | `server_automation/automation_tasks` | Daily 03:00 | Follow-up tasks from enquiries without a booking |
-| Package expiry | `server_packages/package_tasks` | Daily 04:00 | Notify customers before expiry; lapse expired sessions |
-| Nightly storage run | `server_storage/storage_tasks` | Hourly, acting at 01:00 | The backup, then the history moves of `activity_log`, `webhook_log`, `consents` and email bodies ([[[default:shared-features/shared-f-008/specification]]](C:/dev/project-library-global/shared-features/shared-f-008/specification.md) section 1.2) |
-| Consent files | `server_storage/storage_tasks` | Daily 01:40 | Delete cookie files older than 2 years and acceptance files older than 7 years (f-026) |
-| Trash | `server_inbox/inbound_tasks` | Daily 01:45 | Delete Trash older than 30 days (f-018) |
-| Demo reset (demo apps only) | `server_shared/demo_service` | Daily 00:30 | As [[[default:shared-features/shared-f-014/specification]]](C:/dev/project-library-global/shared-features/shared-f-014/specification.md) section 1.3 |
-| Scheduled reports | `server_analytics/summary_tasks` | Daily 06:00 | Email the reports each user has scheduled (f-005) |
-
-Times are in the business's time zone.
+Every App 3 carries the scheduled tasks of [[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md) section 6 and of `mb-3-cs-architecture-reference.md` section 2, which give each task's schedule and feature. Schedules run in UTC; a task that depends on the business's local date or time runs hourly and acts once per local date.
 
 ### On event
 
@@ -167,7 +148,7 @@ Times are in the business's time zone.
 |---|---|
 | Apply a webhook | `webhook_handlers` |
 | Store a received email | `inbound_endpoint` |
-| Apply an SES event (bounce, complaint, open, click) | `events_endpoint` |
+| Apply an SES event (delivery, bounce, complaint, click) | `events_endpoint` |
 | Send a campaign or broadcast | `campaign_service`, `broadcast_service` |
 | Write social captions | Publishing a blog post (`share_service`) |
 | Clear sample data | Settings → Data, the sample data banner (`sample_data_service`) |
@@ -186,7 +167,7 @@ Scheduled tasks belong to the app that runs them. They are set up in App 3 (`bla
 
 - Each instance sets its IANA time zone at onboarding (`business_profile.timezone`).
 - All datetimes are stored in UTC and converted to the business's time zone at display time, in server functions (`server_shared/time_utils`).
-- A customer booking from another time zone sees the times in the business's time zone, labelled with it.
+- The public booking page shows times in the visitor's own time zone, named, with a switch to the business's; in-person meetings show the business's time zone (f-031 specification 1.2).
 
 ---
 

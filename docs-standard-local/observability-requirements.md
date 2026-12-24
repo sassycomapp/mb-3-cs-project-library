@@ -1,7 +1,7 @@
 ---
 title: "observability-requirements"
 doc-id: "mb-4a65dade"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # Mybizz-CS — Observability Requirements
 
@@ -61,7 +61,7 @@ logger.info("payment_recorded", extra={"function": "record_payment", "invoice_id
 
 | Table | Written by | Holds |
 |---|---|---|
-| `health_log` | `server_management/heartbeat_tasks`, every 15 minutes | Status, release version, schema fingerprint, background task status (last run, success or failure per task), queued retries |
+| `health_log` | `server_management/heartbeat_tasks`, every 15 minutes | Status, release version, schema fingerprint, background task status (last run, success or failure per task) |
 | `error_log` | Every server module, through `server_shared/logging_config` | Uncaught and re-raised exceptions: function, type, message, severity, user, resolved flag |
 | `activity_log` | Every server module | The audit trail (f-001) |
 
@@ -69,7 +69,7 @@ All three are written by server functions only; no client code writes to them. `
 
 ### Business metrics (pre-computed)
 
-Dashboards and reports read summary tables, never compute on page load ([[[default:adr-global/adr-data-access-patterns|Data Access Patterns and Query Limitations]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) ADR). The tasks and their schedules are in `integration-architecture.md` (Background Tasks).
+Dashboards and reports read summary tables, never compute on page load ([[[default:adr-global/adr-data-access-patterns|Data Access Patterns and Query Limitations]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) ADR). The tasks and their schedules are in `spec-client-app-and-deploy` section 6 and `mb-3-cs-architecture-reference.md` section 2.
 
 The summary tables and the feature that owns each are in [[[default:shared-features/shared-f-005/specification]]](C:/dev/project-library-global/shared-features/shared-f-005/specification.md) sections 1.1 and 3.
 
@@ -86,9 +86,9 @@ The summary tables and the feature that owns each are in [[[default:shared-featu
 | Condition | Alert |
 |---|---|
 | Every Vault event | Email to every Owner (f-002 rule 10) |
-| An integration call (Amazon SES, R2) still failing after its retries | Email to the Owner and a notice on the Dashboard |
+| A failed nightly storage step, or a failing channel | The Dashboard's errors card (f-005); a failed storage step also raises a `backup_failed` item (f-049) |
 | A DNS record of the client's domain no longer live | Notice on the Dashboard and in Settings → Domain |
-| A webhook that could not be applied | Notice on the Dashboard; the event stays unprocessed in `webhook_log` |
+| A webhook that could not be applied | The event stays in `webhook_log` with its error and is retried every 5 minutes; the error is counted in the heartbeat to Mgmt |
 
 ### In Mgmt (to Mybizz)
 
@@ -122,8 +122,8 @@ Mgmt shows every client instance on one dashboard: last heartbeat, release versi
 ## Heartbeat to Mgmt
 
 - Sent every 15 minutes by `server_management/heartbeat_tasks`, as an HTTP POST to Mgmt with the instance's Bearer token ([[[default:specifications-global/spec-api-specification|API Specification (HTTP Endpoints)]]](C:/dev/project-library-global/specifications-global/spec-api-specification.md)).
-- Contents: instance status, release version, schema fingerprint, background task status, error count since the last heartbeat, last error, queued retries.
-- Every heartbeat also carries the client database's size and the client's AI and voice spend for the month.
+- Contents: release version, schema fingerprint, errors and task failures in the last 15 minutes, the background tasks running, database size, last team sign-in, events waiting and dropped, account state (f-012 specification 1.5).
+- AI and voice spend is counted by Mgmt's AI and voice gateway, not sent by the instance.
 - The daily usage report adds: row count, data table storage, emails sent and received, heavy-job activity, last team-member sign-in, last booking date.
 - No customer personal data is sent to Mgmt. Neither the heartbeat nor the usage report contains names, emails, or the content of any record.
 - A heartbeat that cannot be delivered is not queued; the next one carries the current figures (f-012).
@@ -137,12 +137,12 @@ Mgmt shows every client instance on one dashboard: last heartbeat, release versi
 | `activity_log` (audit) | 30 days | Moved to the client's R2 bucket nightly (f-008); kept as f-001 rule 22 sets |
 | `health_log` | 30 days | Deleted |
 | `error_log` | 90 days | Deleted |
-| `webhook_log` rows | 90 days | Deleted; the payloads stay in R2 |
+| `webhook_log` rows | 30 days | Moved to the client's R2 bucket nightly (f-008), kept 10 years |
 | `email_messages` bodies | 90 days | Moved to the client's R2 bucket nightly; the row stays as an index |
-| Webhook payloads | — (never in the tables) | R2, for the life of the client |
+| Webhook payloads | — (never in the tables) | R2, for 10 years |
 | Anvil App Logs | As Anvil keeps them | — |
 
-Retention clean-up runs with the nightly audit archive task. A client's R2 records are in the client's own Cloudflare account and stay there when the client leaves (`integration-architecture.md`, Offboarding).
+Retention clean-up runs with the nightly storage run (f-008). A client's R2 records are in the client's own Cloudflare account and stay there when the client leaves (`integration-architecture.md`, Offboarding).
 
 ---
 

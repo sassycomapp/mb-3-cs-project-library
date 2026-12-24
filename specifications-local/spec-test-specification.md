@@ -1,7 +1,7 @@
 ---
 title: "spec-test-specification"
 doc-id: "mb-d8dcf41a"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # Mybizz-CS — Test Specification (Canonical)
 
@@ -35,14 +35,14 @@ service selection to payment confirmation"
 
 | Step | Action | Expected Result |
 |------|--------|-----------------|
-| 1 | Navigate to booking form | Booking form loads with service list from Call 1 (`get_booking_context`) |
+| 1 | Navigate to booking form | Booking form loads with service list from Call 1 (the service, its practitioners and intake form) |
 | 2 | Select a service | Practitioners assigned to this service are displayed |
 | 3 | Select a practitioner | Available date range is displayed |
-| 4 | Select a date | Available time slots are displayed (from Call 2 `get_available_slots`) |
+| 4 | Select a date | Available time slots are displayed (from Call 2 `get_free_times`) |
 | 5 | Select a time slot | Meeting type options are displayed (from pre-loaded data) |
 | 6 | Select meeting type | Intake form is displayed (from pre-loaded data) |
 | 7 | Fill intake form | Review/confirmation step is displayed |
-| 8 | Confirm booking | Call 3 (`confirm_booking`) processes payment and creates booking |
+| 8 | Confirm booking | Call 3 (`create_booking`) creates the booking as `pending` and opens Stripe Checkout in the page; the payment webhook confirms it |
 | 9 | Confirmation screen | Booking confirmation displayed with booking ID, date, time, service, practitioner |
 | 10 | Check `bookings` table | New row exists with status `confirmed`; a `payments` row holds the gateway reference |
 | 11 | Check `contacts` table | Contact auto-created (if new) or linked (if existing) |
@@ -99,7 +99,7 @@ tests"
 **Expected:**
 - The customer sees "Payment failed" error with retry option
 - `bookings` row created with status `pending` (not `confirmed`)
-- `webhook_log` row has `processed=True` and no `error_message`: the failure is the payment's outcome, not a processing error
+- `webhook_log` row has `status` `processed` and no `error_message`: the failure is the payment's outcome, not a processing error
 - No invoice generated
 - The customer can retry payment without re-entering booking details
 
@@ -125,7 +125,7 @@ tests"
 2. Webhook arrives with valid signature
 
 **Expected:**
-- `webhook_log` row created with `processed=False`
+- `webhook_log` row created with `status` `received`
 - HTTP 200 returned to gateway (gateway won't retry)
 - Reconciliation task picks up the orphaned row within 5 minutes
 - Background task eventually processes the webhook
@@ -141,7 +141,7 @@ tests"
 **Expected:**
 - Contact skipped in this run (not marked as failed)
 - Task continues with next contact
-- Failed contact retried on next hourly run
+- Failed contact retried on a later run of the 15-minute send task
 - Error logged in `error_log`
 
 ### 2.5 Vault Secret Not Found
@@ -154,7 +154,7 @@ tests"
 
 **Expected:**
 - User sees "Unable to retrieve credential. Please contact support."
-- Error logged in `health_log` with status `"unhealthy"`
+- An error code is logged in `error_log`
 - No 500 error exposed to user
 - mb-5-mgmt alerted (if operational)
 
@@ -167,14 +167,14 @@ tests"
 2. Landing page form submitted with email `jane@example.com`, name `J. Smith`
 
 **Expected:**
-- Existing contact updated (not rejected)
+- Existing contact kept (not rejected); only its empty fields are filled
 - `leads` row created with `converted_to_contact_id` pointing to existing contact
 - Welcome campaign does NOT re-enroll (contact already exists)
-- Name discrepancy logged for manual review
+- The different name is recorded on the timeline as `update_suggested`
 
 ### 2.7 Server Call Timeout During Booking
 
-**Scenario:** `get_available_slots()` takes longer than 30 seconds
+**Scenario:** `get_free_times()` takes longer than 30 seconds
 
 **Steps:**
 1. Start booking flow
@@ -213,8 +213,8 @@ forms/tabs"
 | BookingViewerForm | ✅ | ✅ | ✅ | ✅ (own only) | ❌ |
 | ContactListForm | ✅ | ✅ | ✅ | ❌ | ❌ |
 | ContactEditorForm | ✅ | ✅ | ✅ | ❌ | ❌ |
-| ContactViewerForm | ✅ | ✅ | ✅ | ❌ | ❌ |
-| InvoiceListForm | ✅ | ✅ | ❌ | ❌ | ❌ |
+| ContactViewerForm | ✅ | ✅ | ✅ | ✅ (own only) | ❌ |
+| InvoiceListForm | ✅ | ✅ | ✅ | ❌ | ❌ |
 | InvoiceEditorForm | ✅ | ✅ | ❌ | ❌ | ❌ |
 | ServiceListForm | ✅ | ✅ | ✅ | ❌ | ❌ |
 | ServiceEditorForm | ✅ | ✅ | ❌ | ❌ | ❌ |
@@ -226,9 +226,9 @@ forms/tabs"
 | LandingPageEditorForm | ✅ | ✅ | ❌ | ❌ | ❌ |
 | TeamInboxForm | ✅ (every address) | ✅ (own addresses and desks) | ✅ (own addresses and desks) | ✅ (own addresses and desks) | ❌ |
 | PipelineBoardForm | ✅ | ✅ | ✅ | ✅ (own leads) | ❌ |
-| QuoteEditorForm | ✅ | ✅ | ✅ | ❌ | ❌ |
+| QuoteEditorForm | ✅ | ✅ | ✅ | ✅ (own leads) | ❌ |
 | CompanyListForm | ✅ | ✅ | ✅ | ❌ | ❌ |
-| ExpenseEditorForm | ✅ | ✅ | ❌ | ❌ | ❌ |
+| ExpenseEditorForm | ✅ | ✅ | ✅ | ❌ | ❌ |
 | AccountsForm | ✅ | ✅ | ❌ | ❌ | ❌ |
 | Edit mode on public pages | ✅ | ✅ | ❌ | ❌ | ❌ |
 | SharePanelComponent | ✅ | ✅ | ❌ | ❌ | ❌ |
@@ -250,17 +250,17 @@ For each form/tab in the matrix:
 
 ### RBAC Decorator Pattern
 
-Every server function must have an RBAC decorator. The test verifies:
+Every server function carries f-001's access decorator, or is on the public list (test ST-02). The test verifies:
 
 ```python
 # Expected pattern on every server function
-@authenticated_endpoint(roles=['Owner', 'Manager', 'Admin'])
+@require_role('owner', 'manager', 'admin')
 def get_contacts():
     ...
 ```
 
-**Test:** Grep all server functions in `server_*/` for `@authenticated_endpoint` or equivalent
-decorator. Any function without one is a bug.
+**Test:** Grep all server functions in `server_*/` for `@require_role` or `@require_permission`.
+A function without one is a bug unless its feature specification gives it to Anyone.
 
 ---
 
@@ -273,7 +273,7 @@ Each test runs against App 1 with the test suite's mail catcher in place of Amaz
 | 4.1 | f-018 receiving | Send an email to `help@` (a desk with two members) | One `email_messages` row in `help@`'s Inbox, visible to both members and to no other Staff user; attachments in R2; linked to the contact with the sender's email |
 | 4.2 | f-018 unknown address | Send an email to `nobody@` | The email lands in Unassigned, visible to Owner and Manager only |
 | 4.3 | f-018 spam and virus | Deliver an SES notification with a failed virus verdict, then one with a failed spam verdict | The first is never stored; the second lands in Spam |
-| 4.4 | f-018 suppression | Report a hard bounce for an address, then send it a confirmation and a campaign | Both are refused; `email_suppressions` holds the address with scope `all` |
+| 4.4 | f-018 suppression | Report a hard bounce for an address, then send it a confirmation and a campaign | Both are refused; `email_suppressions` holds the address with its reason |
 | 4.5 | f-018 unsubscribe | Post to the one-click unsubscribe endpoint for a contact | The contact receives no further marketing email and still receives confirmations |
 | 4.6 | f-017 quote acceptance | Accept a sent quote at `/quote/{token}` | In one server call the quote is `accepted`, an invoice exists with the quote's lines and total, and a linked lead is `won`; a second acceptance changes nothing |
 | 4.7 | f-017 lead ownership | A Staff user opens the pipeline | Only leads assigned to the Staff user are returned by the server |
@@ -291,7 +291,7 @@ Each test runs against App 1 with the test suite's mail catcher in place of Amaz
 | 4.19 | f-002 Vault reset | f-002-AT-19 | As f-002-AT-19 |
 | 4.20 | Retired | — | — |
 | 4.21 | Retired | — | — |
-| 4.22 | f-013 referral kit | As Owner on the annual plan, open Settings → Plan and billing; share the LinkedIn post; switch on the badge and the pop-up; open the public website twice in one visit | The tab shows the mock-up invoice from `plan_summary`; the post carries the referral link and the discount line; the badge shows in the footer; the pop-up shows once in the visit and sets no cookie; a Manager does not see the tab | BR-10 |
+| 4.22 | f-013 referral kit | As Owner on the annual plan, open Settings → Plan and billing; share the LinkedIn post; switch on the badge and the pop-up; open the public website twice in one visit | The tab shows the mock-up invoice from `plan_summary`; the post carries the referral link and the discount line; the badge shows in the footer; the pop-up shows once in the visit and sets no cookie; a Manager does not see the tab (BR-10) |
 
 The financial tests of every build are LG-08 to LG-14 and ST-15 in the [[[default:test-suite/ts-catalogue|Test Suite — Catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md).
 
@@ -306,7 +306,7 @@ Each test runs against Mgmt with simulated suppliers (the provisioning runner, t
 | 5.1 | SR-52 | Send a memory alert at 81% for a 1 GiB container, then again for the same container at 2 GiB | The first raises the container to 2 GiB and messages Mybizz; the second raises nothing and messages Mybizz | RL-13 |
 | 5.2 | SR-52 | Register the 60th active client | The database service raise to `standard-4` is scheduled for the next Sunday 06:00 UK window and recorded in the audit record | RL-13 |
 | 5.3 | SR-59 | Read each client database user's settings in the database service | Connection limit 3, statement timeout 60 s, idle-in-transaction timeout 120 s on every user | RL-16 |
-| 5.4 | SR-60 | Send heartbeats with a database size of 1.1 GiB, then 2.1 GiB, and AI spend of £5.70, then £16.90 | The Owner is warned at 1.1 GiB and £5.70; bulk imports switch off at 2.1 GiB; AI and natural voice pause at £16.90; Mybizz is messaged at each hard limit | RL-14 |
+| 5.4 | SR-60 | Send heartbeats with a database size of 1.1 GiB, then 2.1 GiB; count AI spend of £5.70, then £16.90, at Mgmt's AI and voice gateway | The Owner is warned at 1.1 GiB and £5.70; bulk imports switch off at 2.1 GiB; AI and natural voice pause at £16.90; Mybizz is messaged at each hard limit | RL-14 |
 | 5.5 | SR-61 | Make 21 AI requests within one minute; then pause AI and open a voice form | The 21st waits; with AI paused the form works with typing and the built-in voice | RL-14 |
 | 5.6 | SR-62 | Simulate 25,000 marketing sends, then 50,000 sends in one month | Marketing pauses at 25,000 while bookings and invoices send; everything but sign-in pauses at 50,000; both resume on the first of the next month | RL-14 |
 | 5.7 | SR-63 | On the test client instance, open a simulated incident and walk the incident response plan | Every step is in Mgmt's incident record with its time; the client notice is sent and recorded | RL-22 |
@@ -315,6 +315,4 @@ Each test runs against Mgmt with simulated suppliers (the provisioning runner, t
 
 ---
 
-*Test Specification (Canonical) v2.0 — consolidated from test-specifications.md into
-spec-testing.md. testing-standards.md's content is superseded by testing-methodology-standards.md
-(Standards Library) and is not duplicated here.*
+*End of file — Test Specification*

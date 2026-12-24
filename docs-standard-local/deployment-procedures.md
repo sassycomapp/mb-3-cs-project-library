@@ -1,7 +1,7 @@
 ---
 title: "deployment-procedures"
 doc-id: "mb-f46b55a9"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # Mybizz-CS — Deployment Procedures
 
@@ -174,7 +174,7 @@ The structure has two levels of risk:
 | One application server fails | The heartbeats of every client on that server stop | Mgmt's **Rebuild server** action: a new server, and each client's container recreated from the release image; no data lost | Two free places kept on the servers; Hetzner server backups |
 | Hetzner location outage | Every client's heartbeats stop; UptimeRobot reports Mgmt's status endpoint fault | **Rebuild server** for each server in Falkenstein | Release images in GitHub's registry; settings and keys in Mgmt's Vault |
 | Ubicloud service lost or account suspended | Database errors in every heartbeat | Mgmt's **Rebuild** action: a new database service, each client restored from its locked nightly copy ([[[default:specifications-global/spec-deployment\|Deployment Specification]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) section 10) | Nightly R2 copies locked for 30 days; the rebuild tested before the first paying client; a second payment card and billing alerts on the account |
-| Mybizz's AWS account or SES sending suspended | SES errors on every send; Mgmt raises a critical alert | Contact AWS support; outgoing email is queued in each instance's retry queue and sent when sending returns; senders' mail servers retry the delivery of received email for several days | Each client's SES tenant reputation policy pauses that client alone; monthly email caps per client; two CloudWatch alarms below Amazon's review levels; a hardware security key on the AWS account |
+| Mybizz's AWS account or SES sending suspended | SES errors on every send; Mgmt raises a critical alert | Contact AWS support; an email sent meanwhile is recorded as failed (`email_log`), and the calling feature shows its own fallback (f-018 specification); senders' mail servers retry the delivery of received email for several days | Each client's SES tenant reputation policy pauses that client alone; monthly email caps per client; two CloudWatch alarms below Amazon's review levels; a hardware security key on the AWS account |
 | Any account compromised | Unexpected commits in GitHub, unknown collaborators, unknown sessions | Follow `incident-response-plan.md`: contain, call the insurer's incident line, rotate every Bearer token, container key and Vault credential that may be exposed, audit Git history and revert unauthorised commits, and tell affected clients without undue delay | A hardware security key on every supplier account; scoped Hetzner and Ubicloud keys; the database firewall; locked nightly copies; no collaborators beyond Mybizz |
 
 Recovery expectations are stated in the client terms.

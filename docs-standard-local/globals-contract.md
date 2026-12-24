@@ -43,7 +43,7 @@ Display only: it decides what the interface shows. Every server function checks 
 
 | Field | Value |
 |-------|-------|
-| **Type** | `dict` — `marketing_enabled`, `blog_enabled`, `comments_enabled` (all `bool`) — or `None` |
+| **Type** | `dict` — `marketing_enabled`, `blog_enabled`, `enable_comments` (all `bool`) — or `None` |
 | **Set by** | `LoginForm` after sign-in; `SettingsForm` (Feature Switches tab) on save |
 | **Read by** | `AdminLayout` (menu items), `BlogPostForm` (comments) |
 | **When None** | Treat every switch as off and reload from the server |
@@ -97,7 +97,7 @@ Display only: it decides what the interface shows. Every server function checks 
 
 | Field | Value |
 |-------|-------|
-| **Type** | `app_tables.orders` row or `None` |
+| **Type** | `app_tables.sales_orders` row or `None` |
 | **Set by** | `OrderListForm` (on selection) |
 | **Read by** | `OrderViewerForm`, `InvoiceEditorForm` |
 | **When None** | Open `orders.OrderListForm` |
@@ -172,17 +172,17 @@ Display only: it decides what the interface shows. Every server function checks 
 | `special_requests` | `str` or `None` | 5 — intake form | 6–7 |
 | `payment_option` | `str` — `full`, `deposit`, `on_the_day`, `invoice`, `package` | 6 — payment | 6–7 |
 | `customer_package` | `app_tables.customer_packages` row or `None` (only for `package`) | 6 — payment | 6–7 |
-| `cached_context` | `dict` or `None` — the response of `get_booking_context` | 1 | 2–5 (no re-fetch on back navigation) |
+| `cached_context` | `dict` or `None` — the service, its practitioners and its intake form, loaded once (`DESIGN.md` Booking Design) | 1 | 2–5 (no re-fetch on back navigation) |
 
-- The resource a service needs is not a key: the server finds a free resource when it offers slots and reserves it at `confirm_booking`.
-- `confirm_booking` re-checks the slot, the practitioner, the resource, the places and the price on the server; nothing in this dict is trusted.
+- The resource a service needs is not a key: the server finds a free resource when it offers slots and reserves it at `create_booking`.
+- `create_booking` re-checks the slot, the practitioner, the resource, the places and the price on the server; nothing in this dict is trusted.
 - **Reset:** cleared to `{}` on confirmation, on cancellation, and when the 30-minute payment hold expires (UF-38).
 
 ### order_flow_state
 
 | Field | Value |
 |-------|-------|
-| **Type** | `dict` — `service` (row), `brief` (`str`), `attachments` (list of media), `payment_option` (`full`, `deposit`, `invoice`) |
+| **Type** | `dict` — `service` (row), `brief` (`str`), `attachments` (list of media) |
 | **Set by** | `OrderFlowForm` (UF-09) |
 | **Read by** | `OrderFlowForm` |
 | **When None** | Initialise to `{}` at the start of the flow |

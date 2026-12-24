@@ -21,7 +21,7 @@ The structure of App 1: its packages, forms, modules, navigation and startup.
 | Email and the Team Inbox | [[[default:shared-features/shared-f-018/scope]]](C:/dev/project-library-global/shared-features/shared-f-018/scope.md) |
 | Social media sharing | [[[default:shared-features/shared-f-030/specification]]](C:/dev/project-library-global/shared-features/shared-f-030/specification.md) 1.4, 1.5 |
 | Shared client state | `docs-standard-local/globals-contract.md` |
-| Screen building rules | `spec-ui-standards` (project-library-global) and the screen requirements in `ui\` |
+| Screen building rules | `spec-ui-standards` (project-library-global) and the screen requirements in each feature's `screens.md` |
 
 ---
 
@@ -30,7 +30,7 @@ The structure of App 1: its packages, forms, modules, navigation and startup.
 ### Rules
 
 - Feature-based packages. A package that exists is never renamed or merged; a new feature gets a new package.
-- A form is a folder holding `form_template.yaml` and `__init__.py`. `form_template.yaml` is changed only in the Anvil editor, never by an agent.
+- A form is a folder holding `form_template.html` and `__init__.py`. Every form template is HTML; no form template is written in YAML (`spec-ui-standards`).
 - A server package is a folder holding `__init__.py` and its modules (`.py` files).
 - Imports between modules are relative (`from ...shared import formatting_utils`), never by the app's package name: in a client instance the code runs from `master_template`'s package, so an import by App 1's package name fails there.
 - All money, date and time logic is in server modules (Skulpt, reference section 14).
@@ -87,11 +87,7 @@ client_code/
 │   └── ErrorLayout/               404, 403, 500 on BlankLayout (DESIGN.md ErrorLayout)
 │
 ├── public_pages/                  f-027, f-058, f-029
-│   ├── HomePage/
-│   │   ├── HomePageClassicTemplate/     (local)
-│   │   ├── HomePageServicesTemplate/    (local)
-│   │   ├── HomePageBookingTemplate/     (local)
-│   │   └── HomePageMinimalistTemplate/  (local)
+│   ├── HomePage/                  one form; classic, services, booking and minimalist are section orders (f-058)
 │   ├── AboutPage/
 │   ├── ContactPage/
 │   ├── ServicesPage/              public services listing
@@ -117,7 +113,7 @@ client_code/
 │   ├── BookingViewerForm/
 │   └── AvailabilitySettingsForm/  business hours, practitioner schedules, blocked dates, exceptions
 │
-├── orders/                        f-055
+├── orders/                        f-040, f-041, f-055
 │   ├── OrderFlowForm/             customer order: brief, attachments, payment (UF-09)
 │   ├── OrderListForm/
 │   └── OrderViewerForm/           status changes, delivery files and message (UF-12)
@@ -209,8 +205,16 @@ client_code/
 ├── support/                       f-007
 │   └── HelpForm/                  problem or feedback, replies from Mgmt
 │
+├── products/                      f-038
+├── inventory/                     f-039
+├── storefront/                    f-038
+├── knowledge/                     f-043
+├── webchat/                       f-044, f-045
+├── queue/                         f-049: the action queue
+│
 ├── components/                    shared custom components: custom-component-requirements-matrix.md
 │   ├── VideoDisplayComponent/
+│   ├── AudioDisplayComponent/
 │   ├── FooterComponent/
 │   ├── ParallaxComponent/
 │   ├── ClauseBuilder/
@@ -229,7 +233,7 @@ client_code/
     └── translations/              t(), t_plural(), translate_form(); en, fr, es, de, it phrase files; formats.py; glossary.py (spec-translation)
 ```
 
-The four homepage templates, two blog list templates, three blog post templates and three landing page templates are the 12 page templates of `DESIGN.md` (Template and Layout Architecture). Each is a form in its parent's folder, loaded into the parent's content panel by the parent's template field (`business_profile.homepage_template`, `business_profile.blog_list_view`, `blog_posts.template`, `landing_pages.template_type`).
+The two blog list templates, three blog post templates and three landing page templates of `DESIGN.md` (Template and Layout Architecture) are each a form in its parent's folder, loaded into the parent's content panel by the parent's template field (`business_profile.blog_list_view`, `blog_posts.template`, `landing_pages.template_type`). The four homepage layouts are not forms: `HomePage` orders and shows its sections by `business_profile.homepage_template` (f-058).
 
 ### Server code
 
@@ -259,9 +263,14 @@ server_code/
 ├── server_sales/         pipeline_service, quote_service, quote_pdf, quote_tasks
 ├── server_accounts/      expense_service, accounts_report_service, accounting_export_service
 ├── server_support/       help_service
+├── server_selling/       f-038 to f-041
+├── server_knowledge/     f-043
+├── server_webchat/       f-044, f-045
+├── server_channels/      f-046, f-047
+├── server_pipeline/      f-048, f-049
 ├── server_management/    management_endpoints, heartbeat_tasks, usage_service
 └── server_shared/        config, constants, exceptions, logging_config, validators, time_utils,
-                          email_service, export_service, retry_queue, demo_service
+                          email_service, export_service, demo_service
 ```
 
 - `vault_service` is the only module that calls `anvil.secrets` (f-002 rule 6).
@@ -271,13 +280,13 @@ server_code/
 - `email_service` is the only module that sends email; every email goes through Amazon SES; in demo mode it delivers to the signed-in visitor only (f-018, f-014).
 - `inbound_endpoint` and `events_endpoint` receive SES's notifications; `unsubscribe_endpoint` handles the unsubscribe link and one-click unsubscribe; `blog_image_endpoint` serves published posts' featured images (f-030 specification 1.2 step 5).
 - `management_endpoints` holds the HTTP endpoints Mgmt calls; `webhook_handlers` holds the gateway webhook endpoints.
-- Every `*_tasks` module holds that package's background tasks; the schedule is in `integration-architecture.md` (Background Tasks).
+- Every `*_tasks` module holds that package's background tasks; the schedules are in `spec-client-app-and-deploy` section 6 and `mb-3-cs-architecture-reference.md` section 2.
 
 ### Server function pattern
 
 - Every callable function carries a role decorator from `server_auth/rbac` (Owner, Manager, Admin, Staff, Customer); the server is the enforcement, never the interface (f-001).
 - A function used by a customer filters every query to the signed-in customer's own records (f-025).
-- Every function returns `{'success': True, 'data': result}` or `{'success': False, 'error': message}`.
+- A function returns its result; a refused call raises its error code, as each feature's specification names it.
 - Every public function has type hints and a docstring with Args, Returns and Raises, and logs as `observability-requirements.md` requires.
 - Any operation expected to run longer than 22 seconds is an `@anvil.server.background_task`.
 
@@ -296,7 +305,7 @@ A custom component is a reusable element that `m3-custom-theme` does not provide
 
 ## Database Schema
 
-The tables, their columns, types and allowed values are in `authoritative-schema.md`: 71 tables. The changes that bring App 1's tables to that schema, and the prompts that apply them, are in `schema-migration-log.md`. Every schema change is made in App 1, recorded in `schema-migration-log.md`, and applied to App 3.
+The tables, their columns, types and allowed values are in `authoritative-schema.md` and the schema of each feature Mybizz-CS applies. The changes that bring App 1's tables to that schema, and the prompts that apply them, are in `schema-migration-log.md`. Every schema change is made in App 1, recorded in `schema-migration-log.md`, and applied to App 3.
 
 ### Rules
 
@@ -315,7 +324,7 @@ The tables, their columns, types and allowed values are in `authoritative-schema
 - Every screen is built to [[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md), by the method of [[[default:docs-platform/mo-ui-production|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md), and to `DESIGN.md`.
 - Component names follow [[[default:specifications-global/spec-nomenclature|Nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md); `Text` components use the prefix `text_`.
 - A failed validation sets the input's `error` property and shows the message in its supporting text; both are cleared when the input is valid.
-- Settings forms that read and write through their own server calls use no data bindings.
+- Settings forms read and write through their own server calls; their inputs are still bound with writeback bindings.
 - Multi-step flows (onboarding, booking, order) keep the selections in `self.item` or in `globals.py` (`globals-contract.md`) and submit to the server once, at the last step.
 
 ---
@@ -342,14 +351,20 @@ The tables, their columns, types and allowed values are in `authoritative-schema
 | Sales & Operations → Bookings | `bookings.BookingListForm` (Calendar: `bookings.BookingCalendarForm`) | every team member |
 | Sales & Operations → Services | `services.ServicesForm` | every team member |
 | Sales & Operations → Orders | `orders.OrderListForm` | every team member |
+| Sales & Operations → New order | the counter screen, `orders/` (f-040 specification 1.3) | every team member |
+| Sales & Operations → Work orders | the work order list, `orders/` (f-055) | every team member |
+| Sales & Operations → Collections | the collections screen, `orders/` (f-041 specification 1.1) | every team member |
+| Sales & Operations → Products | the product screens, `products/` (f-038) | every team member |
 | Sales & Operations → Packages | `packages.PackageListForm` | every team member |
 | Sales & Operations → Pipeline | `sales.PipelineBoardForm` | every team member |
-| Sales & Operations → Quotes | `sales.QuoteListForm` | Owner, Manager, Admin |
+| Sales & Operations → Quotes | `sales.QuoteListForm` | every team member |
 | Customers & Marketing → Contacts | `crm.ContactListForm` | every team member |
 | Customers & Marketing → Companies | `crm.CompanyListForm` | Owner, Manager, Admin |
 | Customers & Marketing → Campaigns | `crm.EmailCampaignListForm` | when `marketing_enabled` |
 | Customers & Marketing → Broadcasts | `crm.EmailBroadcastForm` | when `marketing_enabled` |
 | Customers & Marketing → Segments | `crm.SegmentManagerForm` | when `marketing_enabled` |
+| Customers & Marketing → Capture forms | `crm.LeadCaptureForm` | Owner, Manager |
+| Customers & Marketing → Knowledge | the knowledge screens, `knowledge/` (f-043) | every team member |
 | Customers & Marketing → Tasks | `crm.TaskListForm` | every team member |
 | Customers & Marketing → Automations | `crm.AutomationListForm` | when `marketing_enabled` |
 | Customers & Marketing → Reviews | `reviews.ReviewListForm` | every team member |
@@ -359,7 +374,8 @@ The tables, their columns, types and allowed values are in `authoritative-schema
 | Content & Website → Media | `public_pages.MediaLibraryForm` | every team member |
 | Finance & Reports → Invoices | `invoices.InvoiceListForm` | every team member |
 | Finance & Reports → Payments | `invoices.PaymentListForm` | every team member |
-| Finance & Reports → Expenses | `accounts.ExpenseListForm` | Owner, Manager |
+| Finance & Reports → Disputes | the disputes screen (f-036) | Owner, Manager |
+| Finance & Reports → Expenses | `accounts.ExpenseListForm` | Owner, Manager, Admin |
 | Finance & Reports → Accounts | `accounts.AccountsForm` | Owner, Manager |
 | Finance & Reports → Time Entries | `time_tracking.TimeEntryListForm` | every team member |
 | Finance & Reports → Reports | `analytics.RevenueReportForm` | every team member |
@@ -378,9 +394,11 @@ Within each item, what a role may see or do is enforced by the server (f-001).
 | My Dashboard | `portal.MyDashboardForm` |
 | My Bookings | `portal.MyBookingsForm` |
 | My Packages | `portal.MyPackagesForm` |
+| My Orders | the f-040 portal section `orders` (f-040 specification 1.5) |
 | My Quotes | `portal.MyQuotesForm` |
 | My Invoices | `portal.MyInvoicesForm` |
 | My Reviews | `portal.MyReviewsForm` |
+| Withdraw (clients with EU consumers) | the f-037 portal section `withdraw` (f-037 specification 1.6) |
 | Account | `portal.AccountForm` |
 | Sign out | — |
 
@@ -402,8 +420,16 @@ Within each item, what a role may see or do is enforced by the server (f-001).
 | `/review/:token` | `reviews.ReviewSubmitForm` |
 | `/quote/:token` | `sales.QuoteAcceptPage` |
 | `/whatsup` | `ai.WhatsUpForm` (signed-in team members only) |
+| `/reviews`, `/p/:slug` | the f-027 pages (f-027 specification 1.1) |
+| `/shop`, `/shop/:handle`, `/shop/c/:handle`, `/shop/collection/:handle` | the f-038 catalogue pages (f-038 specification 1.3) |
+| `/booking/:token`, `/services/:slug/sessions` | the f-031 pages (f-031 specification) |
+| `/portal/access` | the f-025 page (f-025 specification 1.1) |
+| `/pay/:token` | the f-032 pay page |
+| `/withdraw` | the f-037 page (f-037 specification 1.6) |
+| `/download/:token` | the f-041 download page (f-041 specification 1.3) |
+| `/blog/category/:slug`, `/blog/tag/:tag` | `blog.BlogListForm` |
 
-Every public route sets its title, description and Open Graph tags in `Route.meta` ([[[default:shared-features/shared-f-027/specification]]](C:/dev/project-library-global/shared-features/shared-f-027/specification.md) 1.5). The HTTP endpoints `/_/api/email/inbound`, `/_/api/email/events`, `/_/api/email/unsubscribe` and `/_/api/blog-image/{slug}` are served by the server modules above.
+Every public route sets its title, description and Open Graph tags in `Route.meta` ([[[default:shared-features/shared-f-027/specification]]](C:/dev/project-library-global/shared-features/shared-f-027/specification.md) 1.5). The HTTP endpoints `/_/api/email/inbound`, `/_/api/email/events`, `/_/api/email/unsubscribe`, `/_/api/blog-image/{slug}`, `/blog/feed.xml`, `/_/api/webhooks/stripe`, `/_/api/embed.js`, `/_/embed/form`, `/_/embed/chat` and the inbound endpoints of f-044, f-046 and f-047 are served by the server modules above.
 
 ---
 
@@ -439,8 +465,8 @@ The Users service settings are f-001 ([[[default:shared-features/shared-f-001/sp
 - Routing is pinned to its version. `m3-custom-theme` is followed on its `master` branch, which holds only the released theme. A routing version change is a release with its own tests.
 - App 3 and every client instance depend on `master_template` (App 2), as `mb-3-cs-architecture-reference.md` section 1 sets out.
 - **Anvil Secrets:** `encryption_key` and the platform credentials, set at provisioning and read only by `vault_service` (f-002 specification 1.1).
-- **Native libraries:** `anvil.yaml` loads `@floating-ui/dom@1` from `cdn.jsdelivr.net` in `head_html`. Its purpose is not recorded. It is checked against the M3 theme's own requirements, then kept with its reason recorded here, or removed. No other external script is loaded.
-- **Runtime:** server Python 3.14 (`python314`) in every app; packages in each app's `requirements.txt` (`boto3`); client version 3.
+- **Native libraries:** `m3-custom-theme` loads its own copy of Floating UI, so the application's `anvil.yaml` loads no external script.
+- **Runtime:** server Python 3.14 (`python314`) in every app; packages in each app's `requirements.txt` (`pyotp`, `reportlab`, `boto3`); client version 3.
 
 ---
 

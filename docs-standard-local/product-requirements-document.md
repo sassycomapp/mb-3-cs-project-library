@@ -1,7 +1,7 @@
 ---
 title: "product-requirements-document"
 doc-id: "mb-ad69f2ae"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 # Mybizz-CS — Product Requirements Document (PRD)
 
@@ -20,7 +20,7 @@ What the product does, for whom, and how its success is measured.
 
 ## 1. Overview
 
-Mybizz-CS is an online business platform for consulting businesses and service businesses. Each client receives its own application instance on its own domain: a public website with booking, ordering and lead capture; an admin area for the client's team members to run bookings, orders, packages, time, sales, invoices, accounts, customers, the Team Inbox, marketing, content and settings; a customer portal for the client's customers; an AI helper on every relevant form; and WhatsUp, a voice view on the phone. The app runs in the client's chosen language. Mybizz runs every client from its own management app (Mgmt), which provisions, monitors, bills, supports and updates them, and offers prospects two demo apps.
+Mybizz-CS is an online business platform for consulting businesses and service businesses. Each client receives its own application instance on its own domain: a public website with booking, ordering and lead capture; an admin area for the client's team members to run bookings, orders, packages, time, sales, invoices, accounts, customers, the Team Inbox, marketing, content and settings; a customer portal for the client's customers; an AI helper on every relevant form; and WhatsUp, a voice view on the phone. The app runs in the client's chosen language. Mybizz runs every client from its own management app (Mgmt), which provisions, monitors, bills, supports and updates them, and offers prospects a demo app.
 
 ---
 
@@ -36,7 +36,7 @@ Mybizz-CS is an online business platform for consulting businesses and service b
 
 ### Non-Goals
 - A marketplace, directory or any shared discovery between clients. `[CLEAR]`
-- Retail commerce: catalogue, cart, inventory, shipping. `[CLEAR]`
+- A shopping cart, and shipping or courier delivery of goods (Mybizz-Ecom). `[CLEAR]`
 - Hospitality reservations; memberships and subscription billing for clients' businesses. `[CLEAR]`
 - A ticket system for clients' customers; customers use the contact form. `[CLEAR]`
 - A connection to an outside accounting system; accounts are exported as files (f-035). `[CLEAR]`
@@ -55,7 +55,7 @@ Mybizz-CS is an online business platform for consulting businesses and service b
 | Customer | Book, order, pay, accept quotes, review; see own bookings, packages, quotes and invoices | Occasional |
 | Visitor / Campaign Visitor | Learn about the business; enquire; respond to an offer | Occasional |
 | Mybizz (founder, Mgmt) | Register, provision, monitor, bill, support and update every client | Daily |
-| Prospect | Try the product in the demo apps before paying | Once |
+| Prospect | Try the product in the demo app before paying | Once |
 
 The project has several user types and needs role-based access control (section 6, Security); the access matrix belongs to the test plan as the project's `access-matrix.yaml` (test IN-02).
 
@@ -110,6 +110,8 @@ The project has several user types and needs role-based access control (section 
 | US-43 | As a client, I want to be told promptly if my data is affected by a security incident, so that I can meet my own legal duties | UF-36 | Must | [CLEAR] |
 | US-44 | As a client, I want to choose the monthly or the annual plan and see my next renewal as a mock-up invoice, with each referral shown as pending or confirmed, so that I know exactly what I will pay | UF-01, UF-45 | Must | [CLEAR] |
 | US-45 | As an annual client, I want ready-made material to share my referral link, so that I earn months off my renewal with little effort | UF-46 | Must | [CLEAR] |
+| US-46 | As an Owner, I want to sell physical and digital products online and at the counter, with stock, collection and downloads, so that every sale of the business is in one place | — | Must | [CLEAR] |
+| US-47 | As an Owner, I want webchat, WhatsApp, SMS and email enquiries in one place with replies drafted for approval, so that no enquiry goes unanswered | UF-19 | Must | [CLEAR] |
 
 ---
 
@@ -127,22 +129,22 @@ The project has several user types and needs role-based access control (section 
 | FR-08 | f-028 Landing pages: Lead Capture, Event Registration, Video Sales Letter, on a blank layout, with views and conversions counted | US-16 | A published landing page has no site menu, only the slim policy line; each counted view and each lead appears once in the day's figures | [CLEAR] |
 | FR-09 | f-029 Visual and media presentation: parallax hero, carousels, one video component for YouTube, Vimeo, Dailymotion and direct addresses | US-15 | A section with no video address is hidden; parallax stops when the device asks for reduced motion | [CLEAR] |
 | FR-10 | f-054 Service catalogue: duration or unit pricing, practitioners, meeting types, intake form, payment option, cancellation policy | US-5 | A `duration` service offers slots; a `unit` service offers Order and no slot | [CLEAR] |
-| FR-11 | f-031 Bookings and scheduling: the booking flow, every meeting type, group sessions, resources, payment options, the 30-minute payment hold, reminders, recurring bookings, statuses, calendar, double-booking prevention | US-5, US-6, US-7, US-11, US-33 | Two customers confirming the same slot at once produce one booking and one offer of the nearest free slots; a booking with failed payment is released after 30 minutes; completing a booking issues its invoice and review request; a full group session cannot be booked | [CLEAR] |
-| FR-12 | f-055 Orders for delivered work: ordered → in progress → delivered, files and message, email at each change | US-8, US-9 | Each status change emails the customer; a delivered order carries its files | [CLEAR] |
+| FR-11 | f-031 Bookings and scheduling: the booking flow, every meeting type, group sessions, resources, payment options, the 30-minute payment hold, reminders, recurring bookings, statuses, calendar, double-booking prevention | US-5, US-6, US-7, US-11, US-33 | Two customers confirming the same slot at once produce one booking and one offer of the nearest free slots; a booking with failed payment is released after 30 minutes; completing a booking issues a Balance Invoice only when a balance is due and queues its review request; a full group session cannot be booked | [CLEAR] |
+| FR-12 | f-055 Orders for delivered work: ordered → in progress → delivered, cancellation before delivery and reopening, files and message, email at each change | US-8, US-9 | Each status change emails the customer; a delivered order carries its files | [CLEAR] |
 | FR-13 | f-056 Session packages: definition, purchase, balance, draw-down, return within the cancellation window, expiry | US-10 | Booking with a package reduces its balance by one; cancelling within the window restores it; an expired package offers no sessions | [CLEAR] |
 | FR-14 | f-057 Time tracking: manual entries and timer, billable flag, conversion to invoice lines, reports | US-12 | Entries converted to an invoice are marked invoiced in the same call and cannot be invoiced twice | [CLEAR] |
 | FR-15 | f-032 Invoicing and payments: Stripe only with Stripe Tax; a Paid Invoice on any advance payment and a Balance Invoice only when a balance is due; issued invoices never change; corrections by Credit Note; payment terms; nightly overdue; sequential numbering; PDF and EN 16931 XML; manual payments; refunds; webhooks; Xero, QuickBooks, Wave and CSV exports | US-13, US-5 | An advance payment issues a Paid Invoice; an issued invoice cannot be edited; a refund issues a Credit Note; an invoice past its due date is `overdue` the next morning and the customer is reminded; a duplicate webhook changes nothing; numbering has no gaps or repeats | [CLEAR] |
 | FR-16 | f-034 System and display currencies: one system currency, derived from the tax country at onboarding and fixed, for books, reports and tax returns; the client prices every service and package in the system currency; the storefront displays and charges in the system currency, one nominated currency, or the currency of the customer's region, converted daily at the official rate with optional rounding and margin; each payment is recorded at the system-currency amount actually received; refunds are paid in the currency the customer paid in | US-36 | The system currency cannot be changed once confirmed; the customer pays and is refunded in the displayed currency at the price shown; books use `system_amount` | [CLEAR] |
 | FR-17 | f-016 CRM and contacts, as in [[[default:shared-features/shared-f-016/scope]]](C:/dev/project-library-global/shared-features/shared-f-016/scope.md); companies as in f-017 | US-18, US-17 | f-016's acceptance tests pass | [CLEAR] |
 | FR-18 | f-018 Email through Amazon SES: unlimited personal and desk addresses, the Team Inbox, transactional and marketing email from the client's domain, DKIM, one-click unsubscribe, suppression, 90-day archive to R2 | US-19, US-30 | A confirmation email arrives from the client's domain with a calendar invite and passes DKIM; an email to a desk reaches every member and no one else; an unsubscribed contact receives no further marketing email; a bounced address receives no further email | [CLEAR] |
-| FR-19 | f-020 Lead capture and funnel: lead and contact created together, sequence enrolment, source carried from blog to landing page to booking | US-16 | A capture creates one `leads` row and one linked `contacts` row in one call, and enrols the contact in the welcome sequence | [CLEAR] |
+| FR-19 | f-020 Lead capture and funnel: lead and contact created together, sequence enrolment, source carried from blog to landing page to booking | US-16 | A capture creates one `leads` row and one linked `contacts` row in one call, and, where the form names a sequence and the visitor ticked marketing consent, enrols the contact in it | [CLEAR] |
 | FR-20 | f-021 Tasks and automation: manual and automatic tasks, automation rules evaluated by background task, voice-created tasks | US-21 | An automation for "booking completed" runs once per completed booking and records its run | [CLEAR] |
 | FR-21 | f-030 Blog and content: editor, three post layouts, SEO, statuses including scheduled, categories, comments with moderation, edit mode for published posts, social sharing with AI captions | US-14, US-38 | A scheduled post is public within 15 minutes of its time; a pending comment is not public; a published post has four captions and a shared link shows the post's preview | [CLEAR] |
 | FR-22 | f-026 Clause Builder: the client's own policies from Mybizz's suggested clauses and its own; categories, order, active flag, publishing; every published version kept; customer acceptance at every agreement; the cookie banner and consent records | US-23 | Every clause can be edited, switched off or deleted; publishing updates the public page at once; no policy is required to go live | [CLEAR] |
 | FR-23 | f-024 Reviews and testimonials: review request after completion, approval before display, typed-in testimonials, up to 10 shown | US-22 | An unapproved review never appears on the website; no more than 10 testimonials are shown | [CLEAR] |
-| FR-24 | f-025 Customer portal: My Dashboard, My Bookings, My Packages, My Quotes, My Invoices, My Reviews, Account | US-24 | A customer never receives another customer's record from any server function | [CLEAR] |
+| FR-24 | f-025 Customer portal: My Dashboard, My Bookings, My Packages, My Orders, My Quotes, My Invoices, My Reviews, Withdraw (clients with EU consumers), Account | US-24 | A customer never receives another customer's record from any server function | [CLEAR] |
 | FR-25 | f-006 Ease of use, help and language, as in [[[default:shared-features/shared-f-006/scope]]](C:/dev/project-library-global/shared-features/shared-f-006/scope.md) | US-35, US-39 | f-006's acceptance tests pass | [CLEAR] |
-| FR-26 | f-022 AI assistance: one AI helper component, ten assists, context preselection, insert, replace or append, requests through Mgmt; sample data from the first day, cleared by the Owner with one button | US-25, US-33 | With Mgmt unreachable the helper shows a clear message and the form keeps working; assists 9 and 10 give results on the sample data; Clear sample data removes every sample row and leaves every row the client created | [CLEAR] |
+| FR-26 | f-022 AI assistance: one AI helper component, twelve assists, context preselection, insert, replace or append, requests through Mgmt; sample data from the first day, cleared by the Owner with one button | US-25, US-33 | With Mgmt unreachable the helper shows a clear message and the form keeps working; the customer sentiment summary, booking insights and availability insights give results on the sample data; Clear sample data removes every sample row and leaves every row the client created | [CLEAR] |
 | FR-27 | f-023 WhatsUp voice: voice into assists, voice tasks, read-only voice questions with spoken answers, voice form filling, business intelligence by voice, morning briefing, follow-up questions, natural-sounding voice, home screen shortcut | US-26 | "Create a task — call Priya on Thursday" creates the task and confirms it aloud; "New booking — Sarah Johnson, Swedish massage, Friday 2pm" fills in the booking form and saves nothing until the user confirms; "Who are my top 5 clients by spend?" is answered from the instance's own figures and no name reaches the AI layer; a question whose data cannot be read is answered with a clear spoken message | [CLEAR] |
 | FR-28 | f-035 Accounts: expenses with receipts, profit and loss, outstanding invoices, tax collected and paid, customer statements, export with one button each for Wave, Xero and QuickBooks | US-27 | Profit and loss for a month equals that month's payments less refunds less recorded expenses; each button downloads one ZIP of the period's books in that package's import format, with no void expense, draft or cancelled invoice, or sample record | [CLEAR] |
 | FR-29 | f-008 Data, backups and history, as in [[[default:shared-features/shared-f-008/scope]]](C:/dev/project-library-global/shared-features/shared-f-008/scope.md) | US-28 | f-008's acceptance tests pass | [CLEAR] |
@@ -151,14 +153,18 @@ The project has several user types and needs role-based access control (section 
 | FR-32 | f-007 Help, tickets and feedback, as in [[[default:shared-features/shared-f-007/scope]]](C:/dev/project-library-global/shared-features/shared-f-007/scope.md) | US-29 | f-007's acceptance tests pass | [CLEAR] |
 | FR-33 | f-011 Hosting, as in [[[default:shared-features/shared-f-011/scope]]](C:/dev/project-library-global/shared-features/shared-f-011/scope.md) | US-31, US-42 | f-011's acceptance tests pass | [CLEAR] |
 | FR-34 | f-012 Mybizz management app: registry, provisioning (container and database, R2, SES, DNS), usage and health monitoring, billing, release distribution, tickets, AI gateway, at-risk alerts | US-1, US-31, US-32 | Mgmt raises an alert for a client with no team-member sign-in for 14 days, no bookings for 30 days, or a ticket unanswered for 3 days; every instance's heartbeat shows the current release after Mgmt's Release action | [CLEAR] |
-| FR-37 | Fair use: per-client limits on database connections, query time, idle transactions, database size, email volumes, email reputation, AI and voice spend, AI request rate and data transfer, with warnings, hard-limit actions and notices to the client and Mybizz | US-42 | At each warning level the Owner is emailed; at each hard limit the action of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) happens and Mybizz is messaged; budgeted heavy use triggers no warning | [CLEAR] |
+| FR-37 | Fair use: per-client limits on database connections, query time, idle transactions, database size, email volumes, email reputation, AI and voice spend, AI request rate, website images and data transfer, with warnings, hard-limit actions and notices to the client and Mybizz | US-42 | At each warning level the Owner is emailed; at each hard limit the action of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) happens and Mybizz is messaged; budgeted heavy use triggers no warning | [CLEAR] |
 | FR-38 | Incident handling: an incident record in Mgmt with its timeline; the breach notice to affected clients | US-43 | An incident opened in Mgmt records detected, contained, insurer called, ICO reported and clients notified, each with its time; the notice to clients is sent from Mgmt and recorded | [CLEAR] |
-| FR-40 | f-013 Plan, billing and referrals, as in [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md) | | [CLEAR] |
+| FR-40 | f-013 Plan, billing and referrals, as in [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md) | US-44, US-45 | f-013's acceptance tests pass | [CLEAR] |
+| FR-41 | f-019 Marketing email, f-033 Tax by Stripe Tax Basic and f-036 Stripe disputes, as each feature's scope sets out | US-13, US-19 | Each feature's acceptance tests pass | [CLEAR] |
+| FR-42 | f-037 Consumer protection rule sets, as its scope sets out | US-23 | f-037's acceptance tests pass | [CLEAR] |
+| FR-43 | f-038 Catalogue of products, f-039 Stock, f-040 Orders and counter sales, f-041 Collection and digital downloads, as each feature's scope sets out | US-46 | Each feature's acceptance tests pass | [CLEAR] |
+| FR-44 | f-043 to f-049 front desk: knowledge, webchat and its voice, WhatsApp, SMS, enquiry handling, approval and action queue, as each feature's scope sets out | US-47 | Each feature's acceptance tests pass | [CLEAR] |
 | FR-39 | Business reminders: insurance renewal, Cyber Essentials renewal, Hetzner, Ubicloud and runner key rotation and every statutory deadline, the last read from FreeAgent | US-31 | Each reminder reaches Mybizz at its lead time: insurance 30 days, Cyber Essentials 60 days, keys 14 days, statutory deadlines 30 days; Mgmt makes no write to FreeAgent | [CLEAR] |
 | FR-35 | f-017 Sales pipeline, companies and quotes, as in [[[default:shared-features/shared-f-017/scope]]](C:/dev/project-library-global/shared-features/shared-f-017/scope.md) | US-37 | f-017's acceptance tests pass | [CLEAR] |
 | FR-36 | f-014 Demo app, as in [[[default:shared-features/shared-f-014/scope]]](C:/dev/project-library-global/shared-features/shared-f-014/scope.md) | US-41 | f-014's acceptance tests pass | [CLEAR] |
 
-Every user story US-1 to US-45 is satisfied by at least one functional requirement; every requirement cites stories that exist.
+Every user story US-1 to US-47 is satisfied by at least one functional requirement; every requirement cites stories that exist.
 
 ---
 
@@ -168,7 +174,7 @@ Every user story US-1 to US-45 is satisfied by at least one functional requireme
 |---|---|---|
 | Performance | A user-facing flow makes the fewest server calls: the booking flow at most three round trips; dashboards read pre-computed tables; any operation over 22 seconds runs as a background task; a server call shows a progress indicator and times out after 30 seconds with a retry | [CLEAR] |
 | Security | The Vault (f-002); role checks on the server for every function; customers filtered to their own records; Bearer token per instance for Mgmt; rate-limited sign-in and lockout | [CLEAR] |
-| Accessibility | WCAG 2.1 AA in every palette, light and dark; keyboard operation; visible focus; status never by colour alone; reduced motion respected | [CLEAR] |
+| Accessibility | WCAG 2.2 AA in every palette, light and dark; keyboard operation; visible focus; status never by colour alone; reduced motion respected | [CLEAR] |
 | Availability | Each client instance runs on a Mybizz Hetzner application server, with its database in Mybizz's Ubicloud service with a standby from the first client; a failed server is replaced by **Rebuild server** and a lost database service by **Rebuild**, as `deployment-procedures.md` sets out; nightly backups to the client's R2 bucket | [CLEAR] |
 | Timezone handling | UTC storage, display-time conversion, one IANA time zone per instance | [CLEAR] |
 | Currency handling | one system currency, derived from the tax country at onboarding and fixed, for books, reports and tax returns; the client prices every service and package in the system currency; the storefront displays and charges in the system currency, one nominated currency, or the currency of the customer's region, converted daily at the official rate with optional rounding and margin; each payment is recorded at the system-currency amount actually received; refunds are paid in the currency the customer paid in | [CLEAR] |
@@ -193,7 +199,7 @@ No feature of Mybizz-CS is deferred to a later release. Voice tier 4 (voice form
 - **Mgmt** must be built and running before the first paying client: registration, provisioning, the AI and voice gateway, the Help channel and at-risk alerts depend on it. `[CLEAR]`
 - **Anvil:** Mybizz's Business account for Apps 1, 2, 3 and 5; the Anvil App Server for client instances; background tasks and scheduled tasks; HTTP endpoints; the Material 3 theme and Routing dependencies. `[CLEAR]`
 - **Hetzner:** application servers running the client containers; **Ubicloud:** the managed PostgreSQL service, with a standby from the first client; **GitHub:** the release image registry (`spec-client-instance-hosting`). `[CLEAR]`
-- **Outside services:** Stripe, Amazon SES, Cloudflare R2 and DNS, Groq (`integration-architecture.md`). SES production access for Mybizz's AWS account (BRD AC-14). `[PARTIAL]`
+- **Outside services:** Stripe, Amazon SES, Cloudflare R2 and DNS, Groq, Amazon Polly, Google Calendar and the client's WhatsApp and SMS connections (`integration-architecture.md`). SES production access for Mybizz's AWS account (BRD AC-14). `[PARTIAL]`
 - **The client's own domain**, carrying the website and every email address. `[CLEAR]`
 
 ---

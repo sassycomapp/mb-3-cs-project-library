@@ -1,7 +1,7 @@
 ---
 title: "backup-and-recovery"
 doc-id: "mb-24b2e108"
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 # Mybizz Consulting Services — Backup and Recovery
 
@@ -18,7 +18,7 @@ What is backed up, how often, to which of the client's buckets, and how a client
 
 While a copy is locked, no key, Mybizz's included, can delete or overwrite it.
 
-The client's files, archived rows and email bodies already live in its R2 bucket and are not copied again.
+Archived rows, email bodies and files already held in the bucket are not copied again. Each nightly copy includes the media files of the tables' media columns, except the media library's images.
 
 ## Schedule
 

@@ -625,7 +625,7 @@ AdminLayout (NavigationRailLayout)
 
 ### Page Templates (12)
 
-Page layouts are forms built from shared sections and components; they are not custom components.
+Page layouts are built from shared sections and components; they are not custom components. The blog and landing page templates are forms. The four homepage templates are section orders of the one HomePage form (f-058).
 
 | Template | Purpose |
 |---|---|

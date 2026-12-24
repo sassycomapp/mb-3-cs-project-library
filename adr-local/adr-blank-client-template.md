@@ -1,7 +1,7 @@
 ---
 title: "adr-blank-client-template"
 doc-id: "mb-8829bc8a"
-updated: "2026-12-18"
+updated: "2026-12-24"
 ---
 # `adr-blank-client-template` ADR — App 3 as the Client App
 
@@ -13,7 +13,7 @@ updated: "2026-12-18"
 
 ## Context
 
-Every client instance runs on the Anvil App Server, as one container with its own database ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)). The container needs an app to run: one that opens `master_template`, carries the schedule, and defines the full schema of `authoritative-schema.md`, from which the App Server builds the client's tables. That app must never hold its own forms or server modules: one would silently override `master_template` for every client (reference section 2).
+Every client instance runs on the Anvil App Server, as one container with its own database ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)). The container needs an app to run: one that opens `master_template`, carries the schedule, and defines every table Mybizz-CS applies (`mb-3-cs-architecture-reference.md` section 2), from which the App Server builds the client's tables. That app must never hold its own forms or server modules: one would silently override `master_template` for every client (reference section 2).
 
 ---
 
@@ -25,10 +25,10 @@ Every client instance runs on the Anvil App Server, as one container with its ow
 
 | Component | Present | Notes |
 |---|---|---|
-| The table definitions of `authoritative-schema.md` | Yes | The released schema; the App Server builds and extends each client's tables from them |
+| The table definitions of every Mybizz-CS table (reference section 2) | Yes | The released schema; the App Server builds and extends each client's tables from them |
 | One startup module | Yes | Opens `master_template`'s startup form |
 | `master_template` (App 2) as a dependency | Yes | Built into the release image |
-| Scheduled tasks | Yes | The schedule of `integration-architecture.md` (Background Tasks), calling `master_template`'s background tasks |
+| Scheduled tasks | Yes | The schedules of `spec-client-app-and-deploy` section 6 and `mb-3-cs-architecture-reference.md` section 2, calling `master_template`'s background tasks |
 | README stating the five-app rule | Yes | [[[default:adr-global/adr-client-instance-readme-five-app-system\|Mandatory README in Every Client Instance Documenting the Five-App System]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md) ADR |
 | Server modules | No | Never added; the image build stops on one |
 | Forms | No | Forms live in `master_template`; the image build stops on one |
