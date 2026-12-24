@@ -1,7 +1,7 @@
 ---
 title: "scaffold-spec"
 doc-id: "mb-be462593"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 # Mybizz-CS — Scaffold Specification
 
@@ -329,7 +329,7 @@ The tables, their columns, types and allowed values are in `authoritative-schema
 | Public website | `PublicLayout`, Anvil Routing (`@router.route`) |
 
 - Each page form names its layout in the Designer. Opening a page is `open_form('package.FormName')`; the layout stays.
-- Click handlers capture the loop variable: `lambda e, fn=form_name: self._nav_click(fn)`.
+- Click handlers capture the loop variable: `lambda fn=form_name, **event_args: self._nav_click(fn)`.
 - `navigate_to` and `HTMLTemplate` are not used ([[[default:adr-global/adr-navigation-lambda-link-open-form|Navigation Standard: Lambda/Link/open_form]]](C:/dev/project-library-global/adr-global/adr-navigation-lambda-link-open-form.md) ADR, [[[default:adr-global/adr-htmltemplate-use|HTMLTemplate Use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) ADR).
 - The menu items, their order and who sees them are defined in `mb-3-cs-architecture-reference.md` section 9. The forms behind them:
 

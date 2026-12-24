@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-reference"
 doc-id: "mb-7d6be180"
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 # Mybizz-CS — Architecture Reference
 
@@ -198,7 +198,7 @@ General navigation patterns: [[[default:specifications-global/spec-ui-standards|
 | Admin and customer portal | Native M3 layouts (`NavigationRailLayout` / `NavigationDrawerLayout`) + the layouts' `NavigationLink` components + lambda click handlers |
 | Public website pages | Anvil Routing dependency (`@router.route`) |
 
-`HTMLTemplate` is banned; all layout shells use the native M3 layouts. Sidebar navigation uses the layouts' `NavigationLink` components with lambda click handlers that capture their loop variables (`lambda e, fn=form_name: self._nav_click(fn)`); parameterised navigation uses `open_form()`. `navigate_to` is never used. See [[[default:adr-global/adr-htmltemplate-use|HTMLTemplate Use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) ADR, [[[default:adr-global/adr-navigation-lambda-link-open-form|Navigation Standard: Lambda/Link/open_form]]](C:/dev/project-library-global/adr-global/adr-navigation-lambda-link-open-form.md) ADR, [[[default:adr-global/adr-ui-customization-approach|UI Customization Approach]]](C:/dev/project-library-global/adr-global/adr-ui-customization-approach.md) ADR.
+`HTMLTemplate` is banned; all layout shells use the native M3 layouts. Sidebar navigation uses the layouts' `NavigationLink` components with lambda click handlers that capture their loop variables (`lambda fn=form_name, **event_args: self._nav_click(fn)`); parameterised navigation uses `open_form()`. `navigate_to` is never used. See [[[default:adr-global/adr-htmltemplate-use|HTMLTemplate Use]]](C:/dev/project-library-global/adr-global/adr-htmltemplate-use.md) ADR, [[[default:adr-global/adr-navigation-lambda-link-open-form|Navigation Standard: Lambda/Link/open_form]]](C:/dev/project-library-global/adr-global/adr-navigation-lambda-link-open-form.md) ADR, [[[default:adr-global/adr-ui-customization-approach|UI Customization Approach]]](C:/dev/project-library-global/adr-global/adr-ui-customization-approach.md) ADR.
 
 ### AdminLayout navigation
 ```
@@ -450,7 +450,7 @@ Each feature below states its packages, data, rules and links. Tables and fields
 
 - **Skulpt client runtime:** not all of the Python standard library works in the browser. Money and date logic lives in server modules only. See [[[default:adr-global/adr-anvil-platform-constraints|Anvil Platform Constraints and Design Boundaries]]](C:/dev/project-library-global/adr-global/adr-anvil-platform-constraints.md) ADR.
 - **No native URL routing:** public pages use the routing dependency; the admin area uses lambda/Link/`open_form`.
-- **Lazy-loaded rows:** never iterate a table without `.search()` or `.limit_to()`. See [[[default:adr-global/adr-data-access-patterns|Data Access Patterns and Query Limitations]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) ADR.
+- **Lazy-loaded rows:** never iterate a table without `.search()` or a slice. See [[[default:adr-global/adr-data-access-patterns|Data Access Patterns and Query Limitations]]](C:/dev/project-library-global/adr-global/adr-data-access-patterns.md) ADR.
 - **Server call latency:** every `anvil.server.call()` is an HTTP round trip; user-facing flows minimise calls.
 - **No WebSocket push:** real-time updates use client-side timer polling. See [[[default:adr-global/adr-real-time-and-background-tasks|Real-Time Updates and Background Task Architecture]]](C:/dev/project-library-global/adr-global/adr-real-time-and-background-tasks.md) ADR.
 
