@@ -1,6 +1,6 @@
 ---
 title: "mb-3-cs-f-056-specification"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-28bff5ed"
 ---
 # mb-3-cs-f-056 — Specification
@@ -17,12 +17,12 @@ Rule numbers are those of `scope.md`.
 ### 1.2 Buying (f-056.2)
 
 1. f-056 registers the item type `package` with f-040 `register_order_item("package", find_fn, on_placed, on_cancelled)`: `find_fn` finds active packages; `on_placed(line)` creates one `customer_packages` row per unit bought, `active`, with `expires_at` = placing time + `expiry_days`, a `package_events` row `purchased`, f-016 `add_contact_event(contact, "package", customer_package, …)` and the f-021 event `package_purchased` (occurrence `{customer_package_id}`); `on_cancelled(line)` runs 1.4 step 4.
-2. The service page (f-054) lists the service's active packages with price as the visitor's currency displays it (f-034 `price_in`), the saving per session against the service's price, and Buy. `start_package_checkout(package, details, acceptances)` checks `check_rate("package_order:"+IP hash, 10, 1 hour)` (f-009), creates the `draft` f-040 order with one `package` line, and goes to f-040 `start_order_checkout`. The order page states the sessions, the expiry and that unused sessions lapse at expiry, with the f-026 acceptance box.
+2. The service page (f-054) lists the service's active packages with price as the visitor's currency displays it (f-034 `price_in`), the saving per session against the service's price, and Buy. `start_package_checkout(package, details, acceptances)` checks `check_rate("package_order:"+IP hash, 10, 1 hour)` (f-009), creates the `draft` f-040 order with one `package` line, and goes to f-040 `start_order_checkout`. The order page states the sessions, the expiry and that unused sessions lapse at expiry, with the f-026 acceptance box. The order page's final button reads f-037's `buy_and_pay` (f-037 specification 1.2 step 9).
 3. A team member may add a package line to any order (f-040 1.1 step 2).
 
 ### 1.3 Using and returning sessions (f-056.3)
 
-1. f-056 registers `register_booking_price_rule("package", "f-056", fn)` (f-031 1.10). Inside `create_booking`'s transaction, `fn(contact, service, places)` finds the contact's `active` packages of that service whose `expires_at` is after the booking's end, earliest expiry first, and returns the first whose balance is at least `places`.
+1. f-056 registers `register_booking_price_rule("package", "f-056", fn)` (f-031 1.10). Inside `create_booking`'s transaction, `fn(contact, service, places, start_datetime)` finds the contact's `active` packages of that service whose `expires_at` is after `start_datetime`, earliest expiry first, and returns the first whose balance is at least `places`.
 2. Balance = `sessions_total` − the `places` of the bookings with that `customer_package_id` whose status is not `cancelled`. It is computed, never stored, so a cancellation by the customer or the business returns the session (f-031 1.6 step 3), and a `no_show` or `completed` booking keeps it used.
 3. A package whose balance is 0 stays `active` and shows as used up; a cancellation that returns a session makes it usable again before expiry.
 4. f-056 registers My Packages with f-025 `register_portal_section("my_packages", …)`: each package with its service, balance, expiry and the bookings made with it, and Book. The My Dashboard summary is each active package's balance and expiry. The contact record shows the same (f-016).
@@ -38,7 +38,7 @@ Rule numbers are those of `scope.md`.
 ### 1.5 Records
 
 1. f-056 registers `package_purchased`, `package_expiring` and `package_expired` with f-021 `register_event` (fields `service_id`).
-2. `customer_packages` rows are never deleted; `package_events` is append-only. Personal data is found through the contact (f-009); the rows are kept with the order for the accounts (decision 34).
+2. `customer_packages` rows are never deleted; `package_events` is append-only. f-056 registers `customer_packages` with f-009 `register_personal_data`, found through the contact, erase mode `keep`, and `customer_packages`.`contact_id` with f-016 `register_contact_link`; the rows are kept with the order for the accounts (decision 34).
 
 ## 2. Server functions
 

@@ -1,6 +1,6 @@
 ---
 title: "mb-3-cs-f-057-specification"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-e8061db7"
 ---
 # mb-3-cs-f-057 — Specification
@@ -14,7 +14,7 @@ Rule numbers are those of `scope.md`.
 1. Finance & Reports → Time Entries lists entries by team member, customer, service, date and state (running, billable, invoiced). Staff see their own; the Owner and Managers see all.
 2. `start_timer(contact, service, description)` creates an entry with `start_time` now and `end_time` empty; a second running timer for the same user is refused `timer_running`. `stop_timer(entry)` sets `end_time`. The timer shows on every admin page while it runs.
 3. `save_entry(entry)` records an entry by hand or corrects one: `end_time` after `start_time` and at most 24 hours later (`invalid`); `hourly_rate` defaults to the service's `hourly_rate` (f-031); `is_billable` defaults True. A booking may be linked, and a completed booking offers Log time with its customer, service and times filled in.
-4. Duration and amount are computed, never typed: `duration_minutes` from the times; `billed_minutes` rounded up to `config.time_rounding_minutes` (`1`, `6`, `15` or `30`; default `1`, no rounding); amount = `billed_minutes` ÷ 60 × `hourly_rate`, in the system currency.
+4. Duration and amount are computed, never typed: `duration_minutes` from the times; `billed_minutes` rounded up to `config.time_rounding_minutes` (`1`, `6`, `15` or `30`; default `1`, no rounding); amount = `billed_minutes` ÷ 60, rounded to two decimals, × `hourly_rate`, in the system currency.
 5. The hourly task `flag_long_timers` sets `needs_review` on every timer running longer than 12 hours and notifies its user (f-005 notification).
 6. An entry held by an invoice that is not `cancelled` is refused for change or deletion (`invoiced`); an entry not yet invoiced may be deleted by its user or the Owner or a Manager, with an audit row (f-001).
 
@@ -32,7 +32,7 @@ Rule numbers are those of `scope.md`.
 ### 1.4 Records
 
 1. Every change writes an audit row (f-001) with the old and new values.
-2. f-057 registers `time_entries` with f-009 `register_personal_data`, found through the contact; erase mode `anonymise` (the description cleared; the entry kept with its invoice for the accounts, decision 34).
+2. f-057 registers `time_entries` with f-009 `register_personal_data`, found through the contact; erase mode `anonymise` (the description cleared; the entry kept with its invoice for the accounts, decision 34). It registers `time_entries`.`contact_id` with f-016 `register_contact_link`.
 
 ## 2. Server functions
 

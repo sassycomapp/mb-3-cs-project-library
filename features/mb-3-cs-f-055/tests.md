@@ -1,6 +1,6 @@
 ---
 title: "mb-3-cs-f-055-tests"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-17f16c8e"
 ---
 # mb-3-cs-f-055 — Acceptance tests
@@ -26,4 +26,4 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-055-AT-15 | A disputed order with delivered work | Build the evidence pack | Brief, early-start acceptance, history and delivery included | 6 | IN |
 | f-055-AT-16 | Erasure requested for the customer | Run f-009 erasure | Brief and files removed; work order kept with the order | 6 | DM |
 | f-055-AT-17 | A delivered order | Wait 3 days | One review request (f-024) | 3 | IN |
-| f-055-AT-18 | 11 orders from one address in an hour | Submit another | `rate_limited` | 2 | SC |
+| f-055-AT-18 | 10 orders from one address in an hour | Submit another | `rate_limited` | 2 | SC |

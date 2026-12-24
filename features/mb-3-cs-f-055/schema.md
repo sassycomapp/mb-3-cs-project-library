@@ -1,6 +1,6 @@
 ---
 title: "mb-3-cs-f-055-schema"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-2b31b47e"
 ---
 # mb-3-cs-f-055 — Schema
@@ -19,7 +19,7 @@ The work of each `delivered_work` order line. Never deleted; the status changes.
 | `practitioner_id` | link → users | Who delivers; optional |
 | `brief` | string | Up to 5,000 characters |
 | `brief_files` | links → files | In `work/{id}/brief/` |
-| `status` | string | `ordered` / `in_progress` / `delivered` / `cancelled` |
+| `status` | string | `draft` / `ordered` / `in_progress` / `delivered` / `cancelled` |
 | `early_start_accepted` | bool | The f-037 early-start request was given |
 | `cancellation_ends_on` | date | Empty when the customer has no cancellation right |
 | `due_on` | date | Optional |

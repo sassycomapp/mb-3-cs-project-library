@@ -1,6 +1,6 @@
 ---
 title: "mb-3-cs-f-057-schema"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-00767881"
 ---
 # mb-3-cs-f-057 — Schema
@@ -23,7 +23,7 @@ Time worked for customers. Duration and amount are computed from the stored valu
 | `duration_minutes` | number | Computed from the times on save |
 | `billed_minutes` | number | `duration_minutes` rounded up to `time_rounding_minutes` |
 | `hourly_rate` | number | In the system currency; from the service; changeable per entry |
-| `amount` | number | `billed_minutes` ÷ 60 × `hourly_rate`, computed on save |
+| `amount` | number | `billed_minutes` ÷ 60, rounded to two decimals, × `hourly_rate`, computed on save |
 | `is_billable` | bool | Default True |
 | `needs_review` | bool | A timer ran longer than 12 hours |
 | `invoice_id` | link → invoice | The invoice that holds the entry; invoiced while that invoice is not `cancelled` |

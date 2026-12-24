@@ -1,6 +1,6 @@
 ---
 title: "mb-3-cs-f-058-specification"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-53c527d1"
 ---
 # mb-3-cs-f-058 — Specification
@@ -29,7 +29,7 @@ Rule numbers are those of `scope.md`.
 
 | Function | Roles | Inputs | Result | Errors |
 |---|---|---|---|---|
-| `set_homepage_layout` | Owner, Manager | Layout | Page sections | `invalid_layout` |
+| `set_homepage_layout` | Owner, Manager | Layout | Page sections | `invalid` |
 
 Server-only: none of its own; the showcase data is read through f-054 `list_public_services`.
 
@@ -51,4 +51,4 @@ None of its own.
 
 ## 6. Text and languages
 
-Default section texts in the visitor's language (f-006); service names and the client's texts in the business language.
+Default section texts in the business language (f-006); service names and the client's texts in the business language.

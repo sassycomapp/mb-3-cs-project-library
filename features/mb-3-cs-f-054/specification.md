@@ -1,6 +1,6 @@
 ---
 title: "mb-3-cs-f-054-specification"
-updated: "2026-12-19"
+updated: "2026-12-24"
 doc-id: "mb-36af77e5"
 ---
 # mb-3-cs-f-054 — Specification
@@ -57,4 +57,4 @@ None of its own.
 
 ## 6. Text and languages
 
-Service content in the business language; the catalogue's fixed words and actions in the visitor's language (f-006).
+Service content in the business language; the catalogue's fixed words and actions in the business language (f-006).
