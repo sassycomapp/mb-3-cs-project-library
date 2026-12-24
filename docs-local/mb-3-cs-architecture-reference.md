@@ -105,6 +105,18 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Package expiry: sends the 14-day notice and marks each purchased package past its expiry date as expired | Hourly in UTC, once per local date | f-056 |
 | Email sequences and broadcasts: sends each due sequence step and scheduled broadcast | Every 15 minutes | f-019 |
 | Automation: runs each due automation rule and task reminder | Every 15 minutes | f-021 |
+| Calendar watches: `renew_calendar_watches` renews each team member's Google Calendar watch | Daily | f-031 |
+| Quote expiry: `expire_quotes` | Hourly | f-017 |
+| Review requests: `send_review_requests` | Hourly | f-024 |
+| Blog: `publish_scheduled_posts` | Every 15 minutes | f-030 |
+| Stripe status: `refresh_stripe_status` | Daily | f-032 |
+| Stripe events: `retry_stripe_events` | Every 5 minutes | f-032 |
+| Tax: `refresh_tax_display` (once per local date) and `refresh_tax_numbers` | Hourly | f-033 |
+| Disputes: `remind_disputes` | Hourly | f-036 |
+| Downloads: `release_downloads` | Hourly | f-041 |
+| Work files: `remove_expired_work_files`, once per local date | Hourly | f-055 |
+| Lead follow-up: `run_followups` | Hourly | f-021 |
+| Device check: `check_sms_device` | Every 15 minutes | f-047 |
 
 ---
 
