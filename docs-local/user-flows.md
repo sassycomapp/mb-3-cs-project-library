@@ -1,7 +1,7 @@
 ---
 title: "user-flows"
 doc-id: "mb-b1292280"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 # Mybizz-CS — User Flows
 
@@ -561,7 +561,7 @@ The flow, for the client's team and for Mybizz, is designed in [[[default:shared
 1. Show the error.
 2. Allow a retry with the same card.
 3. If it still fails, offer another payment method.
-4. Hold the booking for 30 minutes as **payment pending** and email the customer a payment link.
+4. Hold the booking for 31 minutes as **payment pending** and email the customer a payment link.
 5. Release the slot, and any resource, if the hold expires unpaid.
 
 **Session timeout:** f-001.

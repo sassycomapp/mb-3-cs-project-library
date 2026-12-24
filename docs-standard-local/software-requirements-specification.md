@@ -1,7 +1,7 @@
 ---
 title: "software-requirements-specification"
 doc-id: "mb-f157e3fc"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 # Mybizz-CS — Software Requirements Specification (SRS)
 
@@ -35,7 +35,7 @@ Domain terms are defined in `GLOSSARY.md` once Step 16 produces it; until then, 
 | Client instance | App 4: one client's container running the release image (App 3 on App 2, on the Anvil App Server), with its own database |
 | Release image | App 3, App 2 and `m3` on the pinned Anvil App Server, built once per release in `mb-3-cs-deploy` |
 | Role decorator | The server-side check in `server_auth/rbac` that refuses a call from a role not allowed |
-| Payment hold | The 30-minute `pending` state of a booking whose online payment has not yet succeeded |
+| Payment hold | The 31-minute `pending` state of a booking whose online payment has not yet succeeded |
 | Heartbeat | The 15-minute report from a client instance to Mgmt |
 | Schema fingerprint | A hash of an instance's table and column names, sent in the heartbeat |
 | R2 | Cloudflare R2 object storage; one bucket per client |
@@ -108,7 +108,7 @@ Anvil's platform constraints apply by default: the App Server builds and extends
 | SR-14 | A landing page view and a landing page lead each count once in the page's daily figures | FR-08 | Test | [CLEAR] |
 | SR-15 | `get_free_times` returns only slots where the practitioner is available, any required resource is free, travel buffers for customer-location bookings are respected, and a group session has places left | FR-11 | Unit tests over availability rules, exceptions, resources, buffers and places | [CLEAR] |
 | SR-16 | `create_booking` re-checks the slot, resource, places and price inside one transaction; a clash returns the nearest free slots and creates nothing | FR-11 | Concurrent-confirmation test | [CLEAR] |
-| SR-17 | A booking with an online payment option is `pending` until the payment succeeds; a `pending` booking older than 30 minutes is set to `cancelled` and its slot and resource freed | FR-11, FR-15 | Test with the hold task | [CLEAR] |
+| SR-17 | A booking with an online payment option is `pending` until the payment succeeds; a `pending` booking older than 31 minutes is set to `cancelled` and its slot and resource freed | FR-11, FR-15 | Test with the hold task | [CLEAR] |
 | SR-17a | Withdrawn: Stripe is the only online payment gateway | FR-15 | None | [CLEAR] |
 | SR-17b | Every Stripe payment row carries Stripe's fee from the balance transaction; the accounts show it as an expense | FR-15, FR-28 | Test in Stripe test mode | [CLEAR] |
 | SR-18 | Bookings on pay on the day, invoice terms or a package session are `confirmed` at once | FR-11 | Test each option | [CLEAR] |

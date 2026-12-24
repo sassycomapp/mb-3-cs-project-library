@@ -1,7 +1,7 @@
 ---
 title: "DESIGN"
 doc-id: "mb-190df6bf"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 # Mybizz-CS — DESIGN
 
@@ -330,7 +330,7 @@ This section defines the primary implementation-facing forms and pages in the My
 - Legal acknowledgement is a required action in onboarding, not a Settings configuration.
 - Each step's state is in `onboarding_steps` (`business_profile.onboarding_status` says whether setup is in progress); an Owner who leaves returns to the next unfinished step. See [[[default:shared-features/shared-f-003/decisions/adr-onboarding-resumability|Onboarding Resumability]]](C:/dev/project-library-global/shared-features/shared-f-003/decisions/adr-onboarding-resumability.md) ADR.
 
-**Step 5 — Legal Acknowledgement (one switch):**
+**The legal acknowledgement step (one switch):**
 - Acknowledgement text shown: "I understand I must configure my own Privacy Policy, Terms & Conditions and Cookie Policy in Settings → Legal Pages. Mybizz is not responsible for the content of those pages."
 - Data governance statement shown (f-026 specification 1.3), ending: "I understand that Mybizz retains certain records for legal and compliance purposes as described above."
 - One switch: switching it on calls `acknowledge_legal()`, which sets `legal_ack_accepted` and `data_governance_ack_accepted`, each with its time.
@@ -940,7 +940,7 @@ The booking flow uses three server round-trips maximum ([[[default:adr-global/ad
 - Back navigation preserves state — no re-fetch if data is cached in `booking_flow_state.cached_context`.
 - Step transitions show the theme's loading indicator during server calls.
 - Server calls time out with a retry message, per the platform's server-call standard.
-- Mid-payment navigation: booking holds for 30 minutes, then expires.
+- Mid-payment navigation: booking holds for 31 minutes, then expires.
 
 ### BookingListForm Columns
 

@@ -1,7 +1,7 @@
 ---
 title: "integration-architecture"
 doc-id: "mb-af335781"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 # Mybizz-CS — Integration Architecture
 
@@ -57,7 +57,7 @@ A delivered-work order (f-055) is paid in full at ordering; the options other th
 | Invoice with payment terms | Nothing | Confirmed at once; invoice issued with the service's terms |
 | Use a package session | Nothing (one session drawn) | Confirmed at once |
 
-A booking whose online payment has not yet succeeded is held as `pending` for 30 minutes with an emailed payment link, then released with its slot and resource (UF-38).
+A booking whose online payment has not yet succeeded is held as `pending` for 31 minutes with an emailed payment link, then released with its slot and resource (UF-38).
 
 ### Recording payments and refunds
 

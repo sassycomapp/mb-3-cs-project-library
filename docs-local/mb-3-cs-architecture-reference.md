@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-reference"
 doc-id: "mb-7d6be180"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 # Mybizz-CS — Architecture Reference
 
@@ -98,8 +98,8 @@ Scheduled tasks, in addition to those every App 3 holds:
 | Demo reset: `demo_reset`, as [[[default:shared-features/shared-f-014/specification]]](C:/dev/project-library-global/shared-features/shared-f-014/specification.md) section 1.3 | Daily at 00:30 | f-014 |
 | Overdue invoices: `mark_overdue_invoices` marks each overdue invoice and sends its reminder | Hourly in UTC, once per local date | f-032 |
 | `fetch_exchange_rates` and `refresh_storefront_prices`: exchange rates fetched when published; storefront prices in other currencies recalculated at the official rate | Hourly in UTC; prices once per local date | f-034 |
-| Booking reminders: `send_booking_reminders` emails at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | f-031 |
-| Payment-pending bookings: `release_expired_holds` releases each booking whose online payment has not succeeded within 30 minutes | Every 5 minutes | f-031 |
+| Booking reminders: `send_booking_reminders` sends by email, and on the front desk channel the booking came from, at 24 hours and 1 hour before each confirmed booking | Every 15 minutes | f-031 |
+| Payment-pending bookings: `release_expired_holds` releases each booking whose online payment has not succeeded within 31 minutes | Every 5 minutes | f-031 |
 | Stock holds: `release_expired_stock_holds` releases each stock hold past its checkout's expiry | Every 5 minutes | f-039 |
 | Long timers: `flag_long_timers` flags each time-entry timer running longer than 12 hours | Hourly | f-057 |
 | Package expiry: `expire_packages` sends the 14-day notice and marks each purchased package past its expiry date as expired | Hourly in UTC, once per local date | f-056 |

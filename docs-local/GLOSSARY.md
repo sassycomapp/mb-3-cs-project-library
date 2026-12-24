@@ -1,7 +1,7 @@
 ---
 title: "GLOSSARY"
 doc-id: "mb-614e0345"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 # Mybizz Consulting Services
 
@@ -80,7 +80,7 @@ A customer's repeating booking pattern — weekly, fortnightly or monthly — wh
 _Avoid_: subscription (reserved for Mybizz's own billing), standing booking.
 
 **Payment hold**:
-The 30-minute reservation of a slot and any required resource while a booking awaits online payment; the emailed payment link is honoured until it expires.
+The 31-minute reservation of a slot and any required resource while a booking awaits online payment; the emailed payment link is honoured until it expires.
 _Avoid_: cart, reservation (as a noun for it), pending payment.
 
 **Order**:

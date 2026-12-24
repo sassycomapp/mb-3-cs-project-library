@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-concept"
 doc-id: "mb-f23e1822"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 # Mybizz-CS — Concept
 
@@ -236,7 +236,7 @@ Mybizz-CS is built with every feature below. Each feature carries the same numbe
 - Reminders 24 hours and 1 hour before, with the call link where relevant
 - Recurring appointments (weekly, every two weeks, monthly), rescheduling, special requests, booking statuses (pending, confirmed, completed, no-show, cancelled); bookings are cancelled, never deleted
 - Each practitioner has their own calendar, services and availability; revenue is tracked per practitioner
-- Each team member may connect the team member's own Google Calendar: busy times there are never offered, and each booking is written to that calendar. This is the one Mybizz booking engine, used in the same design by every Mybizz application that books
+- Each team member may connect the team member's own Google Calendar: busy times there are never offered, and each booking is written to a "Mybizz bookings" calendar made in that Google account. This is the one Mybizz booking engine, used in the same design by every Mybizz application that books
 
 **f-055 Orders for delivered work**
 - Fixed-price deliverables ordered and paid online, with no appointment

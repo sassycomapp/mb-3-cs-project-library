@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-explainer"
 doc-id: "mb-dc62ff9a"
-updated: "2026-12-24"
+updated: "2026-12-25"
 ---
 # Mybizz-CS — Architecture Explainer
 
@@ -141,7 +141,7 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 **f-054 Service catalogue.** A service is priced either by time (a 60-minute session) or by deliverable (a logo). Time-priced services create calendar slots; deliverable-priced services do not. Each service also says how it is delivered: at the business, at the customer's place, online live, as delivered work, or to a group.
 
-**f-031 Bookings and scheduling.** The booking flow runs as one continuous sequence, from choosing a service to paying, without leaving the page. Behind it, the app works out real availability from business hours, each practitioner's schedule, blocked dates, travel time for visits to customers, places left in group sessions, and whether any needed room or equipment is free. The final check for a clash happens on the server at the moment of booking, so two customers can never take the same slot. Each service decides how the customer pays: in full or a deposit at booking, on the day, or by invoice with payment terms. While an online payment is awaited, the slot is held for 30 minutes from the booking and the customer is emailed the payment link, so a slot is never lost to a card problem and never blocked for long. Reminders go out automatically, with the video link where needed.
+**f-031 Bookings and scheduling.** The booking flow runs as one continuous sequence, from choosing a service to paying, without leaving the page. Behind it, the app works out real availability from business hours, each practitioner's schedule, blocked dates, travel time for visits to customers, places left in group sessions, and whether any needed room or equipment is free. The final check for a clash happens on the server at the moment of booking, so two customers can never take the same slot. Each service decides how the customer pays: in full or a deposit at booking, on the day, or by invoice with payment terms. While an online payment is awaited, the slot is held for 31 minutes from the booking and the customer is emailed the payment link, so a slot is never lost to a card problem and never blocked for long. Reminders go out automatically, with the video link where needed.
 
 **f-055 Orders for delivered work.** Work with no appointment, such as a logo or a report, is ordered and paid online, then tracked from ordered to in progress to delivered, with the customer told at each step.
 
@@ -181,7 +181,7 @@ Step-by-step processes, such as onboarding and booking, show their steps in a si
 
 **f-033 Tax by Stripe Tax Basic.** Stripe Tax, on the client's own Stripe account, works out the tax on every sale from what is sold and where, so the client keeps no tax table.
 
-**f-036 Stripe disputes.** When a customer disputes a payment, the client hears at once, sees the deadline and gets an evidence pack built from what the application already holds.
+**f-036 Stripe disputes.** When a customer disputes a card payment, the client hears at once, sees the deadline and gets an evidence pack built from what the application already holds.
 
 **f-037 Consumer protection rule sets.** Every sale to a private customer carries at least the consumer rights of the customer's own country, without the client studying consumer law.
 
