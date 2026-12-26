@@ -1,7 +1,7 @@
 ---
 title: "user-flows"
 doc-id: "mb-b1292280"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 # Mybizz-CS — User Flows
 
@@ -549,7 +549,7 @@ The flow, for the client's team and for Mybizz, is designed in [[[default:shared
 ## UF-37 Release reaches every client (f-012)
 
 1. A change is built and tested in App 1 and tagged as a release.
-2. The developer pushes the release into App 2 (`master_template`) (Step 42).
+2. The release is copied into App 2 (`master_template`), which keeps its own `name` and `package_name`, and the developer commits it (Step 42).
 3. Mgmt's Release action moves every client container to the new release image, in stages: the test client instance, then 10% of clients, then all (spec-client-instance-hosting section 6).
 4. The release's new tables and columns are added to each client's database as its container starts; the change is recorded in `schema-migration-log.md`.
 

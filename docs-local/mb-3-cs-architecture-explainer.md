@@ -1,7 +1,7 @@
 ---
 title: "mb-3-cs-architecture-explainer"
 doc-id: "mb-dc62ff9a"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 # Mybizz-CS — Architecture Explainer
 
@@ -61,7 +61,7 @@ Each client app runs on the client's own domain. The client owns the domain, and
 
 1. An agent builds the change in the local copy of App 1; screen layout work in the Anvil designer always comes first and is pulled into the local copy before code is written.
 2. The change is tested and released from App 1.
-3. The developer pushes the release into App 2, and the release's database changes into App 3.
+3. The release is copied into App 2 and the developer commits it; the release's database changes go into App 3.
 4. App 2 and App 3 are packed into the new release image, which is checked and tested, and run first on a test client app.
 5. Mgmt moves every client app to the new release image. Each client app adds the release's new tables and columns to its own database as it starts.
 

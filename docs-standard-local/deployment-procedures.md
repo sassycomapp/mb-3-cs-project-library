@@ -1,7 +1,7 @@
 ---
 title: "deployment-procedures"
 doc-id: "mb-f46b55a9"
-updated: "2026-12-24"
+updated: "2026-12-26"
 ---
 # Mybizz-CS — Deployment Procedures
 
@@ -18,7 +18,7 @@ How a release moves from App 1 through App 2 and the release image to the client
 | App | Role in deployment | Hosted on |
 |---|---|---|
 | App 1 — `mb-3-cs-app1` | Development and testing; each release is tagged here (`vMAJOR.MINOR.PATCH`) | Mybizz's Anvil Business account |
-| App 2 — `mb-3-cs-app2`, `master_template` | The release: holds exactly App 1's latest released tag | Mybizz's Anvil Business account |
+| App 2 — `mb-3-cs-app2`, `master_template` | The release: holds App 1's latest released tag, equal to it except for App 2's own `name` and `package_name` | Mybizz's Anvil Business account |
 | App 3 — `mb-3-cs-app3`, `blank_client_template` | The client app: the released table definitions, the startup module and the scheduled tasks | Mybizz's Anvil Business account |
 | Release image — `mb-3-cs-deploy` | App 3, App 2 and `m3` on the pinned Anvil App Server, built once per release, stored under the release tag | GitHub's container registry |
 | App 4 — `[client-name]-cs` | Each client instance: one container running the release image, with its own database | A Mybizz Hetzner application server and Mybizz's Ubicloud database service |
@@ -30,11 +30,11 @@ How a release moves from App 1 through App 2 and the release image to the client
 
 ```
 App 1 (tagged release, e.g. v1.4.0)
-    ↓ the developer pushes the tag into App 2's repository (Step 42)
+    ↓ the tag's file tree is copied into App 2 as one new commit (Step 42)
 App 2 — master_template + App 3 — blank_client_template
     ↓ built into the release image
-Test client instance
-    ↓ Mgmt's Release action
+Test client instance (Step 51)
+    ↓ tested (Steps 42A, 43 and 52), then Mgmt's Release action (Step 44)
 Every client instance
 ```
 
@@ -47,13 +47,15 @@ Every client instance
 1. **Feature complete** in App 1 and signed off (`build-verified`).
 2. **Release ready:** every test passes and no High or Critical finding is open (Step 41).
 3. **Tag** the release in App 1.
-4. **Back up** every client instance to its own R2 bucket.
-5. **Push** the tag into App 2's repository, and the release's table changes into App 3's table definitions (Step 42). Only the developer performs this.
+4. **Platform of the product** (Step 50): the product's application server is joined to Mgmt.
+5. **Copy** the tag into App 2 as one new commit (App 2 keeps its own `name` and `package_name`), and write the release's table changes into App 3's table definitions (Step 42). Only the developer commits.
 6. **Build** the release image; the table-change check and the App 3 check pass; the whole test suite passes on the image.
-7. **Release to the test client instance** and pass its smoke test (Step 43).
-8. **Release to every client instance** with Mgmt's Release action, after the developer approves (Step 44).
+7. **Release to the test client instance** (Step 51) and pass its smoke test; then the release regression (Step 42A), the client instance check (Step 43) and the launch conditions (Step 52).
+8. **Release to every client instance** with Mgmt's Release action (Step 44, the gate).
 9. **Verify** (Post-Deploy Verification).
 10. **Notify:** Mgmt records the release and sends each client the release note by email. The note is informational: the update is already live.
+
+Mgmt backs up each instance as it moves it. The order in full, with the first release and its rehearsal versions, is in [[[default:specifications-global/spec-deployment|Deployment Specification]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) section 2.
 
 ### Staged rollout (every release)
 
@@ -141,13 +143,12 @@ A release only adds tables and nullable columns, so the previous release runs on
 - [ ] Release note written
 - [ ] Schema change recorded and the table-change check passed, if the schema changes
 - [ ] Vault and integration changes documented, if any
-- [ ] Every client instance backed up to its R2 bucket
 
 ### The release
-1. [ ] Tag pushed into App 2, and table changes into App 3 (Step 42)
+1. [ ] Tag copied into App 2 and committed, and table changes into App 3 (Step 42)
 2. [ ] Release image built, checked and tested
-3. [ ] Test client instance on the release, smoke test passed (Step 43)
-4. [ ] Mgmt's Release action run (Step 44)
+3. [ ] Test client instance on the release, smoke test passed (Step 51); Steps 42A, 43 and 52 passed
+4. [ ] Mgmt's Release action run, each instance backed up as it is moved (Step 44)
 5. [ ] Post-deploy verification passed
 6. [ ] Error rates watched for 1 hour
 7. [ ] Release note sent from Mgmt
@@ -173,7 +174,7 @@ The structure has two levels of risk:
 | Database primary fails | Database errors in heartbeats | Ubicloud promotes the standby automatically; clients are back within minutes | Standby from the first client |
 | One application server fails | The heartbeats of every client on that server stop | Mgmt's **Rebuild server** action: a new server, and each client's container recreated from the release image; no data lost | Two free places kept on the servers; Hetzner server backups |
 | Hetzner location outage | Every client's heartbeats stop; UptimeRobot reports Mgmt's status endpoint fault | **Rebuild server** for each server in Falkenstein | Release images in GitHub's registry; settings and keys in Mgmt's Vault |
-| Ubicloud service lost or account suspended | Database errors in every heartbeat | Mgmt's **Rebuild** action: a new database service, each client restored from its locked nightly copy ([[[default:specifications-global/spec-deployment\|Deployment Specification]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) section 10) | Nightly R2 copies locked for 30 days; the rebuild tested before the first paying client; a second payment card and billing alerts on the account |
+| Ubicloud service lost or account suspended | Database errors in every heartbeat | Mgmt's **Rebuild** action: a new database service, each client restored from its locked nightly copy ([[[default:specifications-global/spec-deployment\|Deployment Specification]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) section 10) | Nightly R2 copies locked: daily copies for 7 days, weekly copies for 28 days; the rebuild tested before the first paying client; a second payment card and billing alerts on the account |
 | Mybizz's AWS account or SES sending suspended | SES errors on every send; Mgmt raises a critical alert | Contact AWS support; an email sent meanwhile is recorded as failed (`email_log`), and the calling feature shows its own fallback (f-018 specification); senders' mail servers retry the delivery of received email for several days | Each client's SES tenant reputation policy pauses that client alone; monthly email caps per client; two CloudWatch alarms below Amazon's review levels; a hardware security key on the AWS account |
 | Any account compromised | Unexpected commits in GitHub, unknown collaborators, unknown sessions | Follow `incident-response-plan.md`: contain, call the insurer's incident line, rotate every Bearer token, container key and Vault credential that may be exposed, audit Git history and revert unauthorised commits, and tell affected clients without undue delay | A hardware security key on every supplier account; scoped Hetzner and Ubicloud keys; the database firewall; locked nightly copies; no collaborators beyond Mybizz |
 
